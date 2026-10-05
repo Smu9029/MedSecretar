@@ -59,7 +59,7 @@ docker compose up --build
 ## Локальные модели
 
 - Для распознавания речи без Docker: `.venv/bin/pip install -r backend/requirements-audio.txt`. По умолчанию используется модель Whisper `small`; название задаётся через `WHISPER_MODEL`. Веса загружаются при первом использовании.
-- Для разделения говорящих: получите доступ к [pyannote community-1](https://huggingface.co/pyannote/speaker-diarization-community-1), задайте `HF_TOKEN` в окружении или `.env` Docker. Требуется `ffmpeg`. Система помечает голоса как «Говорящий 1/2»; врач должен вручную определить роли по тексту.
+- Для разделения говорящих отдельно установите `backend/requirements-diarization.txt`, получите доступ к [pyannote community-1](https://huggingface.co/pyannote/speaker-diarization-community-1) и задайте `HF_TOKEN` в окружении. Требуется `ffmpeg`. Система помечает голоса как «Говорящий 1/2»; врач должен вручную определить роли по тексту. Базовая аудиоустановка и `INSTALL_AUDIO=true` включают Whisper без pyannote.
 - Для извлечения с LLM: установите [Ollama](https://ollama.com/), загрузите локальную instruct-модель и задайте `OLLAMA_MODEL` в окружении или `.env`. API обращается к `OLLAMA_URL` (по умолчанию `http://localhost:11434` без Docker и `http://host.docker.internal:11434` в Docker). При сбое модели используется ограниченный извлекатель по правилам.
 
 ## Проверки
