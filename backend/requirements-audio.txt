@@ -1,0 +1,4 @@
+-r requirements.txt
+faster-whisper>=1.1,<2
+av>=11,<19
+pyannote.audio>=4,<5
