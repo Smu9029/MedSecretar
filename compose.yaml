@@ -17,6 +17,7 @@ services:
       context: ./backend
       args:
         INSTALL_AUDIO: ${INSTALL_AUDIO:-false}
+        INSTALL_DIARIZATION: ${INSTALL_DIARIZATION:-false}
     environment:
       DATABASE_URL: postgresql+psycopg://medsecretar:${POSTGRES_PASSWORD}@db:5432/medsecretar
       OLLAMA_MODEL: ${OLLAMA_MODEL:-}

@@ -53,9 +53,12 @@ def health():
 
 @app.get("/api/features")
 def features():
+    diarization_installed = find_spec("pyannote") is not None
+    diarization_configured = diarization_installed and bool(os.getenv("HF_TOKEN"))
     return {
         "audio": find_spec("faster_whisper") is not None,
-        "diarization": bool(os.getenv("HF_TOKEN")) and find_spec("pyannote") is not None,
+        "diarization": diarization_configured,
+        "diarization_status": "configured" if diarization_configured else "requires_token" if diarization_installed else "not_installed",
         "llm": bool(os.getenv("OLLAMA_MODEL")),
     }
 
