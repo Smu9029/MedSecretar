@@ -14,6 +14,17 @@ def test_speaker_match_uses_total_speech_duration():
     assert overlapping_speaker(turns, 0.0, 2.8) == "A"
 
 
+def test_voice_change_inside_one_whisper_segment_splits_the_text():
+    segment = SimpleNamespace(start=0, end=4, text="Что беспокоит? Болит горло.", words=[
+        SimpleNamespace(start=0, end=1, word=" Что"),
+        SimpleNamespace(start=1, end=2, word=" беспокоит?"),
+        SimpleNamespace(start=2, end=3, word=" Болит"),
+        SimpleNamespace(start=3, end=4, word=" горло."),
+    ])
+    transcript = audio.speaker_transcript([segment], [(0, 2, "A"), (2, 4, "B")])
+    assert transcript == "Говорящий 1: Что беспокоит?\nГоворящий 2: Болит горло."
+
+
 def test_transcription_preserves_voice_labels_and_unmatched_speech(monkeypatch):
     monkeypatch.setenv("HF_TOKEN", "test-token")
     segments = [

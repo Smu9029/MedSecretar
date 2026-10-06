@@ -49,6 +49,30 @@ def overlapping_speaker(turns, start: float, end: float) -> str | None:
     return max(overlap, key=overlap.get) if overlap else None
 
 
+def speaker_transcript(items, turns=None) -> str:
+    if turns is None:
+        return "\n".join(f"Неизвестно: {segment.text.strip()}" for segment in items if segment.text.strip())
+    speakers: dict[str, str] = {}
+    lines: list[tuple[str, str]] = []
+    for segment in items:
+        words = getattr(segment, "words", None)
+        for unit in words or [segment]:
+            text = (unit.word if words else unit.text).strip()
+            if not text:
+                continue
+            speaker = overlapping_speaker(turns, unit.start, unit.end)
+            label = "Неизвестно"
+            if speaker is not None:
+                if speaker not in speakers:
+                    speakers[speaker] = f"Говорящий {len(speakers) + 1}"
+                label = speakers[speaker]
+            if lines and lines[-1][0] == label:
+                lines[-1] = (label, lines[-1][1] + " " + text)
+            else:
+                lines.append((label, text))
+    return "\n".join(f"{label}: {text}" for label, text in lines)
+
+
 def transcribe(data: bytes, suffix: str) -> tuple[str, str | None]:
     try:
         model = whisper_model()
@@ -61,11 +85,11 @@ def transcribe(data: bytes, suffix: str) -> tuple[str, str | None]:
         audio_path = Path(directory) / ("recording" + suffix)
         audio_path.write_bytes(data)
         try:
-            segments, _ = model.transcribe(str(audio_path), language=os.getenv("WHISPER_LANGUAGE", "ru"), vad_filter=True)
+            segments, _ = model.transcribe(str(audio_path), language=os.getenv("WHISPER_LANGUAGE", "ru"), vad_filter=True, word_timestamps=bool(os.getenv("HF_TOKEN")))
             items = list(segments)
         except Exception as exc:
             raise RuntimeError("Не удалось распознать аудио") from exc
-        labels: list[str] = ["Неизвестно"] * len(items)
+        turns = None
         warning = "Разделение голосов недоступно: настройте HF_TOKEN и доступ к модели pyannote."
         token = os.getenv("HF_TOKEN")
         if token:
@@ -73,15 +97,8 @@ def transcribe(data: bytes, suffix: str) -> tuple[str, str | None]:
                 with diarization_lock:
                     diarization = diarization_pipeline()(diarization_audio(audio_path))
                 turns = [(turn.start, turn.end, speaker) for turn, speaker in diarization.exclusive_speaker_diarization]
-                speakers: dict[str, str] = {}
-                for index, segment in enumerate(items):
-                    speaker = overlapping_speaker(turns, segment.start, segment.end)
-                    if speaker is not None:
-                        if speaker not in speakers:
-                            speakers[speaker] = f"Говорящий {len(speakers) + 1}"
-                        labels[index] = speakers[speaker]
                 warning = None
             except Exception:
                 warning = "Не удалось разделить голоса: проверьте установку pyannote, HF_TOKEN и доступ к модели."
-        transcript = "\n".join(f"{label}: {segment.text.strip()}" for label, segment in zip(labels, items) if segment.text.strip())
+        transcript = speaker_transcript(items, turns)
         return transcript, warning
