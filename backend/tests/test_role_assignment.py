@@ -202,12 +202,12 @@ def test_reviewed_roles_persist_reassign_facts_and_become_immutable(client):
     record = response.json()
     url = f"/api/encounters/{record['id']}"
     assert record["draft"]["complaints"][0]["speaker"] == "unknown"
-    assert client.post(url + "/confirm").status_code == 409
+    assert client.post(url + "/confirm", json={"expected_version": client.get(url).json()["version"]}).status_code == 409
 
     record["draft"]["complaints"][0].update(value="Исправлено врачом", edited=True, speaker="doctor")
     for value in roles.values():
         value["confirmed"] = True
-    response = client.put(url + "/draft", json={"draft": record["draft"], "speaker_roles": roles})
+    response = client.put(url + "/draft", json={"draft": record["draft"], "speaker_roles": roles, "expected_version": client.get(url).json()["version"]})
     assert response.status_code == 200
     saved = client.get(url).json()
     fact = saved["draft"]["complaints"][0]
@@ -217,18 +217,18 @@ def test_reviewed_roles_persist_reassign_facts_and_become_immutable(client):
     assert saved["speaker_roles"] == roles
     assert client.get("/api/encounters").json()[0]["speaker_roles"] == roles
 
-    confirmed = client.post(url + "/confirm")
+    confirmed = client.post(url + "/confirm", json={"expected_version": client.get(url).json()["version"]})
     assert confirmed.status_code == 200
     assert confirmed.json()["confirmed"]["complaints"][0]["speaker"] == "patient"
     roles["Говорящий 1"]["role"] = "doctor"
-    assert client.put(url + "/draft", json={"draft": saved["draft"], "speaker_roles": roles}).status_code == 409
+    assert client.put(url + "/draft", json={"draft": saved["draft"], "speaker_roles": roles, "expected_version": client.get(url).json()["version"]}).status_code == 409
     assert client.get(url).json()["speaker_roles"]["Говорящий 1"]["role"] == "patient"
 
 
 def test_unknown_role_can_be_explicitly_reviewed_without_guessing(client):
     roles = {label: assignment("unknown").model_dump() for label in ["Говорящий 1", "Говорящий 2"]}
     record = client.post("/api/encounters", json={"transcript": DIALOGUE, "speaker_roles": roles}).json()
-    result = client.post(f"/api/encounters/{record['id']}/confirm")
+    result = client.post(f"/api/encounters/{record['id']}/confirm", json={"expected_version": record["version"]})
     assert result.status_code == 200
     assert result.json()["confirmed"]["complaints"][0]["speaker"] == "unknown"
 

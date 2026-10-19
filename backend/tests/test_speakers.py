@@ -148,17 +148,17 @@ def test_roles_survive_save_reload_and_confirmation(isolated_client):
 
     assert_roles(encounter["draft"])
     encounter["draft"]["complaints"][0].update(value="Боль в горле, проверено", edited=True)
-    saved = isolated_client.put(record_url + "/draft", json={"draft": encounter["draft"]})
+    saved = isolated_client.put(record_url + "/draft", json={"draft": encounter["draft"], "expected_version": isolated_client.get(record_url).json()["version"]})
     assert saved.status_code == 200
     assert_roles(saved.json()["draft"])
     reloaded = isolated_client.get(record_url)
     assert reloaded.status_code == 200
     assert_roles(reloaded.json()["draft"])
-    confirmed = isolated_client.post(record_url + "/confirm")
+    confirmed = isolated_client.post(record_url + "/confirm", json={"expected_version": isolated_client.get(record_url).json()["version"]})
     assert confirmed.status_code == 200
     assert_roles(confirmed.json()["confirmed"])
     assert confirmed.json()["confirmed"]["complaints"][0]["edited"] is True
-    assert isolated_client.put(record_url + "/draft", json={"draft": encounter["draft"]}).status_code == 409
+    assert isolated_client.put(record_url + "/draft", json={"draft": encounter["draft"], "expected_version": isolated_client.get(record_url).json()["version"]}).status_code == 409
 
 
 def test_api_does_not_assign_roles_from_voice_numbers(isolated_client):
