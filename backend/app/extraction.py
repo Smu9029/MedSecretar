@@ -6,22 +6,13 @@ import re
 import httpx
 
 from .models import Draft, Fact
+from .speakers import attribute_draft, fact_attribution
 
 FIELDS = ("complaints", "duration", "temperature", "medications", "anamnesis")
 
 
 def speaker_of(transcript: str, source: str) -> str:
-    speakers: set[str] = set()
-    for match in re.finditer(re.escape(source), transcript):
-        line_start = transcript.rfind("\n", 0, match.start()) + 1
-        prefix = transcript[line_start:match.start()].lower()
-        if re.match(r"\s*(пациент|patient)\s*:", prefix):
-            speakers.add("patient")
-        elif re.match(r"\s*(врач|doctor)\s*:", prefix):
-            speakers.add("doctor")
-        else:
-            speakers.add("unknown")
-    return next(iter(speakers)) if len(speakers) == 1 else "unknown"
+    return fact_attribution(transcript, source)[0]
 
 
 def verified(draft: Draft, transcript: str) -> Draft:
@@ -66,10 +57,10 @@ def rule_extract(transcript: str) -> Draft:
     return Draft(**data)
 
 
-async def extract(transcript: str) -> Draft:
+async def extract(transcript: str, speaker_roles=None) -> Draft:
     model = os.getenv("OLLAMA_MODEL")
     if not model:
-        return rule_extract(transcript)
+        return attribute_draft(rule_extract(transcript), transcript, speaker_roles)
     prompt = (
         "Извлеки только явно произнесённые факты. Не ставь диагноз и не добавляй догадок. "
         "Верни JSON с массивами complaints, duration, temperature, medications, anamnesis. "
@@ -83,7 +74,7 @@ async def extract(transcript: str) -> Draft:
                 json={"model": model, "prompt": prompt, "stream": False, "format": "json"},
             )
             response.raise_for_status()
-            return verified(Draft.model_validate_json(response.json()["response"]), transcript)
+            return attribute_draft(verified(Draft.model_validate_json(response.json()["response"]), transcript), transcript, speaker_roles)
     except (httpx.HTTPError, ValueError, KeyError):
         # Keep a usable draft if the local model is unavailable.
-        return rule_extract(transcript)
+        return attribute_draft(rule_extract(transcript), transcript, speaker_roles)

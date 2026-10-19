@@ -11,7 +11,8 @@ from sqlalchemy.orm import Session
 from .audio import transcribe
 from .db import Encounter, SessionLocal, init_db
 from .extraction import extract
-from .models import Draft, EncounterCreate, EncounterUpdate, EncounterView, utc_now
+from .models import Draft, EncounterCreate, EncounterUpdate, EncounterView, RoleAnalysis, RoleAnalysisRequest, utc_now
+from .speakers import analyze_roles, attribute_draft, role_model, validate_assignments
 
 MAX_AUDIO_BYTES = 25 * 1024 * 1024
 ALLOWED_AUDIO = {".webm", ".wav", ".mp3", ".m4a", ".ogg"}
@@ -31,6 +32,7 @@ def view(record: Encounter) -> EncounterView:
     return EncounterView(
         id=record.id,
         transcript=record.transcript,
+        speaker_roles=record.speaker_roles or {},
         draft=Draft.model_validate(record.draft),
         confirmed=Draft.model_validate(record.confirmed) if record.confirmed else None,
         status=record.status,
@@ -60,18 +62,28 @@ def features():
         "diarization": diarization_configured,
         "diarization_status": "configured" if diarization_configured else "requires_token" if diarization_installed else "not_installed",
         "llm": bool(os.getenv("OLLAMA_MODEL")),
+        "roles_model": bool(role_model()),
     }
 
 
 @app.post("/api/encounters", response_model=EncounterView, status_code=201)
 async def create_encounter(payload: EncounterCreate):
-    draft = await extract(payload.transcript)
+    try:
+        roles = validate_assignments(payload.transcript, payload.speaker_roles)
+    except ValueError as exc:
+        raise HTTPException(422, str(exc)) from exc
+    draft = await extract(payload.transcript, roles)
     with SessionLocal() as session:
-        record = Encounter(transcript=payload.transcript, draft=draft.model_dump())
+        record = Encounter(transcript=payload.transcript, draft=draft.model_dump(), speaker_roles={label: value.model_dump() for label, value in roles.items()})
         session.add(record)
         session.commit()
         session.refresh(record)
         return view(record)
+
+
+@app.post("/api/speakers/analyze", response_model=RoleAnalysis)
+async def analyze_speakers(payload: RoleAnalysisRequest):
+    return await analyze_roles(payload.transcript)
 
 
 @app.get("/api/encounters", response_model=list[EncounterView])
@@ -93,7 +105,13 @@ def update_draft(encounter_id: int, payload: EncounterUpdate):
         record = get_record(session, encounter_id)
         if record.status != "draft":
             raise HTTPException(409, "Подтверждённый документ нельзя изменять")
-        record.draft = payload.draft.model_dump()
+        supplied = payload.speaker_roles if payload.speaker_roles is not None else view(record).speaker_roles
+        try:
+            roles = validate_assignments(record.transcript, supplied)
+        except ValueError as exc:
+            raise HTTPException(422, str(exc)) from exc
+        record.speaker_roles = {label: value.model_dump() for label, value in roles.items()}
+        record.draft = attribute_draft(payload.draft, record.transcript, roles).model_dump()
         session.commit()
         session.refresh(record)
         return view(record)
@@ -105,6 +123,10 @@ def confirm_encounter(encounter_id: int):
         record = get_record(session, encounter_id)
         if record.status != "draft":
             raise HTTPException(409, "Документ уже подтверждён")
+        roles = validate_assignments(record.transcript, view(record).speaker_roles)
+        if any(not value.confirmed for value in roles.values()):
+            raise HTTPException(409, "Сначала проверьте и подтвердите роли всех говорящих. Неясную роль можно оставить неопределённой.")
+        record.draft = attribute_draft(Draft.model_validate(record.draft), record.transcript, roles).model_dump()
         record.confirmed = record.draft
         record.status = "confirmed"
         record.confirmed_at = utc_now()
