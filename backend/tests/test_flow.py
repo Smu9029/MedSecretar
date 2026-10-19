@@ -35,12 +35,12 @@ def test_review_confirmation_and_immutable_record():
         encounter_id = encounter["id"]
         draft = encounter["draft"]
         draft["anamnesis"] = [{"value": "Внесено врачом", "source": "Внесено врачом", "speaker": "unknown", "edited": True}]
-        assert client.put(f"/api/encounters/{encounter_id}/draft", json={"draft": draft}).status_code == 200
-        confirmed = client.post(f"/api/encounters/{encounter_id}/confirm")
+        assert client.put(f"/api/encounters/{encounter_id}/draft", json={"draft": draft, "expected_version": client.get(f"/api/encounters/{encounter_id}").json()["version"]}).status_code == 200
+        confirmed = client.post(f"/api/encounters/{encounter_id}/confirm", json={"expected_version": client.get(f"/api/encounters/{encounter_id}").json()["version"]})
         assert confirmed.status_code == 200
         assert any(item["id"] == encounter_id for item in client.get("/api/encounters").json())
         assert confirmed.json()["confirmed"]["anamnesis"][0]["edited"] is True
-        assert client.put(f"/api/encounters/{encounter_id}/draft", json={"draft": draft}).status_code == 409
-        assert client.post(f"/api/encounters/{encounter_id}/confirm").status_code == 409
+        assert client.put(f"/api/encounters/{encounter_id}/draft", json={"draft": draft, "expected_version": client.get(f"/api/encounters/{encounter_id}").json()["version"]}).status_code == 409
+        assert client.post(f"/api/encounters/{encounter_id}/confirm", json={"expected_version": client.get(f"/api/encounters/{encounter_id}").json()["version"]}).status_code == 409
         assert client.delete(f"/api/encounters/{encounter_id}").status_code == 204
         assert client.get(f"/api/encounters/{encounter_id}").status_code == 404
