@@ -14,6 +14,10 @@ class Encounter(Base):
     __tablename__ = "encounters"
 
     id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    version: Mapped[int] = mapped_column(Integer, default=1, server_default=text("1"), nullable=False)
+    extraction_mode: Mapped[str] = mapped_column(String(20), default="legacy", server_default=text("'legacy'"), nullable=False)
+    extraction_model: Mapped[str | None] = mapped_column(String(200), nullable=True)
+    extraction_warning: Mapped[str | None] = mapped_column(Text, nullable=True)
     transcript: Mapped[str] = mapped_column(Text, nullable=False)
     speaker_roles: Mapped[dict] = mapped_column(JSON, default=dict, server_default=text("'{}'"), nullable=False)
     draft: Mapped[dict] = mapped_column(JSON, nullable=False)
@@ -34,3 +38,13 @@ def init_db() -> None:
         # Additive migration for existing SQLite and PostgreSQL installations.
         if "speaker_roles" not in {column["name"] for column in inspect(connection).get_columns("encounters")}:
             connection.execute(text("ALTER TABLE encounters ADD COLUMN speaker_roles JSON NOT NULL DEFAULT '{}'"))
+
+        columns = {column["name"] for column in inspect(connection).get_columns("encounters")}
+        for name, definition in {
+            "version": "INTEGER NOT NULL DEFAULT 1",
+            "extraction_mode": "VARCHAR(20) NOT NULL DEFAULT 'legacy'",
+            "extraction_model": "VARCHAR(200)",
+            "extraction_warning": "TEXT",
+        }.items():
+            if name not in columns:
+                connection.execute(text(f"ALTER TABLE encounters ADD COLUMN {name} {definition}"))

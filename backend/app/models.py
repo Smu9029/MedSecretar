@@ -22,6 +22,14 @@ class Fact(BaseModel):
     speaker_label: str | None = Field(default=None, max_length=100)
     edited: bool = False
 
+    @field_validator("value", "source")
+    @classmethod
+    def nonblank(cls, value: str) -> str:
+        value = value.strip()
+        if not value:
+            raise ValueError("Значение и источник не могут состоять из пробелов")
+        return value
+
 
 class Draft(BaseModel):
     complaints: list[Fact] = Field(default_factory=list)
@@ -45,11 +53,27 @@ class EncounterCreate(BaseModel):
 
 
 class EncounterUpdate(BaseModel):
+    expected_version: int = Field(ge=1)
     draft: Draft
     speaker_roles: dict[str, SpeakerAssignment] | None = Field(default=None, max_length=64)
 
 
+class EncounterConfirm(BaseModel):
+    expected_version: int = Field(ge=1)
+
+
+class ExtractionResult(BaseModel):
+    draft: Draft
+    mode: Literal["rules", "ollama"]
+    model: str | None = None
+    warning: str | None = None
+
+
 class EncounterView(BaseModel):
+    version: int
+    extraction_mode: str = "legacy"
+    extraction_model: str | None = None
+    extraction_warning: str | None = None
     id: int
     transcript: str
     speaker_roles: dict[str, SpeakerAssignment] = Field(default_factory=dict)
