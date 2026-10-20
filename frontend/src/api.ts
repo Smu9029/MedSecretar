@@ -4,6 +4,7 @@ export class ApiError extends Error {
     message: string,
   ) {
     super(message);
+    this.name = "ApiError";
   }
 }
 export async function api<T = any>(
@@ -46,6 +47,8 @@ export async function api<T = any>(
       window.dispatchEvent(new Event("session-expired"));
     throw new ApiError(r.status, msg);
   }
+  // DELETE and update endpoints may succeed without a JSON response body.
+  if (r.status === 204) return undefined as T;
   return r.json();
 }
 export async function download(path: string, name: string) {
