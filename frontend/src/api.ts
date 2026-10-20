@@ -17,7 +17,7 @@ export async function api<T = any>(
     headers["Content-Type"] = "application/json";
   let r: Response;
   try {
-    r = await fetch("/api" + path, {
+    r = await fetch("/workspace/api" + path, {
       method,
       headers,
       body:
@@ -52,7 +52,9 @@ export async function api<T = any>(
   return r.json();
 }
 export async function download(path: string, name: string) {
-  const r = await fetch("/api" + path, { credentials: "same-origin" });
+  const r = await fetch("/workspace/api" + path, {
+    credentials: "same-origin",
+  });
   if (!r.ok) {
     let data;
     try {
@@ -66,4 +68,43 @@ export async function download(path: string, name: string) {
   a.download = name;
   a.click();
   setTimeout(() => URL.revokeObjectURL(url), 60000);
+}
+
+/** The original MedSecretar API shares the authenticated workspace session. */
+export async function medicalApi<T>(
+  path: string,
+  method = "GET",
+  body?: unknown,
+): Promise<T> {
+  const headers: Record<string, string> = { "X-Requested-With": "priem" };
+  if (body !== undefined && !(body instanceof FormData))
+    headers["Content-Type"] = "application/json";
+  let response: Response;
+  try {
+    response = await fetch("/api" + path, {
+      method,
+      headers,
+      credentials: "same-origin",
+      body:
+        body instanceof FormData
+          ? body
+          : body === undefined
+            ? undefined
+            : JSON.stringify(body),
+    });
+  } catch {
+    throw new ApiError(0, "Сервер обработки недоступен. Попробуйте ещё раз.");
+  }
+  if (!response.ok) {
+    const data = await response.json().catch(() => null);
+    if (response.status === 401)
+      window.dispatchEvent(new Event("session-expired"));
+    throw new ApiError(
+      response.status,
+      typeof data?.detail === "string"
+        ? data.detail
+        : "Не удалось обработать запрос. Проверьте данные.",
+    );
+  }
+  return response.status === 204 ? (undefined as T) : response.json();
 }

@@ -1,3 +1,4 @@
+import MedicalAnalysis from "./MedicalAnalysis";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -64,6 +65,7 @@ export function VisitWorkspace({
     [docLang, setDocLang] = useState("ru"),
     [focusSource, setFocusSource] = useState<number | null>(null),
     [suggestionsOpen, setSuggestionsOpen] = useState(false);
+  const [medicalDirty, setMedicalDirty] = useState(false);
   const uploadRef = useRef<HTMLInputElement>(null);
   useEffect(() => {
     setSegments(e.transcript);
@@ -75,8 +77,8 @@ export function VisitWorkspace({
     setCardDirty(false);
   }, [JSON.stringify(e.card), e.notes]);
   useEffect(() => {
-    setDirty(textDirty || cardDirty);
-  }, [textDirty, cardDirty]);
+    setDirty(textDirty || cardDirty || medicalDirty);
+  }, [textDirty, cardDirty, medicalDirty]);
   useEffect(() => {
     if (!job) return;
     let active = true;
@@ -308,6 +310,12 @@ export function VisitWorkspace({
               </span>
             )}
           </div>
+          <MedicalAnalysis
+            encounter={e}
+            workspaceDirty={textDirty || cardDirty}
+            onUpdate={setEncounter}
+            onDirty={setMedicalDirty}
+          />
           <div className="clinical-grid">
             <section className="panel transcript-panel">
               <div className="panel-heading">
@@ -749,7 +757,7 @@ export function VisitWorkspace({
                   </div>
                   <a
                     className="button"
-                    href={"/api/attachments/" + a.id + "/file"}
+                    href={"/workspace/api/attachments/" + a.id + "/file"}
                     target="_blank"
                     rel="noopener noreferrer"
                   >

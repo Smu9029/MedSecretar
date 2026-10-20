@@ -20,7 +20,7 @@ async function loadModule(name) {
   );
 }
 const { pageForHash, pathForPage, initials } = await loadModule("domain");
-const { api, ApiError } = await loadModule("api");
+const { api, medicalApi, ApiError } = await loadModule("api");
 
 test("all navigable sections survive reload through their URL", () => {
   for (const page of [
@@ -48,7 +48,7 @@ test("patient initials tolerate extra spaces and empty names", () => {
 
 test("API serializes JSON, retains cookies and supports empty success", async (context) => {
   context.mock.method(globalThis, "fetch", async (url, options) => {
-    assert.equal(url, "/api/patients");
+    assert.equal(url, "/workspace/api/patients");
     assert.equal(options.credentials, "same-origin");
     assert.equal(options.headers["Content-Type"], "application/json");
     assert.equal(options.headers["X-Requested-With"], "priem");
@@ -112,5 +112,34 @@ test("network and validation errors produce readable messages", async (context) 
     api("/patients"),
     (error) =>
       error.status === 422 && error.message === "Проверьте заполненные поля",
+  );
+});
+
+const { transcriptSegments } = await loadModule("medical");
+
+test("audio transcript preserves statements and maps unknown voices to a reviewable label", () => {
+  assert.deepEqual(
+    transcriptSegments(
+      "Неизвестно: болит горло\nВрач: Как давно?\n\nUnknown: Three days",
+    ),
+    [
+      { speaker: "Говорящий 1", text: "болит горло", time: "" },
+      { speaker: "Врач", text: "Как давно?", time: "" },
+      { speaker: "Говорящий 1", text: "Three days", time: "" },
+    ],
+  );
+});
+
+test("native medical API uses the same session and CSRF header", async (context) => {
+  context.mock.method(globalThis, "fetch", async (url, options) => {
+    assert.equal(url, "/api/encounters/1/confirm");
+    assert.equal(options.credentials, "same-origin");
+    assert.equal(options.headers["X-Requested-With"], "priem");
+    assert.deepEqual(JSON.parse(options.body), { expected_version: 2 });
+    return Response.json({ status: "confirmed", version: 3 });
+  });
+  assert.deepEqual(
+    await medicalApi("/encounters/1/confirm", "POST", { expected_version: 2 }),
+    { status: "confirmed", version: 3 },
   );
 });

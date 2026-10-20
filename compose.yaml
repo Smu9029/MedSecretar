@@ -23,12 +23,15 @@ services:
       OLLAMA_MODEL: ${OLLAMA_MODEL:-}
       OLLAMA_ROLE_MODEL: ${OLLAMA_ROLE_MODEL:-}
       OLLAMA_URL: ${OLLAMA_URL:-http://host.docker.internal:11434}
+      PRIEM_PASSWORD: ${PRIEM_PASSWORD:-PriemDemo2026!}
+      PRIEM_DATA_DIR: /data/workspace
       WHISPER_MODEL: ${WHISPER_MODEL:-small}
       WHISPER_LANGUAGE: ru
       HF_TOKEN: ${HF_TOKEN:-}
       PYANNOTE_MODEL: ${PYANNOTE_MODEL:-pyannote/speaker-diarization-community-1}
       PYANNOTE_METRICS_ENABLED: "0"
     volumes:
+      - priem_workspace:/data/workspace
       - whisper_cache:/root/.cache/huggingface
     depends_on:
       db:
@@ -44,3 +47,4 @@ services:
 volumes:
   medsecretar_db:
   whisper_cache:
+  priem_workspace:

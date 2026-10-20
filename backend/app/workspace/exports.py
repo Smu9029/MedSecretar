@@ -1,0 +1,66 @@
+from io import BytesIO
+from pathlib import Path
+from xml.sax.saxutils import escape
+from docx import Document
+from docx.shared import Pt, Cm
+from reportlab.pdfbase import pdfmetrics
+from reportlab.pdfbase.ttfonts import TTFont
+from reportlab.lib import colors
+from reportlab.lib.styles import getSampleStyleSheet, ParagraphStyle
+from reportlab.lib.enums import TA_CENTER
+from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer
+
+TITLES = {'protocol':'Протокол приёма','referral':'Направление на исследование','attendance':'Справка о посещении'}
+FIELD_LABELS = {'complaints':'Жалобы','duration':'Длительность симптомов','history':'Анамнез','allergies':'Аллергии','medications':'Лекарства','research':'Результаты исследований'}
+EN_LABELS = {'complaints':'Complaints','duration':'Symptom duration','history':'Medical history','allergies':'Allergies','medications':'Medication','research':'Test results'}
+EN_TITLES = {'protocol':'Consultation record','referral':'Test referral','attendance':'Attendance confirmation'}
+
+def sections(snapshot):
+    en = snapshot.get('language') == 'en'
+    p = snapshot['patient']; profile = snapshot['profile']; fields = snapshot['fields']
+    rows = [('Patient' if en else 'Пациент',p['name']),('Date of birth' if en else 'Дата рождения',p.get('birth_date') or '—'),('Visit date' if en else 'Дата приёма',snapshot['date'][:10]),('Doctor' if en else 'Врач',profile.get('doctor_name') or '—'),('Clinic' if en else 'Клиника',profile.get('clinic_name') or '—')]
+    for key,ru,eng in [('specialty','Специальность','Specialty'),('position','Должность','Position'),('clinic_address','Адрес клиники','Clinic address')]:
+        if profile.get(key):rows.append((eng if en else ru,profile[key]))
+    if snapshot['type'] == 'protocol':
+        for key,label in (EN_LABELS if en else FIELD_LABELS).items(): rows.append((label,fields.get(key,{}).get('value') or ('Not specified' if en else 'Не указано')))
+    elif snapshot['type'] == 'referral':
+        rows += [('Requested test' if en else 'Исследование',snapshot.get('study') or '—'),('Reason' if en else 'Основание',snapshot.get('reason') or '—')]
+    else:
+        rows += [('Statement' if en else 'Содержание',snapshot.get('statement') or ('The patient attended the consultation on the date above.' if en else 'Пациент посетил приём в указанную дату.'))]
+    if profile.get('signature_text'):rows.append(('Signature line' if en else 'Строка подписи',profile['signature_text']))
+    if snapshot.get('notes'): rows.append(('Doctor’s notes' if en else 'Заметки врача',snapshot['notes']))
+    return rows
+
+def render_docx(snapshot):
+    en=snapshot.get('language')=='en'; doc=Document()
+    sec=doc.sections[0]; sec.top_margin=Cm(2); sec.bottom_margin=Cm(2); sec.left_margin=Cm(2.2);sec.right_margin=Cm(2.2)
+    style=doc.styles['Normal'];style.font.name='Arial';style.font.size=Pt(11)
+    doc.add_paragraph('EDUCATIONAL DEMONSTRATION · NOT AN OFFICIAL DOCUMENT' if en else 'УЧЕБНЫЙ ОБРАЗЕЦ · НЕ ЯВЛЯЕТСЯ ОФИЦИАЛЬНЫМ ДОКУМЕНТОМ','Subtitle')
+    doc.add_heading((EN_TITLES if en else TITLES)[snapshot['type']],0)
+    for label,value in sections(snapshot):
+        p=doc.add_paragraph();p.add_run(label+': ').bold=True;p.add_run(str(value))
+    doc.add_paragraph('Signature: ____________________' if en else 'Подпись: ____________________')
+    doc.sections[0].footer.paragraphs[0].text='Приём · '+snapshot['version_label']
+    out=BytesIO();doc.save(out);return out.getvalue()
+
+def register_font():
+    if 'Priem' in pdfmetrics.getRegisteredFontNames():return
+    candidates=[Path(__file__).parent/'fonts'/'DejaVuSans.ttf',Path('/System/Library/Fonts/Supplemental/Arial.ttf'),Path('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf')]
+    font=next((p for p in candidates if p.exists()),None)
+    if not font:raise RuntimeError('Не найден шрифт PDF с поддержкой кириллицы. См. README.')
+    pdfmetrics.registerFont(TTFont('Priem',str(font)))
+
+def render_pdf(snapshot):
+    register_font();en=snapshot.get('language')=='en';out=BytesIO()
+    styles=getSampleStyleSheet();styles.add(ParagraphStyle(name='PBody',fontName='Priem',fontSize=10,leading=15,spaceAfter=12,textColor=colors.HexColor('#302f2d')))
+    styles.add(ParagraphStyle(name='PTitle',fontName='Priem',fontSize=20,leading=26,spaceAfter=24))
+    styles.add(ParagraphStyle(name='PNote',fontName='Priem',fontSize=8,leading=12,spaceAfter=20,textColor=colors.HexColor('#77716a')))
+    title=(EN_TITLES if en else TITLES)[snapshot['type']]
+    flow=[Paragraph('EDUCATIONAL DEMONSTRATION · NOT AN OFFICIAL DOCUMENT' if en else 'УЧЕБНЫЙ ОБРАЗЕЦ · НЕ ЯВЛЯЕТСЯ ОФИЦИАЛЬНЫМ ДОКУМЕНТОМ',styles['PNote']),Paragraph(title,styles['PTitle'])]
+    for label,value in sections(snapshot):
+        flow.append(Paragraph(escape(label)+':<br/>'+escape(str(value)).replace('\n','<br/>'),styles['PBody']))
+    flow += [Spacer(1,20),Paragraph('Signature: ____________________' if en else 'Подпись: ____________________',styles['PBody'])]
+    def footer(canvas,document):
+        canvas.setFont('Priem',8);canvas.setFillColor(colors.HexColor('#77716a'));canvas.drawString(44,28,'Приём · '+snapshot['version_label']);canvas.drawRightString(document.pagesize[0]-44,28,str(document.page))
+    SimpleDocTemplate(out,title=title,author='Приём',leftMargin=44,rightMargin=44,topMargin=44,bottomMargin=48).build(flow,onFirstPage=footer,onLaterPages=footer)
+    return out.getvalue()

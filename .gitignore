@@ -11,3 +11,7 @@ dist/
 *.wav
 *.webm
 *.mp3
+
+/backend/app/workspace/library/
+/data/
+/artifacts/

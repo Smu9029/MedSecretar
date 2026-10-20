@@ -1,0 +1,113 @@
+.medical-analysis {
+  margin: 20px 0;
+  min-width: 0;
+}
+.medical-analysis h2 {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.medical-analysis label {
+  display: grid;
+  gap: 7px;
+}
+.medical-analysis textarea,
+.medical-analysis select {
+  width: 100%;
+  box-sizing: border-box;
+  font: inherit;
+  color: inherit;
+  padding: 10px;
+  border: 1px solid var(--line, #d8d5ce);
+  border-radius: 8px;
+  background: var(--paper, #fff);
+}
+.medical-analysis textarea {
+  resize: vertical;
+  min-height: 70px;
+}
+.medical-analysis .notice {
+  display: block;
+}
+.medical-audio {
+  padding-bottom: 18px;
+}
+.medical-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  margin: 22px 0;
+}
+.medical-fields section {
+  min-width: 0;
+}
+.medical-fields h3 {
+  margin-bottom: 12px;
+}
+.medical-fact {
+  margin-bottom: 12px;
+  padding: 14px;
+  border: 1px solid var(--line, #dedbd4);
+  border-radius: 10px;
+}
+.medical-fact blockquote,
+.speaker-evidence blockquote {
+  margin: 8px 0;
+  padding: 8px 12px;
+  border-left: 3px solid #66785a;
+  overflow-wrap: anywhere;
+}
+.medical-source {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font: inherit;
+  padding: 12px;
+}
+.speaker-roles {
+  margin: 18px 0;
+}
+.speaker-roles-heading,
+.speaker-row-heading {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.speaker-rows {
+  display: grid;
+  gap: 12px;
+}
+.speaker-row {
+  padding: 14px;
+  border: 1px solid var(--line, #dedbd4);
+  border-radius: 10px;
+}
+.speaker-roles .helper,
+.speaker-sample {
+  font-size: 13px;
+  margin: 10px 0;
+}
+.speaker-roles .secondary {
+  padding: 8px 12px;
+  border: 1px solid var(--line, #dedbd4);
+  border-radius: 8px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+.speaker-roles label.speaker-confirm {
+  display: flex;
+  align-items: center;
+  margin-top: 12px;
+}
+.speaker-confirm input {
+  width: auto;
+}
+@media (max-width: 700px) {
+  .medical-fields {
+    grid-template-columns: 1fr;
+  }
+  .medical-analysis .panel-heading {
+    flex-wrap: wrap;
+  }
+}

@@ -271,7 +271,7 @@ export default function DocumentSuggestions({
           </div>
           <PDFPreview
             ref={pdf}
-            url={"/api/documents/" + printed + "/export/pdf"}
+            url={"/workspace/api/documents/" + printed + "/export/pdf"}
             onReady={setReady}
           />
           <footer className="proposal-footer">

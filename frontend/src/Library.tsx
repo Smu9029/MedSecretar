@@ -315,7 +315,7 @@ export default function Library({
             ? t("Загружаем библиотеку…", "Loading library…")
             : `${filtered.length} ${t("бланков", "forms")}`}
         </span>
-        <a href="/api/library/archive" className="text-button" download>
+        <a href="/workspace/api/library/archive" className="text-button" download>
           <Download size={15} />
           {t("Скачать библиотеку", "Download library")}
         </a>
@@ -364,7 +364,7 @@ export default function Library({
                 aria-label={"Открыть " + f.code + " " + f.title}
               >
                 <img
-                  src={"/api/library/" + f.id + "/preview"}
+                  src={"/workspace/api/library/" + f.id + "/preview"}
                   alt={"Пустой бланк " + f.code}
                   loading="lazy"
                 />
@@ -529,7 +529,7 @@ export default function Library({
             <PDFPreview
               ref={preview}
               onReady={setPreviewReady}
-              url={"/api/library/" + selected.id + "/file"}
+              url={"/workspace/api/library/" + selected.id + "/file"}
             />
           )}
           <details className="form-source">
@@ -551,7 +551,7 @@ export default function Library({
               {selected.source_pages.join(", ")}.
             </p>
             <p>{selected.note}</p>
-            <a href={"/api/library/" + selected.id + "/original"} download>
+            <a href={"/workspace/api/library/" + selected.id + "/original"} download>
               <Download size={14} />
               {t("Скачать исходный файл", "Download original source")}
             </a>

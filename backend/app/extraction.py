@@ -21,7 +21,7 @@ def verified(draft: Draft, transcript: str) -> Draft:
     for field in FIELDS:
         data[field] = []
         for fact in getattr(draft, field):
-            if fact.source not in transcript:
+            if fact.source not in transcript or fact.source.strip().rstrip(":").casefold() in {turn.label.casefold() for turn in transcript_turns(transcript) if turn.label}:
                 continue
             data[field].append(fact.model_copy(update={"speaker": speaker_of(transcript, fact.source), "edited": False}))
     return Draft(**data)

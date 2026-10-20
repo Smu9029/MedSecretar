@@ -560,8 +560,8 @@ export default function BlankFilling({
             ref={pdfPreview}
             url={
               preview
-                ? `/api/form-drafts/${draft.id}/pdf?preview=true&v=${draft.version}`
-                : `/api/library/${formId}/file`
+                ? `/workspace/api/form-drafts/${draft.id}/pdf?preview=true&v=${draft.version}`
+                : `/workspace/api/library/${formId}/file`
             }
             onReady={setReady}
             documentLabel={
