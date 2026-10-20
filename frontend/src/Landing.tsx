@@ -397,23 +397,18 @@ export default function Landing({
           />
           <div className="pasture-shade" aria-hidden="true" />
           <div className="product-copy">
-            <span className="product-kicker">ПАЦИЕНТЫ И ПРИЁМЫ</span>
             <h2 id="workspace-title">
               Один приём.
               <br />
               <em>Всё рядом.</em>
             </h2>
             <p>
-              Пациент, разговор, материалы и история — в одном рабочем
-              пространстве. Можно вернуться к прошлому приёму и продолжить
-              работу.
+              Откройте карточку пациента — прошлые записи и обследования уже
+              под рукой. Можно спокойно начать разговор.
             </p>
             <a className="product-link" href="/app#patients" onClick={open}>
               Открыть картотеку <ArrowUpRight size={20} />
             </a>
-            <p className="product-note">
-              Карточка пациента, материалы и документы связаны между собой.
-            </p>
           </div>
           <div
             className="encounter-preview"
@@ -425,24 +420,23 @@ export default function Landing({
               <br />
               до документа.
             </h3>
-            <dl>
-              <div>
-                <dt>Пациент</dt>
-                <dd>Карточка и история обращений</dd>
-              </div>
-              <div>
-                <dt>Разговор</dt>
-                <dd>Записи и сведения приёма</dd>
-              </div>
-              <div>
-                <dt>Материалы</dt>
-                <dd>Справки, снимки и вложения</dd>
-              </div>
-              <div>
-                <dt>История</dt>
-                <dd>Документы завершённого приёма</dd>
-              </div>
-            </dl>
+            <div className="encounter-story">
+              <p>
+                <strong>Перед встречей.</strong>
+                Посмотрите, с чем пациент обращался раньше и какие обследования
+                принёс.
+              </p>
+              <p>
+                <strong>Во время разговора.</strong>
+                Добавьте заметки по ходу разговора. Справки и снимки сохраните
+                здесь же.
+              </p>
+              <p>
+                <strong>После приёма.</strong>
+                Проверьте сведения, оформите нужный бланк и сохраните его в
+                истории приёма.
+              </p>
+            </div>
             <span className="preview-caption">
               Каждая запись связана со своим пациентом.
             </span>

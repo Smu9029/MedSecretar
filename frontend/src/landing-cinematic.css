@@ -1211,6 +1211,27 @@
   letter-spacing: -0.8px;
   margin: 0 0 30px;
 }
+.encounter-story {
+  display: grid;
+  gap: 25px;
+  padding: 4px 0 8px;
+}
+.encounter-story p {
+  margin: 0;
+  max-width: 36ch;
+  color: #faf5e8e6;
+  font-size: 13px;
+  line-height: 1.8;
+}
+.encounter-story strong {
+  display: block;
+  margin-bottom: 6px;
+  color: #faf5e8;
+  font-family: "Cormorant Garamond", serif;
+  font-size: 25px;
+  font-weight: 500;
+  line-height: 1.2;
+}
 .encounter-preview dl,
 .document-preview dl {
   margin: 0;
