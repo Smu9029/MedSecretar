@@ -1,0 +1,330 @@
+/* Device-adaptive frames and readable content, without fixed device dimensions. */
+.landing.cinematic-site {
+  padding-top: max(var(--slide-inset), env(safe-area-inset-top));
+  padding-bottom: max(var(--slide-inset), env(safe-area-inset-bottom));
+  padding-left: max(var(--slide-inset), env(safe-area-inset-left));
+  padding-right: max(var(--slide-inset), env(safe-area-inset-right));
+}
+.landing.cinematic-site .landing-nav {
+  top: max(var(--slide-inset), env(safe-area-inset-top));
+  left: max(var(--slide-inset), env(safe-area-inset-left));
+  right: max(var(--slide-inset), env(safe-area-inset-right));
+}
+@media (min-width: 480px) and (max-width: 720px) {
+  .landing.cinematic-site {
+    --slide-inset: 8px;
+    --slide-gap: 12px;
+    --slide-radius: 18px;
+  }
+  .cinematic-site .product-slide {
+    padding-left: 32px;
+    padding-right: 32px;
+  }
+  .cinematic-site .nature-editorial-details {
+    padding-left: 32px;
+    padding-right: 32px;
+  }
+  .cinematic-site .clouds-introduction h2 {
+    font-size: 42px;
+  }
+}
+@media (min-width: 721px) and (max-width: 1100px) {
+  .landing.cinematic-site {
+    --slide-inset: 10px;
+    --slide-gap: 14px;
+    --slide-radius: 20px;
+  }
+  .cinematic-site .encounter-slide {
+    grid-template-columns: 1fr;
+    min-height: 0;
+    padding: 125px 40px 60px;
+    gap: 45px;
+  }
+  .encounter-slide .product-copy {
+    max-width: 680px;
+  }
+  .encounter-slide h2 {
+    font-size: clamp(58px, 7vw, 78px);
+  }
+  .encounter-slide .encounter-preview {
+    max-width: 640px;
+    width: 100%;
+    justify-self: end;
+  }
+  .cinematic-site .landscape-process {
+    height: auto;
+    min-height: 900px;
+    padding: 125px 40px 60px;
+  }
+  .process-heading h2 {
+    font-size: clamp(64px, 8vw, 86px);
+  }
+  .process-steps {
+    gap: 28px;
+  }
+  .process-steps h3 {
+    font-size: 29px;
+  }
+  .cinematic-site .sanctuary-slide {
+    min-height: 1050px;
+    height: auto;
+    max-height: none;
+    padding: 130px 40px 100px;
+  }
+  .sanctuary-copy {
+    position: relative;
+    top: auto;
+    left: auto;
+    right: auto;
+  }
+  .sanctuary-copy h2 {
+    font-size: clamp(66px, 8.5vw, 90px);
+  }
+  .sanctuary-settings {
+    position: relative;
+    right: auto;
+    bottom: auto;
+    width: min(460px, 100%);
+    margin: 250px 0 0 auto;
+  }
+  .sanctuary-slide .scene-next {
+    right: 40px;
+    bottom: 30px;
+  }
+  .story-copy {
+    left: 6%;
+    right: 6%;
+    top: 26%;
+  }
+  .story-copy h2 {
+    font-size: clamp(58px, 7vw, 78px);
+  }
+  .story-copy p {
+    font-size: 17px;
+  }
+}
+@media (max-width: 720px) {
+  .sidebar:not(.visible) {
+    visibility: hidden;
+    pointer-events: none;
+  }
+  .sidebar.visible {
+    visibility: visible;
+  }
+  .sidebar {
+    padding-top: max(28px, env(safe-area-inset-top));
+    padding-bottom: max(24px, env(safe-area-inset-bottom));
+    max-height: 100dvh;
+    overflow-y: auto;
+  }
+  .page-content {
+    padding-left: max(18px, env(safe-area-inset-left));
+    padding-right: max(18px, env(safe-area-inset-right));
+    padding-bottom: max(45px, env(safe-area-inset-bottom));
+  }
+  .cinematic-site .sanctuary-slide {
+    min-height: 0;
+  }
+  .sanctuary-settings {
+    margin-top: clamp(250px, 45svh, 330px);
+  }
+  .cinematic-site .story-copy h2 {
+    font-size: clamp(43px, 11vw, 60px);
+  }
+  .cinematic-site .patient-copy h2 {
+    font-size: clamp(52px, 13vw, 74px);
+  }
+  .cinematic-site .doctor-copy h2 {
+    font-size: clamp(44px, 11vw, 65px);
+  }
+  .cinematic-site .clouds-mobile-title {
+    letter-spacing: -4px;
+  }
+}
+/* Tablets keep all patient actions visible rather than hiding them beyond a table. */
+@media (max-width: 1100px) {
+  .patient-table,
+  .patient-table tbody {
+    display: block;
+    width: 100%;
+    min-width: 0;
+  }
+  .patient-table thead {
+    display: none;
+  }
+  .patient-table tr {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px 20px;
+    padding: 20px;
+    border-bottom: 1px solid var(--line);
+  }
+  .patient-table tr:last-child {
+    border-bottom: 0;
+  }
+  .patient-table td {
+    display: block;
+    padding: 0;
+    border: 0;
+    min-width: 0;
+    white-space: normal;
+  }
+  .patient-table td:first-child,
+  .patient-table td:nth-child(4),
+  .patient-table td:last-child {
+    grid-column: 1/-1;
+  }
+  .patient-table td[data-label]::before {
+    content: attr(data-label);
+    display: block;
+    font-size: 11px;
+    color: var(--account-muted);
+    margin-bottom: 4px;
+  }
+  .patient-table .note-cell {
+    max-width: none;
+    overflow-wrap: anywhere;
+  }
+  .patient-table .row-actions {
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .library-filterbar {
+    flex-wrap: wrap;
+  }
+  .library-categories {
+    flex-wrap: wrap;
+    overflow: visible;
+    gap: 8px 18px;
+    flex-basis: 100%;
+  }
+  .library-categories button {
+    padding: 10px 0;
+    min-height: 44px;
+  }
+  .account-tabs {
+    flex-wrap: wrap;
+    overflow: visible;
+    gap: 4px 22px;
+  }
+  .account-tabs > button {
+    min-height: 44px;
+    padding: 12px 2px;
+  }
+  input,
+  select,
+  textarea {
+    font-size: 16px;
+  }
+  .button,
+  .icon-button,
+  .mobile-menu {
+    min-height: 44px;
+  }
+  .icon-button,
+  .mobile-menu {
+    min-width: 44px;
+  }
+  .modal {
+    max-height: calc(100dvh - 24px);
+  }
+}
+@media (max-width: 600px) {
+  .account-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px 12px;
+  }
+  .account-tabs > button {
+    justify-content: flex-start;
+    font-size: 12px;
+    white-space: normal;
+  }
+  .account-tabs svg {
+    display: block;
+    flex-shrink: 0;
+    width: 16px;
+  }
+  .page-heading {
+    flex-wrap: wrap;
+  }
+  .patient-table .person-cell strong {
+    overflow-wrap: anywhere;
+  }
+}
+@media (pointer: coarse) {
+  .cinematic-site .product-link,
+  .cinematic-site .scene-next,
+  .cinematic-site .clouds-navigation > a {
+    min-height: 44px;
+  }
+  .cinematic-site .slide-wordmark,
+  .cinematic-site .footer-wordmark {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
+}
+@media (max-height: 600px) and (max-width: 1100px) and (orientation: landscape) {
+  .cinematic-site .cinema-choice {
+    min-height: 650px;
+  }
+  .cinematic-site .clouds-frame {
+    min-height: 430px;
+  }
+  .modal {
+    max-height: calc(100dvh - 16px);
+  }
+}
+
+@media (max-width: 1100px) {
+  .visit-table,
+  .visit-table tbody {
+    display: block;
+    width: 100%;
+    min-width: 0;
+  }
+  .visit-table thead {
+    display: none;
+  }
+  .visit-table tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 12px 20px;
+    padding: 20px;
+    border-bottom: 1px solid var(--line);
+  }
+  .visit-table tr:last-child {
+    border-bottom: 0;
+  }
+  .visit-table td {
+    display: block;
+    padding: 0;
+    border: 0;
+    min-width: 0;
+    white-space: normal;
+  }
+  .visit-table td:first-child {
+    grid-column: 1 / -1;
+  }
+  .visit-table td:last-child {
+    justify-self: end;
+    align-self: end;
+  }
+  .visit-table td[data-label]::before {
+    content: attr(data-label);
+    display: block;
+    font-size: 11px;
+    color: var(--account-muted);
+    margin-bottom: 4px;
+  }
+  .visit-table .person-cell {
+    max-width: 100%;
+    text-align: left;
+  }
+  .visit-table .person-cell > span:last-child {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+}
