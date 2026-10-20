@@ -185,18 +185,22 @@ export function VisitWorkspace({
             : t("В работе", "In progress")}
         </span>
       </div>
-      <div className="page-heading">
+      <div className="page-heading visit-heading">
         <div className="visit-person">
           <span className="avatar large">{initials(e.patient.name)}</span>
           <div>
             <h1>{e.patient.name}</h1>
-            <p>
-              {e.title} · {date(e.date)}
-              {e.patient.birth_date
-                ? " · " +
-                  t("Дата рождения: ", "Born: ") +
-                  date(e.patient.birth_date)
-                : ""}
+            <p className="visit-meta">
+              <span>{e.title}</span>
+              <time dateTime={e.date}>{date(e.date)}</time>
+              {e.patient.birth_date && (
+                <span>
+                  {t("Дата рождения: ", "Born: ")}
+                  <time dateTime={e.patient.birth_date}>
+                    {date(e.patient.birth_date)}
+                  </time>
+                </span>
+              )}
             </p>
           </div>
         </div>

@@ -328,3 +328,100 @@
     overflow-wrap: anywhere;
   }
 }
+
+/* The visit header wraps as a unit before patient details become cramped. */
+.visit-heading {
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 20px 28px;
+}
+.visit-heading .visit-person {
+  flex: 1 1 420px;
+  min-width: 0;
+  align-items: flex-start;
+}
+.visit-person > .avatar {
+  flex-shrink: 0;
+}
+.visit-person > div {
+  min-width: 0;
+}
+.visit-heading h1 {
+  overflow-wrap: anywhere;
+  line-height: 1.2;
+}
+.visit-heading .visit-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  font-size: 12px;
+  line-height: 1.7;
+}
+.visit-meta > span {
+  max-width: 100%;
+}
+.visit-meta time {
+  white-space: nowrap;
+}
+.visit-heading > .button-row {
+  flex: 0 1 auto;
+  justify-content: flex-start;
+}
+.visit-heading > .button-row > .button {
+  font-size: 12px;
+  padding: 11px 16px;
+  min-height: 44px;
+}
+.visit-heading > .button-row > .icon-button {
+  display: inline-flex;
+  min-width: 44px;
+  min-height: 44px;
+}
+@media (max-width: 720px) {
+  .visit-heading .visit-person {
+    flex-basis: 100%;
+  }
+  .visit-heading h1 {
+    font-size: 24px;
+  }
+  .visit-heading > .button-row {
+    width: 100%;
+    gap: 8px;
+  }
+  .visit-heading > .button-row > .button {
+    flex: 1 1 180px;
+    justify-content: center;
+    white-space: normal;
+  }
+  .workspace-tabs {
+    gap: 20px;
+  }
+  .workspace-tabs > button {
+    min-height: 48px;
+    font-size: 12px;
+  }
+  .clinical-grid {
+    min-width: 0;
+  }
+}
+@media (max-width: 720px) {
+  .workspace-tabs {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    overflow: visible;
+  }
+  .workspace-tabs > button {
+    min-width: 0;
+    white-space: normal;
+    justify-content: center;
+    font-size: 11px;
+    line-height: 1.5;
+    text-align: left;
+    gap: 6px;
+  }
+  .workspace-tabs > button > svg,
+  .workspace-tabs > button > span {
+    flex-shrink: 0;
+  }
+}
