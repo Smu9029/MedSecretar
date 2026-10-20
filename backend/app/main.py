@@ -3,7 +3,7 @@ from importlib.util import find_spec
 from pathlib import Path
 import os
 
-from fastapi import FastAPI, File, HTTPException, UploadFile
+from fastapi import FastAPI, File, Form, HTTPException, UploadFile
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.concurrency import run_in_threadpool
 from sqlalchemy.orm import Session
@@ -144,7 +144,7 @@ def delete_encounter(encounter_id: int):
 
 
 @app.post("/api/transcribe")
-async def transcribe_audio(file: UploadFile = File(...)):
+async def transcribe_audio(file: UploadFile = File(...), num_speakers: int | None = Form(None, ge=1, le=16)):
     suffix = Path(file.filename or "").suffix.lower()
     if suffix not in ALLOWED_AUDIO:
         raise HTTPException(415, "Поддерживаются webm, wav, mp3, m4a и ogg")
@@ -154,7 +154,7 @@ async def transcribe_audio(file: UploadFile = File(...)):
     if not data:
         raise HTTPException(400, "Пустой аудиофайл")
     try:
-        transcript, warning = await run_in_threadpool(transcribe, data, suffix)
+        transcript, warning = await run_in_threadpool(transcribe, data, suffix, num_speakers=num_speakers)
     except RuntimeError as exc:
         raise HTTPException(503, str(exc)) from exc
     if not transcript:
