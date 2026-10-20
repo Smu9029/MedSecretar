@@ -425,3 +425,16 @@
     flex-shrink: 0;
   }
 }
+@media (max-width: 720px) {
+  .panel-heading {
+    flex-wrap: wrap;
+    align-items: flex-start;
+  }
+  .panel-heading > * {
+    min-width: 0;
+    max-width: 100%;
+  }
+  .panel-heading > .button {
+    white-space: normal;
+  }
+}
