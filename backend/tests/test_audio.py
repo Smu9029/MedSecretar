@@ -1,5 +1,8 @@
 from types import SimpleNamespace
 
+import pytest
+from fastapi.testclient import TestClient
+
 from app import audio
 from app.audio import overlapping_speaker
 
@@ -44,4 +47,90 @@ def test_transcription_preserves_voice_labels_and_unmatched_speech(monkeypatch):
         "Неизвестно: Неуверенно распознанный фрагмент.",
         "Говорящий 1: Как давно?",
     ]
-    assert warning is None
+    assert warning and "Неизвестно" in warning
+
+
+@pytest.mark.parametrize("turns,start,end", [
+    ([(0, 1, "A")], .99, 2),
+    ([(0, 1, "A"), (1, 2, "B")], .8, 1.2),
+    ([(0, .55, "A"), (.55, 1, "B")], 0, 1),
+    ([(0, 1, "A")], 1, 1),
+    ([(0, 1, "A")], 2, 1),
+    ([(0, 1, "A")], float("nan"), 1),
+])
+def test_weak_or_competing_timing_does_not_assign_a_role(turns, start, end):
+    assert audio.overlapping_speaker(turns, start, end) is None
+
+
+def test_duplicate_intervals_cannot_turn_a_minority_voice_into_a_winner():
+    turns = [(0, .4, "A")] * 4 + [(.4, 1, "B")]
+    assert audio.overlapping_speaker(turns, 0, 1) == "B"
+
+
+def test_segment_without_word_times_does_not_merge_different_people():
+    segment = SimpleNamespace(start=0, end=5, text="Вопрос врача и ответ пациента", words=None)
+    assert audio.speaker_transcript([segment], [(0, 1, "A"), (1, 5, "B")]) == "Неизвестно: Вопрос врача и ответ пациента"
+
+
+def test_regular_diarization_overlap_prevents_a_false_exclusive_assignment():
+    regular = [(0, 1, "A"), (.2, .6, "B"), (.2, .6, "B")]
+    regions = audio.overlapping_regions(regular)
+    assert regions == [(.2, .6)]
+    word = SimpleNamespace(start=0, end=1, word=" Одновременно")
+    segment = SimpleNamespace(start=0, end=1, text="Одновременно", words=[word])
+    assert audio.speaker_transcript([segment], [(0, 1, "A")], regions) == "Неизвестно: Одновременно"
+
+
+def test_adjacent_turns_and_repeated_same_voice_are_not_overlapping_people():
+    assert audio.overlapping_regions([(0, 1, "A"), (0, 1, "A"), (1, 2, "B")]) == []
+
+
+@pytest.mark.parametrize("key,value", [("WHISPER_BEAM_SIZE", "zero"), ("WHISPER_BEAM_SIZE", "0"), ("WHISPER_BEAM_SIZE", "11"), ("WHISPER_HOTWORDS", "x" * 1001), ("DIARIZATION_NUM_SPEAKERS", "17")])
+def test_bad_audio_settings_fail_before_loading_large_models(monkeypatch, key, value):
+    monkeypatch.setenv(key, value)
+    monkeypatch.setattr(audio, "whisper_model", lambda: pytest.fail("Must validate settings before loading a model"))
+    with pytest.raises(RuntimeError):
+        audio.transcribe(b"placeholder", ".wav")
+
+
+def test_speaker_count_and_vocabulary_reach_models_without_forcing_default_count(monkeypatch):
+    monkeypatch.setenv("HF_TOKEN", "test-token")
+    monkeypatch.setenv("WHISPER_HOTWORDS", "лозартан миллиграмм")
+    monkeypatch.setenv("DIARIZATION_NUM_SPEAKERS", "3")
+    captured = []
+
+    def recognize(path, **options):
+        captured.append(options)
+        return iter([SimpleNamespace(start=0, end=1, text="Реплика", words=None)]), None
+
+    def separate(waveform, **options):
+        captured.append(options)
+        return SimpleNamespace(exclusive_speaker_diarization=[(SimpleNamespace(start=0, end=1), "A")])
+
+    monkeypatch.setattr(audio, "whisper_model", lambda: SimpleNamespace(transcribe=recognize))
+    monkeypatch.setattr(audio, "diarization_audio", lambda path: "waveform")
+    monkeypatch.setattr(audio, "diarization_pipeline", lambda: separate)
+    audio.transcribe(b"placeholder", ".wav", num_speakers=2)
+    assert captured[0]["hotwords"] == "лозартан миллиграмм"
+    assert captured[1] == {"num_speakers": 2}  # The per-recording count overrides the server setting.
+    captured.clear()
+    monkeypatch.delenv("DIARIZATION_NUM_SPEAKERS")
+    audio.transcribe(b"placeholder", ".wav")
+    assert captured[1] == {}  # A third participant must remain possible by default.
+
+
+@pytest.mark.parametrize("count,status", [(None, 200), ("2", 200), ("0", 422), ("17", 422), ("two", 422)])
+def test_audio_api_validates_optional_participant_count(monkeypatch, count, status):
+    from app import main
+
+    calls = []
+    def recognize(data, suffix, **options):
+        calls.append(options)
+        return "Говорящий 1: Учебный текст", None
+    monkeypatch.setattr(main, "transcribe", recognize)
+    response = TestClient(main.app).post("/api/transcribe", files={"file": ("demo.wav", b"placeholder", "audio/wav")}, data={} if count is None else {"num_speakers": count})
+    assert response.status_code == status
+    if status == 200:
+        assert calls == [{"num_speakers": int(count) if count else None}]
+    else:
+        assert calls == []
