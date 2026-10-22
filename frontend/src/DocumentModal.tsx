@@ -170,7 +170,7 @@ export function DocumentModal({
         <article className="document-paper">
           <div className="paper-disclaimer">
             {en
-              ? "EDUCATIONAL DEMONSTRATION · NOT AN OFFICIAL DOCUMENT"
+              ? "EDUCATIONAL SAMPLE · NOT AN OFFICIAL DOCUMENT"
               : "УЧЕБНЫЙ ОБРАЗЕЦ · НЕ ЯВЛЯЕТСЯ ОФИЦИАЛЬНЫМ ДОКУМЕНТОМ"}
           </div>
           <h1>{TEMPLATES[doc.type][en ? 1 : 0]}</h1>
