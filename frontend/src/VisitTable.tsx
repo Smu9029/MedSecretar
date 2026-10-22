@@ -31,11 +31,6 @@ export function VisitTable({
               <strong>{visit.patient_name}</strong>
               <span>
                 {visit.title}
-                {visit.scenario_id
-                  ? lang === "ru"
-                    ? " · Демо"
-                    : " · Demo"
-                  : ""}
               </span>
             </span>
             <time className="visit-list-date" dateTime={visit.date}>
