@@ -35,7 +35,7 @@ def render_docx(snapshot):
     en=snapshot.get('language')=='en'; doc=Document()
     sec=doc.sections[0]; sec.top_margin=Cm(2); sec.bottom_margin=Cm(2); sec.left_margin=Cm(2.2);sec.right_margin=Cm(2.2)
     style=doc.styles['Normal'];style.font.name='Arial';style.font.size=Pt(11)
-    doc.add_paragraph('EDUCATIONAL DEMONSTRATION · NOT AN OFFICIAL DOCUMENT' if en else 'УЧЕБНЫЙ ОБРАЗЕЦ · НЕ ЯВЛЯЕТСЯ ОФИЦИАЛЬНЫМ ДОКУМЕНТОМ','Subtitle')
+    doc.add_paragraph('EDUCATIONAL SAMPLE · NOT AN OFFICIAL DOCUMENT' if en else 'УЧЕБНЫЙ ОБРАЗЕЦ · НЕ ЯВЛЯЕТСЯ ОФИЦИАЛЬНЫМ ДОКУМЕНТОМ','Subtitle')
     doc.add_heading((EN_TITLES if en else TITLES)[snapshot['type']],0)
     for label,value in sections(snapshot):
         p=doc.add_paragraph();p.add_run(label+': ').bold=True;p.add_run(str(value))
@@ -56,7 +56,7 @@ def render_pdf(snapshot):
     styles.add(ParagraphStyle(name='PTitle',fontName='Priem',fontSize=20,leading=26,spaceAfter=24))
     styles.add(ParagraphStyle(name='PNote',fontName='Priem',fontSize=8,leading=12,spaceAfter=20,textColor=colors.HexColor('#77716a')))
     title=(EN_TITLES if en else TITLES)[snapshot['type']]
-    flow=[Paragraph('EDUCATIONAL DEMONSTRATION · NOT AN OFFICIAL DOCUMENT' if en else 'УЧЕБНЫЙ ОБРАЗЕЦ · НЕ ЯВЛЯЕТСЯ ОФИЦИАЛЬНЫМ ДОКУМЕНТОМ',styles['PNote']),Paragraph(title,styles['PTitle'])]
+    flow=[Paragraph('EDUCATIONAL SAMPLE · NOT AN OFFICIAL DOCUMENT' if en else 'УЧЕБНЫЙ ОБРАЗЕЦ · НЕ ЯВЛЯЕТСЯ ОФИЦИАЛЬНЫМ ДОКУМЕНТОМ',styles['PNote']),Paragraph(title,styles['PTitle'])]
     for label,value in sections(snapshot):
         flow.append(Paragraph(escape(label)+':<br/>'+escape(str(value)).replace('\n','<br/>'),styles['PBody']))
     flow += [Spacer(1,20),Paragraph('Signature: ____________________' if en else 'Подпись: ____________________',styles['PBody'])]
