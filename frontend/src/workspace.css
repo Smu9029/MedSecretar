@@ -1752,3 +1752,95 @@ html[data-app-open] .app-shell .library-autocomplete-empty {
     transform: translateY(0);
   }
 }
+/* Visit navigation: clear spacing for labels, icons and counters. */
+html[data-app-open] .app-shell .workspace-tabs {
+  display: inline-flex;
+  align-items: stretch;
+  width: fit-content;
+  max-width: 100%;
+  gap: 4px;
+  padding: 5px;
+  margin: 0 0 24px;
+  border: 0;
+  border-radius: 16px;
+  background: var(--ws-soft);
+  overflow: visible;
+}
+html[data-app-open] .app-shell .workspace-tabs > button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 1 auto;
+  gap: 9px;
+  min-width: 0;
+  min-height: 44px;
+  padding: 11px 16px;
+  margin: 0;
+  border: 0;
+  border-radius: 11px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+html[data-app-open] .app-shell .workspace-tabs > button:hover {
+  color: var(--ink);
+  background: color-mix(in srgb, var(--ws-surface) 55%, transparent);
+}
+html[data-app-open] .app-shell .workspace-tabs > button.active {
+  color: var(--ink);
+  background: var(--ws-surface);
+  box-shadow: 0 1px 3px #00000008;
+}
+html[data-app-open] .app-shell .workspace-tabs > button:focus-visible {
+  outline: 2px solid var(--muted);
+  outline-offset: -2px;
+}
+html[data-app-open] .app-shell .workspace-tabs > button > svg {
+  flex-shrink: 0;
+  width: 17px;
+  height: 17px;
+}
+html[data-app-open] .app-shell .workspace-tabs .workspace-tab-label {
+  padding: 0;
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+  font-size: inherit;
+  line-height: inherit;
+  white-space: inherit;
+}
+html[data-app-open] .app-shell .workspace-tabs .workspace-tab-count {
+  flex-shrink: 0;
+  min-width: 20px;
+  padding: 1px 5px;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  line-height: 18px;
+  text-align: center;
+}
+@media (max-width: 600px) {
+  html[data-app-open] .app-shell .workspace-tabs {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+  }
+  html[data-app-open] .app-shell .workspace-tabs > button {
+    padding: 11px 12px;
+    font-size: 13px;
+    white-space: normal;
+  }
+  html[data-app-open] .app-shell .workspace-tabs > button:first-child {
+    grid-column: 1 / -1;
+  }
+  html[data-app-open] .app-shell .workspace-tabs .workspace-tab-label {
+    min-width: 0;
+    overflow-wrap: anywhere;
+    flex-shrink: 1;
+  }
+}
