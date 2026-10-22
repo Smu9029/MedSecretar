@@ -775,7 +775,7 @@ export default function Account({
               Скачать копию
             </button>
             <hr />
-            <h2>Демонстрационные данные</h2>
+            <h2>Учебные примеры</h2>
             <p className="hint">
               Можно удалить учебные примеры. Пациенты, добавленные вручную,
               сохранятся.
@@ -784,18 +784,18 @@ export default function Account({
               className="button danger-outline"
               onClick={() =>
                 ask(
-                  "Очистить демо-данные?",
-                  "Удалятся только пациенты из демо-сценариев, их приёмы и документы.",
+                  "Удалить учебные примеры?",
+                  "Удалятся только вымышленные пациенты из учебных примеров, их приёмы и документы.",
                   async () => {
                     await api("/demo/reset", "POST");
                     await refresh();
                     await load();
-                    notify("Демо-данные удалены");
+                    notify("Учебные примеры удалены");
                   },
                 )
               }
             >
-              Сбросить демо
+              Удалить примеры
             </button>
           </section>
           <section className="account-card">
