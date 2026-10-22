@@ -91,7 +91,7 @@ export function VisitWorkspace({
         if (j.status === "completed") {
           setJob("");
           setEncounter(await api("/encounters/" + e.id));
-          notify("Демонстрационный разбор готов. Проверьте поля карточки.");
+          notify("Подготовленный разбор открыт. Проверьте поля карточки.");
           await refresh();
           const preferences = await api("/preferences");
           if (preferences.auto_suggestions) setSuggestionsOpen(true);
@@ -174,9 +174,6 @@ export function VisitWorkspace({
         <button className="text-button muted" onClick={back}>
           ← {t("Все приёмы", "All visits")}
         </button>
-        <span className="badge">
-          {e.scenario_id ? "DEMO" : t("Ручной ввод", "Manual input")}
-        </span>
         <span
           className={"badge " + (e.status === "completed" ? "green" : "amber")}
         >
@@ -380,7 +377,7 @@ export function VisitWorkspace({
                     <Globe size={15} />
                     {translation
                       ? t("Оригинал", "Original")
-                      : t("Демо-перевод", "Demo translation")}
+                      : t("Перевод", "Translation")}
                   </button>
                 )}
               </div>
@@ -388,8 +385,8 @@ export function VisitWorkspace({
                 <div className="translation-box">
                   <span className="tiny-label">
                     {t(
-                      "ПОДГОТОВЛЕННЫЙ ДЕМО-ПЕРЕВОД",
-                      "PREPARED DEMO TRANSLATION",
+                      "ПОДГОТОВЛЕННЫЙ ПЕРЕВОД",
+                      "PREPARED TRANSLATION",
                     )}
                   </span>
                   <p>{e.analysis.translation}</p>
@@ -521,8 +518,8 @@ export function VisitWorkspace({
                     <FileText size={17} />
                   )}{" "}
                   {job
-                    ? t("Демо-разбор…", "Demo processing…")
-                    : t("Запустить демо-разбор", "Run demo analysis")}
+                    ? t("Загрузка разбора…", "Loading prepared analysis…")
+                    : t("Открыть подготовленный разбор", "Open prepared analysis")}
                   <ArrowRight size={16} />
                 </Button>
                 <p>
@@ -561,7 +558,7 @@ export function VisitWorkspace({
                 <div className="analysis-summary">
                   <span className="tiny-label">
                     <FileText size={13} />
-                    {t("ДЕМО-РЕЗЮМЕ", "DEMO SUMMARY")}
+                    {t("ПОДГОТОВЛЕННОЕ РЕЗЮМЕ", "PREPARED SUMMARY")}
                   </span>
                   <p>{e.analysis.summary}</p>
                   {e.analysis.missing?.length > 0 && (
