@@ -60,7 +60,7 @@ export function PatientModal({
         </label>
         <div className="notice">
           <ShieldCheck size={16} />
-          Для учебной демонстрации используйте вымышленные данные.
+          Для учебных примеров используйте вымышленные данные.
         </div>
         <div className="modal-actions">
           <Button onClick={close}>Отмена</Button>
@@ -133,7 +133,7 @@ export function NewVisitModal({
           <div className="modal-actions">
             <Button onClick={demo}>
               <FileText size={16} />
-              Демо-приём
+              Пример приёма
             </Button>
             <Button variant="primary" type="submit" disabled={busy}>
               Создать приём
@@ -144,10 +144,10 @@ export function NewVisitModal({
         <Empty
           icon={Users}
           title="Сначала добавьте пациента"
-          text="Или начните с готового демонстрационного приёма."
+          text="Или откройте готовый пример приёма."
         >
           <div className="button-row">
-            <Button onClick={demo}>Открыть демо</Button>
+            <Button onClick={demo}>Открыть пример</Button>
             <Button variant="primary" onClick={addPatient}>
               <Plus size={16} />
               Добавить пациента
