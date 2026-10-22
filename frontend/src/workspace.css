@@ -1,0 +1,1636 @@
+/* Application surfaces. The public website keeps its own visual system. */
+html[data-app-open] {
+  color-scheme: light;
+  --bg: #ffffff;
+  --ink: #292b2a;
+  --muted: #707471;
+  --line: #e6e7e5;
+  --green: #404743;
+  --paper: #ffffff;
+  --ws-surface: #ffffff;
+  --ws-surface-end: #ffffff;
+  --ws-soft: #f1f2f0;
+  --ws-hover: #e8eae7;
+  --ws-accent: #292d2a;
+  --ws-on-accent: #ffffff;
+  --ws-glow: #292d2a0b;
+  --ws-success: #426d56;
+  --ws-success-soft: #edf3ee;
+  --ws-warning: #7b6643;
+  --ws-warning-soft: #f4f0e9;
+  --ws-danger: #a34343;
+  --ws-danger-soft: #faeeee;
+  --ws-shadow: none;
+  --account-surface: var(--ws-surface);
+  --account-soft: var(--ws-soft);
+  --account-text: var(--ink);
+  --account-muted: var(--muted);
+  --account-border: var(--line);
+  background: var(--bg);
+  color: var(--ink);
+}
+html[data-app-open][data-appearance="night"] {
+  color-scheme: dark;
+  --bg: #242525;
+  --ink: #eceeeb;
+  --muted: #a7aca8;
+  --line: #3d403e;
+  --green: #c4cec6;
+  --paper: #292b2a;
+  --ws-surface: #292b2a;
+  --ws-surface-end: #292b2a;
+  --ws-soft: #323533;
+  --ws-hover: #3e423f;
+  --ws-accent: #eceeeb;
+  --ws-on-accent: #262a27;
+  --ws-glow: #eceeeb0a;
+  --ws-success: #b0c7b6;
+  --ws-success-soft: #303c33;
+  --ws-warning: #d3c5a9;
+  --ws-warning-soft: #3d382f;
+  --ws-danger: #e7aaaa;
+  --ws-danger-soft: #443333;
+  --ws-shadow: none;
+}
+html[data-app-open] body {
+  background: var(--bg);
+}
+html[data-app-open] .app-shell {
+  color: var(--ink);
+  background:
+    radial-gradient(ellipse at 85% 0, var(--ws-glow), transparent 45%),
+    var(--bg);
+  min-height: 100dvh;
+  font-size: 13px;
+}
+html[data-app-open] .app-shell ::selection {
+  background: var(--ws-hover);
+  color: var(--ink);
+}
+html[data-app-open]
+  .app-shell
+  :is(h1, h2, h3, strong, .field, .logo, .breadcrumb) {
+  color: var(--ink);
+}
+html[data-app-open]
+  .app-shell
+  :is(
+    .hint,
+    .page-heading p,
+    .eyebrow,
+    .connection,
+    .workspace-label,
+    .stat-caption,
+    .page-foot,
+    .account-private
+  ) {
+  color: var(--muted);
+}
+html[data-app-open] .app-shell .sidebar {
+  width: 230px;
+  background: color-mix(in srgb, var(--bg) 90%, var(--ws-surface));
+  border-right: 1px solid var(--line);
+  padding: 30px 14px 18px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+html[data-app-open] .app-shell .brand-link {
+  margin: 0 0 35px;
+  padding: 0 14px;
+}
+html[data-app-open] .app-shell .logo {
+  font-size: 30px;
+}
+html[data-app-open] .app-shell .logo-dot {
+  color: var(--ws-accent);
+}
+html[data-app-open] .app-shell .workspace-label {
+  font-size: 9px;
+  letter-spacing: 1.6px;
+  margin: 0 14px 17px;
+}
+html[data-app-open] .app-shell .sidebar nav {
+  gap: 8px;
+}
+html[data-app-open] .app-shell .nav-item {
+  color: var(--muted);
+  min-height: 52px;
+  padding: 13px 15px;
+  border: 1px solid transparent;
+  border-radius: 11px;
+  font-size: 13px;
+  gap: 14px;
+  transition:
+    background 0.18s ease,
+    color 0.18s ease,
+    border-color 0.18s ease;
+}
+html[data-app-open] .app-shell .nav-item:hover {
+  background: var(--ws-soft);
+  color: var(--ink);
+}
+html[data-app-open] .app-shell .nav-item.active {
+  background: var(--ws-hover);
+  color: var(--ink);
+  border-color: color-mix(in srgb, var(--ws-accent) 10%, transparent);
+  font-weight: 600;
+}
+html[data-app-open] .app-shell .nav-item svg {
+  width: 21px;
+  height: 21px;
+  stroke-width: 1.6;
+}
+html[data-app-open] .app-shell .nav-count {
+  background: var(--ws-surface);
+  color: var(--muted);
+  border-radius: 6px;
+}
+html[data-app-open] .app-shell .sidebar-bottom {
+  padding-top: 28px;
+}
+html[data-app-open] .app-shell .quiet-demo {
+  color: var(--muted);
+  font-size: 12px;
+  padding: 14px 15px;
+}
+html[data-app-open] .app-shell .doctor-profile {
+  border-color: var(--line);
+  padding-top: 18px;
+}
+html[data-app-open] .app-shell .doctor-profile strong {
+  font-size: 10px;
+}
+html[data-app-open] .app-shell .doctor-profile > div > span {
+  color: var(--muted);
+}
+html[data-app-open] .app-shell .avatar {
+  background: var(--ws-soft);
+  color: var(--ws-accent);
+  border: 1px solid var(--line);
+  border-radius: 11px;
+}
+html[data-app-open] .app-shell .main {
+  margin-left: 230px;
+  width: calc(100% - 230px);
+  background: transparent;
+  min-width: 0;
+}
+html[data-app-open] .app-shell .topbar {
+  background: color-mix(in srgb, var(--bg) 91%, transparent);
+  backdrop-filter: blur(18px);
+  border-color: var(--line);
+  padding: 0 28px;
+  min-height: 70px;
+}
+html[data-app-open] .app-shell .topbar-right {
+  gap: 16px;
+}
+html[data-app-open] .app-shell .breadcrumb {
+  font-size: 12px;
+}
+html[data-app-open] .app-shell .breadcrumb > strong {
+  font-weight: 500;
+}
+html[data-app-open] .app-shell .connection i,
+.status-dot {
+  background: var(--ws-success);
+  box-shadow: 0 0 10px color-mix(in srgb, var(--ws-success) 20%, transparent);
+}
+html[data-app-open] .app-shell .language-button {
+  color: var(--muted);
+}
+html[data-app-open] .app-shell .page-content {
+  padding: 28px 28px 40px;
+  max-width: 1680px;
+}
+html[data-app-open] .app-shell .page-heading {
+  margin-bottom: 24px;
+  gap: 18px;
+}
+html[data-app-open] .app-shell .page-heading h1 {
+  font:
+    650 29px/1.3 Manrope,
+    sans-serif;
+  letter-spacing: -0.9px;
+}
+html[data-app-open] .app-shell .page-heading p {
+  font-size: 13px;
+  margin-top: 7px;
+}
+html[data-app-open] .app-shell .eyebrow {
+  font-size: 10px;
+  letter-spacing: 0.3px;
+  margin-bottom: 8px;
+}
+html[data-app-open]
+  .app-shell
+  :is(
+    .panel,
+    .surface-card,
+    .stat-card,
+    .account-card,
+    .settings-panel,
+    .document-row,
+    .template-grid > button,
+    .library-empty,
+    .form-card
+  ) {
+  background: linear-gradient(135deg, var(--ws-surface), var(--ws-surface-end));
+  border: 1px solid var(--line);
+  color: var(--ink);
+  border-radius: 18px;
+  box-shadow: var(--ws-shadow);
+}
+html[data-app-open] .app-shell .panel-heading {
+  border-color: var(--line);
+  padding: 19px 21px;
+  gap: 14px;
+}
+html[data-app-open] .app-shell .panel-heading h2 {
+  font-size: 14px;
+  letter-spacing: -0.2px;
+  font-weight: 600;
+}
+html[data-app-open] .app-shell .button {
+  background: var(--ws-soft);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  font-size: 12px;
+  padding: 11px 16px;
+  min-height: 43px;
+  box-shadow: none;
+  transition:
+    background 0.18s,
+    box-shadow 0.18s,
+    transform 0.18s;
+}
+html[data-app-open] .app-shell .button:hover:not(:disabled) {
+  background: var(--ws-hover);
+  transform: translateY(-1px);
+}
+html[data-app-open] .app-shell .button:active:not(:disabled) {
+  transform: translateY(0);
+}
+html[data-app-open]
+  .app-shell
+  :is(.button.primary, .button.dark, .library-search-submit) {
+  background: var(--ws-accent);
+  color: var(--ws-on-accent);
+  border-color: transparent;
+  box-shadow: 0 2px 16px var(--ws-glow);
+}
+html[data-app-open]
+  .app-shell
+  :is(.button.primary, .button.dark, .library-search-submit):hover:not(
+    :disabled
+  ) {
+  background: color-mix(in srgb, var(--ws-accent) 88%, var(--ws-surface));
+}
+html[data-app-open] .app-shell .button.danger {
+  color: var(--ws-danger);
+  background: var(--ws-danger-soft);
+  border-color: transparent;
+}
+html[data-app-open] .app-shell :is(.text-button, .icon-button) {
+  color: var(--muted);
+}
+html[data-app-open] .app-shell .icon-button {
+  border-radius: 9px;
+  min-width: 36px;
+  min-height: 36px;
+}
+html[data-app-open] .app-shell :is(.text-button, .icon-button):hover {
+  color: var(--ink);
+  background: var(--ws-soft);
+}
+html[data-app-open]
+  .app-shell
+  :is(button, a, input, select, textarea, summary):focus-visible {
+  outline: 2px solid var(--ws-accent);
+  outline-offset: 3px;
+}
+html[data-app-open] .app-shell :is(input, select, textarea) {
+  background: var(--ws-soft);
+  border-color: var(--line);
+  color: var(--ink);
+  border-radius: 9px;
+}
+html[data-app-open] .app-shell :is(input, textarea)::placeholder {
+  color: var(--muted);
+  opacity: 0.8;
+}
+html[data-app-open] .app-shell :is(input, textarea, select):focus {
+  border-color: var(--ws-accent);
+  box-shadow: 0 0 0 3px var(--ws-glow);
+}
+html[data-app-open]
+  .app-shell
+  :is(
+    .search-bar,
+    .filter-bar,
+    .library-search,
+    .library-query input,
+    .library-version select
+  ) {
+  background: var(--ws-surface);
+  border-color: var(--line);
+  color: var(--ink);
+}
+html[data-app-open]
+  .app-shell
+  :is(.search-bar svg, .filter-bar label, .library-query svg) {
+  color: var(--muted);
+}
+html[data-app-open] .app-shell :is(table, thead, tbody, tr, td, th) {
+  border-color: var(--line);
+}
+html[data-app-open] .app-shell thead {
+  background: var(--ws-soft);
+}
+html[data-app-open] .app-shell th {
+  background: transparent;
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 0.2px;
+}
+html[data-app-open] .app-shell td {
+  color: var(--ink);
+  font-size: 12px;
+  padding-top: 17px;
+  padding-bottom: 17px;
+}
+html[data-app-open] .app-shell td :is(small, p, .sub, .table-sub) {
+  color: var(--muted);
+}
+html[data-app-open] .app-shell tbody tr:hover {
+  background: var(--ws-soft);
+}
+html[data-app-open] .app-shell :is(.badge, .field-status, .type-tag) {
+  background: var(--ws-soft);
+  color: var(--muted);
+  border-radius: 6px;
+}
+html[data-app-open]
+  .app-shell
+  :is(.badge.green, .field-status.confirmed, .badge.reviewed) {
+  background: var(--ws-success-soft);
+  color: var(--ws-success);
+}
+html[data-app-open]
+  .app-shell
+  :is(.badge.orange, .badge.warning, .field-status.conflict) {
+  background: var(--ws-warning-soft);
+  color: var(--ws-warning);
+}
+html[data-app-open]
+  .app-shell
+  :is(.notice, .notice.warning, .demo-notice, .demo-banner, .review-notice) {
+  background: var(--ws-soft);
+  border-color: var(--line);
+  color: var(--muted);
+}
+html[data-app-open] .app-shell :is(.tabs, .workspace-tabs, .account-tabs) {
+  border-color: var(--line);
+}
+html[data-app-open]
+  .app-shell
+  :is(.tabs button, .workspace-tabs button, .account-tabs button) {
+  color: var(--muted);
+  background: transparent;
+}
+html[data-app-open]
+  .app-shell
+  :is(
+    .tabs button.active,
+    .workspace-tabs button.active,
+    .account-tabs button.active
+  ) {
+  color: var(--ink);
+  background: var(--ws-hover);
+  border-color: var(--ws-accent);
+}
+html[data-app-open] .app-shell .workspace-tabs {
+  background: var(--ws-surface);
+  padding: 5px;
+  border-radius: 12px;
+  gap: 5px;
+}
+html[data-app-open] .app-shell .workspace-tabs button {
+  border-radius: 8px;
+  border-bottom: 0;
+}
+html[data-app-open]
+  .app-shell
+  :is(
+    .segment,
+    .transcript-segment,
+    .card-field,
+    .medical-fact,
+    .speaker-row,
+    .attachment-row,
+    .doc-card,
+    .suggestion-card
+  ) {
+  background: var(--ws-surface);
+  border-color: var(--line);
+  color: var(--ink);
+}
+html[data-app-open]
+  .app-shell
+  :is(
+    .segment-meta,
+    .source-tag,
+    .medical-source,
+    .speaker-sample,
+    .field-source,
+    .segment-time
+  ) {
+  color: var(--muted);
+}
+html[data-app-open]
+  .app-shell
+  :is(.medical-fact blockquote, .speaker-evidence blockquote) {
+  border-color: var(--ws-accent);
+  background: var(--ws-soft);
+}
+html[data-app-open] .app-shell .medical-analysis :is(textarea, select) {
+  background: var(--ws-soft);
+}
+html[data-app-open] .app-shell .modal {
+  color: var(--ink);
+  background: var(--ws-surface);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  box-shadow: 0 32px 120px #0005;
+  animation: dialog-arrive 0.2s ease both;
+}
+html[data-app-open] .app-shell .modal::backdrop {
+  background: #06051099;
+  backdrop-filter: blur(7px);
+}
+html[data-app-open] .app-shell .modal :is(header, footer, .modal-actions) {
+  border-color: var(--line);
+}
+html[data-app-open]
+  .app-shell
+  :is(
+    .empty-icon,
+    .document-icon,
+    .step-icon,
+    .account-monogram,
+    .form-cover,
+    .account-plan,
+    .account-tip
+  ) {
+  background: var(--ws-soft);
+  color: var(--ws-accent);
+  border-color: var(--line);
+}
+html[data-app-open] .app-shell .empty {
+  color: var(--muted);
+}
+html[data-app-open] .app-shell .empty h3 {
+  color: var(--ink);
+}
+html[data-app-open] .app-shell .form-library {
+  background: transparent;
+  color: var(--ink);
+  border: 0;
+}
+html[data-app-open]
+  .app-shell
+  :is(
+    .library-heading p,
+    .library-results,
+    .form-info,
+    .library-categories button,
+    .form-status,
+    .library-region,
+    .form-region,
+    .form-meta
+  ) {
+  color: var(--muted);
+}
+html[data-app-open] .app-shell :is(.form-title, .library-heading h1) {
+  color: var(--ink);
+}
+html[data-app-open]
+  .app-shell
+  :is(.library-categories button.active, .library-favorites.active) {
+  background: var(--ws-hover);
+  color: var(--ink);
+  border-color: var(--line);
+}
+html[data-app-open]
+  .app-shell
+  :is(
+    .library-favorites,
+    .library-suggestions button,
+    .library-region select,
+    .library-provenance,
+    .form-modal-actions,
+    .form-source
+  ) {
+  background: var(--ws-soft);
+  color: var(--muted);
+  border-color: var(--line);
+}
+html[data-app-open] .app-shell .form-card {
+  overflow: hidden;
+}
+html[data-app-open] .app-shell .form-code {
+  background: #f8f8ff;
+  color: #363246;
+}
+html[data-app-open] .app-shell .form-print {
+  color: var(--ws-accent);
+}
+html[data-app-open] .app-shell .document-paper {
+  color: #292a34;
+  background: white;
+  color-scheme: light;
+}
+html[data-app-open] .app-shell .document-paper :is(h1, h2, h3, strong, p) {
+  color: #292a34;
+}
+html[data-app-open] .app-shell .legal-notice {
+  color: var(--muted);
+  border-color: var(--line);
+  background: transparent;
+}
+html[data-app-open] .app-shell .theme-options {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+html[data-app-open] .app-shell .theme-option {
+  background: var(--ws-surface);
+  border-color: var(--line);
+  color: var(--ink);
+}
+html[data-app-open] .app-shell .theme-option.selected {
+  border-color: var(--ws-accent);
+  background: var(--ws-soft);
+}
+html[data-app-open] .app-shell .theme-option.night .theme-mini {
+  background: #101018;
+}
+html[data-app-open] .app-shell .theme-option.system .theme-mini {
+  background: linear-gradient(110deg, #f6f5fc 50%, #17151f 50%);
+}
+html[data-app-open] .app-shell .theme-option.ivory .theme-mini {
+  background: #f3f1fa;
+}
+html[data-app-open] .app-shell .theme-mini :is(i, b) {
+  background: #a69ccb55;
+}
+html[data-app-open]
+  .app-shell
+  .account-card
+  :is(
+    .account-help,
+    .session-row,
+    .audit-row,
+    .security-line,
+    .account-divider
+  ) {
+  border-color: var(--line);
+}
+html[data-app-open] .app-shell .account-hero {
+  background: var(--ws-surface);
+  border-color: var(--line);
+}
+html[data-app-open] .app-shell .account-hero :is(p, span) {
+  color: var(--muted);
+}
+.appearance-switch {
+  display: flex;
+  padding: 3px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--ws-surface);
+  gap: 2px;
+}
+.appearance-switch button {
+  display: grid;
+  place-items: center;
+  width: 31px;
+  height: 30px;
+  border-radius: 7px;
+  color: var(--muted);
+  transition:
+    background 0.18s,
+    color 0.18s;
+}
+.appearance-switch button[aria-pressed="true"] {
+  background: var(--ws-hover);
+  color: var(--ink);
+}
+@keyframes page-arrive {
+  from {
+    opacity: 0;
+    transform: translateY(7px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes dialog-arrive {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+@media (min-width: 1024px) and (max-width: 1279px) {
+  html[data-app-open] .app-shell .sidebar {
+    width: 206px;
+  }
+  html[data-app-open] .app-shell .main {
+    margin-left: 206px;
+    width: calc(100% - 206px);
+  }
+  html[data-app-open] .app-shell .page-content {
+    padding: 24px;
+  }
+}
+@media (min-width: 1024px) {
+  html[data-app-open] .app-shell .sidebar .logo-text {
+    display: initial;
+  }
+  html[data-app-open]
+    .app-shell
+    .sidebar
+    :is(.workspace-label, .nav-item > span) {
+    display: revert;
+  }
+  html[data-app-open] .app-shell .sidebar .nav-item {
+    justify-content: flex-start;
+  }
+  html[data-app-open] .app-shell .mobile-menu {
+    display: none;
+  }
+}
+@media (max-width: 1023px) {
+  html[data-app-open] .app-shell .sidebar {
+    width: 250px;
+    transform: translateX(-100%);
+    transition: transform 0.24s ease;
+    padding: 28px 15px 20px;
+  }
+  html[data-app-open] .app-shell .sidebar.visible {
+    transform: translateX(0);
+  }
+  html[data-app-open] .app-shell .sidebar .logo-text {
+    display: initial;
+  }
+  html[data-app-open] .app-shell .sidebar .logo {
+    display: inline-flex;
+  }
+  html[data-app-open] .app-shell .sidebar .brand-link {
+    margin-bottom: 30px;
+  }
+  html[data-app-open]
+    .app-shell
+    .sidebar
+    :is(.workspace-label, .nav-item > span) {
+    display: revert;
+  }
+  html[data-app-open] .app-shell .sidebar .nav-item {
+    justify-content: flex-start;
+  }
+  html[data-app-open] .app-shell .sidebar .doctor-profile {
+    display: flex;
+  }
+  html[data-app-open] .app-shell .sidebar .quiet-demo {
+    display: flex;
+  }
+  html[data-app-open] .app-shell .main {
+    margin-left: 0;
+    width: 100%;
+  }
+  html[data-app-open] .app-shell .mobile-menu {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+  html[data-app-open] .app-shell .menu-scrim {
+    position: fixed;
+    inset: 0;
+    z-index: 25;
+    display: block;
+    background: #05040b80;
+    backdrop-filter: blur(3px);
+  }
+  html[data-app-open] .app-shell .page-content {
+    padding: 24px;
+  }
+  html[data-app-open] .app-shell .topbar {
+    padding: 0 24px;
+  }
+}
+@media (max-width: 600px) {
+  html[data-app-open] .app-shell .topbar {
+    padding: 0 16px;
+    min-height: 64px;
+    height: auto;
+    gap: 8px;
+  }
+  html[data-app-open] .app-shell .topbar-left {
+    gap: 7px;
+  }
+  html[data-app-open] .app-shell .topbar-right {
+    gap: 9px;
+  }
+  html[data-app-open] .app-shell .breadcrumb {
+    display: none;
+  }
+  html[data-app-open] .app-shell .connection {
+    display: none;
+  }
+  html[data-app-open] .app-shell .page-content {
+    padding: 22px 16px 30px;
+  }
+  html[data-app-open] .app-shell .page-heading h1 {
+    font-size: 25px;
+    letter-spacing: -0.7px;
+  }
+  html[data-app-open] .app-shell .page-heading {
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 16px;
+    margin-bottom: 20px;
+  }
+  html[data-app-open] .app-shell .page-heading > .button {
+    width: auto;
+  }
+  html[data-app-open] .app-shell .dashboard-heading {
+    align-items: flex-end;
+    flex-wrap: nowrap;
+  }
+  html[data-app-open] .app-shell .dashboard-heading .eyebrow {
+    max-width: 160px;
+    font-size: 9px;
+  }
+  html[data-app-open] .app-shell .dashboard-heading > .button {
+    font-size: 11px;
+    padding: 10px 12px;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+  html[data-app-open] .app-shell .panel-heading {
+    padding: 17px;
+    flex-wrap: wrap;
+  }
+  html[data-app-open] .app-shell .panel-heading h2 {
+    font-size: 13px;
+  }
+  html[data-app-open] .app-shell .panel {
+    border-radius: 15px;
+  }
+  html[data-app-open] .app-shell .modal {
+    max-width: calc(100vw - 24px);
+    padding: 20px;
+    max-height: calc(100dvh - 24px);
+  }
+  html[data-app-open] .app-shell .theme-options {
+    grid-template-columns: 1fr;
+  }
+  html[data-app-open] .app-shell .workspace-tabs button {
+    font-size: 10px;
+    min-height: 48px;
+  }
+  html[data-app-open] .app-shell .workspace-tabs {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .appearance-switch button {
+    width: 32px;
+    height: 32px;
+  }
+  .live-label {
+    font-size: 8px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-app-open] .app-shell *,
+  html[data-app-open] .app-shell *::before,
+  html[data-app-open] .app-shell *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .chart-line {
+    stroke-dashoffset: 0;
+  }
+}
+html[data-reduced-motion="true"] .chart-line {
+  stroke-dashoffset: 0;
+}
+
+html[data-app-open] .app-shell .sidebar .doctor-profile {
+  display: flex;
+}
+html[data-app-open] .app-shell .sidebar .quiet-demo {
+  display: flex;
+}
+html[data-app-open] .app-shell .library-heading {
+  text-align: left;
+  padding: 0 0 24px;
+}
+html[data-app-open] .app-shell .library-heading h1 {
+  font:
+    650 29px/1.3 Manrope,
+    sans-serif;
+  letter-spacing: -0.9px;
+  margin: 7px 0;
+}
+html[data-app-open] .app-shell .library-heading p {
+  margin-top: 7px;
+}
+html[data-app-open] .app-shell .library-search {
+  max-width: none;
+  border-radius: 14px;
+  padding: 12px 14px 12px 20px;
+  box-shadow: var(--ws-shadow);
+}
+html[data-app-open] .app-shell .library-search-submit {
+  border-radius: 10px;
+  width: 46px;
+  height: 46px;
+}
+html[data-app-open] .app-shell .library-search label > span {
+  color: var(--muted);
+}
+html[data-app-open] .app-shell .library-suggestions {
+  justify-content: flex-start;
+  padding: 16px 0;
+}
+html[data-app-open] .app-shell .library-suggestions button {
+  padding: 5px 8px;
+  border-radius: 6px;
+}
+html[data-app-open] .app-shell .library-filterbar {
+  border-color: var(--line);
+  gap: 14px;
+}
+html[data-app-open] .app-shell .library-categories {
+  gap: 7px;
+}
+html[data-app-open] .app-shell .library-categories button {
+  padding: 10px 12px;
+  border-radius: 8px;
+}
+html[data-app-open] .app-shell .library-categories button.active:after {
+  display: none;
+}
+html[data-app-open]
+  .app-shell
+  :is(.subtle, .table-doc-count, .form-region span, .library-regionbar p) {
+  color: var(--muted);
+}
+html[data-app-open] .app-shell .workspace-tabs button > span {
+  background: var(--ws-soft);
+  color: var(--muted);
+}
+html[data-app-open] .app-shell .badge.amber {
+  color: var(--ws-warning);
+  background: var(--ws-warning-soft);
+}
+html[data-app-open]
+  .app-shell
+  :is(
+    .blank-review-bar,
+    .blank-field-panel,
+    .blank-editor-toolbar,
+    .document-sidebar,
+    .proposal-intro,
+    .proposal-card
+  ) {
+  background: var(--ws-soft);
+  border-color: var(--line);
+  color: var(--ink);
+}
+@media (max-width: 600px) {
+  html[data-app-open] .app-shell .library-heading h1 {
+    font-size: 25px;
+  }
+  html[data-app-open] .app-shell .library-filterbar {
+    flex-wrap: wrap;
+  }
+  html[data-app-open] .app-shell .library-search {
+    padding: 16px;
+  }
+}
+
+html[data-app-open] .app-shell .account-heading {
+  margin: 0 0 24px;
+}
+html[data-app-open] .app-shell .account-heading h1 {
+  font:
+    650 29px/1.3 Manrope,
+    sans-serif;
+  letter-spacing: -0.9px;
+  margin: 8px 0;
+}
+html[data-app-open] .app-shell .account-identity {
+  background: var(--ws-surface);
+  border: 1px solid var(--line);
+  padding: 22px;
+}
+html[data-app-open] .app-shell .account-monogram {
+  font-family: Manrope, sans-serif;
+  font-size: 20px;
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+}
+html[data-app-open] .app-shell .account-tabs {
+  gap: 6px;
+  padding: 5px;
+  background: var(--ws-surface);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  margin: 18px 0 24px;
+}
+html[data-app-open] .app-shell .account-tabs > button {
+  border: 0;
+  border-radius: 8px;
+  padding: 12px 16px;
+}
+html[data-app-open] .app-shell .theme-option.selected {
+  box-shadow: 0 0 0 3px var(--ws-glow);
+}
+html[data-app-open] .app-shell input[type="checkbox"] {
+  accent-color: var(--ws-accent);
+}
+html[data-app-open] .app-shell .toast {
+  background: var(--ws-surface);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  box-shadow: 0 15px 50px #0003;
+}
+html[data-app-open] .app-shell .toast > svg {
+  color: var(--ws-success);
+}
+html[data-app-open] .app-shell .toast.error > svg {
+  color: var(--ws-danger);
+}
+html[data-app-open] .app-shell .badge {
+  border: 1px solid transparent;
+}
+@media (max-width: 1100px) {
+  html[data-app-open] .app-shell :is(.visit-table, .patient-table) td {
+    padding: 0;
+  }
+}
+@media (min-width: 720px) and (max-width: 1023px) {
+  html[data-app-open] .app-shell .visit-table {
+    display: table;
+    table-layout: auto;
+    min-width: 0;
+  }
+  html[data-app-open] .app-shell .visit-table thead {
+    display: table-header-group;
+  }
+  html[data-app-open] .app-shell .visit-table tbody {
+    display: table-row-group;
+  }
+  html[data-app-open] .app-shell .visit-table tr {
+    display: table-row;
+    padding: 0;
+  }
+  html[data-app-open] .app-shell .visit-table :is(td, th) {
+    display: table-cell;
+    padding: 17px 14px;
+    border-bottom: 1px solid var(--line);
+  }
+  html[data-app-open] .app-shell .visit-table td::before {
+    display: none;
+  }
+}
+@media (max-width: 600px) {
+  html[data-app-open] .app-shell .account-heading h1 {
+    font-size: 25px;
+  }
+  html[data-app-open] .app-shell .account-identity h2 {
+    font-size: 17px;
+  }
+  html[data-app-open] .app-shell .account-tabs > button {
+    padding: 11px 10px;
+  }
+}
+
+html[data-app-open] .app-shell .library-heading .eyebrow {
+  justify-content: flex-start;
+}
+html[data-app-open] .app-shell .form-print {
+  background: var(--ws-soft);
+  color: var(--ink);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 8px 11px;
+}
+html[data-app-open] .app-shell .form-heart {
+  background: var(--ws-soft);
+  color: var(--ws-accent);
+  border-color: var(--line);
+}
+@media (max-width: 600px) {
+  .appearance-switch button {
+    width: 40px;
+    height: 40px;
+  }
+}
+
+/* Approved direction: quiet typography, compact lists and neutral surfaces. */
+html[data-app-open] .app-shell {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 14px;
+  background: var(--bg);
+}
+html[data-app-open] .app-shell .main {
+  background: var(--bg);
+}
+html[data-app-open] .app-shell .sidebar {
+  background: color-mix(in srgb, var(--bg) 94%, var(--ink));
+  padding: 27px 12px 18px;
+  border-color: transparent;
+}
+html[data-app-open] .app-shell .workspace-wordmark {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 23px;
+  font-weight: 500;
+  letter-spacing: -0.6px;
+}
+html[data-app-open] .app-shell .workspace-wordmark > span {
+  color: var(--muted);
+  font-size: 17px;
+}
+html[data-app-open] .app-shell .workspace-label {
+  display: none;
+}
+html[data-app-open] .app-shell .brand-link {
+  margin-bottom: 27px;
+  padding: 0 12px;
+}
+html[data-app-open] .app-shell .sidebar nav {
+  gap: 4px;
+}
+html[data-app-open] .app-shell .nav-item {
+  font-size: 14px;
+  font-weight: 400;
+  min-height: 44px;
+  padding: 11px 12px;
+  gap: 12px;
+  border: 0;
+  border-radius: 12px;
+}
+html[data-app-open] .app-shell .nav-item.active {
+  font-weight: 500;
+  background: var(--ws-soft);
+  border: 0;
+}
+html[data-app-open] .app-shell .nav-item.active .workspace-icon-fill {
+  fill: currentColor;
+}
+html[data-app-open] .app-shell .nav-count {
+  background: transparent;
+  font-size: 11px;
+}
+html[data-app-open] .app-shell .quiet-demo {
+  font-size: 12px;
+}
+html[data-app-open] .app-shell .topbar {
+  min-height: 56px;
+  height: 56px;
+  padding: 0 28px;
+  background: color-mix(in srgb, var(--bg) 96%, var(--ink));
+  backdrop-filter: blur(16px);
+}
+html[data-app-open] .app-shell .breadcrumb {
+  color: var(--muted);
+}
+html[data-app-open] .app-shell .breadcrumb > strong {
+  font-weight: 400;
+}
+html[data-app-open] .app-shell .connection {
+  display: none;
+}
+html[data-app-open] .app-shell .page-content {
+  max-width: 1280px;
+  padding: 32px 36px 48px;
+}
+html[data-app-open]
+  .app-shell
+  :is(.page-heading h1, .account-heading h1, .library-heading h1) {
+  font-family: inherit;
+  font-size: 27px;
+  font-weight: 500;
+  letter-spacing: -0.7px;
+  line-height: 1.3;
+}
+html[data-app-open] .app-shell .page-heading p {
+  font-size: 13px;
+}
+html[data-app-open]
+  .app-shell
+  :is(.panel, .account-card, .document-row, .form-card) {
+  box-shadow: none;
+  border-radius: 16px;
+}
+html[data-app-open] .app-shell .button {
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 400;
+  border-radius: 12px;
+  min-height: 42px;
+  padding: 10px 15px;
+  box-shadow: none;
+}
+html[data-app-open] .app-shell :is(.button.primary, .button.dark) {
+  border-radius: 999px;
+  box-shadow: none;
+}
+html[data-app-open] .app-shell .button:hover:not(:disabled) {
+  transform: none;
+  box-shadow: none;
+}
+html[data-app-open] .app-shell .page-heading {
+  margin-bottom: 26px;
+  align-items: center;
+}
+html[data-app-open] .app-shell .page-heading > div {
+  min-width: 0;
+}
+html[data-app-open] .app-shell .list-tools {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 28px;
+}
+html[data-app-open] .app-shell .search-field {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 1 1 260px;
+  width: auto;
+  max-width: none;
+  min-width: 0;
+  height: auto;
+  min-height: 44px;
+  padding: 0 14px;
+  background: var(--ws-soft);
+  color: var(--muted);
+  border: 1px solid transparent;
+  border-radius: 14px;
+  box-shadow: none;
+}
+html[data-app-open] .app-shell .search-field:focus-within {
+  border-color: var(--muted);
+  box-shadow: none;
+}
+html[data-app-open] .app-shell .search-field input {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  color: var(--ink);
+  background: transparent;
+  border: 0;
+  outline: 0;
+  box-shadow: none;
+  padding: 12px 0;
+  font-size: 13px;
+  border-radius: 0;
+}
+html[data-app-open] .app-shell .search-field button {
+  width: 28px;
+  height: 32px;
+  padding: 4px;
+  display: grid;
+  place-items: center;
+  border-radius: 7px;
+}
+html[data-app-open] .app-shell .filter-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 3px;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  flex-shrink: 0;
+  box-shadow: none;
+}
+html[data-app-open] .app-shell .filter-tabs button {
+  background: transparent;
+  color: var(--muted);
+  padding: 9px 12px;
+  min-height: 36px;
+  border: 0;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 400;
+  box-shadow: none;
+}
+html[data-app-open] .app-shell .filter-tabs button.selected {
+  background: var(--ws-soft);
+  color: var(--ink);
+  box-shadow: none;
+}
+html[data-app-open] .app-shell .list-heading {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  color: var(--muted);
+  font-size: 12px;
+  margin: 0 0 14px;
+}
+html[data-app-open] .app-shell[data-page="patients"] .panel,
+html[data-app-open] .app-shell[data-page="encounters"] .panel {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+html[data-app-open] .app-shell .visit-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+html[data-app-open] .app-shell .visit-list > li {
+  border-top: 1px solid var(--line);
+}
+html[data-app-open] .app-shell .visit-list-row {
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr) 116px 90px 38px 16px;
+  gap: 16px;
+  align-items: center;
+  min-height: 78px;
+  width: 100%;
+  padding: 17px 6px;
+  text-align: left;
+  border-radius: 8px;
+  transition: background 0.15s ease;
+}
+html[data-app-open] .app-shell .visit-list-row:hover {
+  background: var(--ws-soft);
+}
+html[data-app-open] .app-shell .visit-list-row .avatar {
+  width: 32px;
+  height: 32px;
+  min-width: 32px;
+  border-radius: 50%;
+  border: 0;
+  font-size: 11px;
+  background: var(--ws-soft);
+  color: var(--muted);
+}
+html[data-app-open] .app-shell .visit-list-person {
+  min-width: 0;
+}
+html[data-app-open] .app-shell .visit-list-person strong {
+  display: block;
+  font-size: 14px;
+  line-height: 1.5;
+  font-weight: 500;
+  overflow-wrap: anywhere;
+}
+html[data-app-open] .app-shell .visit-list-person > span {
+  display: block;
+  color: var(--muted);
+  font-size: 12px;
+  margin-top: 4px;
+  overflow-wrap: anywhere;
+}
+html[data-app-open]
+  .app-shell
+  :is(.visit-list-date, .visit-list-status, .visit-list-docs) {
+  color: var(--muted);
+  font-size: 12px;
+}
+html[data-app-open] .app-shell .visit-list-status {
+  text-align: right;
+}
+html[data-app-open] .app-shell .visit-list-status.completed {
+  color: var(--ws-success);
+}
+html[data-app-open] .app-shell .visit-list-date {
+  white-space: nowrap;
+}
+html[data-app-open] .app-shell .visit-list-docs {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  justify-content: flex-end;
+}
+html[data-app-open] .app-shell .visit-list-row > svg {
+  color: var(--muted);
+}
+html[data-app-open] .app-shell .person-cell strong {
+  font-weight: 500;
+  font-size: 14px;
+}
+html[data-app-open] .app-shell .patient-table td {
+  padding: 18px 12px;
+}
+html[data-app-open] .app-shell .patient-table th {
+  padding: 12px;
+}
+html[data-app-open] .app-shell .patient-table .row-actions {
+  flex-wrap: wrap;
+}
+html[data-app-open] .app-shell .patient-table .note-cell {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+html[data-app-open] .app-shell .legal-notice.compact {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  border-radius: 0;
+  box-shadow: none;
+  margin: 32px auto 0;
+  width: 100%;
+  max-width: 1208px;
+  color: var(--muted);
+}
+html[data-app-open] .app-shell .legal-notice.compact .legal-notice-caption {
+  display: none;
+}
+html[data-app-open] .app-shell .legal-notice.compact summary {
+  font-size: 11px;
+  font-weight: 400;
+  list-style: none;
+  width: fit-content;
+  padding: 5px 0;
+}
+html[data-app-open] .app-shell .legal-notice.compact summary::marker {
+  content: "";
+}
+html[data-app-open]
+  .app-shell
+  .legal-notice.compact
+  summary::-webkit-details-marker {
+  display: none;
+}
+html[data-app-open] .app-shell .legal-notice.compact .legal-notice-content {
+  font-size: 12px;
+  max-width: 850px;
+  border-top: 1px solid var(--line);
+  padding-top: 20px;
+  margin-top: 12px;
+}
+html[data-app-open] .app-shell .workspace-tabs {
+  width: fit-content;
+  max-width: 100%;
+  margin-bottom: 20px;
+}
+html[data-app-open] .app-shell :is(.workspace-tabs, .account-tabs) {
+  background: var(--ws-soft);
+  border: 0;
+}
+html[data-app-open]
+  .app-shell
+  :is(.workspace-tabs button.active, .account-tabs button.active) {
+  background: var(--ws-surface);
+}
+html[data-app-open]
+  .app-shell
+  :is(.workspace-tabs button, .account-tabs button) {
+  font-weight: 400;
+}
+html[data-app-open] .app-shell .panel-heading h2 {
+  font-weight: 500;
+}
+html[data-app-open] .app-shell .visit-meta {
+  font-size: 12px;
+}
+html[data-app-open] .app-shell .badge {
+  font-weight: 400;
+}
+html[data-app-open] .app-shell .appearance-switch {
+  background: transparent;
+  border-color: var(--line);
+}
+html[data-app-open] .app-shell .appearance-switch button[aria-pressed="true"] {
+  background: var(--ws-soft);
+}
+html[data-app-open] .app-shell .account-monogram {
+  font-family: inherit;
+}
+html[data-app-open] .app-shell .library-search {
+  background: var(--ws-soft);
+  border: 0;
+}
+html[data-app-open] .app-shell .library-query input {
+  background: transparent;
+}
+html[data-app-open] .app-shell .library-search-submit {
+  background: var(--ws-accent);
+  color: var(--ws-on-accent);
+}
+@media (min-width: 1024px) {
+  html[data-app-open] .app-shell .sidebar {
+    width: 216px;
+  }
+  html[data-app-open] .app-shell .main {
+    margin-left: 216px;
+    width: calc(100% - 216px);
+  }
+}
+@media (max-width: 1100px) {
+  html[data-app-open] .app-shell .patient-table tr {
+    padding: 18px 6px;
+    gap: 12px 20px;
+  }
+  html[data-app-open] .app-shell .patient-table td {
+    padding: 0;
+  }
+}
+@media (max-width: 900px) {
+  html[data-app-open] .app-shell .visit-list-row {
+    grid-template-columns: 32px minmax(0, 1fr) auto 16px;
+    gap: 7px 12px;
+    padding: 17px 4px;
+  }
+  html[data-app-open] .app-shell .visit-list-row .avatar {
+    grid-row: 1/3;
+  }
+  html[data-app-open] .app-shell .visit-list-person {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  html[data-app-open] .app-shell .visit-list-date {
+    grid-column: 2;
+    grid-row: 2;
+  }
+  html[data-app-open] .app-shell .visit-list-status {
+    grid-column: 3;
+    grid-row: 1;
+  }
+  html[data-app-open] .app-shell .visit-list-docs {
+    grid-column: 3;
+    grid-row: 2;
+  }
+  html[data-app-open] .app-shell .visit-list-row > svg {
+    grid-column: 4;
+    grid-row: 1/3;
+  }
+  html[data-app-open] .app-shell .list-tools {
+    gap: 14px;
+  }
+  html[data-app-open] .app-shell .list-tools .search-field {
+    flex-basis: 100%;
+  }
+}
+@media (max-width: 600px) {
+  html[data-app-open] .app-shell .topbar {
+    padding: 0 16px;
+    height: 62px;
+    min-height: 62px;
+  }
+  html[data-app-open] .app-shell .page-content {
+    padding: 25px 18px 32px;
+  }
+  html[data-app-open]
+    .app-shell
+    :is(.page-heading h1, .library-heading h1, .account-heading h1) {
+    font-size: 25px;
+  }
+  html[data-app-open] .app-shell .page-heading {
+    align-items: flex-start;
+  }
+  html[data-app-open] .app-shell .practice-overview .page-heading {
+    align-items: center;
+    flex-wrap: nowrap;
+  }
+  html[data-app-open] .app-shell .practice-overview .page-heading .button {
+    padding: 10px 13px;
+    font-size: 12px;
+  }
+  html[data-app-open] .app-shell .search-field input {
+    font-size: 16px;
+  }
+  html[data-app-open] .app-shell .filter-tabs button {
+    min-height: 40px;
+  }
+  html[data-app-open] .app-shell .visit-list-row {
+    grid-template-columns: 30px minmax(0, 1fr) auto;
+    gap: 7px 10px;
+    padding: 17px 0;
+  }
+  html[data-app-open] .app-shell .visit-list-row .avatar {
+    width: 30px;
+    min-width: 30px;
+    height: 30px;
+  }
+  html[data-app-open] .app-shell .visit-list-row > svg {
+    display: none;
+  }
+  html[data-app-open] .app-shell .visit-list-person strong {
+    font-size: 14px;
+  }
+  html[data-app-open] .app-shell .visit-list-person > span {
+    font-size: 11px;
+  }
+  html[data-app-open] .app-shell .visit-list-status {
+    font-size: 11px;
+  }
+  html[data-app-open] .app-shell .visit-list-date {
+    font-size: 11px;
+  }
+  html[data-app-open] .app-shell .workspace-tabs {
+    width: 100%;
+  }
+  html[data-app-open] .app-shell .legal-notice.compact {
+    margin-top: 28px;
+  }
+  html[data-app-open] .app-shell .modal {
+    padding: 20px;
+  }
+}
+
+html[data-app-open] .app-shell .list-tools .search-field {
+  margin: 0;
+}
+html[data-app-open] .app-shell .legal-notice.compact {
+  max-width: 1280px;
+  padding-inline: 36px;
+}
+@media (max-width: 600px) {
+  html[data-app-open] .app-shell .legal-notice.compact {
+    padding-inline: 18px;
+  }
+}
+
+.library-mobile-category {
+  display: none;
+}
+@media (max-width: 600px) {
+  html[data-app-open] .app-shell .library-categories {
+    display: none;
+  }
+  html[data-app-open] .app-shell .library-mobile-category {
+    display: grid;
+    flex: 1;
+    gap: 6px;
+    min-width: 0;
+    font-size: 12px;
+    color: var(--muted);
+  }
+  html[data-app-open] .app-shell .library-mobile-category select {
+    min-height: 44px;
+    font-size: 14px;
+  }
+  html[data-app-open] .app-shell .library-filterbar {
+    align-items: flex-end;
+    gap: 12px;
+    padding-bottom: 16px;
+  }
+  html[data-app-open] .app-shell .library-favorites {
+    margin: 0;
+    min-height: 44px;
+  }
+  html[data-app-open] .app-shell .library-suggestions {
+    gap: 8px;
+  }
+}
+
+html[data-app-open] .app-shell .form-library .library-search {
+  background: var(--ws-soft);
+}
+html[data-app-open] .app-shell .theme-option.ivory .theme-mini {
+  background: #f1f2f0;
+}
+html[data-app-open] .app-shell .theme-option.night .theme-mini {
+  background: #242525;
+}
+html[data-app-open] .app-shell .theme-option.system .theme-mini {
+  background: linear-gradient(110deg, #f1f2f0 50%, #242525 50%);
+}
+html[data-app-open] .app-shell .theme-mini :is(i, b) {
+  background: #8c928c55;
+}
+
+html[data-app-open] .app-shell :is(h1, h2, h3) {
+  font-family: inherit;
+}
+html[data-app-open] .app-shell .proposal-modal > header h2 {
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 1.3;
+  letter-spacing: -0.4px;
+  margin: 0;
+}
+html[data-app-open] .app-shell .security-summary strong {
+  font-family: inherit;
+  font-size: 32px;
+}

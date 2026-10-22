@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Mic, Square, Upload } from "lucide-react";
+import { Mic, Square, Upload } from "./WorkspaceIcons";
 import { medicalApi } from "./api";
 import { Button } from "./ui";
 import type { Features } from "./medical";

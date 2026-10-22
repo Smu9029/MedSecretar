@@ -11,7 +11,7 @@ import {
   ArrowRight,
   BookOpen,
   ShieldCheck,
-} from "lucide-react";
+} from "./WorkspaceIcons";
 import { api, download } from "./api";
 import PDFPreview, { type PDFPreviewHandle } from "./PDFPreview";
 import BlankFilling from "./BlankFilling";
@@ -171,14 +171,7 @@ export default function Library({
   return (
     <section className="form-library">
       <div className="library-heading">
-        <span className="eyebrow">
-          {t("БИБЛИОТЕКА ВРАЧА", "THE DOCTOR’S LIBRARY")}
-        </span>
-        <h1>
-          {t("Нужный бланк.", "The right form.")}
-          <br />
-          <em>{t("Всегда под рукой.", "Always at hand.")}</em>
-        </h1>
+        <h1>{t("Бланки", "Form library")}</h1>
         <p>
           {t(
             "Найдите по названию, номеру, назначению или региону. Откройте и распечатайте.",
@@ -277,6 +270,20 @@ export default function Library({
             </button>
           ))}
         </div>
+        <label className="library-mobile-category">
+          <span>{t("Категория", "Category")}</span>
+          <select
+            aria-label={t("Категория бланка", "Form category")}
+            value={category}
+            onChange={(event) => setCategory(event.target.value)}
+          >
+            {categories.map((item) => (
+              <option key={item} value={item}>
+                {item}
+              </option>
+            ))}
+          </select>
+        </label>
         <button
           className={"library-favorites " + (favoritesOnly ? "active" : "")}
           aria-pressed={favoritesOnly}
@@ -315,7 +322,11 @@ export default function Library({
             ? t("Загружаем библиотеку…", "Loading library…")
             : `${filtered.length} ${t("бланков", "forms")}`}
         </span>
-        <a href="/workspace/api/library/archive" className="text-button" download>
+        <a
+          href="/workspace/api/library/archive"
+          className="text-button"
+          download
+        >
           <Download size={15} />
           {t("Скачать библиотеку", "Download library")}
         </a>
@@ -551,7 +562,10 @@ export default function Library({
               {selected.source_pages.join(", ")}.
             </p>
             <p>{selected.note}</p>
-            <a href={"/workspace/api/library/" + selected.id + "/original"} download>
+            <a
+              href={"/workspace/api/library/" + selected.id + "/original"}
+              download
+            >
               <Download size={14} />
               {t("Скачать исходный файл", "Download original source")}
             </a>

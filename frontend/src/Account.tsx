@@ -12,7 +12,7 @@ import {
   ArrowUpRight,
   Copy,
   Smartphone,
-} from "lucide-react";
+} from "./WorkspaceIcons";
 import { api, download } from "./api";
 import {
   PasswordInput,
@@ -83,6 +83,11 @@ export default function Account({
   useEffect(() => {
     load().catch((e: any) => notify(e.message, true));
   }, []);
+  useEffect(() => {
+    const sync = (event: Event) => setPrefs((event as CustomEvent).detail);
+    window.addEventListener("preferences-updated", sync);
+    return () => window.removeEventListener("preferences-updated", sync);
+  }, []);
   async function run(fn: () => Promise<void>) {
     if (busy) return;
     setBusy(true);
@@ -128,9 +133,8 @@ export default function Account({
   return (
     <div className="account-page">
       <header className="account-heading">
-        <span className="eyebrow">ЛИЧНОЕ ПРОСТРАНСТВО</span>
-        <h1>Ваш кабинет.</h1>
-        <p>Профиль, доступ и привычный ритм работы.</p>
+        <h1>Личный кабинет</h1>
+        <p>Профиль, безопасность и оформление.</p>
       </header>
       <section className="account-identity">
         <div className="account-monogram">{initials}</div>
@@ -631,9 +635,9 @@ export default function Account({
               </p>
               <div className="theme-options">
                 {[
-                  ["ivory", "Тёплый белый"],
-                  ["stone", "Песочный"],
-                  ["night", "Графит"],
+                  ["system", "Как на устройстве"],
+                  ["ivory", "Светлая"],
+                  ["night", "Тёмная"],
                 ].map(([v, title]) => (
                   <button
                     key={v}

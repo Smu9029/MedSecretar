@@ -15,7 +15,7 @@ import {
   ShieldCheck,
   Trash2,
   X,
-} from "lucide-react";
+} from "./WorkspaceIcons";
 import { useEffect, useRef, useState } from "react";
 import { api } from "./api";
 import DocumentSuggestions from "./DocumentSuggestions";

@@ -4,7 +4,7 @@ import {
   Download,
   Printer,
   Trash2,
-} from "lucide-react";
+} from "./WorkspaceIcons";
 import { useState } from "react";
 import { ContentFields, contentsFromSnapshot } from "./DocumentSuggestions";
 

@@ -12,6 +12,20 @@ import "./style.css";
 import "./account.css";
 import "./landing-cinematic.css";
 import "./responsive.css";
+import "./workspace.css";
+
+// Resolve the application palette before the first React paint.
+if (location.pathname === "/app" || location.pathname === "/app/") {
+  const choice = localStorage.getItem("priem-appearance") || "system";
+  document.documentElement.dataset.appOpen = "true";
+  document.documentElement.dataset.themeChoice = choice;
+  document.documentElement.dataset.appearance =
+    choice === "system"
+      ? matchMedia("(prefers-color-scheme: dark)").matches
+        ? "night"
+        : "ivory"
+      : choice;
+}
 
 const root = document.getElementById("root");
 if (!root) throw new Error("Не найден корневой элемент приложения");

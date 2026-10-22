@@ -1,13 +1,10 @@
 import {
-  Activity,
   AlertCircle,
   ArrowRight,
   ArrowUpRight,
   BookOpen,
-  CalendarDays,
   CheckCircle2,
   ChevronRight,
-  ClipboardCheck,
   ClipboardList,
   Files,
   FileText,
@@ -24,7 +21,7 @@ import {
   Trash2,
   Users,
   X,
-} from "lucide-react";
+} from "./WorkspaceIcons";
 import { lazy, Suspense, useEffect, useState } from "react";
 import { applyPreferences, IdleGuard } from "./account-utils";
 import { api, download } from "./api";
@@ -32,6 +29,8 @@ import Landing from "./Landing";
 import LegalNotice from "./LegalNotice";
 import Login from "./Login";
 import Logo from "./Logo";
+import Dashboard from "./Dashboard";
+import { AppearanceControl } from "./AppearanceControl";
 
 import { DocumentModal } from "./DocumentModal";
 import type { Doc, Encounter, Page, Patient, Visit } from "./domain";
@@ -74,6 +73,9 @@ export default function App() {
     [filter, setFilter] = useState("all"),
     [dirty, setDirty] = useState(false),
     [deferredInstall, setDeferredInstall] = useState<any>(null);
+  const [smallScreen, setSmallScreen] = useState(
+    () => window.matchMedia("(max-width: 1023px)").matches,
+  );
   const t = (ru: string, en: string) => (lang === "ru" ? ru : en);
   function notify(text: string, error = false) {
     setToast({ text, error });
@@ -136,6 +138,38 @@ export default function App() {
     window.addEventListener("beforeunload", f);
     return () => window.removeEventListener("beforeunload", f);
   }, [dirty]);
+  useEffect(() => {
+    const media = window.matchMedia("(max-width: 1023px)");
+    const resize = () => {
+      setSmallScreen(media.matches);
+      if (!media.matches) setMenu(false);
+    };
+    media.addEventListener("change", resize);
+    return () => media.removeEventListener("change", resize);
+  }, []);
+  useEffect(() => {
+    window.scrollTo(0, 0);
+    document.querySelector(".main")?.scrollTo(0, 0);
+  }, [page]);
+  useEffect(() => {
+    if (!menu || !smallScreen) return;
+    const overflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    document
+      .querySelector<HTMLButtonElement>("#app-navigation button")
+      ?.focus();
+    const escape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setMenu(false);
+        document.querySelector<HTMLButtonElement>(".mobile-menu")?.focus();
+      }
+    };
+    window.addEventListener("keydown", escape);
+    return () => {
+      document.body.style.overflow = overflow;
+      window.removeEventListener("keydown", escape);
+    };
+  }, [menu, smallScreen]);
   async function refresh() {
     const [p, v, d, pr, s] = await Promise.all([
       api<Patient[]>("/patients"),
@@ -151,18 +185,20 @@ export default function App() {
     setScenarios(s);
   }
   useEffect(() => {
-    if (user) {
+    if (user && !landing) {
       refresh().catch((e) => notify(e.message, true));
       api("/preferences")
         .then((p) => {
+          if (!location.pathname.startsWith("/app")) return;
           applyPreferences(p);
           if (!location.hash) setPage(p.start_page);
         })
         .catch(() => {});
     } else {
       document.documentElement.removeAttribute("data-appearance");
+      document.documentElement.removeAttribute("data-app-open");
     }
-  }, [user]);
+  }, [user, landing]);
   async function action(key: string, fn: () => Promise<void>) {
     if (busy) return;
     setBusy(key);
@@ -296,9 +332,12 @@ export default function App() {
       </>
     );
   return (
-    <div className="app-shell">
+    <div className="app-shell" data-page={page}>
       <IdleGuard />
-      <aside className={"sidebar " + (menu ? "visible" : "")}>
+      <aside
+        inert={smallScreen && !menu}
+        className={"sidebar " + (menu ? "visible" : "")}
+      >
         <a
           href="/"
           className="brand-link"
@@ -311,15 +350,20 @@ export default function App() {
             history.pushState({ surface: "site" }, "", "/");
           }}
         >
-          <Logo />
+          <span className="workspace-wordmark">Приём</span>
         </a>
-        <div className="workspace-label">
-          {t("РАБОЧЕЕ ПРОСТРАНСТВО", "WORKSPACE")}
-        </div>
-        <nav>
+        <nav
+          id="app-navigation"
+          aria-label={t("Разделы приложения", "Application navigation")}
+        >
           {nav.map(([p, Icon, ru, en]) => (
             <button
               key={p}
+              aria-current={
+                page === p || (p === "encounters" && page === "visit")
+                  ? "page"
+                  : undefined
+              }
               className={
                 "nav-item " +
                 (page === p || (p === "encounters" && page === "visit")
@@ -389,23 +433,24 @@ export default function App() {
           onClick={() => setMenu(false)}
         />
       )}
-      <main className="main">
+      <main className="main" inert={smallScreen && menu}>
         <header className="topbar">
           <div className="topbar-left">
             <button
               className="icon-button mobile-menu"
               aria-label="Меню"
+              aria-expanded={menu}
+              aria-controls="app-navigation"
               onClick={() => setMenu(!menu)}
             >
               <Menu size={22} />
             </button>
             <span className="breadcrumb">
-              {t("Рабочее пространство", "Workspace")}
-              <ChevronRight size={14} />
               <strong>{t(...titles[page])}</strong>
             </span>
           </div>
           <div className="topbar-right">
+            <AppearanceControl notify={notify} lang={lang} />
             <span className="connection">
               <i />
               {t("Локальный режим", "Local mode")}
@@ -430,228 +475,17 @@ export default function App() {
         <div className="page-content">
           <Suspense fallback={<p role="status">Загружаем раздел…</p>}>
             {page === "dashboard" && (
-              <>
-                <div className="page-heading">
-                  <div>
-                    <div className="eyebrow">
-                      <CalendarDays size={14} />
-                      {new Date().toLocaleDateString(
-                        lang === "ru" ? "ru-RU" : "en-GB",
-                        { weekday: "long", day: "numeric", month: "long" },
-                      )}
-                    </div>
-                    <h1>{t("Ваше рабочее пространство", "Your workspace")}</h1>
-                    <p>
-                      {t(
-                        "Всё, что нужно для внимательного приёма.",
-                        "Everything you need for a thoughtful consultation.",
-                      )}
-                    </p>
-                  </div>
-                  <Button
-                    variant="primary"
-                    onClick={() => setModal("newVisit")}
-                  >
-                    <Plus size={18} />
-                    {t("Новый приём", "New visit")}
-                  </Button>
-                </div>
-                <section className="dashboard-hero premium-hero">
-                  <div className="hero-copy">
-                    <span className="hero-kicker">
-                      {t("ПРОСТРАНСТВО ДЛЯ ВРАЧА", "SPACE FOR YOUR PRACTICE")}
-                    </span>
-                    <h2>
-                      {t("Внимание — пациенту.", "Attention to your patient.")}
-                      <br />
-                      <em>
-                        {t(
-                          "Остальное — под рукой.",
-                          "Everything else, at hand.",
-                        )}
-                      </em>
-                    </h2>
-                    <p>
-                      {t(
-                        "Приёмы, карточки и нужные бланки. Просто, спокойно, в одном месте.",
-                        "Visits, records and the forms you need. Together in one calm space.",
-                      )}
-                    </p>
-                    <div className="button-row">
-                      <Button variant="dark" onClick={() => go("library")}>
-                        <BookOpen size={17} />
-                        {t("Найти бланк", "Find a form")}
-                        <ArrowRight size={17} />
-                      </Button>
-                      <button
-                        className="hero-demo-link"
-                        onClick={() => setModal("demo")}
-                      >
-                        <Play size={14} />
-                        {t("Попробовать демо-приём", "Try a demo visit")}
-                      </button>
-                    </div>
-                  </div>
-                  <div className="premium-sculpture" aria-hidden="true">
-                    <div className="sculpture-disc disc-back" />
-                    <div className="sculpture-disc disc-front" />
-                    <span>
-                      Меньше рутины.
-                      <br />
-                      Больше заботы.
-                    </span>
-                  </div>
-                </section>
-                <div className="stats-grid">
-                  {[
-                    [
-                      Users,
-                      t("Пациенты", "Patients"),
-                      patients.length,
-                      t("В вашей картотеке", "In your directory"),
-                    ],
-                    [
-                      ClipboardList,
-                      t("Приёмы", "Visits"),
-                      visits.length,
-                      t("Сохранено в системе", "Saved in the system"),
-                    ],
-                    [
-                      FileText,
-                      t("Документы", "Documents"),
-                      docs.length,
-                      t("Черновики и проверенные", "Drafts and reviewed"),
-                    ],
-                  ].map(([Icon, label, value, caption], i) => {
-                    const I = Icon as any;
-                    return (
-                      <button
-                        className="stat-card"
-                        key={i}
-                        onClick={() =>
-                          go(
-                            (["patients", "encounters", "documents"] as Page[])[
-                              i
-                            ],
-                          )
-                        }
-                      >
-                        <div className="stat-top">
-                          <span>{label as string}</span>
-                          <I size={19} />
-                        </div>
-                        <strong>{value as number}</strong>
-                        <div className="stat-caption">
-                          {caption as string}
-                          <ArrowUpRight size={16} />
-                        </div>
-                      </button>
-                    );
-                  })}
-                </div>
-                <div className="dashboard-grid">
-                  <section className="panel recent-panel">
-                    <div className="panel-heading">
-                      <h2>{t("Последние приёмы", "Recent visits")}</h2>
-                      <button
-                        className="text-button"
-                        onClick={() => go("encounters")}
-                      >
-                        {t("Все приёмы", "All visits")}
-                        <ArrowRight size={15} />
-                      </button>
-                    </div>
-                    {visits.length ? (
-                      <VisitTable
-                        rows={visits.slice(0, 4)}
-                        open={openVisit}
-                        lang={lang}
-                      />
-                    ) : (
-                      <Empty
-                        icon={ClipboardList}
-                        title={t(
-                          "Начните с первого приёма",
-                          "Start your first visit",
-                        )}
-                        text={t(
-                          "Создайте пациента или откройте готовый демонстрационный сценарий.",
-                          "Add a patient or explore a prepared demonstration.",
-                        )}
-                      >
-                        <Button onClick={() => setModal("demo")}>
-                          <FileText size={16} />
-                          {t("Выбрать сценарий", "Choose a scenario")}
-                        </Button>
-                      </Empty>
-                    )}
-                  </section>
-                  <section className="panel workflow">
-                    <div className="panel-heading">
-                      <h2>
-                        {t(
-                          "От разговора к документу",
-                          "From conversation to document",
-                        )}
-                      </h2>
-                    </div>
-                    {[
-                      [
-                        BookOpen,
-                        t("Соберите сведения", "Collect details"),
-                        t(
-                          "Готовый диалог или ручной ввод",
-                          "Prepared dialogue or manual input",
-                        ),
-                      ],
-                      [
-                        ClipboardCheck,
-                        t("Проверьте карточку", "Review the record"),
-                        t(
-                          "Источники, правки и подтверждения",
-                          "Sources, edits and confirmations",
-                        ),
-                      ],
-                      [
-                        FileText,
-                        t("Подготовьте документ", "Prepare a document"),
-                        t("DOCX, PDF и печать", "DOCX, PDF and print"),
-                      ],
-                    ].map(([Icon, title, sub], i) => {
-                      const I = Icon as any;
-                      return (
-                        <div className="workflow-row" key={i}>
-                          <span className="step-icon">
-                            <I size={18} />
-                          </span>
-                          <div>
-                            <strong>{title as string}</strong>
-                            <p>{sub as string}</p>
-                          </div>
-                          <span className="step-number">0{i + 1}</span>
-                        </div>
-                      );
-                    })}
-                    <div className="workflow-foot">
-                      <ShieldCheck size={15} />
-                      {t(
-                        "Решение всегда остаётся за врачом",
-                        "The doctor always makes the final decision",
-                      )}
-                    </div>
-                  </section>
-                </div>
-                <div className="page-foot">
-                  <Activity size={15} />
-                  {t(
-                    "Приём — от разговора к проверенному документу",
-                    "Priem — from conversation to a reviewed document",
-                  )}
-                  <span>
-                    v1.0 · {t("Учебная версия", "Educational edition")}
-                  </span>
-                </div>
-              </>
+              <Dashboard
+                patients={patients}
+                visits={visits}
+                docs={docs}
+                lang={lang}
+                doctor={profile.doctor_name}
+                go={go}
+                openVisit={openVisit}
+                newVisit={() => setModal("newVisit")}
+                demo={() => setModal("demo")}
+              />
             )}
             {page === "patients" && (
               <>
@@ -1019,7 +853,7 @@ export default function App() {
             )}
           </Suspense>
         </div>
-        <LegalNotice />
+        <LegalNotice compact />
       </main>
       {modal === "patient" && (
         <PatientModal

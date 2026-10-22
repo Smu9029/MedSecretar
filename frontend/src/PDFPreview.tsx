@@ -5,7 +5,7 @@ import React, {
   useRef,
   useState,
 } from "react";
-import { Loader2, AlertCircle } from "lucide-react";
+import { Loader2, AlertCircle } from "./WorkspaceIcons";
 import workerUrl from "pdfjs-dist/build/pdf.worker.min.mjs?url";
 type PageImage = { url: string; width: number; height: number };
 export type PDFOverlay = {

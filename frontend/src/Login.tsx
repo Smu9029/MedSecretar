@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { ArrowRight, LockKeyhole } from "lucide-react";
+import { ArrowRight, LockKeyhole } from "./WorkspaceIcons";
 import { api } from "./api";
 import { PasswordInput, PasswordStrength } from "./account-utils";
 export default function Login({

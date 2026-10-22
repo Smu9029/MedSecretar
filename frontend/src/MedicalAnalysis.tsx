@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { Activity, Plus, Trash2 } from "lucide-react";
+import { Activity, Plus, Trash2 } from "./WorkspaceIcons";
 import { api, medicalApi, ApiError } from "./api";
 import AudioInput from "./AudioInput";
 import SpeakerRolesPanel from "./SpeakerRolesPanel";

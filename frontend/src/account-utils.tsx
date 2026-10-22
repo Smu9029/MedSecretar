@@ -1,8 +1,8 @@
 import React, { useState, useEffect } from "react";
-import { Eye, EyeOff } from "lucide-react";
+import { Eye, EyeOff } from "./WorkspaceIcons";
 import { api } from "./api";
 export const defaults = {
-  appearance: "ivory",
+  appearance: "system",
   density: "comfortable",
   text_size: "normal",
   auto_suggestions: true,
@@ -10,11 +10,21 @@ export const defaults = {
   start_page: "dashboard",
 };
 export function applyPreferences(p: any) {
-  for (const key of ["appearance", "density", "text_size", "reduced_motion"])
+  const choice = p.appearance ?? defaults.appearance;
+  localStorage.setItem("priem-appearance", choice);
+  document.documentElement.dataset.themeChoice = choice;
+  document.documentElement.dataset.appearance =
+    choice === "system"
+      ? window.matchMedia("(prefers-color-scheme: dark)").matches
+        ? "night"
+        : "ivory"
+      : choice;
+  for (const key of ["density", "text_size", "reduced_motion"])
     document.documentElement.setAttribute(
       "data-" + key.replaceAll("_", "-"),
       String(p[key] ?? (defaults as any)[key]),
     );
+  window.dispatchEvent(new Event("appearance-applied"));
 }
 export function PasswordInput({
   label,

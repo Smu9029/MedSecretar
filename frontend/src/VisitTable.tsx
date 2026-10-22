@@ -1,7 +1,7 @@
-import { ArrowUpRight, FileText } from "lucide-react";
-
+import { ChevronRight, FileText } from "./WorkspaceIcons";
 import type { Visit } from "./domain";
 import { date, initials } from "./domain";
+
 export function VisitTable({
   rows,
   open,
@@ -12,78 +12,63 @@ export function VisitTable({
   lang: string;
 }) {
   return (
-    <div className="table-scroll">
-      <table className="visit-table">
-        <thead>
-          <tr>
-            <th>{lang === "ru" ? "Пациент" : "Patient"}</th>
-            <th>{lang === "ru" ? "Дата приёма" : "Visit date"}</th>
-            <th>{lang === "ru" ? "Статус" : "Status"}</th>
-            <th>{lang === "ru" ? "Документы" : "Documents"}</th>
-            <th>
-              <span className="sr-only">Открыть</span>
-            </th>
-          </tr>
-        </thead>
-        <tbody>
-          {rows.map((v) => (
-            <tr key={v.id}>
-              <td>
-                <button
-                  className="person-cell person-button"
-                  onClick={() => open(v.id)}
-                >
-                  <span className="avatar">{initials(v.patient_name)}</span>
-                  <span>
-                    <strong>{v.patient_name}</strong>
-                    <span className="subtle">
-                      {v.title}
-                      {v.scenario_id ? " · DEMO" : ""}
-                    </span>
-                  </span>
-                </button>
-              </td>
-              <td
-                className="nowrap"
-                data-label={lang === "ru" ? "Дата приёма" : "Visit date"}
-              >
-                {date(v.date)}
-              </td>
-              <td data-label={lang === "ru" ? "Статус" : "Status"}>
-                <span
-                  className={
-                    "badge " + (v.status === "completed" ? "green" : "amber")
-                  }
-                >
-                  <i />
-                  {v.status === "completed"
-                    ? lang === "ru"
-                      ? "Завершён"
-                      : "Completed"
-                    : lang === "ru"
-                      ? "В работе"
-                      : "In progress"}
-                </span>
-              </td>
-              <td data-label={lang === "ru" ? "Документы" : "Documents"}>
-                <span className="table-doc-count">
-                  <FileText size={15} />
-                  {v.documents_count}
-                </span>
-              </td>
-              <td>
-                <button
-                  className="icon-button"
-                  aria-label={"Открыть приём " + v.patient_name}
-                  onClick={() => open(v.id)}
-                >
-                  <ArrowUpRight size={18} />
-                </button>
-              </td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
+    <ul
+      className="visit-list"
+      aria-label={lang === "ru" ? "Список приёмов" : "Visit list"}
+    >
+      {rows.map((visit) => (
+        <li key={visit.id}>
+          <button
+            className="visit-list-row"
+            onClick={() => open(visit.id)}
+            aria-label={
+              (lang === "ru" ? "Открыть приём " : "Open visit ") +
+              visit.patient_name
+            }
+          >
+            <span className="avatar">{initials(visit.patient_name)}</span>
+            <span className="visit-list-person">
+              <strong>{visit.patient_name}</strong>
+              <span>
+                {visit.title}
+                {visit.scenario_id
+                  ? lang === "ru"
+                    ? " · Демо"
+                    : " · Demo"
+                  : ""}
+              </span>
+            </span>
+            <time className="visit-list-date" dateTime={visit.date}>
+              {date(visit.date)}
+            </time>
+            <span
+              className={
+                "visit-list-status " +
+                (visit.status === "completed" ? "completed" : "")
+              }
+            >
+              {visit.status === "completed"
+                ? lang === "ru"
+                  ? "Завершён"
+                  : "Completed"
+                : lang === "ru"
+                  ? "В работе"
+                  : "In progress"}
+            </span>
+            <span
+              className="visit-list-docs"
+              aria-label={
+                (lang === "ru" ? "Документы: " : "Documents: ") +
+                visit.documents_count
+              }
+            >
+              <FileText size={15} />
+              {visit.documents_count}
+            </span>
+            <ChevronRight size={16} />
+          </button>
+        </li>
+      ))}
+    </ul>
   );
 }

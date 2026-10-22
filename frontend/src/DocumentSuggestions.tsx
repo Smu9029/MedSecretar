@@ -7,7 +7,7 @@ import {
   Download,
   Check,
   RotateCcw,
-} from "lucide-react";
+} from "./WorkspaceIcons";
 import { api, download } from "./api";
 import PDFPreview, { type PDFPreviewHandle } from "./PDFPreview";
 const labels: Record<string, string> = {
@@ -228,8 +228,9 @@ export default function DocumentSuggestions({
     >
       <header>
         <div>
-          <span className="eyebrow">ДОКУМЕНТЫ ТЕКУЩЕГО ПРИЁМА</span>
-          <h2>{printed ? "Готово к печати." : "Подготовлено для вас."}</h2>
+          <h2>
+            {printed ? "Документ готов к печати" : "Подготовка документов"}
+          </h2>
         </div>
         <button
           className="icon-button"

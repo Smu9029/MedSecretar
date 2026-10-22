@@ -1,4 +1,4 @@
-import { BookOpen, FileText, Plus, ShieldCheck, Users } from "lucide-react";
+import { BookOpen, FileText, Plus, ShieldCheck, Users } from "./WorkspaceIcons";
 import { useState } from "react";
 
 import type { Patient } from "./domain";
@@ -127,8 +127,8 @@ export function NewVisitModal({
           </button>
           <div className="notice">
             <BookOpen size={17} />
-            Микрофон отложен. Добавляйте текст разговора вручную или используйте
-            готовый сценарий.
+            На приёме можно записать разговор, загрузить аудио или добавить
+            заметки вручную.
           </div>
           <div className="modal-actions">
             <Button onClick={demo}>

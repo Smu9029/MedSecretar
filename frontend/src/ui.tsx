@@ -1,5 +1,5 @@
-import { Files, Search, X } from "lucide-react";
-import type { LucideIcon } from "lucide-react";
+import { Files, Search, X } from "./WorkspaceIcons";
+import type { LucideIcon } from "./WorkspaceIcons";
 import { useEffect, useId, useRef, type ReactNode } from "react";
 
 export function Button({
@@ -148,11 +148,12 @@ export function Filter({
   options: string[][];
 }) {
   return (
-    <div className="filter-tabs">
+    <div className="filter-tabs" role="group" aria-label="Фильтр списка">
       {options.map(([v, label]) => (
         <button
           key={v}
           className={value === v ? "selected" : ""}
+          aria-pressed={value === v}
           onClick={() => set(v)}
         >
           {label}
