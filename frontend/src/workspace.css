@@ -1634,3 +1634,121 @@ html[data-app-open] .app-shell .security-summary strong {
   font-family: inherit;
   font-size: 32px;
 }
+html[data-app-open] .app-shell .account-layout-minimal {
+  grid-template-columns: minmax(0, 1fr);
+  max-width: 840px;
+}
+html[data-app-open] .app-shell .form-library .library-search {
+  display: block;
+  padding: 8px 14px;
+}
+html[data-app-open] .app-shell .library-query {
+  display: block;
+  width: 100%;
+}
+html[data-app-open] .app-shell .library-query > div {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+}
+html[data-app-open] .app-shell .library-query input {
+  min-width: 0;
+  width: 100%;
+}
+html[data-app-open] .app-shell .library-filterbar-minimal {
+  justify-content: flex-end;
+  border: 0;
+  padding: 12px 0 0;
+  margin: 0;
+}
+html[data-app-open] .app-shell .doctor-profile {
+  justify-content: space-between;
+}
+html[data-app-open] .app-shell button.doctor-avatar {
+  border: 0;
+  cursor: pointer;
+}
+html[data-app-open] .app-shell .form-library .library-search {
+  position: relative;
+  z-index: 5;
+}
+html[data-app-open] .app-shell .library-search:focus-within {
+  outline: 2px solid var(--muted);
+  outline-offset: 2px;
+}
+html[data-app-open] .app-shell .library-query input:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+html[data-app-open] .app-shell .library-autocomplete {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  right: 0;
+  margin: 0;
+  padding: 6px;
+  list-style: none;
+  background: var(--ws-surface);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  box-shadow: 0 12px 32px #00000018;
+}
+html[data-app-open] .app-shell .library-autocomplete li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  min-height: 48px;
+  border-radius: 9px;
+  cursor: pointer;
+  font-size: 14px;
+  line-height: 1.4;
+}
+html[data-app-open] .app-shell .library-autocomplete li[aria-selected="true"] {
+  background: var(--ws-soft);
+}
+html[data-app-open] .app-shell .library-autocomplete li > span {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+html[data-app-open] .app-shell .library-autocomplete :is(svg, small) {
+  flex-shrink: 0;
+  color: var(--muted);
+}
+html[data-app-open] .app-shell .library-autocomplete small {
+  max-width: 30%;
+  overflow-wrap: anywhere;
+  font-size: 12px;
+}
+html[data-app-open] .app-shell .library-autocomplete mark {
+  background: transparent;
+  color: inherit;
+  font-weight: 600;
+}
+html[data-app-open] .app-shell .library-autocomplete-empty {
+  color: var(--muted);
+  cursor: default;
+}
+@media (max-width: 600px) {
+  html[data-app-open] .app-shell .library-autocomplete small {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html[data-app-open]:not([data-reduced-motion="true"])
+    .app-shell
+    .library-autocomplete {
+    animation: library-search-appear 140ms ease-out;
+  }
+}
+@keyframes library-search-appear {
+  from {
+    opacity: 0;
+    transform: translateY(-3px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
