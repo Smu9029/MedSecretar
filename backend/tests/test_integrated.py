@@ -109,6 +109,23 @@ def test_library_and_account():
         assert client.get(f"/workspace/api/library/{form}/template").status_code == 200
 
 
+def test_system_and_manual_appearance_preferences_persist():
+    with authenticated() as client:
+        login(client)
+        path = "/workspace/api/preferences"
+        original = client.get(path).json()
+        for appearance in ["system", "night", "ivory", "stone"]:
+            payload = {**original, "appearance": appearance, "reduced_motion": True}
+            response = client.put(path, json=payload)
+            assert response.status_code == 200, response.text
+            saved = client.get(path).json()
+            assert saved["appearance"] == appearance
+            assert saved["reduced_motion"] is True
+            assert saved["start_page"] == original["start_page"]
+        assert client.put(path, json={**original, "appearance": "unknown"}).status_code == 422
+        assert client.put(path, json=original).status_code == 200
+
+
 def test_speaker_label_alone_is_not_medical_evidence():
     from app.extraction import verified
     from app.models import Draft, Fact
