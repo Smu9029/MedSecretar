@@ -7,8 +7,6 @@ import {
   Download,
   Printer,
   Heart,
-  SlidersHorizontal,
-  ArrowRight,
   BookOpen,
   ShieldCheck,
 } from "./WorkspaceIcons";
@@ -55,11 +53,10 @@ export default function Library({
     [loading, setLoading] = useState(true),
     [failed, setFailed] = useState(false);
   const [query, setQuery] = useState(""),
-    [category, setCategory] = useState("Все бланки"),
-    [region, setRegion] = useState("all"),
-    [status, setStatus] = useState("all"),
     [favoritesOnly, setFavoritesOnly] = useState(false),
     [selected, setSelected] = useState<Form | null>(null);
+  const [searchOpen, setSearchOpen] = useState(false);
+  const [activeSuggestion, setActiveSuggestion] = useState(-1);
   const [favorites, setFavorites] = useState<string[]>(() => {
     try {
       const value = JSON.parse(
@@ -123,10 +120,6 @@ export default function Library({
       return next;
     });
   }
-  const categories = ["Все бланки", ...new Set(forms.map((f) => f.category))];
-  const regions = [...new Set(forms.map((f) => f.region))].sort((a, b) =>
-    a.localeCompare(b, "ru"),
-  );
   const checkedAt = forms
     .map((f) => f.checked_at)
     .sort()
@@ -140,9 +133,6 @@ export default function Library({
     .map(normalize);
   const filtered = forms.filter(
     (f) =>
-      (category === "Все бланки" || category === f.category) &&
-      (region === "all" || region === f.region) &&
-      (status === "all" || f.status === status) &&
       (!favoritesOnly || favorites.includes(f.id)) &&
       tokens.every((v) =>
         normalize(
@@ -150,6 +140,7 @@ export default function Library({
             f.code,
             f.title,
             f.description,
+            f.category,
             f.region,
             f.publisher_region,
             f.source_name,
@@ -158,6 +149,36 @@ export default function Library({
         ).includes(v),
       ),
   );
+  const term = normalize(query.trim());
+  const relevance = (form: Form) => {
+    if (!term) return favorites.includes(form.id) ? 1 : 0;
+    if (normalize(form.code).startsWith(term)) return 4;
+    if (normalize(form.title).startsWith(term)) return 3;
+    if (normalize(form.title).includes(term)) return 2;
+    return 0;
+  };
+  const suggestions = [...filtered]
+    .sort((a, b) => relevance(b) - relevance(a))
+    .slice(0, 5);
+  const showSuggestions = searchOpen && !loading && !failed;
+  function openSuggestion(form: Form) {
+    setSearchOpen(false);
+    setActiveSuggestion(-1);
+    setSelected(form);
+  }
+  function highlight(text: string) {
+    const words = query.trim().split(/\s+/).filter(Boolean);
+    if (!words.length) return text;
+    const pattern = words
+      .map((word) => word.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"))
+      .join("|");
+    const matcher = new RegExp(`(${pattern})`, "gi");
+    return text
+      .split(matcher)
+      .map((part, index) =>
+        index % 2 ? <mark key={index}>{part}</mark> : part,
+      );
+  }
   async function save(f: Form) {
     try {
       await download("/library/" + f.id + "/file", "blank-" + f.id + ".pdf");
@@ -172,36 +193,72 @@ export default function Library({
     <section className="form-library">
       <div className="library-heading">
         <h1>{t("Бланки", "Form library")}</h1>
-        <p>
-          {t(
-            "Найдите по названию, номеру, назначению или региону. Откройте и распечатайте.",
-            "Search by title, form number, purpose or region. Preview and print.",
-          )}
-        </p>
       </div>
       <form
         className="library-search"
         role="search"
+        onBlur={(event) => {
+          if (!event.currentTarget.contains(event.relatedTarget)) {
+            setSearchOpen(false);
+            setActiveSuggestion(-1);
+          }
+        }}
         onSubmit={(e) => {
           e.preventDefault();
+          if (showSuggestions && suggestions[activeSuggestion]) {
+            openSuggestion(suggestions[activeSuggestion]);
+            return;
+          }
+          setSearchOpen(false);
           input.current?.blur();
         }}
       >
         <label className="library-query">
-          <span>
-            {t("Какой документ нужен?", "Which document do you need?")}
-          </span>
           <div>
             <Search size={19} />
             <input
               ref={input}
+              role="combobox"
+              autoComplete="off"
+              aria-autocomplete="list"
+              aria-expanded={showSuggestions}
+              aria-controls={
+                showSuggestions ? "library-search-options" : undefined
+              }
+              aria-activedescendant={
+                showSuggestions &&
+                activeSuggestion >= 0 &&
+                suggestions[activeSuggestion]
+                  ? `library-search-option-${activeSuggestion}`
+                  : undefined
+              }
               aria-label={t("Поиск бланков", "Search blank forms")}
               value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              placeholder={t(
-                "Например, в лагерь или 079/у",
-                "Try 079/у or a Russian form title",
-              )}
+              onFocus={() => setSearchOpen(true)}
+              onClick={() => setSearchOpen(true)}
+              onChange={(e) => {
+                setQuery(e.target.value);
+                setSearchOpen(true);
+                setActiveSuggestion(-1);
+              }}
+              onKeyDown={(event) => {
+                if (event.key === "Escape") {
+                  event.preventDefault();
+                  setSearchOpen(false);
+                  setActiveSuggestion(-1);
+                }
+                if (event.key === "ArrowDown" || event.key === "ArrowUp") {
+                  event.preventDefault();
+                  setSearchOpen(true);
+                  setActiveSuggestion((old) => {
+                    if (!suggestions.length) return -1;
+                    if (event.key === "ArrowDown")
+                      return (old + 1) % suggestions.length;
+                    return old <= 0 ? suggestions.length - 1 : old - 1;
+                  });
+                }
+              }}
+              placeholder={t("Поиск бланков", "Search forms")}
             />
             {query && (
               <button
@@ -210,6 +267,8 @@ export default function Library({
                 aria-label="Очистить поиск"
                 onClick={() => {
                   setQuery("");
+                  setSearchOpen(true);
+                  setActiveSuggestion(-1);
                   input.current?.focus();
                 }}
               >
@@ -218,72 +277,37 @@ export default function Library({
             )}
           </div>
         </label>
-        <label className="library-version">
-          <span>{t("Редакция", "Version")}</span>
-          <select
-            aria-label="Редакция бланка"
-            value={status}
-            onChange={(e) => setStatus(e.target.value)}
+        {showSuggestions && (
+          <ul
+            id="library-search-options"
+            className="library-autocomplete"
+            role="listbox"
+            aria-label={t("Подсказки поиска", "Search suggestions")}
           >
-            <option value="all">{t("Все редакции", "All versions")}</option>
-            <option value="verified">
-              {t("Проверенный источник", "Checked source")}
-            </option>
-            <option value="reference">
-              {t("Требует сверки", "Needs verification")}
-            </option>
-            <option value="archive">{t("Архивные", "Archived")}</option>
-          </select>
-        </label>
-        <button
-          className="library-search-submit"
-          aria-label={t("Найти бланки", "Find forms")}
-        >
-          <Search size={23} />
-          <span>{t("Найти", "Search")}</span>
-        </button>
-      </form>
-      <div className="library-suggestions">
-        <span>{t("Часто ищут", "Popular searches")}</span>
-        {["В лагерь", "Санаторий", "Направление", "Согласие"].map((v) => (
-          <button
-            key={v}
-            onClick={() => {
-              setQuery(v);
-              setCategory("Все бланки");
-            }}
-          >
-            {v}
-            <ArrowUpRight size={13} />
-          </button>
-        ))}
-      </div>
-      <div className="library-filterbar">
-        <div className="library-categories">
-          {categories.map((c) => (
-            <button
-              key={c}
-              className={category === c ? "active" : ""}
-              onClick={() => setCategory(c)}
-            >
-              {c}
-            </button>
-          ))}
-        </div>
-        <label className="library-mobile-category">
-          <span>{t("Категория", "Category")}</span>
-          <select
-            aria-label={t("Категория бланка", "Form category")}
-            value={category}
-            onChange={(event) => setCategory(event.target.value)}
-          >
-            {categories.map((item) => (
-              <option key={item} value={item}>
-                {item}
-              </option>
+            {suggestions.map((form, index) => (
+              <li
+                key={form.id}
+                id={`library-search-option-${index}`}
+                role="option"
+                aria-selected={activeSuggestion === index}
+                onMouseDown={(event) => event.preventDefault()}
+                onMouseEnter={() => setActiveSuggestion(index)}
+                onClick={() => openSuggestion(form)}
+              >
+                <Search size={16} aria-hidden="true" />
+                <span>{highlight(form.title)}</span>
+                <small>{highlight(form.code)}</small>
+              </li>
             ))}
-          </select>
-        </label>
+            {!suggestions.length && (
+              <li role="presentation" className="library-autocomplete-empty">
+                {t("Ничего не найдено", "No results")}
+              </li>
+            )}
+          </ul>
+        )}
+      </form>
+      <div className="library-filterbar library-filterbar-minimal">
         <button
           className={"library-favorites " + (favoritesOnly ? "active" : "")}
           aria-pressed={favoritesOnly}
@@ -292,29 +316,6 @@ export default function Library({
           <Heart size={17} fill={favoritesOnly ? "currentColor" : "none"} />
           {t("Избранное", "Favorites")}
         </button>
-      </div>
-      <div className="library-regionbar">
-        <label className="library-region">
-          <span>{t("Регион бланка", "Form region")}</span>
-          <select
-            aria-label={t("Регион бланка", "Form region")}
-            value={region}
-            onChange={(e) => setRegion(e.target.value)}
-          >
-            <option value="all">{t("Все регионы", "All regions")}</option>
-            {regions.map((r) => (
-              <option key={r} value={r}>
-                {r}
-              </option>
-            ))}
-          </select>
-        </label>
-        <p>
-          {t(
-            "Регион показывает происхождение бланка. Локальные формы действуют по порядку указанного учреждения.",
-            "Region identifies the form’s origin. Local forms follow the issuing institution’s procedures.",
-          )}
-        </p>
       </div>
       <div className="library-results">
         <span aria-live="polite">
@@ -347,21 +348,18 @@ export default function Library({
           <h2>{t("Попробуйте другое название", "Try another title")}</h2>
           <p>
             {t(
-              "Ищите по номеру формы или уберите фильтры.",
-              "Search by form number or clear your filters.",
+              "Попробуйте номер формы или другое название.",
+              "Try a form number or another title.",
             )}
           </p>
           <button
             className="button"
             onClick={() => {
               setQuery("");
-              setCategory("Все бланки");
-              setRegion("all");
-              setStatus("all");
               setFavoritesOnly(false);
             }}
           >
-            {t("Сбросить фильтры", "Clear filters")}
+            {t("Очистить поиск", "Clear search")}
           </button>
         </div>
       )}
