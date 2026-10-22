@@ -171,17 +171,6 @@ export default function Login({
           >
             {mode === "login" ? "Забыли пароль?" : "Вернуться ко входу"}
           </button>
-          {mode === "login" && (
-            <details className="login-demo-details">
-              <summary>Учебный доступ</summary>
-              <p>
-                Начальный логин: doctor
-                <br />
-                Начальный пароль: PriemDemo2026!
-              </p>
-              <p>Если вы изменили учётные данные, используйте свои.</p>
-            </details>
-          )}
         </form>
         <span className="subtle">Приём · Private workspace</span>
       </div>
