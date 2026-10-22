@@ -60,7 +60,13 @@ def init():
             salt=secrets.token_hex(16);password=os.environ.get('PRIEM_PASSWORD','PriemDemo2026!')
             c.execute('INSERT INTO users VALUES(?,?,?,?)',(uid(),'doctor',salt,encode_password(password,salt)))
         account.migrate(c)
-        c.execute('INSERT OR IGNORE INTO settings VALUES(?,?)',('profile',dump({'doctor_name':'Врач · учебный профиль','clinic_name':'Демонстрационная клиника'})))
+        # Normalize only the unchanged note supplied with older example records.
+        c.execute("UPDATE patients SET note=? WHERE demo=1 AND note=?", ('Вымышленный пациент', 'Вымышленный пациент · демо'))
+        c.execute('INSERT OR IGNORE INTO settings VALUES(?,?)',('profile',dump({'doctor_name':'Врач · учебный профиль','clinic_name':'Учебная клиника'})))
+        profile = json.loads(c.execute("SELECT value FROM settings WHERE key='profile'").fetchone()[0])
+        if profile.get('clinic_name') == 'Демонстрационная клиника':
+            profile['clinic_name'] = 'Учебная клиника'
+            c.execute("UPDATE settings SET value=? WHERE key='profile'", (dump(profile),))
         c.execute("UPDATE jobs SET status='failed',error='Обработка прервана перезапуском сервера' WHERE status IN ('queued','running')")
 init()
 os.chmod(DB,0o600)
@@ -235,8 +241,8 @@ def reset_demo(user=Depends(require_user)):
 def process(id:str,user=Depends(require_user)):
     with db() as c:
         e=get_encounter(c,id);s=next((s for s in SCENARIOS if s['id']==e['scenario_id']),None)
-        if not s:raise HTTPException(422,'Для ручного текста нет автоматического провайдера. Заполните карточку вручную или откройте демо-сценарий.')
-        if e['transcript']!=s['segments']:raise HTTPException(422,'Демо-текст изменён. Заглушка не анализирует произвольные изменения; используйте ручную карточку или новый демо-сценарий.')
+        if not s:raise HTTPException(422,'Для ручного текста нет автоматического провайдера. Заполните карточку вручную или откройте учебный пример.')
+        if e['transcript']!=s['segments']:raise HTTPException(422,'Текст примера изменён. Заглушка не анализирует произвольные изменения; используйте ручную карточку или новый учебный пример.')
         active=c.execute("SELECT id FROM jobs WHERE encounter_id=? AND status IN ('queued','running') AND input_version=?",(id,e['input_version'])).fetchone()
         if active:return {'id':active['id']}
         job=uid();c.execute('INSERT INTO jobs VALUES(?,?,?,?,?,?,?,?)',(job,id,e['input_version'],s['id'],'queued',time.time(),None,None));audit(c,'processing_started',job)
