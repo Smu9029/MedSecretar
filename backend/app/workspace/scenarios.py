@@ -1,6 +1,6 @@
 FIELDS = ['complaints','duration','history','allergies','medications','research']
 SCENARIOS = [
- {'id':'visit','title':'Первичный приём','subtitle':'Жалобы и подтверждение посещения','language':'ru','patient':{'name':'Анна Смирнова','birth_date':'1991-04-12','note':'Вымышленный пациент · демо'},
+ {'id':'visit','title':'Первичный приём','subtitle':'Жалобы и подтверждение посещения','language':'ru','patient':{'name':'Анна Смирнова','birth_date':'1991-04-12','note':'Вымышленный пациент'},
   'segments':[
    {'speaker':'Врач','text':'Что вас беспокоит?','time':'00:00'},
    {'speaker':'Пациент','text':'В последние три дня чувствую усталость и головную боль.','time':'00:05'},
@@ -12,7 +12,7 @@ SCENARIOS = [
   'suggestions':[{'type':'protocol','reason':'Оформление сведений очного приёма'},{'type':'attendance','reason':'Пациент явно просит подтвердить посещение'}],
   'missing':['Уточнить аллергии','Уточнить дозу и частоту приёма препарата'],
   'translation':'Patient: I have felt tired and had a headache for three days. I sometimes take paracetamol, but cannot recall the dose. I need confirmation of today’s visit.'},
- {'id':'research','title':'Повторный приём','subtitle':'Лекарства, аллергия и результаты исследований','language':'ru','patient':{'name':'Михаил Волков','birth_date':'1984-09-08','note':'Вымышленный пациент · демо'},
+ {'id':'research','title':'Повторный приём','subtitle':'Лекарства, аллергия и результаты исследований','language':'ru','patient':{'name':'Михаил Волков','birth_date':'1984-09-08','note':'Вымышленный пациент'},
   'segments':[
    {'speaker':'Врач','text':'Расскажите, что изменилось после прошлого приёма.','time':'00:00'},
    {'speaker':'Пациент','text':'Усталость сохраняется уже две недели. В анамнезе сезонный аллергический ринит.','time':'00:06'},
@@ -23,15 +23,15 @@ SCENARIOS = [
   'summary':'Повторный приём с сообщёнными сведениями о лекарствах, аллергической реакции и одном результате исследования. Интерпретация анализов не выполняется.',
   'suggestions':[{'type':'protocol','reason':'Оформление повторного приёма'},{'type':'referral','reason':'Врач явно обозначил необходимость направления; исследование выбирается вручную'}],
   'missing':['Название исследования для направления','Подтвердить сведения по оригиналу анализа'],
-  'translation':'Patient: Fatigue has persisted for two weeks. Amoxicillin caused a rash. I take cetirizine 10 mg in the evening. The demonstration report states haemoglobin of 140 g/L.'},
- {'id':'conflict','title':'Неполные сведения','subtitle':'Противоречия, которые нужно проверить','language':'en','patient':{'name':'Елена Орлова','birth_date':'1977-02-23','note':'Вымышленный пациент · демо'},
+  'translation':'Patient: Fatigue has persisted for two weeks. Amoxicillin caused a rash. I take cetirizine 10 mg in the evening. The example report states haemoglobin of 140 g/L.'},
+ {'id':'conflict','title':'Неполные сведения','subtitle':'Противоречия, которые нужно проверить','language':'en','patient':{'name':'Елена Орлова','birth_date':'1977-02-23','note':'Вымышленный пациент'},
   'segments':[
    {'speaker':'Doctor','text':'How long have you been feeling unwell?','time':'00:00'},
    {'speaker':'Patient','text':'About two days. I have felt tired. I do not take any medication.','time':'00:07'},
    {'speaker':'Doctor','text':'Any allergies or previous conditions?','time':'00:15'},
    {'speaker':'Patient','text':'I am not sure. Actually, the fatigue started last week. I also take a tablet every morning, but I cannot remember its name.','time':'00:21'}],
   'values':['Усталость','Противоречие: около двух дней / с прошлой недели','Не указано','Не уточнены','Противоречие: сначала отрицает приём; затем сообщает о неизвестной таблетке каждое утро','Не представлены'],'sources':[1,3,None,3,3,None],
-  'summary':'В англоязычном демонстрационном разговоре противоречат сведения о длительности и лекарствах. Требуется ручная проверка врача.',
+  'summary':'В англоязычном учебном разговоре противоречат сведения о длительности и лекарствах. Требуется ручная проверка врача.',
   'suggestions':[{'type':'protocol','reason':'Фиксация приёма с неполными сведениями'}],
   'missing':['Уточнить длительность','Уточнить название препарата','Собрать анамнез и сведения об аллергиях'],
   'translation':'Пациент: чувствую усталость около двух дней. Позже уточняет: с прошлой недели. Сначала отрицает приём лекарств, затем сообщает о таблетке каждое утро, название неизвестно.'}
