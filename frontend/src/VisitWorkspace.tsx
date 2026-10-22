@@ -285,15 +285,51 @@ export function VisitWorkspace({
           return (
             <button
               key={key as string}
+              type="button"
               role="tab"
               aria-selected={tab === key}
+              tabIndex={tab === key ? 0 : -1}
               className={tab === key ? "active" : ""}
               onClick={() => setTab(key as string)}
+              onKeyDown={(event) => {
+                if (
+                  !["ArrowLeft", "ArrowRight", "Home", "End"].includes(
+                    event.key,
+                  )
+                )
+                  return;
+                event.preventDefault();
+                const buttons = Array.from(
+                  event.currentTarget.parentElement!.querySelectorAll<HTMLButtonElement>(
+                    '[role="tab"]',
+                  ),
+                );
+                const index = buttons.indexOf(event.currentTarget);
+                const next =
+                  event.key === "Home"
+                    ? 0
+                    : event.key === "End"
+                      ? buttons.length - 1
+                      : (index +
+                          (event.key === "ArrowRight" ? 1 : -1) +
+                          buttons.length) %
+                        buttons.length;
+                buttons[next].focus();
+                buttons[next].click();
+              }}
             >
-              <I size={17} />
-              {title as string}
-              {key === "attachments" && <span>{e.attachments.length}</span>}
-              {key === "documents" && <span>{e.documents.length}</span>}
+              <I size={17} aria-hidden="true" />
+              <span className="workspace-tab-label">{title as string}</span>
+              {key === "attachments" && (
+                <span className="workspace-tab-count">
+                  {e.attachments.length}
+                </span>
+              )}
+              {key === "documents" && (
+                <span className="workspace-tab-count">
+                  {e.documents.length}
+                </span>
+              )}
             </button>
           );
         })}
