@@ -14,9 +14,7 @@ import {
   LogOut,
   Menu,
   Pencil,
-  Play,
   Plus,
-  Settings,
   ShieldCheck,
   Trash2,
   Users,
@@ -277,7 +275,7 @@ export default function App() {
     encounters: ["Приёмы", "Visits"],
     documents: ["Документы", "Documents"],
     library: ["Бланки", "Blank forms"],
-    settings: ["Личный кабинет", "Account"],
+    settings: ["Настройки", "Settings"],
     visit: ["Рабочее место", "Workspace"],
   };
   const nav: [Page, any, string, string][] = [
@@ -381,33 +379,15 @@ export default function App() {
           ))}
         </nav>
         <div className="sidebar-bottom">
-          <button className="quiet-demo" onClick={() => setModal("demo")}>
-            <Play size={15} />
-            {t("Открыть демо", "Explore demo")}
-            <ArrowUpRight size={14} />
-          </button>
-          <button
-            className={"nav-item " + (page === "settings" ? "active" : "")}
-            onClick={() => go("settings")}
-          >
-            <Settings size={19} />
-            {t("Личный кабинет", "Account")}
-          </button>
           <div className="doctor-profile">
-            <span className="avatar doctor-avatar">
-              {initials(profile.doctor_name || "Врач")}
-            </span>
-            <div
-              role="button"
-              tabIndex={0}
+            <button
+              className="avatar doctor-avatar"
+              aria-label={t("Открыть настройки", "Open settings")}
+              aria-current={page === "settings" ? "page" : undefined}
               onClick={() => go("settings")}
-              onKeyDown={(e) => {
-                if (e.key === "Enter") go("settings");
-              }}
             >
-              <strong>{profile.doctor_name || "Врач"}</strong>
-              <span>{t("Локальное рабочее место", "Local workspace")}</span>
-            </div>
+              {initials(profile.doctor_name || "Врач")}
+            </button>
             <button
               className="icon-button"
               aria-label="Выйти"
@@ -462,13 +442,6 @@ export default function App() {
             >
               <Globe size={15} />
               {lang.toUpperCase()}
-            </button>
-            <button
-              className="avatar small"
-              aria-label="Открыть личный кабинет"
-              onClick={() => go("settings")}
-            >
-              {initials(profile.doctor_name || "Врач")}
             </button>
           </div>
         </header>
