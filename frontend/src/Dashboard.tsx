@@ -83,7 +83,7 @@ export default function Dashboard({
         >
           {!search && filter === "all" && (
             <Button onClick={demo}>
-              {t("Открыть учебный пример", "Explore a demo")}
+              {t("Открыть учебный пример", "Explore an example")}
             </Button>
           )}
         </Empty>
