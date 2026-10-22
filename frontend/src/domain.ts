@@ -74,7 +74,7 @@ export const TEMPLATES: Record<string, [string, string]> = {
 };
 export const STATUS: Record<string, string> = {
   missing: "Не указано",
-  mock: "Демо-данные",
+  mock: "Подготовленные данные",
   manual: "Введено вручную",
   confirmed: "Подтверждено",
   conflict: "Противоречие",
