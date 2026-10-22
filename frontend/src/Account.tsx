@@ -133,8 +133,7 @@ export default function Account({
   return (
     <div className="account-page">
       <header className="account-heading">
-        <h1>Личный кабинет</h1>
-        <p>Профиль, безопасность и оформление.</p>
+        <h1>Настройки</h1>
       </header>
       <section className="account-identity">
         <div className="account-monogram">{initials}</div>
@@ -165,7 +164,7 @@ export default function Account({
         ))}
       </nav>
       {tab === "profile" && (
-        <div className="account-layout">
+        <div className="account-layout account-layout-minimal">
           <section className="account-card">
             <div className="account-card-heading">
               <span className="account-number">01</span>
@@ -239,22 +238,6 @@ export default function Account({
               </button>
             </form>
           </section>
-          <aside className="account-aside">
-            <span className="eyebrow">ВАША ПРАКТИКА</span>
-            <h3>
-              Точность начинается
-              <br />
-              <em>с деталей.</em>
-            </h3>
-            <p>
-              Имя, клиника и строка подписи будут доступны в новых документах.
-              Уже проверенные версии сохраняют прежние реквизиты.
-            </p>
-            <p>
-              Рабочая почта — реквизит профиля. Письма для входа и
-              восстановления не отправляются.
-            </p>
-          </aside>
         </div>
       )}
       {tab === "security" && sec && (
@@ -626,7 +609,7 @@ export default function Account({
         </div>
       )}
       {tab === "appearance" && (
-        <div className="account-layout">
+        <div className="account-layout account-layout-minimal">
           <section className="account-card">
             <fieldset disabled={busy} className="account-preferences-controls">
               <h2>Ваше оформление</h2>
@@ -760,25 +743,13 @@ export default function Account({
                 Вернуть исходное оформление
               </button>
             </fieldset>
-          </section>
-          <aside className="account-aside">
-            <span className="eyebrow">ПРОСТРАНСТВО ДЛЯ ВАС</span>
-            <h3>
-              Удобство
-              <br />
-              <em>в каждом дне.</em>
-            </h3>
-            <p>
-              Настройки сохраняются в вашем профиле. На этом устройстве
-              оформление применяется сразу.
-            </p>
             {install && (
               <button className="button" onClick={install}>
                 Установить приложение
                 <ArrowUpRight size={16} />
               </button>
             )}
-          </aside>
+          </section>
         </div>
       )}
       {tab === "data" && (
