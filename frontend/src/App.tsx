@@ -513,14 +513,6 @@ export default function App() {
                                   </span>
                                   <div>
                                     <strong>{p.name}</strong>
-                                    {!!p.demo && (
-                                      <span className="subtle">
-                                        {t(
-                                          "Демонстрационный пациент",
-                                          "Demonstration patient",
-                                        )}
-                                      </span>
-                                    )}
                                   </div>
                                 </div>
                               </td>
@@ -606,8 +598,8 @@ export default function App() {
                         search
                           ? t("Попробуйте другое имя.", "Try another name.")
                           : t(
-                              "Добавьте первого пациента или начните с демо.",
-                              "Add your first patient or try the demo.",
+                              "Добавьте первого пациента.",
+                              "Add your first patient.",
                             )
                       }
                     >
@@ -673,13 +665,13 @@ export default function App() {
                       icon={ClipboardList}
                       title={t("Приёмов пока нет", "No visits found")}
                       text={t(
-                        "Создайте новый приём или откройте демонстрационный.",
-                        "Create a visit or open a demonstration.",
+                        "Создайте новый приём или откройте пример.",
+                        "Create a visit or open an example.",
                       )}
                     >
                       <Button onClick={() => setModal("demo")}>
                         <FileText size={16} />
-                        {t("Демо-сценарии", "Demo scenarios")}
+                        {t("Примеры приёмов", "Visit examples")}
                       </Button>
                     </Empty>
                   )}
@@ -874,7 +866,7 @@ export default function App() {
       )}
       {modal === "demo" && (
         <Modal
-          title={t("Выберите демо-приём", "Choose a demo visit")}
+          title={t("Выберите пример приёма", "Choose a visit example")}
           onClose={() => setModal(null)}
         >
           <p className="modal-intro">
@@ -892,7 +884,7 @@ export default function App() {
                   if (
                     dirty &&
                     !window.confirm(
-                      "Открыть демо без сохранения текущих изменений?",
+                      "Открыть пример без сохранения текущих изменений?",
                     )
                   )
                     return;
@@ -906,7 +898,7 @@ export default function App() {
                     setPage("visit");
                     setModal(null);
                     await refresh();
-                    notify("Демонстрационный приём создан");
+                    notify("Пример приёма открыт");
                   });
                 }}
               >
@@ -923,8 +915,8 @@ export default function App() {
           <div className="notice">
             <ShieldCheck size={17} />
             {t(
-              "Демо-результаты обозначены явно. Произвольный текст не выдаётся за результат работы нейросети.",
-              "Demo results are clearly labelled. Arbitrary text is not presented as AI analysis.",
+              "Результаты примеров подготовлены заранее. Произвольный текст не выдаётся за результат работы нейросети.",
+              "Example results are prepared in advance. Arbitrary text is not presented as AI analysis.",
             )}
           </div>
         </Modal>
