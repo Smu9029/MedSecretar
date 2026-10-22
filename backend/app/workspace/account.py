@@ -23,7 +23,7 @@ class Recovery(BaseModel):
 class Verify(BaseModel):code:str=Field(min_length=6,max_length=6)
 class SecuritySettings(BaseModel):idle_minutes:int=Field(ge=5,le=240)
 class Preferences(BaseModel):
-    appearance:str=Field(default='ivory',pattern='^(ivory|stone|night)$')
+    appearance:str=Field(default='system',pattern='^(system|ivory|stone|night)$')
     density:str=Field(default='comfortable',pattern='^(comfortable|compact)$')
     text_size:str=Field(default='normal',pattern='^(normal|large)$')
     auto_suggestions:bool=True
