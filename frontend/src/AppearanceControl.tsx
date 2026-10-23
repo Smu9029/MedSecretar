@@ -15,28 +15,10 @@ export function AppearanceControl({
   );
   const [busy, setBusy] = useState(false);
   useEffect(() => {
-    const media = window.matchMedia("(prefers-color-scheme: dark)");
     const update = () =>
       setChoice(document.documentElement.dataset.themeChoice || "system");
-    const system = () => {
-      if (document.documentElement.dataset.themeChoice === "system")
-        document.documentElement.dataset.appearance = media.matches
-          ? "night"
-          : "ivory";
-    };
-    document.documentElement.dataset.appOpen = "true";
-    // Apply the cached choice while account preferences are loading.
-    document.documentElement.dataset.themeChoice = choice;
-    document.documentElement.dataset.appearance =
-      choice === "system" ? (media.matches ? "night" : "ivory") : choice;
     window.addEventListener("appearance-applied", update);
-    media.addEventListener("change", system);
-    return () => {
-      window.removeEventListener("appearance-applied", update);
-      media.removeEventListener("change", system);
-      delete document.documentElement.dataset.appOpen;
-      delete document.documentElement.dataset.appearance;
-    };
+    return () => window.removeEventListener("appearance-applied", update);
   }, []);
   async function select(value: string) {
     if (busy || value === choice) return;

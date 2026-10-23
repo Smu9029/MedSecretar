@@ -1,4 +1,5 @@
 import MedicalAnalysis from "./MedicalAnalysis";
+import { PatientModal } from "./PatientForms";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -13,6 +14,7 @@ import {
   Plus,
   RotateCcw,
   ShieldCheck,
+  Pencil,
   Trash2,
   X,
 } from "./WorkspaceIcons";
@@ -21,7 +23,7 @@ import { api } from "./api";
 import DocumentSuggestions from "./DocumentSuggestions";
 
 import type { Encounter, Segment } from "./domain";
-import { date, FIELD_LABELS, initials, STATUS, TEMPLATES } from "./domain";
+import { date, FIELD_LABELS, STATUS, TEMPLATES } from "./domain";
 import { Button, Empty, Modal } from "./ui";
 export function VisitWorkspace({
   encounter: e,
@@ -65,6 +67,30 @@ export function VisitWorkspace({
     [docLang, setDocLang] = useState("ru"),
     [focusSource, setFocusSource] = useState<number | null>(null),
     [suggestionsOpen, setSuggestionsOpen] = useState(false);
+  const [editingText, setEditingText] = useState(false);
+  const [patientOpen, setPatientOpen] = useState(false);
+  const [patientPinned, setPatientPinned] = useState(false);
+  const [patientEditing, setPatientEditing] = useState(false);
+  const patientRef = useRef<HTMLDivElement>(null);
+  const actionMenuRef = useRef<HTMLDetailsElement>(null);
+  const patientTimer = useRef<ReturnType<typeof setTimeout> | undefined>(
+    undefined,
+  );
+  useEffect(() => {
+    const close = (event: PointerEvent) => {
+      if (!actionMenuRef.current?.contains(event.target as Node))
+        actionMenuRef.current?.removeAttribute("open");
+      if (!patientRef.current?.contains(event.target as Node)) {
+        setPatientOpen(false);
+        setPatientPinned(false);
+      }
+    };
+    document.addEventListener("pointerdown", close);
+    return () => {
+      document.removeEventListener("pointerdown", close);
+      clearTimeout(patientTimer.current);
+    };
+  }, []);
   const [medicalDirty, setMedicalDirty] = useState(false);
   const uploadRef = useRef<HTMLInputElement>(null);
   useEffect(() => {
@@ -157,7 +183,23 @@ export function VisitWorkspace({
   ).length;
   const filled = Object.values(card).filter((f) => f.value.trim()).length;
   return (
-    <>
+    <div className="visit-sheet">
+      {patientEditing && (
+        <PatientModal
+          patient={e.patient}
+          close={() => setPatientEditing(false)}
+          busy={!!busy}
+          save={async (body) => {
+            await action("savePatient", async () => {
+              await api("/patients/" + e.patient.id, "PUT", body);
+              setEncounter(await api("/encounters/" + e.id));
+              await refresh();
+              setPatientEditing(false);
+              notify(t("Сведения пациента сохранены", "Patient details saved"));
+            });
+          }}
+        />
+      )}
       {suggestionsOpen && (
         <DocumentSuggestions
           encounterId={e.id}
@@ -183,38 +225,150 @@ export function VisitWorkspace({
         </span>
       </div>
       <div className="page-heading visit-heading">
-        <div className="visit-person">
-          <span className="avatar large">{initials(e.patient.name)}</span>
-          <div>
-            <h1>{e.patient.name}</h1>
-            <p className="visit-meta">
-              <span>{e.title}</span>
-              <time dateTime={e.date}>{date(e.date)}</time>
-              {e.patient.birth_date && (
-                <span>
-                  {t("Дата рождения: ", "Born: ")}
-                  <time dateTime={e.patient.birth_date}>
-                    {date(e.patient.birth_date)}
-                  </time>
-                </span>
-              )}
-            </p>
-          </div>
-        </div>
-        <div className="button-row">
-          <Button
-            disabled={!!busy || !!job}
-            onClick={() =>
-              action("proposals", async () => {
-                if (textDirty) await saveText();
-                if (cardDirty) await saveCard();
-                setSuggestionsOpen(true);
-              })
+        <div
+          className="visit-person"
+          ref={patientRef}
+          onPointerEnter={(event) => {
+            if (event.pointerType === "mouse") {
+              clearTimeout(patientTimer.current);
+              setPatientOpen(true);
             }
+          }}
+          onPointerLeave={() => {
+            if (!patientPinned)
+              patientTimer.current = setTimeout(
+                () => setPatientOpen(false),
+                180,
+              );
+          }}
+          onBlur={(event) => {
+            if (!event.currentTarget.contains(event.relatedTarget as Node)) {
+              setPatientOpen(false);
+              setPatientPinned(false);
+            }
+          }}
+          onKeyDown={(event) => {
+            if (event.key === "Escape") {
+              setPatientOpen(false);
+              setPatientPinned(false);
+            }
+          }}
+        >
+          <div>
+            <h1>
+              <button
+                className="patient-name-trigger"
+                type="button"
+                aria-expanded={patientOpen}
+                aria-controls="visit-patient-details"
+                onFocus={() => setPatientOpen(true)}
+                onClick={() => {
+                  const next = !patientPinned;
+                  setPatientPinned(next);
+                  setPatientOpen(next);
+                }}
+              >
+                {e.patient.name}
+                <ChevronRight className="patient-name-chevron" size={16} />
+              </button>
+            </h1>
+            <p className="visit-meta">{e.title}</p>
+          </div>
+          {patientOpen && (
+            <section
+              id="visit-patient-details"
+              className="patient-details-popover"
+              aria-label={t("Сведения пациента", "Patient details")}
+            >
+              <dl>
+                <div>
+                  <dt>{t("Дата рождения", "Date of birth")}</dt>
+                  <dd>
+                    {e.patient.birth_date
+                      ? date(e.patient.birth_date)
+                      : t("Не указана", "Not specified")}
+                  </dd>
+                </div>
+                <div>
+                  <dt>{t("Дата приёма", "Visit date")}</dt>
+                  <dd>{date(e.date)}</dd>
+                </div>
+                {e.patient.note && (
+                  <div>
+                    <dt>{t("Примечание", "Note")}</dt>
+                    <dd>{e.patient.note}</dd>
+                  </div>
+                )}
+              </dl>
+              <button
+                className="text-button patient-edit"
+                type="button"
+                onClick={() => {
+                  setPatientOpen(false);
+                  setPatientPinned(false);
+                  setPatientEditing(true);
+                }}
+              >
+                <Pencil size={15} />
+                {t("Изменить сведения", "Edit details")}
+              </button>
+            </section>
+          )}
+        </div>
+        <div className="button-row visit-actions">
+          <details
+            className="visit-action-menu"
+            ref={actionMenuRef}
+            onKeyDown={(event) => {
+              if (event.key === "Escape") {
+                event.currentTarget.removeAttribute("open");
+                event.currentTarget.querySelector("summary")?.focus();
+              }
+            }}
           >
-            <FileText size={16} />
-            {t("Подготовить документы", "Prepare documents")}
-          </Button>
+            <summary
+              aria-label={t("Другие действия с приёмом", "More visit actions")}
+            >
+              ···
+            </summary>
+            <div
+              className="visit-action-options"
+              onClick={() => actionMenuRef.current?.removeAttribute("open")}
+            >
+              <Button
+                disabled={!!busy || !!job}
+                onClick={() =>
+                  action("proposals", async () => {
+                    if (textDirty) await saveText();
+                    if (cardDirty) await saveCard();
+                    setSuggestionsOpen(true);
+                  })
+                }
+              >
+                <FileText size={16} />
+                {t("Подготовить документы", "Prepare documents")}
+              </Button>
+              <button
+                className="icon-button"
+                aria-label="Удалить приём"
+                onClick={() =>
+                  ask(
+                    "Удалить приём?",
+                    "Будут удалены текст, карточка, вложения и документы этого приёма.",
+                    async () => {
+                      await api("/encounters/" + e.id, "DELETE");
+                      setDirty(false);
+                      await refresh();
+                      back();
+                    },
+                  )
+                }
+              >
+                <Trash2 size={18} />
+                <span>{t("Удалить приём", "Delete visit")}</span>
+              </button>
+            </div>
+          </details>
           <Button
             disabled={!!busy || !!job}
             onClick={() =>
@@ -244,24 +398,6 @@ export function VisitWorkspace({
               ? t("Вернуть в работу", "Reopen")
               : t("Завершить приём", "Complete visit")}
           </Button>
-          <button
-            className="icon-button"
-            aria-label="Удалить приём"
-            onClick={() =>
-              ask(
-                "Удалить приём?",
-                "Будут удалены текст, карточка, вложения и документы этого приёма.",
-                async () => {
-                  await api("/encounters/" + e.id, "DELETE");
-                  setDirty(false);
-                  await refresh();
-                  back();
-                },
-              )
-            }
-          >
-            <Trash2 size={18} />
-          </button>
         </div>
       </div>
       <div
@@ -270,11 +406,7 @@ export function VisitWorkspace({
         aria-label="Разделы приёма"
       >
         {[
-          [
-            "record",
-            t("Разговор и карточка", "Conversation & record"),
-            BookOpen,
-          ],
+          ["record", t("Приём", "Visit"), BookOpen],
           ["attachments", t("Вложения", "Attachments"), Paperclip],
           ["documents", t("Документы", "Documents"), FileText],
         ].map(([key, title, Icon]) => {
@@ -333,30 +465,26 @@ export function VisitWorkspace({
       </div>
       {tab === "record" && (
         <>
-          <div className="workspace-notice">
-            <FileText size={17} />
-            <span>
+          {e.analysis_stale && (
+            <p className="sheet-warning" role="status">
               {t(
-                "Учебный приём · сведения и документы проверяет врач.",
-                "Educational consultation · records and documents are reviewed by the doctor.",
+                "Разбор устарел — проверьте изменения текста.",
+                "Analysis outdated — review transcript changes.",
               )}
-            </span>
-            {e.analysis_stale && (
-              <span className="badge amber">
-                {t("Разбор устарел", "Analysis outdated")}
-              </span>
-            )}
-          </div>
-          <MedicalAnalysis
-            encounter={e}
-            workspaceDirty={textDirty || cardDirty}
-            onUpdate={setEncounter}
-            onDirty={setMedicalDirty}
-          />
+            </p>
+          )}
           <div className="clinical-grid">
             <section className="panel transcript-panel">
               <div className="panel-heading">
-                <h2>{t("Текст разговора", "Conversation")}</h2>
+                <h2>{t("Разговор", "Conversation")}</h2>
+                <button
+                  className="text-button transcript-edit"
+                  aria-pressed={editingText}
+                  onClick={() => setEditingText(!editingText)}
+                >
+                  <Pencil size={14} />
+                  {editingText ? t("Готово", "Done") : t("Изменить", "Edit")}
+                </button>
                 <span className="subtle">
                   v{e.input_version} · {segments.length}{" "}
                   {t("фрагментов", "segments")}
@@ -384,10 +512,7 @@ export function VisitWorkspace({
               {translation && e.analysis && !e.analysis_stale ? (
                 <div className="translation-box">
                   <span className="tiny-label">
-                    {t(
-                      "ПОДГОТОВЛЕННЫЙ ПЕРЕВОД",
-                      "PREPARED TRANSLATION",
-                    )}
+                    {t("ПОДГОТОВЛЕННЫЙ ПЕРЕВОД", "PREPARED TRANSLATION")}
                   </span>
                   <p>{e.analysis.translation}</p>
                   <Button onClick={() => setTranslation(false)}>
@@ -401,6 +526,11 @@ export function VisitWorkspace({
                       <div
                         className={
                           "transcript-segment " +
+                          (/^(врач|doctor)$/i.test(s.speaker.trim())
+                            ? "speaker-doctor "
+                            : /^(пациент|patient)$/i.test(s.speaker.trim())
+                              ? "speaker-patient "
+                              : "speaker-unknown ") +
                           (focusSource === i ? "highlighted" : "")
                         }
                         id={"source-" + i}
@@ -417,6 +547,7 @@ export function VisitWorkspace({
                           </span>
                           <span>{s.time || "—"}</span>
                           <button
+                            hidden={!editingText}
                             className="icon-button"
                             aria-label={"Удалить фрагмент " + (i + 1)}
                             onClick={() => {
@@ -427,22 +558,28 @@ export function VisitWorkspace({
                             <X size={13} />
                           </button>
                         </div>
-                        <textarea
-                          aria-label={"Текст фрагмента " + (i + 1)}
-                          value={s.text}
-                          rows={Math.max(2, Math.ceil(s.text.length / 65))}
-                          maxLength={20000}
-                          onChange={(ev) => {
-                            setSegments(
-                              segments.map((seg, j) =>
-                                i === j
-                                  ? { ...seg, text: ev.target.value }
-                                  : seg,
-                              ),
-                            );
-                            setTextDirty(true);
-                          }}
-                        />
+                        {!editingText ? (
+                          <p className="segment-text">
+                            {s.text || t("Пустой фрагмент", "Empty segment")}
+                          </p>
+                        ) : (
+                          <textarea
+                            aria-label={"Текст фрагмента " + (i + 1)}
+                            value={s.text}
+                            rows={Math.max(2, Math.ceil(s.text.length / 65))}
+                            maxLength={20000}
+                            onChange={(ev) => {
+                              setSegments(
+                                segments.map((seg, j) =>
+                                  i === j
+                                    ? { ...seg, text: ev.target.value }
+                                    : seg,
+                                ),
+                              );
+                              setTextDirty(true);
+                            }}
+                          />
+                        )}
                       </div>
                     ))
                   ) : (
@@ -460,11 +597,15 @@ export function VisitWorkspace({
                   )}
                 </div>
               )}
-              <div className="transcript-bottom">
+              <div
+                className="transcript-bottom"
+                hidden={!editingText && !textDirty}
+              >
                 <Button
                   variant="ghost"
                   disabled={!!job}
                   onClick={() => {
+                    setEditingText(true);
                     setSegments([
                       ...segments,
                       {
@@ -496,56 +637,70 @@ export function VisitWorkspace({
                   {t("Сохранить текст", "Save text")}
                 </Button>
               </div>
-              <div className="process-area">
-                <Button
-                  variant="primary"
-                  disabled={!!busy || !!job || !e.scenario_id || textDirty}
-                  onClick={() =>
-                    action("process", async () => {
-                      if (cardDirty) await saveCard();
-                      const j = await api(
-                        "/encounters/" + e.id + "/process",
-                        "POST",
-                      );
-                      setJob(j.id);
-                      setStage("queued");
-                    })
-                  }
-                >
-                  {job ? (
-                    <Loader2 className="spin" size={17} />
-                  ) : (
-                    <FileText size={17} />
-                  )}{" "}
-                  {job
-                    ? t("Загрузка разбора…", "Loading prepared analysis…")
-                    : t("Открыть подготовленный разбор", "Open prepared analysis")}
-                  <ArrowRight size={16} />
-                </Button>
-                <p>
-                  {job
-                    ? t(
-                        "Подготовленный результат · имитация обработки",
-                        "Prepared result · simulated processing",
-                      )
-                    : e.scenario_id
-                      ? t(
-                          "Для исходного текста выбранного сценария",
-                          "For the original text of this scenario",
-                        )
+              <MedicalAnalysis
+                encounter={e}
+                workspaceDirty={textDirty || cardDirty}
+                onUpdate={setEncounter}
+                onDirty={setMedicalDirty}
+              />
+              <details className="prepared-analysis">
+                <summary>
+                  {t("Подготовленный пример", "Prepared example")}
+                </summary>
+                <div className="process-area">
+                  <Button
+                    variant="primary"
+                    disabled={!!busy || !!job || !e.scenario_id || textDirty}
+                    onClick={() =>
+                      action("process", async () => {
+                        if (cardDirty) await saveCard();
+                        const j = await api(
+                          "/encounters/" + e.id + "/process",
+                          "POST",
+                        );
+                        setJob(j.id);
+                        setStage("queued");
+                      })
+                    }
+                  >
+                    {job ? (
+                      <Loader2 className="spin" size={17} />
+                    ) : (
+                      <FileText size={17} />
+                    )}{" "}
+                    {job
+                      ? t("Загрузка разбора…", "Loading prepared analysis…")
                       : t(
-                          "Для ручного текста заполните карточку самостоятельно",
-                          "Fill in the record manually for custom text",
+                          "Открыть подготовленный разбор",
+                          "Open prepared analysis",
                         )}
-                </p>
-                {job && (
-                  <div className="processing-track">
-                    <span
-                      style={{ width: stage === "queued" ? "30%" : "75%" }}
-                    />
-                  </div>
-                )}
-              </div>
+                    <ArrowRight size={16} />
+                  </Button>
+                  <p>
+                    {job
+                      ? t(
+                          "Подготовленный результат · имитация обработки",
+                          "Prepared result · simulated processing",
+                        )
+                      : e.scenario_id
+                        ? t(
+                            "Для исходного текста выбранного сценария",
+                            "For the original text of this scenario",
+                          )
+                        : t(
+                            "Для ручного текста заполните карточку самостоятельно",
+                            "Fill in the record manually for custom text",
+                          )}
+                  </p>
+                  {job && (
+                    <div className="processing-track">
+                      <span
+                        style={{ width: stage === "queued" ? "30%" : "75%" }}
+                      />
+                    </div>
+                  )}
+                </div>
+              </details>
             </section>
             <section className="panel clinical-card">
               <div className="panel-heading">
@@ -555,7 +710,10 @@ export function VisitWorkspace({
                 </span>
               </div>
               {e.analysis && (
-                <div className="analysis-summary">
+                <details className="analysis-summary">
+                  <summary>
+                    {t("Резюме и уточнения", "Summary and clarifications")}
+                  </summary>
                   <span className="tiny-label">
                     <FileText size={13} />
                     {t("ПОДГОТОВЛЕННОЕ РЕЗЮМЕ", "PREPARED SUMMARY")}
@@ -574,23 +732,42 @@ export function VisitWorkspace({
                       </ul>
                     </details>
                   )}
-                </div>
+                </details>
               )}
               <div className="card-fields">
                 {Object.entries(FIELD_LABELS).map(([key, labels]) => (
-                  <div
+                  <details
+                    open={
+                      key === "complaints" ||
+                      card[key].status === "conflict" ||
+                      undefined
+                    }
                     className={
                       "clinical-field " +
                       (card[key].status === "conflict" ? "conflict" : "")
                     }
                     key={key}
                   >
-                    <div className="clinical-label">
-                      <label htmlFor={"field-" + key}>{t(...labels)}</label>
-                      <span className={"field-status " + card[key].status}>
-                        {STATUS[card[key].status]}
+                    <summary className="clinical-label">
+                      <span className="clinical-field-name">
+                        {t(...labels)}
                       </span>
+                      <span className="field-toggle">
+                        <span className="when-closed">
+                          {t("Изменить", "Edit")}
+                        </span>
+                        <span className="when-open">
+                          {t("Свернуть", "Collapse")}
+                        </span>
+                        <ChevronRight size={14} />
+                      </span>
+                    </summary>
+                    <div className={"field-status " + card[key].status}>
+                      {STATUS[card[key].status]}
                     </div>
+                    <label className="sr-only" htmlFor={"field-" + key}>
+                      {t(...labels)}
+                    </label>
                     <textarea
                       id={"field-" + key}
                       value={card[key].value}
@@ -616,7 +793,14 @@ export function VisitWorkspace({
                                 document
                                   .getElementById("source-" + card[key].source)
                                   ?.scrollIntoView({
-                                    behavior: "smooth",
+                                    behavior:
+                                      window.matchMedia(
+                                        "(prefers-reduced-motion: reduce)",
+                                      ).matches ||
+                                      document.documentElement.dataset
+                                        .reducedMotion === "true"
+                                        ? "auto"
+                                        : "smooth",
                                     block: "center",
                                   }),
                               30,
@@ -646,10 +830,11 @@ export function VisitWorkspace({
                           : t("Подтвердить", "Confirm")}
                       </button>
                     </div>
-                  </div>
+                  </details>
                 ))}
               </div>
-              <div className="notes-field">
+              <details className="notes-field">
+                <summary>{t("Заметки врача", "Doctor’s notes")}</summary>
                 <label className="field">
                   {t("Заметки врача", "Doctor’s notes")}
                   <textarea
@@ -666,7 +851,7 @@ export function VisitWorkspace({
                     )}
                   />
                 </label>
-              </div>
+              </details>
               <div className="card-actions">
                 <Button
                   variant="ghost"
@@ -705,10 +890,27 @@ export function VisitWorkspace({
                   {t("Сохранить", "Save")}
                 </Button>
               </div>
+              <button
+                className="create-sheet-document"
+                disabled={!!busy || !!job}
+                onClick={() =>
+                  action("proposals", async () => {
+                    if (textDirty) await saveText();
+                    if (cardDirty) await saveCard();
+                    setSuggestionsOpen(true);
+                  })
+                }
+              >
+                {t("Создать документ", "Create document")}
+                <ArrowUpRight size={16} />
+              </button>
             </section>
           </div>
           {e.analysis && (
-            <section className="panel suggested-docs">
+            <details className="panel suggested-docs">
+              <summary>
+                {t("Предложенные документы", "Suggested documents")}
+              </summary>
               <div className="panel-heading">
                 <h2>{t("Предложенные документы", "Suggested documents")}</h2>
                 <span className="tiny-label">
@@ -735,12 +937,12 @@ export function VisitWorkspace({
                   </button>
                 ))}
               </div>
-            </section>
+            </details>
           )}
         </>
       )}
       {tab === "attachments" && (
-        <section className="panel">
+        <section className="panel visit-detail-panel">
           <div className="panel-heading">
             <h2>{t("Материалы от клиники", "Clinic attachments")}</h2>
             <Button
@@ -845,31 +1047,37 @@ export function VisitWorkspace({
         </section>
       )}
       {tab === "documents" && (
-        <section className="panel">
+        <section className="panel visit-detail-panel">
           <div className="panel-heading">
             <h2>{t("Документы приёма", "Visit documents")}</h2>
           </div>
-          <div className="template-grid">
-            {Object.entries(TEMPLATES).map(([type, labels]) => (
-              <button
-                key={type}
-                onClick={() => {
-                  setDocType(type);
-                  setStudy("");
-                  setReason("");
-                  setDocNotes(notes);
-                  setDocLang(lang);
-                }}
-              >
-                <FileText size={22} />
-                <strong>{t(...labels)}</strong>
-                <span>
-                  {t("Создать черновик", "Create draft")}
-                  <Plus size={15} />
-                </span>
-              </button>
-            ))}
-          </div>
+          <details className="document-template-picker">
+            <summary>
+              <Plus size={16} />
+              {t("Создать документ", "Create document")}
+            </summary>
+            <div className="template-grid">
+              {Object.entries(TEMPLATES).map(([type, labels]) => (
+                <button
+                  key={type}
+                  onClick={() => {
+                    setDocType(type);
+                    setStudy("");
+                    setReason("");
+                    setDocNotes(notes);
+                    setDocLang(lang);
+                  }}
+                >
+                  <FileText size={22} />
+                  <strong>{t(...labels)}</strong>
+                  <span>
+                    {t("Создать черновик", "Create draft")}
+                    <Plus size={15} />
+                  </span>
+                </button>
+              ))}
+            </div>
+          </details>
           {e.documents.length ? (
             <div className="document-list">
               {e.documents.map((d) => (
@@ -903,7 +1111,7 @@ export function VisitWorkspace({
           ) : (
             <Empty
               icon={FileText}
-              title={t("Выберите шаблон выше", "Choose a template above")}
+              title={t("Документов пока нет", "No documents yet")}
               text={t(
                 "Документ сохранит снимок сведений. Изменения в карточке не меняют готовые версии.",
                 "Each document stores a snapshot. Later changes to the record do not change saved versions.",
@@ -1016,6 +1224,6 @@ export function VisitWorkspace({
           </form>
         </Modal>
       )}
-    </>
+    </div>
   );
 }

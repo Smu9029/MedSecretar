@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { Eye, EyeOff } from "./WorkspaceIcons";
 import { api } from "./api";
+import { applyAppearance } from "./appearance";
 export const defaults = {
   appearance: "system",
   density: "comfortable",
@@ -10,15 +11,7 @@ export const defaults = {
   start_page: "dashboard",
 };
 export function applyPreferences(p: any) {
-  const choice = p.appearance ?? defaults.appearance;
-  localStorage.setItem("priem-appearance", choice);
-  document.documentElement.dataset.themeChoice = choice;
-  document.documentElement.dataset.appearance =
-    choice === "system"
-      ? window.matchMedia("(prefers-color-scheme: dark)").matches
-        ? "night"
-        : "ivory"
-      : choice;
+  applyAppearance(p.appearance ?? defaults.appearance);
   for (const key of ["density", "text_size", "reduced_motion"])
     document.documentElement.setAttribute(
       "data-" + key.replaceAll("_", "-"),

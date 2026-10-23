@@ -1,615 +1,784 @@
-import React, { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { api, download } from "./api";
-import PDFPreview, {
-  type PDFOverlay,
-  type PDFPreviewHandle,
-} from "./PDFPreview";
-type F = PDFOverlay & {
-  semantic_key: string;
-  font_size: number;
-  max_length: number;
-  required: boolean;
-};
-type Template = {
-  schema_version: string;
-  form_id: string;
-  pdf_sha256: string;
-  template_sha256: string;
-  pages: { page: number; width: number; height: number; rotation: number }[];
-  fields: F[];
-  layout_reviewed: boolean;
-  coverage: string;
-};
-type Proposal = {
-  field_id: string;
-  value: string | boolean;
-  confidence: number;
-  evidence: string[];
-  model_id: string;
-};
-type Draft = {
-  id: string;
-  version: number;
-  updated: string;
-  template: Template;
-  values: Record<string, string | boolean>;
-  proposals: Record<string, Proposal>;
-  reviewed: boolean;
-};
+import {
+  Plus,
+  X,
+  Check,
+  ArrowRight,
+  Download,
+  Printer,
+  Menu,
+  Search,
+  Settings,
+  Loader2,
+  Trash2,
+} from "./WorkspaceIcons";
+import PDFPreview, { type PDFPreviewHandle } from "./PDFPreview";
+import {
+  boxesOverlap,
+  isManualField,
+  upgradeFormTemplate,
+  type FormDraft,
+  type FormField,
+  type FormTemplate,
+} from "./form-editor";
+
 export default function BlankFilling({
   formId,
   notify,
   onDirtyChange,
+  onFinish,
 }: {
   formId: string;
-  notify: (s: string, error?: boolean) => void;
+  notify: (text: string, error?: boolean) => void;
   onDirtyChange: (dirty: boolean) => void;
+  onFinish: () => void;
 }) {
-  const [draft, setDraft] = useState<Draft | null>(null),
-    [busy, setBusy] = useState(false),
-    [dirty, setDirty] = useState(false),
-    [active, setActive] = useState(""),
-    [adding, setAdding] = useState(false),
+  const [draft, setDraft] = useState<FormDraft | null>(null);
+  const current = useRef<FormDraft | null>(null);
+  const serverVersion = useRef(0),
+    generation = useRef(0),
+    saveQueue = useRef<Promise<unknown>>(Promise.resolve());
+  const live = useRef(true);
+  const [dirty, setDirty] = useState(false),
+    [saving, setSaving] = useState(false),
+    [finishing, setFinishing] = useState(false);
+  const [revision, setRevision] = useState(0),
+    [error, setError] = useState("");
+  const [active, setActive] = useState(""),
+    [panel, setPanel] = useState(false),
+    [search, setSearch] = useState("");
+  const [adding, setAdding] = useState(false),
+    [moving, setMoving] = useState(false),
     [preview, setPreview] = useState(false),
-    [ready, setReady] = useState(false),
+    [ready, setReady] = useState(false);
+  const [pageScale, setPageScale] = useState(1);
+  const [previewZoom, setPreviewZoom] = useState(false);
+  const [fieldLimit, setFieldLimit] = useState(80);
+  const [more, setMore] = useState(false),
     [drafts, setDrafts] = useState<{ id: string; updated: string }[]>([]);
-  const pdfPreview = useRef<PDFPreviewHandle>(null);
-  async function run(fn: () => Promise<void>) {
-    setBusy(true);
-    try {
-      await fn();
-    } catch (e: any) {
-      notify(e.message, true);
-    } finally {
-      setBusy(false);
-    }
-  }
+  const pdf = useRef<PDFPreviewHandle>(null);
+  useEffect(() => {
+    live.current = true;
+    return () => {
+      live.current = false;
+    };
+  }, []);
   useEffect(() => {
     onDirtyChange(dirty);
   }, [dirty]);
   useEffect(() => {
     if (!dirty) return;
-    const warn = (e: BeforeUnloadEvent) => {
-      e.preventDefault();
-      e.returnValue = "";
+    const warn = (event: BeforeUnloadEvent) => {
+      event.preventDefault();
+      event.returnValue = "";
     };
     window.addEventListener("beforeunload", warn);
     return () => window.removeEventListener("beforeunload", warn);
   }, [dirty]);
-  async function load(id: string) {
-    const d = await api<Draft>(`/form-drafts/${id}`);
-    setDraft(d);
-    setDirty(false);
+  function install(data: FormDraft, base?: FormTemplate) {
+    const template = base
+      ? upgradeFormTemplate(data.template, base)
+      : data.template;
+    const upgraded = template !== data.template;
+    const next = {
+      ...data,
+      template,
+      reviewed: upgraded ? false : data.reviewed,
+    };
+    current.current = next;
+    serverVersion.current = data.version;
+    generation.current++;
+    setDraft(next);
+    setDirty(upgraded);
+    setRevision(generation.current);
     setActive("");
     setPreview(false);
+    setError("");
+    setMore(false);
+  }
+  async function load(id: string) {
+    const [data, base] = await Promise.all([
+      api<FormDraft>(`/form-drafts/${id}`),
+      api<FormTemplate>(`/library/${formId}/template`),
+    ]);
+    if (live.current) install(data, base);
   }
   async function create() {
-    const d = await api<Draft>(`/library/${formId}/drafts`, "POST");
-    setDraft(d);
-    setDirty(false);
-    setActive("");
-    setPreview(false);
-    setDrafts(await api(`/library/${formId}/drafts`));
+    const data = await api<FormDraft>(`/library/${formId}/drafts`, "POST");
+    if (live.current) {
+      install(data);
+      setDrafts(await api(`/library/${formId}/drafts`));
+    }
   }
   useEffect(() => {
-    let live = true;
-    run(async () => {
+    let cancelled = false;
+    (async () => {
       const list = await api<{ id: string; updated: string }[]>(
         `/library/${formId}/drafts`,
       );
-      if (!live) return;
+      if (cancelled) return;
       setDrafts(list);
       if (list.length) await load(list[0].id);
       else await create();
+    })().catch((e) => {
+      if (!cancelled) setError(e.message);
     });
     return () => {
-      live = false;
+      cancelled = true;
     };
   }, [formId]);
   function edit(
-    fields: F[],
-    values: Draft["values"] = draft!.values,
+    fields: FormField[],
+    values = current.current!.values,
     layoutChanged = false,
   ) {
-    setDraft({
-      ...draft!,
+    const previous = current.current!;
+    const next = {
+      ...previous,
       template: {
-        ...draft!.template,
+        ...previous.template,
         fields,
         layout_reviewed: layoutChanged
           ? false
-          : draft!.template.layout_reviewed,
+          : previous.template.layout_reviewed,
       },
       values,
       reviewed: false,
-    });
+    };
+    current.current = next;
+    generation.current++;
+    setDraft(next);
     setDirty(true);
-    setPreview(false);
+    setRevision(generation.current);
+    setError("");
   }
-  async function save(reviewed = false) {
-    if (!draft) return;
-    const d = await api<Draft>(`/form-drafts/${draft.id}`, "PUT", {
-      expected_version: draft.version,
-      fields: draft.template.fields.map(({ value, ...f }) => f),
-      values: draft.values,
-      layout_reviewed: draft.template.layout_reviewed,
-      reviewed,
+  async function persist(reviewed = false) {
+    const task = saveQueue.current.then(async () => {
+      const snapshot = current.current;
+      if (!snapshot) throw new Error("Бланк ещё открывается");
+      const captured = generation.current;
+      if (live.current) setSaving(true);
+      try {
+        const result = await api<FormDraft>(
+          `/form-drafts/${snapshot.id}`,
+          "PUT",
+          {
+            expected_version: serverVersion.current,
+            fields: snapshot.template.fields.map(
+              ({ value, ...field }) => field,
+            ),
+            values: snapshot.values,
+            layout_reviewed: reviewed || snapshot.template.layout_reviewed,
+            reviewed,
+          },
+        );
+        serverVersion.current = result.version;
+        if (!live.current) return result;
+        if (captured === generation.current) {
+          current.current = result;
+          setDraft(result);
+          setDirty(false);
+        } else if (current.current) {
+          current.current = { ...current.current, version: result.version };
+          setDraft(current.current);
+        }
+        setError("");
+        return result;
+      } finally {
+        if (live.current) setSaving(false);
+      }
     });
-    setDraft(d);
-    setDirty(false);
-    return d;
+    saveQueue.current = task.catch(() => {});
+    return task;
   }
-  const field = draft?.template.fields.find((f) => f.id === active);
+  useEffect(() => {
+    if (!dirty || finishing) return;
+    const timer = setTimeout(() => {
+      persist().catch((e) => {
+        if (live.current) setError(e.message);
+      });
+    }, 900);
+    return () => clearTimeout(timer);
+  }, [revision, dirty, finishing]);
+  async function finish() {
+    setFinishing(true);
+    setError("");
+    try {
+      const missing = current.current?.template.fields.find(
+        (f) =>
+          f.required &&
+          f.kind !== "protected" &&
+          !current.current?.values[f.id],
+      );
+      if (missing) {
+        setActive(missing.id);
+        setPanel(true);
+        pdf.current?.focusField(missing.id);
+        throw new Error("Заполните поле «" + missing.label + "»");
+      }
+      await persist(true);
+      setPreview(true);
+      setAdding(false);
+      setMoving(false);
+      setPanel(false);
+    } catch (e: any) {
+      setError(e.message);
+    } finally {
+      setFinishing(false);
+    }
+  }
+  function select(id: string) {
+    setActive(id);
+    pdf.current?.focusField(id);
+  }
+  const fields =
+    draft?.template.fields.filter((f) => f.kind !== "protected") ?? [];
+  const field = fields.find((f) => f.id === active);
+  const proposals = Object.values(draft?.proposals ?? {});
+  const searchedFields = fields.filter((f) =>
+    (f.label + " " + (f.page + 1)).toLowerCase().includes(search.toLowerCase()),
+  );
+  useEffect(() => {
+    if (panel && active && matchMedia("(max-width: 600px)").matches)
+      document
+        .getElementById("studio-field-value")
+        ?.focus({ preventScroll: true });
+  }, [panel, active]);
   if (!draft)
     return (
-      <p role="status">
-        {busy
-          ? "Открываем редактор…"
-          : "Не удалось открыть редактор. Закройте и откройте бланк ещё раз."}
-      </p>
-    );
-  return (
-    <div className="blank-filling">
-      <div className="blank-editor-toolbar">
-        <label>
-          Черновик{" "}
-          <select
-            aria-label="Черновик бланка"
-            value={draft.id}
-            disabled={busy || dirty}
-            onChange={(e) => run(() => load(e.target.value))}
-          >
-            {drafts.map((d) => (
-              <option key={d.id} value={d.id}>
-                {new Date(d.updated).toLocaleString("ru")}
-              </option>
-            ))}
-          </select>
-        </label>
-        <button disabled={busy || dirty} onClick={() => run(create)}>
-          Новый черновик
-        </button>
-        <button
-          className="button"
-          disabled={busy}
-          onClick={() =>
-            run(async () => {
-              await save();
-              notify("Черновик сохранён");
-            })
-          }
-        >
-          {dirty ? "Сохранить изменения" : "Сохранить черновик"}
-        </button>
-        <button disabled={busy || dirty} onClick={() => setPreview(!preview)}>
-          {preview ? "Редактировать" : "Просмотреть PDF"}
-        </button>
-        <button
-          disabled={busy || dirty}
-          onClick={() =>
-            run(async () => {
-              await download(
-                `/form-drafts/${draft.id}`,
-                `editable-${draft.id}.json`,
-              );
-            })
-          }
-        >
-          Скачать данные JSON
-        </button>
-      </div>
-      <p className="blank-editor-intro">
-        Добавьте поля в любые строки или ячейки бланка. Выберите поле на
-        странице и уточните его размер. Области подписи, печати и заверения
-        обозначайте как защищённые. Все введённые значения остаются
-        редактируемыми в черновике.
-      </p>
-      <div className="blank-review-bar">
-        <label>
-          <input
-            type="checkbox"
-            checked={draft.template.layout_reviewed}
-            disabled={busy}
-            onChange={(e) => {
-              setDraft({
-                ...draft,
-                template: {
-                  ...draft.template,
-                  layout_reviewed: e.target.checked,
-                },
-                reviewed: false,
-              });
-              setDirty(true);
-            }}
-          />{" "}
-          Разметка и защищённые области проверены
-        </label>
-        <button
-          className="button primary"
-          disabled={busy || !draft.template.layout_reviewed}
-          onClick={() =>
-            run(async () => {
-              await save(true);
-              setPreview(true);
-              notify("Заполнение проверено. PDF готов к печати");
-            })
-          }
-        >
-          Проверить и подготовить PDF
-        </button>
-        <button
-          className="button"
-          disabled={busy || dirty || !draft.reviewed}
-          onClick={() =>
-            run(async () => {
-              await download(
-                `/form-drafts/${draft.id}/pdf`,
-                `filled-${formId}.pdf`,
-              );
-            })
-          }
-        >
-          Скачать для печати
-        </button>
-      </div>
-      {preview && draft.reviewed && (
-        <button
-          className="button"
-          disabled={busy || dirty || !ready}
-          onClick={() => pdfPreview.current?.print()}
-        >
-          Распечатать заполненный бланк
-        </button>
-      )}
-      <div className="blank-editor-grid">
-        <aside className="blank-field-panel">
-          <fieldset disabled={busy}>
-            <button
-              className={"button " + (adding ? "primary" : "")}
-              disabled={preview}
-              onClick={() => setAdding(!adding)}
-            >
-              {adding ? "Отменить добавление" : "Добавить поле на страницу"}
+      <div className="form-studio-loading" role={error ? "alert" : "status"}>
+        {error ? (
+          <>
+            <p>{error}</p>
+            <button className="button" onClick={() => location.reload()}>
+              Перезагрузить
             </button>
-            {adding && (
-              <p role="status">Нажмите на начало нужной строки на странице.</p>
-            )}
-            <label>
-              Поля бланка
-              <select
-                aria-label="Поля бланка"
-                value={active}
-                onChange={(e) => setActive(e.target.value)}
+          </>
+        ) : (
+          <>
+            <Loader2 className="spin" size={20} />
+            <span>Открываем бланк…</span>
+          </>
+        )}
+      </div>
+    );
+  const busy = finishing;
+  return (
+    <div
+      className={
+        "form-studio " +
+        (preview ? "is-preview " : "") +
+        (panel ? "has-panel" : "")
+      }
+    >
+      <div className="form-studio-tools">
+        {!preview ? (
+          <>
+            <button
+              type="button"
+              aria-pressed={panel}
+              className="studio-tool"
+              onClick={() => setPanel(!panel)}
+            >
+              <Menu size={17} />
+              <span>Поля</span>
+              <small>{fields.length}</small>
+            </button>
+            <button
+              type="button"
+              className={"studio-tool " + (adding ? "is-active" : "")}
+              aria-pressed={adding}
+              disabled={busy}
+              onClick={() => {
+                setAdding(!adding);
+                setMoving(false);
+              }}
+            >
+              <Plus size={17} />
+              <span>{adding ? "Отменить" : "Добавить поле"}</span>
+            </button>
+            <button
+              type="button"
+              className={
+                "studio-tool studio-layout " + (moving ? "is-active" : "")
+              }
+              aria-pressed={moving}
+              disabled={busy}
+              onClick={() => {
+                setMoving(!moving);
+                setAdding(false);
+              }}
+            >
+              <Settings size={17} />
+              <span>Разметка</span>
+            </button>
+          </>
+        ) : (
+          <button
+            className="studio-tool"
+            onClick={() => {
+              setPreview(false);
+              setReady(false);
+            }}
+          >
+            ← К заполнению
+          </button>
+        )}
+        {!preview && (
+          <button
+            type="button"
+            className="studio-tool studio-scale"
+            aria-label={"Масштаб бланка: " + Math.round(pageScale * 100) + "%"}
+            onClick={() =>
+              setPageScale(
+                pageScale === 1
+                  ? 1.5
+                  : pageScale === 1.5
+                    ? 2
+                    : pageScale === 2
+                      ? 3
+                      : 1,
+              )
+            }
+          >
+            {Math.round(pageScale * 100)}%
+          </button>
+        )}
+        {preview && (
+          <button
+            type="button"
+            className="studio-tool"
+            onClick={() => setPreviewZoom(!previewZoom)}
+          >
+            {previewZoom ? "Уместить лист" : "Увеличить"}
+          </button>
+        )}
+        <div className="studio-save-state" role="status">
+          {saving ? (
+            "Сохраняем…"
+          ) : dirty ? (
+            "Изменения"
+          ) : (
+            <>
+              <Check size={13} />
+              {draft.reviewed ? "Готово" : "Сохранено"}
+            </>
+          )}
+        </div>
+        <div className="studio-more-wrap">
+          <button
+            className="studio-tool studio-more"
+            aria-label="Другие действия с бланком"
+            aria-expanded={more}
+            onClick={() => setMore(!more)}
+          >
+            ···
+          </button>
+          {more && (
+            <div className="studio-more-panel">
+              <label>
+                Сохранённые бланки
+                <select
+                  aria-label="Сохранённые бланки"
+                  value={draft.id}
+                  disabled={dirty || saving || busy}
+                  onChange={(e) =>
+                    load(e.target.value).catch((e) => setError(e.message))
+                  }
+                >
+                  {drafts.map((d) => (
+                    <option value={d.id} key={d.id}>
+                      {new Date(d.updated).toLocaleString("ru")}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <button
+                disabled={dirty || saving || busy}
+                onClick={() => create().catch((e) => setError(e.message))}
               >
-                <option value="">
-                  Выберите поле ({draft.template.fields.length})
-                </option>
-                {draft.template.fields.map((f) => (
-                  <option value={f.id} key={f.id}>
-                    Стр. {f.page + 1} · {f.label}
-                  </option>
-                ))}
-              </select>
-            </label>
+                Новый бланк
+              </button>
+              <button
+                disabled={dirty || saving || busy}
+                onClick={() =>
+                  download(
+                    `/form-drafts/${draft.id}`,
+                    `editable-${draft.id}.json`,
+                  ).catch((e) => setError(e.message))
+                }
+              >
+                Скачать данные
+              </button>
+            </div>
+          )}
+        </div>
+      </div>
+      {(adding || moving) && (
+        <div className="studio-mode" role="status">
+          {adding
+            ? "Нажмите на нужное место в бланке"
+            : "Передвиньте поле или потяните его угол"}
+          <button
+            aria-label="Завершить разметку"
+            onClick={() => {
+              setMoving(false);
+              setAdding(false);
+            }}
+          >
+            <X size={14} />
+          </button>
+        </div>
+      )}
+      <div className="form-studio-body">
+        {!preview && panel && (
+          <aside
+            className={
+              "studio-fields " +
+              (field ? "has-value " : "") +
+              (search ? "is-searching" : "")
+            }
+            aria-label="Поля бланка"
+          >
+            <div className="studio-field-search">
+              <Search size={15} />
+              <input
+                aria-label="Найти поле"
+                placeholder="Найти поле"
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+              />
+              <button aria-label="Скрыть поля" onClick={() => setPanel(false)}>
+                <X size={16} />
+              </button>
+            </div>
             {field && (
-              <div className="blank-field-controls">
-                <label>
-                  Название поля
+              <div className="studio-field-value">
+                <button
+                  type="button"
+                  className="studio-all-fields"
+                  onClick={() => {
+                    setActive("");
+                    setSearch("");
+                  }}
+                >
+                  Все поля
+                </button>
+                <label htmlFor="studio-field-value">{field.label}</label>
+                {field.kind === "checkbox" ? (
                   <input
-                    aria-label="Название поля"
-                    value={field.label}
-                    maxLength={200}
+                    id="studio-field-value"
+                    aria-label={field.label}
+                    type="checkbox"
+                    disabled={busy}
+                    checked={draft.values[field.id] === true}
                     onChange={(e) =>
-                      edit(
-                        draft.template.fields.map((f) =>
-                          f.id === active ? { ...f, label: e.target.value } : f,
-                        ),
-                        draft.values,
-                        true,
-                      )
+                      edit(draft.template.fields, {
+                        ...draft.values,
+                        [field.id]: e.target.checked,
+                      })
                     }
                   />
-                </label>
-                <label>
-                  Тип поля
-                  <select
-                    aria-label="Тип поля"
-                    value={field.kind}
-                    onChange={(e) => {
-                      const values = { ...draft.values };
-                      delete values[active];
-                      edit(
-                        draft.template.fields.map((f) =>
-                          f.id === active ? { ...f, kind: e.target.value } : f,
-                        ),
-                        values,
-                        true,
-                      );
-                    }}
-                  >
-                    {[
-                      ["text", "Текст"],
-                      ["multiline", "Несколько строк"],
-                      ["date", "Дата"],
-                      ["number", "Число"],
-                      ["checkbox", "Флажок"],
-                      ["protected", "Защищённая область"],
-                    ].map(([v, l]) => (
-                      <option value={v} key={v}>
-                        {l}
-                      </option>
-                    ))}
-                  </select>
-                </label>
-                <label>
-                  Ключ для автозаполнения
-                  <input
-                    aria-label="Ключ для автозаполнения"
-                    value={field.semantic_key}
-                    placeholder="patient.full_name"
-                    onChange={(e) =>
-                      edit(
-                        draft.template.fields.map((f) =>
-                          f.id === active
-                            ? { ...f, semantic_key: e.target.value }
-                            : f,
-                        ),
-                        draft.values,
-                        true,
-                      )
-                    }
-                  />
-                </label>
-                {field.kind === "protected" ? (
-                  <p>
-                    Эта область не заполняется ни врачом в редакторе, ни ML.
-                    Заверение выполняется отдельно.
-                  </p>
                 ) : (
-                  <>
-                    <label>
-                      Значение
-                      {field.kind === "checkbox" ? (
-                        <input
-                          aria-label="Значение поля"
-                          type="checkbox"
-                          checked={draft.values[active] === true}
-                          onChange={(e) =>
-                            edit(draft.template.fields, {
-                              ...draft.values,
-                              [active]: e.target.checked,
-                            })
-                          }
-                        />
-                      ) : field.kind === "multiline" ? (
-                        <textarea
-                          aria-label="Значение поля"
-                          value={String(draft.values[active] ?? "")}
-                          maxLength={field.max_length}
-                          onChange={(e) =>
-                            edit(draft.template.fields, {
-                              ...draft.values,
-                              [active]: e.target.value,
-                            })
-                          }
-                        />
-                      ) : (
-                        <input
-                          aria-label="Значение поля"
-                          type={field.kind === "date" ? "date" : "text"}
-                          inputMode={
-                            field.kind === "number" ? "decimal" : "text"
-                          }
-                          value={String(draft.values[active] ?? "")}
-                          maxLength={field.max_length}
-                          onChange={(e) =>
-                            edit(draft.template.fields, {
-                              ...draft.values,
-                              [active]: e.target.value,
-                            })
-                          }
-                        />
-                      )}
-                    </label>
-                    <label>
-                      <input
-                        type="checkbox"
-                        checked={field.required}
-                        onChange={(e) =>
-                          edit(
-                            draft.template.fields.map((f) =>
-                              f.id === active
-                                ? { ...f, required: e.target.checked }
-                                : f,
-                            ),
-                            draft.values,
-                            true,
-                          )
-                        }
-                      />{" "}
-                      Обязательное поле
-                    </label>
-                  </>
+                  <textarea
+                    id="studio-field-value"
+                    aria-label={"Значение: " + field.label}
+                    value={String(draft.values[field.id] ?? "")}
+                    disabled={busy}
+                    onChange={(e) =>
+                      edit(draft.template.fields, {
+                        ...draft.values,
+                        [field.id]: e.target.value,
+                      })
+                    }
+                    maxLength={field.max_length}
+                    rows={3}
+                  />
                 )}
-                <div className="blank-field-geometry">
-                  {[
-                    ["x", "Слева, %"],
-                    ["y", "Сверху, %"],
-                    ["width", "Ширина, %"],
-                    ["height", "Высота, %"],
-                  ].map(([key, label]) => (
-                    <label key={key}>
-                      {label}
+                {(isManualField(field) || moving) && (
+                  <details className="studio-field-options">
+                    <summary>Настроить поле</summary>
+                    <label>
+                      Название
                       <input
-                        aria-label={label}
-                        type="number"
-                        step="0.1"
-                        min={key === "width" || key === "height" ? "0.1" : "0"}
-                        max="100"
-                        value={Number(
-                          (field.box[key as keyof F["box"]] * 100).toFixed(2),
-                        )}
+                        value={field.label}
+                        aria-label="Название дополнительного поля"
+                        maxLength={200}
                         onChange={(e) =>
                           edit(
                             draft.template.fields.map((f) =>
-                              f.id === active
-                                ? {
-                                    ...f,
-                                    box: {
-                                      ...f.box,
-                                      [key]: Number(e.target.value) / 100,
-                                    },
-                                  }
+                              f.id === field.id
+                                ? { ...f, label: e.target.value }
                                 : f,
                             ),
-                            draft.values,
+                            undefined,
                             true,
                           )
                         }
                       />
                     </label>
-                  ))}
-                </div>
-                <label>
-                  Размер текста, pt
-                  <input
-                    aria-label="Размер текста"
-                    type="number"
-                    min="6"
-                    max="20"
-                    step="0.5"
-                    value={field.font_size}
-                    onChange={(e) =>
-                      edit(
-                        draft.template.fields.map((f) =>
-                          f.id === active
-                            ? { ...f, font_size: Number(e.target.value) }
-                            : f,
-                        ),
-                        draft.values,
-                        true,
-                      )
-                    }
-                  />
-                </label>
-                <button
-                  onClick={() => {
-                    const values = { ...draft.values };
-                    delete values[active];
-                    edit(
-                      draft.template.fields.filter((f) => f.id !== active),
-                      values,
-                      true,
-                    );
-                    setActive("");
-                  }}
-                >
-                  Удалить поле
-                </button>
+                    <label>
+                      Размер текста
+                      <input
+                        type="number"
+                        min={6}
+                        max={20}
+                        step={0.5}
+                        value={field.font_size}
+                        onChange={(e) =>
+                          edit(
+                            draft.template.fields.map((f) =>
+                              f.id === field.id
+                                ? {
+                                    ...f,
+                                    font_size: Math.min(
+                                      20,
+                                      Math.max(6, Number(e.target.value)),
+                                    ),
+                                  }
+                                : f,
+                            ),
+                            undefined,
+                            true,
+                          )
+                        }
+                      />
+                    </label>
+                    <button
+                      onClick={() => {
+                        setMoving(true);
+                        setPanel(false);
+                      }}
+                    >
+                      Передвинуть / изменить размер
+                    </button>
+                    <button
+                      onClick={() => {
+                        const values = { ...draft.values };
+                        delete values[field.id];
+                        edit(
+                          draft.template.fields.filter(
+                            (f) => f.id !== field.id,
+                          ),
+                          values,
+                          true,
+                        );
+                        setActive("");
+                      }}
+                    >
+                      <Trash2 size={14} />
+                      Удалить поле
+                    </button>
+                  </details>
+                )}
               </div>
             )}
-            {Object.values(draft.proposals).map((p) => (
-              <div className="blank-proposal" key={p.field_id}>
-                <b>
-                  {
-                    draft.template.fields.find((f) => f.id === p.field_id)
-                      ?.label
-                  }
-                </b>
-                <p>
-                  {String(p.value)} · {Math.round(p.confidence * 100)}%
-                </p>
-                <small>
-                  {p.model_id} · {p.evidence.join(", ")}
-                </small>
-                {["accept", "reject"].map((action) => (
-                  <button
-                    key={action}
-                    disabled={busy || dirty}
-                    onClick={() =>
-                      run(async () => {
-                        setDraft(
-                          await api(
-                            `/form-drafts/${draft.id}/${action}`,
-                            "POST",
-                            {
-                              expected_version: draft.version,
-                              field_ids: [p.field_id],
-                            },
-                          ),
-                        );
-                      })
-                    }
-                  >
-                    {action === "accept" ? "Принять" : "Отклонить"}
-                  </button>
+            <div className="studio-field-list">
+              {searchedFields.slice(0, fieldLimit).map((f) => (
+                <button
+                  key={f.id}
+                  className={active === f.id ? "is-active" : ""}
+                  onClick={() => select(f.id)}
+                >
+                  <span>{f.label}</span>
+                  <small>{f.page + 1}</small>
+                  {draft.values[f.id] && <Check size={12} />}
+                </button>
+              ))}
+              {searchedFields.length > fieldLimit && (
+                <button onClick={() => setFieldLimit(fieldLimit + 80)}>
+                  Показать ещё
+                </button>
+              )}
+            </div>
+            {proposals.length > 0 && (
+              <details className="studio-proposals">
+                <summary>Предложения · {proposals.length}</summary>
+                {proposals.map((p) => (
+                  <div key={p.field_id}>
+                    <b>{fields.find((f) => f.id === p.field_id)?.label}</b>
+                    <p>{String(p.value)}</p>
+                    {["accept", "reject"].map((action) => (
+                      <button
+                        key={action}
+                        disabled={dirty || saving || busy}
+                        onClick={async () => {
+                          try {
+                            const data = await api<FormDraft>(
+                              `/form-drafts/${draft.id}/${action}`,
+                              "POST",
+                              {
+                                expected_version: serverVersion.current,
+                                field_ids: [p.field_id],
+                              },
+                            );
+                            install(data);
+                          } catch (e: any) {
+                            setError(e.message);
+                          }
+                        }}
+                      >
+                        {action === "accept" ? "Принять" : "Отклонить"}
+                      </button>
+                    ))}
+                  </div>
                 ))}
-              </div>
-            ))}
-            <p className="blank-save-status" aria-live="polite">
-              {dirty
-                ? "Есть несохранённые изменения"
-                : draft.reviewed
-                  ? "Проверено врачом"
-                  : "Черновик сохранён"}
-            </p>
-          </fieldset>
-        </aside>
-        <div className="blank-page-panel">
-          <PDFPreview
-            ref={pdfPreview}
-            url={
-              preview
-                ? `/workspace/api/form-drafts/${draft.id}/pdf?preview=true&v=${draft.version}`
-                : `/workspace/api/library/${formId}/file`
-            }
-            onReady={setReady}
-            documentLabel={
-              preview
-                ? draft.reviewed
-                  ? "проверенное заполнение"
-                  : "черновик"
-                : "разметка полей"
-            }
-            overlays={
-              preview
-                ? undefined
-                : draft.template.fields.map((f) => ({
-                    ...f,
-                    value: draft.values[f.id],
-                  }))
-            }
-            selectedField={active}
-            onSelectField={setActive}
-            onAddField={
-              !preview && adding && !busy
-                ? (page, x, y) => {
-                    const id = "f_" + crypto.randomUUID().replaceAll("-", "");
-                    const f: F = {
-                      id,
-                      label: "Новое поле",
-                      semantic_key: "",
-                      page,
-                      box: {
-                        x: Math.min(x, 0.98),
-                        y: Math.min(y, 0.96),
-                        width: Math.min(0.32, 1 - Math.min(x, 0.98)),
-                        height: 0.035,
-                      },
-                      kind: "text",
-                      font_size: 10,
-                      max_length: 1000,
-                      required: false,
-                    };
-                    edit([...draft.template.fields, f], draft.values, true);
-                    setActive(id);
-                    setAdding(false);
+              </details>
+            )}
+          </aside>
+        )}
+        <PDFPreview
+          ref={pdf}
+          fitPages
+          zoomed={preview ? previewZoom : true}
+          onZoom={preview ? () => setPreviewZoom(!previewZoom) : undefined}
+          pageScale={pageScale}
+          onReady={setReady}
+          url={
+            preview
+              ? `/workspace/api/form-drafts/${draft.id}/pdf?preview=true&v=${draft.version}`
+              : `/workspace/api/library/${formId}/file`
+          }
+          documentLabel={preview ? "заполненный бланк" : "бланк"}
+          overlays={
+            preview
+              ? undefined
+              : draft.template.fields.map((f) => ({
+                  ...f,
+                  value: draft.values[f.id],
+                }))
+          }
+          selectedField={active}
+          onSelectField={(id) => {
+            setActive(id);
+            if (matchMedia("(max-width:600px)").matches) setPanel(true);
+          }}
+          editFields={!preview}
+          fieldsDisabled={busy}
+          layoutMode={moving}
+          onChangeFieldValue={(id, value) =>
+            edit(current.current!.template.fields, {
+              ...current.current!.values,
+              [id]: value,
+            })
+          }
+          onChangeFieldBox={(id, box) => {
+            const d = current.current!;
+            const f = d.template.fields.find((f) => f.id === id);
+            if (!f || (!isManualField(f) && !moving)) return;
+            if (
+              d.template.fields.some(
+                (p) =>
+                  p.kind === "protected" &&
+                  p.page === f.page &&
+                  boxesOverlap(p.box, box),
+              )
+            )
+              return;
+            edit(
+              d.template.fields.map((f) => (f.id === id ? { ...f, box } : f)),
+              d.values,
+              true,
+            );
+          }}
+          onAddField={
+            !preview && adding && !busy
+              ? (page, x, y) => {
+                  const f: FormField = {
+                    id: "f_" + crypto.randomUUID().replaceAll("-", ""),
+                    label: "Дополнительное поле",
+                    semantic_key: "",
+                    page,
+                    box: {
+                      x: Math.min(x, 0.75),
+                      y: Math.min(y, 0.97),
+                      width: 0.24,
+                      height: 0.025,
+                    },
+                    kind: "text",
+                    font_size: 9,
+                    max_length: 1000,
+                    required: false,
+                  };
+                  if (
+                    draft.template.fields.some(
+                      (p) =>
+                        p.kind === "protected" &&
+                        p.page === page &&
+                        boxesOverlap(p.box, f.box),
+                    )
+                  ) {
+                    notify("Выберите свободную строку", true);
+                    return;
                   }
-                : undefined
-            }
-          />
-        </div>
+                  edit([...draft.template.fields, f], undefined, true);
+                  setActive(f.id);
+                  setAdding(false);
+                  setPanel(true);
+                }
+              : undefined
+          }
+        />
       </div>
+      {error && (
+        <div className="studio-error" role="alert">
+          <span>{error}</span>
+          <button onClick={() => persist().catch((e) => setError(e.message))}>
+            Повторить
+          </button>
+        </div>
+      )}
+      <footer className="form-studio-finish">
+        <div className="studio-secondary-actions">
+          {preview ? (
+            <>
+              <button
+                className="button"
+                disabled={!ready || dirty}
+                onClick={() =>
+                  download(
+                    `/form-drafts/${draft.id}/pdf`,
+                    `filled-${formId}.pdf`,
+                  ).catch((e) => setError(e.message))
+                }
+              >
+                <Download size={16} />
+                PDF
+              </button>
+              <button
+                className="button"
+                disabled={!ready || dirty}
+                onClick={() => pdf.current?.print()}
+              >
+                <Printer size={16} />
+                Печать
+              </button>
+            </>
+          ) : (
+            <button
+              className="text-button"
+              disabled={!dirty || saving || busy}
+              onClick={() => persist().catch((e) => setError(e.message))}
+            >
+              {saving ? "Сохраняем…" : "Сохранить"}
+            </button>
+          )}
+        </div>
+        <button
+          className="button primary studio-complete"
+          disabled={busy || !ready}
+          onClick={preview ? onFinish : finish}
+        >
+          {finishing ? (
+            <Loader2 size={16} className="spin" />
+          ) : preview ? (
+            <Check size={17} />
+          ) : null}
+          {preview ? "Готово" : "Завершить"}
+          {!preview && !finishing && <ArrowRight size={17} />}
+        </button>
+      </footer>
     </div>
   );
 }

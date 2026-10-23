@@ -2,10 +2,13 @@ import React, {
   forwardRef,
   useEffect,
   useImperativeHandle,
+  useLayoutEffect,
   useRef,
   useState,
 } from "react";
-import { Loader2, AlertCircle } from "./WorkspaceIcons";
+import { Loader2, AlertCircle, ChevronRight } from "./WorkspaceIcons";
+import PDFField from "./PDFField";
+import type { FieldBox } from "./form-editor";
 import workerUrl from "pdfjs-dist/build/pdf.worker.min.mjs?url";
 type PageImage = { url: string; width: number; height: number };
 export type PDFOverlay = {
@@ -16,28 +19,50 @@ export type PDFOverlay = {
   box: { x: number; y: number; width: number; height: number };
   value?: string | boolean;
   font_size?: number;
+  max_length?: number;
 };
-export type PDFPreviewHandle = { print: () => void };
+export type PDFPreviewHandle = {
+  print: () => void;
+  focusField: (id: string) => void;
+};
 const PDFPreview = forwardRef<
   PDFPreviewHandle,
   {
     url: string;
+    fitPages?: boolean;
+    zoomed?: boolean;
+    pageScale?: number;
+    onZoom?: () => void;
     onReady: (v: boolean) => void;
     overlays?: PDFOverlay[];
     documentLabel?: string;
     selectedField?: string;
     onSelectField?: (id: string) => void;
     onAddField?: (page: number, x: number, y: number) => void;
+    editFields?: boolean;
+    fieldsDisabled?: boolean;
+    layoutMode?: boolean;
+    onChangeFieldValue?: (id: string, value: string | boolean) => void;
+    onChangeFieldBox?: (id: string, box: FieldBox) => void;
   }
 >(
   (
     {
       url,
+      fitPages = false,
+      zoomed = false,
+      pageScale = 1,
+      onZoom,
       onReady,
       overlays,
       selectedField,
       onSelectField,
       onAddField,
+      editFields = false,
+      fieldsDisabled = false,
+      layoutMode = false,
+      onChangeFieldValue,
+      onChangeFieldBox,
       documentLabel = "пустой бланк",
     },
     ref,
@@ -46,11 +71,61 @@ const PDFPreview = forwardRef<
       [error, setError] = useState(""),
       [total, setTotal] = useState(0);
     const printFrame = useRef<HTMLIFrameElement | null>(null);
+    const viewportRef = useRef<HTMLDivElement>(null);
+    const pendingFocus = useRef<string | null>(null);
+    const [activePage, setActivePage] = useState(0);
+    const [fitHeight, setFitHeight] = useState(1);
+    const [fitWidth, setFitWidth] = useState(1);
+    useLayoutEffect(() => {
+      const viewport = viewportRef.current;
+      if (!fitPages || !viewport) return;
+      const measure = () => {
+        const style = getComputedStyle(viewport);
+        setFitWidth(
+          Math.max(
+            1,
+            viewport.clientWidth -
+              parseFloat(style.paddingLeft) -
+              parseFloat(style.paddingRight),
+          ),
+        );
+        setFitHeight(
+          Math.max(
+            80,
+            viewport.clientHeight -
+              parseFloat(style.paddingTop) -
+              parseFloat(style.paddingBottom) -
+              48,
+          ),
+        );
+      };
+      measure();
+      const observer = new ResizeObserver(measure);
+      observer.observe(viewport);
+      return () => observer.disconnect();
+    }, [fitPages]);
+    useLayoutEffect(() => {
+      if (fitPages)
+        viewportRef.current?.scrollTo({ top: 0, behavior: "instant" });
+    }, [activePage, zoomed, fitPages]);
+    useLayoutEffect(() => {
+      const id = pendingFocus.current;
+      if (!id) return;
+      const target = viewportRef.current?.querySelector<HTMLElement>(
+        `[data-field-id="${id}"] input, [data-field-id="${id}"] textarea`,
+      );
+      if (target) {
+        target.focus();
+        target.scrollIntoView({ block: "nearest", inline: "nearest" });
+        pendingFocus.current = null;
+      }
+    }, [activePage, overlays]);
     useEffect(() => {
       let disposed = false;
       let task: any;
       const urls: string[] = [];
       setPages([]);
+      setActivePage(0);
       setError("");
       setTotal(0);
       onReady(false);
@@ -117,6 +192,20 @@ const PDFPreview = forwardRef<
     useImperativeHandle(
       ref,
       () => ({
+        focusField(id: string) {
+          const field = overlays?.find((field) => field.id === id);
+          if (!field) return;
+          pendingFocus.current = id;
+          setActivePage(field.page);
+          const target = viewportRef.current?.querySelector<HTMLElement>(
+            `[data-field-id="${id}"] input, [data-field-id="${id}"] textarea`,
+          );
+          if (target) {
+            target.focus();
+            target.scrollIntoView({ block: "nearest", inline: "nearest" });
+            pendingFocus.current = null;
+          }
+        },
         print() {
           if (!pages.length || pages.length !== total) return;
           printFrame.current?.remove();
@@ -152,14 +241,22 @@ const PDFPreview = forwardRef<
             w.focus();
             w.print();
           };
-          frame.srcdoc = `<!doctype html><html lang="ru"><head><title>Медицинский документ</title><style>@page{size:${first.width}pt ${first.height}pt;margin:0}*{box-sizing:border-box}body{margin:0}img{display:block;width:100%;height:auto;break-after:page}img:last-child{break-after:auto}</style></head><body>${pages.map((p) => `<img src="${p.url}" width="${p.width}" height="${p.height}" alt="Страница документа">`).join("")}</body></html>`;
+          frame.srcdoc = `<!doctype html><html lang="ru"><head><title>Медицинский документ</title><style>@page{size:${first.width}pt ${first.height}pt;margin:0}*{box-sizing:border-box}body{margin:0}img{display:block;width:100%;height:${first.height - 0.5}pt;object-fit:contain;break-inside:avoid;break-after:page}img:last-child{break-after:auto}</style></head><body>${pages.map((p) => `<img src="${p.url}" width="${p.width}" height="${p.height}" alt="Страница документа">`).join("")}</body></html>`;
           document.body.appendChild(frame);
         },
       }),
-      [pages, total],
+      [pages, total, overlays],
     );
     return (
-      <div className="pdf-preview" aria-label="Просмотр пустого PDF-бланка">
+      <div
+        ref={viewportRef}
+        className={
+          "pdf-preview" +
+          (fitPages ? " pdf-document-pages" : "") +
+          (zoomed ? " is-zoomed" : "")
+        }
+        aria-label="Просмотр пустого PDF-бланка"
+      >
         {error ? (
           <div className="pdf-preview-message" role="alert">
             <AlertCircle size={25} />
@@ -175,70 +272,152 @@ const PDFPreview = forwardRef<
                 Подготавливаем бланк
                 {total ? ` · ${pages.length} из ${total}` : "…"}
               </div>
-            ) : (
+            ) : !fitPages ? (
               <div className="pdf-preview-progress">
                 {total} стр. · {documentLabel}
               </div>
-            )}
-            {pages.map((p, i) => (
-              <figure key={p.url}>
-                <div
-                  className={
-                    "pdf-page-surface " + (onAddField ? "adding-field" : "")
+            ) : null}
+            {pages.map((p, i) =>
+              fitPages && i !== activePage ? null : (
+                <figure
+                  key={p.url}
+                  style={
+                    fitPages && zoomed && pageScale > 1
+                      ? {
+                          width: Math.min(720, fitWidth) * pageScale,
+                          maxWidth: "none",
+                        }
+                      : undefined
                   }
-                  onClick={(e) => {
-                    if (!onAddField) return;
-                    const r = e.currentTarget.getBoundingClientRect();
-                    onAddField(
-                      i,
-                      (e.clientX - r.left) / r.width,
-                      (e.clientY - r.top) / r.height,
-                    );
-                  }}
                 >
-                  <img
-                    src={p.url}
-                    alt={`Пустой бланк, страница ${i + 1}`}
-                    loading={i ? "lazy" : "eager"}
-                    width={p.width}
-                    height={p.height}
-                  />
-                  {overlays
-                    ?.filter((f) => f.page === i)
-                    .map((f) => (
+                  <div
+                    className={
+                      "pdf-page-surface " + (onAddField ? "adding-field" : "")
+                    }
+                    style={
+                      fitPages
+                        ? {
+                            width: zoomed
+                              ? pageScale > 1
+                                ? `${Math.min(720, fitWidth) * pageScale}px`
+                                : "min(720px, 100%)"
+                              : `min(100%, ${(fitHeight * p.width) / p.height}px)`,
+                          }
+                        : undefined
+                    }
+                    onClick={(e) => {
+                      if (!onAddField) return;
+                      const r = e.currentTarget.getBoundingClientRect();
+                      onAddField(
+                        i,
+                        (e.clientX - r.left) / r.width,
+                        (e.clientY - r.top) / r.height,
+                      );
+                    }}
+                  >
+                    <img
+                      src={p.url}
+                      alt={`Пустой бланк, страница ${i + 1}`}
+                      loading={i ? "lazy" : "eager"}
+                      width={p.width}
+                      height={p.height}
+                    />
+                    {fitPages && onZoom && !overlays && !onAddField && (
                       <button
-                        key={f.id}
                         type="button"
-                        className={`pdf-overlay ${f.kind === "protected" ? "protected" : ""} ${selectedField === f.id ? "selected" : ""}`}
-                        style={{
-                          left: `${f.box.x * 100}%`,
-                          top: `${f.box.y * 100}%`,
-                          width: `${f.box.width * 100}%`,
-                          height: `${f.box.height * 100}%`,
-                          fontSize: `${(100 * (f.font_size || 10)) / p.width}cqw`,
+                        className="pdf-page-zoom"
+                        aria-label={
+                          zoomed
+                            ? `Уместить страницу ${i + 1}`
+                            : `Увеличить страницу ${i + 1}`
+                        }
+                        onClick={() => {
+                          onZoom();
                         }}
-                        title={f.label}
-                        aria-label={`Поле ${f.label}`}
-                        onClick={(e) => {
-                          e.stopPropagation();
-                          onSelectField?.(f.id);
-                        }}
-                      >
-                        {f.kind === "protected"
-                          ? "🔒"
-                          : f.kind === "checkbox"
-                            ? f.value
-                              ? "×"
-                              : ""
-                            : String(f.value ?? "")}
-                      </button>
-                    ))}
-                </div>
-                <figcaption>
-                  Страница {i + 1} из {total}
-                </figcaption>
-              </figure>
-            ))}
+                      />
+                    )}
+                    {overlays
+                      ?.filter((f) => f.page === i)
+                      .map((f) =>
+                        editFields ? (
+                          <PDFField
+                            key={f.id}
+                            field={f}
+                            pageWidth={p.width}
+                            selected={selectedField === f.id}
+                            disabled={fieldsDisabled}
+                            layoutMode={layoutMode}
+                            onSelect={(id) => onSelectField?.(id)}
+                            onValue={(id, value) =>
+                              onChangeFieldValue?.(id, value)
+                            }
+                            onBox={(id, box) => onChangeFieldBox?.(id, box)}
+                          />
+                        ) : (
+                          <button
+                            key={f.id}
+                            type="button"
+                            className={`pdf-overlay ${f.kind === "protected" ? "protected" : ""} ${selectedField === f.id ? "selected" : ""}`}
+                            style={{
+                              left: `${f.box.x * 100}%`,
+                              top: `${f.box.y * 100}%`,
+                              width: `${f.box.width * 100}%`,
+                              height: `${f.box.height * 100}%`,
+                              fontSize: `${(100 * (f.font_size || 10)) / p.width}cqw`,
+                            }}
+                            title={f.label}
+                            aria-label={`Поле ${f.label}`}
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              onSelectField?.(f.id);
+                            }}
+                          >
+                            {f.kind === "protected"
+                              ? "🔒"
+                              : f.kind === "checkbox"
+                                ? f.value
+                                  ? "×"
+                                  : ""
+                                : String(f.value ?? "")}
+                          </button>
+                        ),
+                      )}
+                  </div>
+                  {!fitPages && (
+                    <figcaption>
+                      Страница {i + 1} из {total}
+                    </figcaption>
+                  )}
+                </figure>
+              ),
+            )}
+            {fitPages && pages.length > 0 && (
+              <nav className="pdf-page-navigation" aria-label="Страницы бланка">
+                {total > 1 && (
+                  <button
+                    type="button"
+                    aria-label="Предыдущая страница"
+                    disabled={activePage === 0}
+                    onClick={() => setActivePage(activePage - 1)}
+                  >
+                    <ChevronRight className="previous-page-icon" size={16} />
+                  </button>
+                )}
+                <span role="status" aria-live="polite">
+                  {activePage + 1} / {total}
+                </span>
+                {total > 1 && (
+                  <button
+                    type="button"
+                    aria-label="Следующая страница"
+                    disabled={activePage >= pages.length - 1}
+                    onClick={() => setActivePage(activePage + 1)}
+                  >
+                    <ChevronRight size={16} />
+                  </button>
+                )}
+              </nav>
+            )}
           </>
         )}
       </div>

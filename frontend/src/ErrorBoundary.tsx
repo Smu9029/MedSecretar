@@ -1,4 +1,5 @@
 import { Component, type ReactNode } from "react";
+import LoadingScreen from "./LoadingScreen";
 
 /** Keep a rendering failure recoverable without exposing clinical data in logs. */
 export class ErrorBoundary extends Component<
@@ -14,16 +15,11 @@ export class ErrorBoundary extends Component<
   render() {
     if (this.state.failed) {
       return (
-        <main className="loading-page" role="alert">
-          <h1>Не удалось показать страницу</h1>
-          <p>
-            Перезагрузите приложение. Несохранённые изменения могут быть
-            потеряны.
-          </p>
-          <button className="button primary" onClick={() => location.reload()}>
-            Перезагрузить
-          </button>
-        </main>
+        <LoadingScreen
+          active={false}
+          error="Не удалось открыть страницу."
+          detail="Несохранённые изменения могут быть потеряны."
+        />
       );
     }
     return this.props.children;

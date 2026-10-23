@@ -6,7 +6,9 @@ export default function Login({
   onLogin,
   onBack,
   notify,
+  onBusyChange,
 }: {
+  onBusyChange?: (busy: boolean) => void;
   onLogin: () => Promise<void>;
   onBack: () => void;
   notify: (s: string, error?: boolean) => void;
@@ -25,7 +27,6 @@ export default function Login({
           приём<span>®</span>
         </span>
         <div>
-          <span className="eyebrow">ЧАСТНАЯ ПРАКТИКА. ЯСНЫЙ ПОРЯДОК.</span>
           <h1>
             Больше времени
             <br />
@@ -36,11 +37,10 @@ export default function Login({
               <br />о документах.
             </em>
           </h1>
-          <p>Ваше пространство для внимательной работы.</p>
         </div>
         <span className="login-footer">
           <LockKeyhole size={16} />
-          Локальное рабочее место врача
+          Доступ только для вас
         </span>
       </div>
       <div className="login-side">
@@ -56,6 +56,7 @@ export default function Login({
               return;
             }
             setBusy(true);
+            onBusyChange?.(true);
             try {
               if (mode === "login") {
                 await api("/auth/login", "POST", { username, password, code });
@@ -79,10 +80,10 @@ export default function Login({
               notify(err.message, true);
             } finally {
               setBusy(false);
+              onBusyChange?.(false);
             }
           }}
         >
-          <span className="eyebrow">ВАШЕ РАБОЧЕЕ ПРОСТРАНСТВО</span>
           <h2>{mode === "login" ? "С возвращением." : "Вернуть доступ."}</h2>
           <p>
             {mode === "login"

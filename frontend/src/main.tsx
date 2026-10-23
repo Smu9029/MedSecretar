@@ -1,5 +1,6 @@
 import { createRoot, hydrateRoot } from "react-dom/client";
 import App from "./App";
+import { initializeAppearance } from "./appearance";
 import { ErrorBoundary } from "./ErrorBoundary";
 import "@fontsource/manrope/400.css";
 import "@fontsource/manrope/500.css";
@@ -14,18 +15,10 @@ import "./landing-cinematic.css";
 import "./responsive.css";
 import "./workspace.css";
 
-// Resolve the application palette before the first React paint.
-if (location.pathname === "/app" || location.pathname === "/app/") {
-  const choice = localStorage.getItem("priem-appearance") || "system";
+// Resolve one shared theme before the first React paint on either surface.
+initializeAppearance();
+if (location.pathname === "/app" || location.pathname === "/app/")
   document.documentElement.dataset.appOpen = "true";
-  document.documentElement.dataset.themeChoice = choice;
-  document.documentElement.dataset.appearance =
-    choice === "system"
-      ? matchMedia("(prefers-color-scheme: dark)").matches
-        ? "night"
-        : "ivory"
-      : choice;
-}
 
 const root = document.getElementById("root");
 if (!root) throw new Error("Не найден корневой элемент приложения");

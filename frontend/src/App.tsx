@@ -20,13 +20,13 @@ import {
   Users,
   X,
 } from "./WorkspaceIcons";
-import { lazy, Suspense, useEffect, useState } from "react";
+import { lazy, Suspense, useEffect, useLayoutEffect, useState } from "react";
 import { applyPreferences, IdleGuard } from "./account-utils";
 import { api, download } from "./api";
 import Landing from "./Landing";
 import LegalNotice from "./LegalNotice";
 import Login from "./Login";
-import Logo from "./Logo";
+import LoadingScreen from "./LoadingScreen";
 import Dashboard from "./Dashboard";
 import { AppearanceControl } from "./AppearanceControl";
 
@@ -46,6 +46,8 @@ export default function App() {
     [landing, setLanding] = useState(
       location.pathname !== "/app" && location.pathname !== "/app/",
     );
+  const [entering, setEntering] = useState(false);
+  const [loadError, setLoadError] = useState("");
   const [page, setPage] = useState<Page>(() => pageForHash(location.hash)),
     [menu, setMenu] = useState(false),
     [lang, setLang] = useState(localStorage.getItem("priem-language") || "ru");
@@ -86,8 +88,13 @@ export default function App() {
   }, [toast]);
   useEffect(() => {
     api("/auth/me")
-      .then(setUser)
-      .catch(() => {})
+      .then(async (currentUser) => {
+        await refresh();
+        setUser(currentUser);
+      })
+      .catch((error) => {
+        if (error.status !== 401) setLoadError("Не удалось подключиться.");
+      })
       .finally(() => setLoading(false));
     const f = () => {
       setUser(null);
@@ -184,19 +191,23 @@ export default function App() {
   }
   useEffect(() => {
     if (user && !landing) {
-      refresh().catch((e) => notify(e.message, true));
       api("/preferences")
         .then((p) => {
           if (!location.pathname.startsWith("/app")) return;
-          applyPreferences(p);
+          applyPreferences({
+            ...p,
+            appearance:
+              document.documentElement.dataset.themeChoice ?? p.appearance,
+          });
           if (!location.hash) setPage(p.start_page);
         })
         .catch(() => {});
-    } else {
-      document.documentElement.removeAttribute("data-appearance");
-      document.documentElement.removeAttribute("data-app-open");
     }
   }, [user, landing]);
+  useLayoutEffect(() => {
+    if (landing) document.documentElement.removeAttribute("data-app-open");
+    else document.documentElement.dataset.appOpen = "true";
+  }, [landing]);
   async function action(key: string, fn: () => Promise<void>) {
     if (busy) return;
     setBusy(key);
@@ -297,701 +308,710 @@ export default function App() {
       </button>
     </div>
   );
-  if (loading && !landing)
-    return (
-      <div className="loading-page">
-        <Logo />
-        <Loader2 className="spin" />
-        <p>Подключаем рабочее место…</p>
-      </div>
-    );
-  if (landing)
-    return (
-      <>
-        <Landing enter={enter} />
-        {toastNode}
-      </>
-    );
-  if (!user)
-    return (
-      <>
-        <Login
-          onLogin={async () => {
-            setUser(await api("/auth/me"));
-            await refresh();
-          }}
-          onBack={() => {
-            setLanding(true);
-            history.pushState({ surface: "site" }, "", "/");
-          }}
-          notify={notify}
-        />
-        {toastNode}
-      </>
-    );
-  return (
-    <div className="app-shell" data-page={page}>
-      <IdleGuard />
-      <aside
-        inert={smallScreen && !menu}
-        className={"sidebar " + (menu ? "visible" : "")}
-      >
-        <a
-          href="/"
-          className="brand-link"
-          onClick={(e) => {
-            e.preventDefault();
-            if (dirty && !window.confirm("Покинуть несохранённый приём?"))
-              return;
-            setDirty(false);
-            setLanding(true);
-            history.pushState({ surface: "site" }, "", "/");
-          }}
-        >
-          <span className="workspace-wordmark">Приём</span>
-        </a>
-        <nav
-          id="app-navigation"
-          aria-label={t("Разделы приложения", "Application navigation")}
-        >
-          {nav.map(([p, Icon, ru, en]) => (
-            <button
-              key={p}
-              aria-current={
-                page === p || (p === "encounters" && page === "visit")
-                  ? "page"
-                  : undefined
-              }
-              className={
-                "nav-item " +
-                (page === p || (p === "encounters" && page === "visit")
-                  ? "active"
-                  : "")
-              }
-              onClick={() => go(p)}
-            >
-              <Icon size={19} />
-              <span>{t(ru, en)}</span>
-              {p === "patients" && patients.length > 0 && (
-                <span className="nav-count">{patients.length}</span>
-              )}
-            </button>
-          ))}
-        </nav>
-        <div className="sidebar-bottom">
-          <div className="doctor-profile">
-            <button
-              className="avatar doctor-avatar"
-              aria-label={t("Открыть настройки", "Open settings")}
-              aria-current={page === "settings" ? "page" : undefined}
-              onClick={() => go("settings")}
-            >
-              {initials(profile.doctor_name || "Врач")}
-            </button>
-            <button
-              className="icon-button"
-              aria-label="Выйти"
-              onClick={() => {
-                if (dirty && !window.confirm("Выйти без сохранения?")) return;
-                action("logout", async () => {
-                  await api("/auth/logout", "POST");
-                  setUser(null);
-                  setVisit(null);
-                  setDirty(false);
-                });
-              }}
-            >
-              <LogOut size={17} />
-            </button>
-          </div>
-        </div>
-      </aside>
-      {menu && (
-        <button
-          className="menu-scrim"
-          aria-label="Закрыть меню"
-          onClick={() => setMenu(false)}
-        />
-      )}
-      <main className="main" inert={smallScreen && menu}>
-        <header className="topbar">
-          <div className="topbar-left">
-            <button
-              className="icon-button mobile-menu"
-              aria-label="Меню"
-              aria-expanded={menu}
-              aria-controls="app-navigation"
-              onClick={() => setMenu(!menu)}
-            >
-              <Menu size={22} />
-            </button>
-            <span className="breadcrumb">
-              <strong>{t(...titles[page])}</strong>
-            </span>
-          </div>
-          <div className="topbar-right">
-            <AppearanceControl notify={notify} lang={lang} />
-            <span className="connection">
-              <i />
-              {t("Локальный режим", "Local mode")}
-            </span>
-            <button
-              className="language-button"
-              onClick={changeLang}
-              aria-label="Сменить язык"
-            >
-              <Globe size={15} />
-              {lang.toUpperCase()}
-            </button>
-          </div>
-        </header>
-        <div className="page-content">
-          <Suspense fallback={<p role="status">Загружаем раздел…</p>}>
-            {page === "dashboard" && (
-              <Dashboard
-                patients={patients}
-                visits={visits}
-                docs={docs}
-                lang={lang}
-                doctor={profile.doctor_name}
-                go={go}
-                openVisit={openVisit}
-                newVisit={() => setModal("newVisit")}
-                demo={() => setModal("demo")}
-              />
-            )}
-            {page === "patients" && (
-              <>
-                <PageHeading
-                  title={t("Пациенты", "Patients")}
-                  subtitle={t(
-                    "Карточки пациентов и история ваших приёмов.",
-                    "Patient records and consultation history.",
-                  )}
-                >
-                  <Button
-                    variant="primary"
-                    onClick={() => {
-                      setPatientEdit(null);
-                      setModal("patient");
-                    }}
-                  >
-                    <Plus size={18} />
-                    {t("Добавить пациента", "Add patient")}
-                  </Button>
-                </PageHeading>
-                <SearchBar
-                  value={search}
-                  set={setSearch}
-                  placeholder={t(
-                    "Найти пациента по имени…",
-                    "Search patients by name…",
-                  )}
-                />
-                <section className="panel">
-                  {filteredPatients.length ? (
-                    <div className="table-scroll">
-                      <table className="patient-table">
-                        <thead>
-                          <tr>
-                            <th>{t("Пациент", "Patient")}</th>
-                            <th>{t("Дата рождения", "Date of birth")}</th>
-                            <th>{t("Приёмы", "Visits")}</th>
-                            <th>{t("Примечание", "Note")}</th>
-                            <th>
-                              <span className="sr-only">Действия</span>
-                            </th>
-                          </tr>
-                        </thead>
-                        <tbody>
-                          {filteredPatients.map((p) => (
-                            <tr key={p.id}>
-                              <td>
-                                <div className="person-cell">
-                                  <span className="avatar">
-                                    {initials(p.name)}
-                                  </span>
-                                  <div>
-                                    <strong>{p.name}</strong>
-                                  </div>
-                                </div>
-                              </td>
-                              <td
-                                data-label={t("Дата рождения", "Date of birth")}
-                              >
-                                {p.birth_date ? date(p.birth_date) : "—"}
-                              </td>
-                              <td data-label={t("Приёмы", "Visits")}>
-                                {p.encounters_count}
-                              </td>
-                              <td
-                                className="note-cell"
-                                data-label={t("Примечание", "Note")}
-                              >
-                                {p.note || "—"}
-                              </td>
-                              <td>
-                                <div className="row-actions">
-                                  <button
-                                    className="icon-button"
-                                    aria-label={"Редактировать " + p.name}
-                                    onClick={() => {
-                                      setPatientEdit(p);
-                                      setModal("patient");
-                                    }}
-                                  >
-                                    <Pencil size={16} />
-                                  </button>
-                                  <button
-                                    className="icon-button"
-                                    aria-label={"Удалить " + p.name}
-                                    onClick={() =>
-                                      ask(
-                                        "Удалить пациента?",
-                                        "Будут удалены его приёмы, вложения и документы. Это действие нельзя отменить.",
-                                        async () => {
-                                          await api(
-                                            "/patients/" + p.id,
-                                            "DELETE",
-                                          );
-                                          await refresh();
-                                          notify("Пациент удалён");
-                                        },
-                                      )
-                                    }
-                                  >
-                                    <Trash2 size={16} />
-                                  </button>
-                                  <Button
-                                    onClick={() =>
-                                      action("new", async () => {
-                                        const e = await api<Encounter>(
-                                          "/encounters",
-                                          "POST",
-                                          { patient_id: p.id },
-                                        );
-                                        setVisit(e);
-                                        setPage("visit");
-                                        await refresh();
-                                      })
-                                    }
-                                  >
-                                    <Plus size={15} />
-                                    {t("Приём", "Visit")}
-                                  </Button>
-                                </div>
-                              </td>
-                            </tr>
-                          ))}
-                        </tbody>
-                      </table>
-                    </div>
-                  ) : (
-                    <Empty
-                      icon={Users}
-                      title={
-                        search
-                          ? t("Ничего не найдено", "No matches")
-                          : t("В картотеке пока пусто", "No patients yet")
-                      }
-                      text={
-                        search
-                          ? t("Попробуйте другое имя.", "Try another name.")
-                          : t(
-                              "Добавьте первого пациента.",
-                              "Add your first patient.",
-                            )
-                      }
-                    >
-                      <Button
-                        onClick={() => {
-                          setPatientEdit(null);
-                          setModal("patient");
-                        }}
-                      >
-                        <Plus size={16} />
-                        {t("Добавить пациента", "Add patient")}
-                      </Button>
-                    </Empty>
-                  )}
-                </section>
-              </>
-            )}
-            {page === "encounters" && (
-              <>
-                <PageHeading
-                  title={t("Приёмы", "Visits")}
-                  subtitle={t(
-                    "История разговоров, сведений и документов.",
-                    "Your consultation history and documents.",
-                  )}
-                >
-                  <Button
-                    variant="primary"
-                    onClick={() => setModal("newVisit")}
-                  >
-                    <Plus size={18} />
-                    {t("Новый приём", "New visit")}
-                  </Button>
-                </PageHeading>
-                <div className="list-tools">
-                  <SearchBar
-                    value={search}
-                    set={setSearch}
-                    placeholder={t(
-                      "Поиск по пациенту или приёму…",
-                      "Search patient or visit…",
-                    )}
-                  />
-                  <Filter
-                    value={filter}
-                    set={setFilter}
-                    options={[
-                      ["all", t("Все", "All")],
-                      ["draft", t("В работе", "In progress")],
-                      ["completed", t("Завершённые", "Completed")],
-                    ]}
-                  />
-                </div>
-                <section className="panel">
-                  {filteredVisits.length ? (
-                    <VisitTable
-                      rows={filteredVisits}
-                      open={openVisit}
-                      lang={lang}
-                    />
-                  ) : (
-                    <Empty
-                      icon={ClipboardList}
-                      title={t("Приёмов пока нет", "No visits found")}
-                      text={t(
-                        "Создайте новый приём или откройте пример.",
-                        "Create a visit or open an example.",
-                      )}
-                    >
-                      <Button onClick={() => setModal("demo")}>
-                        <FileText size={16} />
-                        {t("Примеры приёмов", "Visit examples")}
-                      </Button>
-                    </Empty>
-                  )}
-                </section>
-              </>
-            )}
-            {page === "library" && <Library lang={lang} notify={notify} />}
-            {page === "documents" && (
-              <>
-                <PageHeading
-                  title={t("Документы", "Documents")}
-                  subtitle={t(
-                    "Черновики и проверенные версии документов ваших приёмов.",
-                    "Drafts and reviewed versions of your consultation documents.",
-                  )}
-                />
-                <div className="list-tools">
-                  <SearchBar
-                    value={search}
-                    set={setSearch}
-                    placeholder={t(
-                      "Найти документ или пациента…",
-                      "Search document or patient…",
-                    )}
-                  />
-                  <Filter
-                    value={filter}
-                    set={setFilter}
-                    options={[
-                      ["all", t("Все", "All")],
-                      ["draft", t("Черновики", "Drafts")],
-                      ["reviewed", t("Проверенные", "Reviewed")],
-                    ]}
-                  />
-                </div>
-                <section className="panel">
-                  {filteredDocs.length ? (
-                    <div className="document-list">
-                      {filteredDocs.map((d) => (
-                        <button
-                          className="document-row"
-                          key={d.id}
-                          onClick={() =>
-                            action("doc", async () =>
-                              setDocOpen(await api("/documents/" + d.id)),
-                            )
-                          }
-                        >
-                          <span className="document-icon">
-                            <FileText size={21} />
-                          </span>
-                          <div>
-                            <strong>{t(...TEMPLATES[d.type])}</strong>
-                            <span>
-                              {d.patient_name} · {date(d.created)} · v
-                              {d.version}
-                            </span>
-                          </div>
-                          <span
-                            className={
-                              "badge " +
-                              (d.status === "reviewed" ? "green" : "")
-                            }
-                          >
-                            {d.status === "reviewed"
-                              ? t("Проверен", "Reviewed")
-                              : t("Черновик", "Draft")}
-                          </span>
-                          <ChevronRight size={18} />
-                        </button>
-                      ))}
-                    </div>
-                  ) : (
-                    <Empty
-                      icon={FileText}
-                      title={t(
-                        "Здесь появятся документы",
-                        "Documents will appear here",
-                      )}
-                      text={t(
-                        "Откройте приём, проверьте карточку и выберите шаблон.",
-                        "Open a visit, review the record and choose a template.",
-                      )}
-                    >
-                      <Button onClick={() => go("encounters")}>
-                        {t("К приёмам", "View visits")}
-                        <ArrowRight size={16} />
-                      </Button>
-                    </Empty>
-                  )}
-                </section>
-              </>
-            )}
-            {page === "visit" && visit && (
-              <VisitWorkspace
-                key={visit.id}
-                encounter={visit}
-                setEncounter={setVisit}
-                refresh={refresh}
-                action={action}
-                busy={busy}
-                notify={notify}
-                setDirty={setDirty}
-                openDoc={async (id) =>
-                  setDocOpen(await api("/documents/" + id))
-                }
-                lang={lang}
-                back={() => go("encounters")}
-                ask={ask}
-              />
-            )}
-            {page === "settings" && (
-              <Account
-                profile={profile}
-                update={setProfile}
-                lang={lang}
-                changeLang={changeLang}
-                action={action}
-                notify={notify}
-                refresh={refresh}
-                ask={ask}
-                logout={() => {
-                  setUser(null);
-                  setVisit(null);
-                  setPatients([]);
-                  setVisits([]);
-                  setDocs([]);
-                  setDocOpen(null);
-                  setDirty(false);
-                }}
-                install={
-                  deferredInstall
-                    ? async () => {
-                        await deferredInstall.prompt();
-                        const result = await deferredInstall.userChoice;
-                        if (result.outcome === "accepted") {
-                          setDeferredInstall(null);
-                          notify("Приложение установлено");
-                        }
-                      }
-                    : null
-                }
-              />
-            )}
-          </Suspense>
-        </div>
-        <LegalNotice compact />
-      </main>
-      {modal === "patient" && (
-        <PatientModal
-          patient={patientEdit}
-          close={() => setModal(null)}
-          save={async (body) => {
-            await action("patient", async () => {
-              await api(
-                patientEdit ? "/patients/" + patientEdit.id : "/patients",
-                patientEdit ? "PUT" : "POST",
-                body,
-              );
+  function renderContent() {
+    if (loading && !landing) return null;
+    if (landing)
+      return (
+        <>
+          <Landing enter={enter} />
+          {toastNode}
+        </>
+      );
+    if (!user)
+      return (
+        <>
+          <Login
+            onLogin={async () => {
+              const currentUser = await api("/auth/me");
               await refresh();
-              setModal(null);
-              notify(patientEdit ? "Карточка обновлена" : "Пациент добавлен");
-            });
-          }}
-          busy={busy !== ""}
-        />
-      )}
-      {modal === "newVisit" && (
-        <NewVisitModal
-          patients={patients}
-          close={() => setModal(null)}
-          addPatient={() => {
-            setPatientEdit(null);
-            setModal("patient");
-          }}
-          demo={() => setModal("demo")}
-          busy={busy !== ""}
-          create={async (patient_id, title) =>
-            action("newVisit", async () => {
-              const e = await api<Encounter>("/encounters", "POST", {
-                patient_id,
-                title,
-              });
-              setVisit(e);
+              setUser(currentUser);
+            }}
+            onBack={() => {
+              setLanding(true);
+              history.pushState({ surface: "site" }, "", "/");
+            }}
+            notify={notify}
+            onBusyChange={setEntering}
+          />
+          {toastNode}
+        </>
+      );
+    return (
+      <div className="app-shell" data-page={page}>
+        <IdleGuard />
+        <aside
+          inert={smallScreen && !menu}
+          className={"sidebar " + (menu ? "visible" : "")}
+        >
+          <a
+            href="/"
+            className="brand-link"
+            onClick={(e) => {
+              e.preventDefault();
+              if (dirty && !window.confirm("Покинуть несохранённый приём?"))
+                return;
               setDirty(false);
-              setPage("visit");
-              setModal(null);
-              await refresh();
-            })
-          }
-        />
-      )}
-      {modal === "demo" && (
-        <Modal
-          title={t("Выберите пример приёма", "Choose a visit example")}
-          onClose={() => setModal(null)}
-        >
-          <p className="modal-intro">
-            {t(
-              "Вымышленные пациенты, подготовленные диалоги и воспроизводимый разбор. Микрофон не требуется.",
-              "Fictional patients, prepared conversations and reproducible results. No microphone required.",
-            )}
-          </p>
-          <div className="scenario-list">
-            {scenarios.map((s, i) => (
+              setLanding(true);
+              history.pushState({ surface: "site" }, "", "/");
+            }}
+          >
+            <span className="workspace-wordmark">Приём</span>
+          </a>
+          <nav
+            id="app-navigation"
+            aria-label={t("Разделы приложения", "Application navigation")}
+          >
+            {nav.map(([p, Icon, ru, en]) => (
               <button
-                key={s.id}
-                disabled={!!busy}
+                key={p}
+                aria-current={
+                  page === p || (p === "encounters" && page === "visit")
+                    ? "page"
+                    : undefined
+                }
+                className={
+                  "nav-item " +
+                  (page === p || (p === "encounters" && page === "visit")
+                    ? "active"
+                    : "")
+                }
+                onClick={() => go(p)}
+              >
+                <Icon size={19} />
+                <span>{t(ru, en)}</span>
+                {p === "patients" && patients.length > 0 && (
+                  <span className="nav-count">{patients.length}</span>
+                )}
+              </button>
+            ))}
+          </nav>
+          <div className="sidebar-bottom">
+            <div className="doctor-profile">
+              <button
+                className="avatar doctor-avatar"
+                aria-label={t("Открыть настройки", "Open settings")}
+                aria-current={page === "settings" ? "page" : undefined}
+                onClick={() => go("settings")}
+              >
+                {initials(profile.doctor_name || "Врач")}
+              </button>
+              <button
+                className="icon-button"
+                aria-label="Выйти"
                 onClick={() => {
-                  if (
-                    dirty &&
-                    !window.confirm(
-                      "Открыть пример без сохранения текущих изменений?",
-                    )
-                  )
-                    return;
-                  action("demo", async () => {
-                    const e = await api<Encounter>(
-                      "/scenarios/" + s.id + "/start",
-                      "POST",
-                    );
-                    setVisit(e);
+                  if (dirty && !window.confirm("Выйти без сохранения?")) return;
+                  action("logout", async () => {
+                    await api("/auth/logout", "POST");
+                    setUser(null);
+                    setVisit(null);
                     setDirty(false);
-                    setPage("visit");
-                    setModal(null);
-                    await refresh();
-                    notify("Пример приёма открыт");
                   });
                 }}
               >
-                <span className="scenario-number">0{i + 1}</span>
-                <div>
-                  <strong>{s.title}</strong>
-                  <span>{s.subtitle}</span>
-                </div>
-                <span className="badge">{s.language.toUpperCase()}</span>
-                <ArrowUpRight size={20} />
+                <LogOut size={17} />
               </button>
-            ))}
+            </div>
           </div>
-          <div className="notice">
-            <ShieldCheck size={17} />
-            {t(
-              "Результаты примеров подготовлены заранее. Произвольный текст не выдаётся за результат работы нейросети.",
-              "Example results are prepared in advance. Arbitrary text is not presented as AI analysis.",
-            )}
+        </aside>
+        {menu && (
+          <button
+            className="menu-scrim"
+            aria-label="Закрыть меню"
+            onClick={() => setMenu(false)}
+          />
+        )}
+        <main className="main" inert={smallScreen && menu}>
+          <header className="topbar">
+            <div className="topbar-left">
+              <button
+                className="icon-button mobile-menu"
+                aria-label="Меню"
+                aria-expanded={menu}
+                aria-controls="app-navigation"
+                onClick={() => setMenu(!menu)}
+              >
+                <Menu size={22} />
+              </button>
+              <span className="breadcrumb">
+                <strong>{t(...titles[page])}</strong>
+              </span>
+            </div>
+            <div className="topbar-right">
+              <AppearanceControl notify={notify} lang={lang} />
+              <span className="connection">
+                <i />
+                {t("Локальный режим", "Local mode")}
+              </span>
+              <button
+                className="language-button"
+                onClick={changeLang}
+                aria-label="Сменить язык"
+              >
+                <Globe size={15} />
+                {lang.toUpperCase()}
+              </button>
+            </div>
+          </header>
+          <div className="page-content">
+            <Suspense fallback={<LoadingScreen inline />}>
+              {page === "dashboard" && (
+                <Dashboard
+                  patients={patients}
+                  visits={visits}
+                  docs={docs}
+                  lang={lang}
+                  doctor={profile.doctor_name}
+                  go={go}
+                  openVisit={openVisit}
+                  newVisit={() => setModal("newVisit")}
+                  demo={() => setModal("demo")}
+                />
+              )}
+              {page === "patients" && (
+                <>
+                  <PageHeading
+                    title={t("Пациенты", "Patients")}
+                    subtitle={t(
+                      "Карточки пациентов и история ваших приёмов.",
+                      "Patient records and consultation history.",
+                    )}
+                  >
+                    <Button
+                      variant="primary"
+                      onClick={() => {
+                        setPatientEdit(null);
+                        setModal("patient");
+                      }}
+                    >
+                      <Plus size={18} />
+                      {t("Добавить пациента", "Add patient")}
+                    </Button>
+                  </PageHeading>
+                  <SearchBar
+                    value={search}
+                    set={setSearch}
+                    placeholder={t(
+                      "Найти пациента по имени…",
+                      "Search patients by name…",
+                    )}
+                  />
+                  <section className="panel">
+                    {filteredPatients.length ? (
+                      <div className="table-scroll">
+                        <table className="patient-table">
+                          <thead>
+                            <tr>
+                              <th>{t("Пациент", "Patient")}</th>
+                              <th>{t("Дата рождения", "Date of birth")}</th>
+                              <th>{t("Приёмы", "Visits")}</th>
+                              <th>{t("Примечание", "Note")}</th>
+                              <th>
+                                <span className="sr-only">Действия</span>
+                              </th>
+                            </tr>
+                          </thead>
+                          <tbody>
+                            {filteredPatients.map((p) => (
+                              <tr key={p.id}>
+                                <td>
+                                  <div className="person-cell">
+                                    <span className="avatar">
+                                      {initials(p.name)}
+                                    </span>
+                                    <div>
+                                      <strong>{p.name}</strong>
+                                    </div>
+                                  </div>
+                                </td>
+                                <td
+                                  data-label={t(
+                                    "Дата рождения",
+                                    "Date of birth",
+                                  )}
+                                >
+                                  {p.birth_date ? date(p.birth_date) : "—"}
+                                </td>
+                                <td data-label={t("Приёмы", "Visits")}>
+                                  {p.encounters_count}
+                                </td>
+                                <td
+                                  className="note-cell"
+                                  data-label={t("Примечание", "Note")}
+                                >
+                                  {p.note || "—"}
+                                </td>
+                                <td>
+                                  <div className="row-actions">
+                                    <button
+                                      className="icon-button"
+                                      aria-label={"Редактировать " + p.name}
+                                      onClick={() => {
+                                        setPatientEdit(p);
+                                        setModal("patient");
+                                      }}
+                                    >
+                                      <Pencil size={16} />
+                                    </button>
+                                    <button
+                                      className="icon-button"
+                                      aria-label={"Удалить " + p.name}
+                                      onClick={() =>
+                                        ask(
+                                          "Удалить пациента?",
+                                          "Будут удалены его приёмы, вложения и документы. Это действие нельзя отменить.",
+                                          async () => {
+                                            await api(
+                                              "/patients/" + p.id,
+                                              "DELETE",
+                                            );
+                                            await refresh();
+                                            notify("Пациент удалён");
+                                          },
+                                        )
+                                      }
+                                    >
+                                      <Trash2 size={16} />
+                                    </button>
+                                    <Button
+                                      onClick={() =>
+                                        action("new", async () => {
+                                          const e = await api<Encounter>(
+                                            "/encounters",
+                                            "POST",
+                                            { patient_id: p.id },
+                                          );
+                                          setVisit(e);
+                                          setPage("visit");
+                                          await refresh();
+                                        })
+                                      }
+                                    >
+                                      <Plus size={15} />
+                                      {t("Приём", "Visit")}
+                                    </Button>
+                                  </div>
+                                </td>
+                              </tr>
+                            ))}
+                          </tbody>
+                        </table>
+                      </div>
+                    ) : (
+                      <Empty
+                        icon={Users}
+                        title={
+                          search
+                            ? t("Ничего не найдено", "No matches")
+                            : t("В картотеке пока пусто", "No patients yet")
+                        }
+                        text={
+                          search
+                            ? t("Попробуйте другое имя.", "Try another name.")
+                            : t(
+                                "Добавьте первого пациента.",
+                                "Add your first patient.",
+                              )
+                        }
+                      >
+                        <Button
+                          onClick={() => {
+                            setPatientEdit(null);
+                            setModal("patient");
+                          }}
+                        >
+                          <Plus size={16} />
+                          {t("Добавить пациента", "Add patient")}
+                        </Button>
+                      </Empty>
+                    )}
+                  </section>
+                </>
+              )}
+              {page === "encounters" && (
+                <>
+                  <PageHeading
+                    title={t("Приёмы", "Visits")}
+                    subtitle={t(
+                      "История разговоров, сведений и документов.",
+                      "Your consultation history and documents.",
+                    )}
+                  >
+                    <Button
+                      variant="primary"
+                      onClick={() => setModal("newVisit")}
+                    >
+                      <Plus size={18} />
+                      {t("Новый приём", "New visit")}
+                    </Button>
+                  </PageHeading>
+                  <div className="list-tools">
+                    <SearchBar
+                      value={search}
+                      set={setSearch}
+                      placeholder={t(
+                        "Поиск по пациенту или приёму…",
+                        "Search patient or visit…",
+                      )}
+                    />
+                    <Filter
+                      value={filter}
+                      set={setFilter}
+                      options={[
+                        ["all", t("Все", "All")],
+                        ["draft", t("В работе", "In progress")],
+                        ["completed", t("Завершённые", "Completed")],
+                      ]}
+                    />
+                  </div>
+                  <section className="panel">
+                    {filteredVisits.length ? (
+                      <VisitTable
+                        rows={filteredVisits}
+                        open={openVisit}
+                        lang={lang}
+                      />
+                    ) : (
+                      <Empty
+                        icon={ClipboardList}
+                        title={t("Приёмов пока нет", "No visits found")}
+                        text={t(
+                          "Создайте новый приём или откройте пример.",
+                          "Create a visit or open an example.",
+                        )}
+                      >
+                        <Button onClick={() => setModal("demo")}>
+                          <FileText size={16} />
+                          {t("Примеры приёмов", "Visit examples")}
+                        </Button>
+                      </Empty>
+                    )}
+                  </section>
+                </>
+              )}
+              {page === "library" && <Library lang={lang} notify={notify} />}
+              {page === "documents" && (
+                <>
+                  <PageHeading
+                    title={t("Документы", "Documents")}
+                    subtitle={t(
+                      "Черновики и проверенные версии документов ваших приёмов.",
+                      "Drafts and reviewed versions of your consultation documents.",
+                    )}
+                  />
+                  <div className="list-tools">
+                    <SearchBar
+                      value={search}
+                      set={setSearch}
+                      placeholder={t(
+                        "Найти документ или пациента…",
+                        "Search document or patient…",
+                      )}
+                    />
+                    <Filter
+                      value={filter}
+                      set={setFilter}
+                      options={[
+                        ["all", t("Все", "All")],
+                        ["draft", t("Черновики", "Drafts")],
+                        ["reviewed", t("Проверенные", "Reviewed")],
+                      ]}
+                    />
+                  </div>
+                  <section className="panel">
+                    {filteredDocs.length ? (
+                      <div className="document-list">
+                        {filteredDocs.map((d) => (
+                          <button
+                            className="document-row"
+                            key={d.id}
+                            onClick={() =>
+                              action("doc", async () =>
+                                setDocOpen(await api("/documents/" + d.id)),
+                              )
+                            }
+                          >
+                            <span className="document-icon">
+                              <FileText size={21} />
+                            </span>
+                            <div>
+                              <strong>{t(...TEMPLATES[d.type])}</strong>
+                              <span>
+                                {d.patient_name} · {date(d.created)} · v
+                                {d.version}
+                              </span>
+                            </div>
+                            <span
+                              className={
+                                "badge " +
+                                (d.status === "reviewed" ? "green" : "")
+                              }
+                            >
+                              {d.status === "reviewed"
+                                ? t("Проверен", "Reviewed")
+                                : t("Черновик", "Draft")}
+                            </span>
+                            <ChevronRight size={18} />
+                          </button>
+                        ))}
+                      </div>
+                    ) : (
+                      <Empty
+                        icon={FileText}
+                        title={t(
+                          "Здесь появятся документы",
+                          "Documents will appear here",
+                        )}
+                        text={t(
+                          "Откройте приём, проверьте карточку и выберите шаблон.",
+                          "Open a visit, review the record and choose a template.",
+                        )}
+                      >
+                        <Button onClick={() => go("encounters")}>
+                          {t("К приёмам", "View visits")}
+                          <ArrowRight size={16} />
+                        </Button>
+                      </Empty>
+                    )}
+                  </section>
+                </>
+              )}
+              {page === "visit" && visit && (
+                <VisitWorkspace
+                  key={visit.id}
+                  encounter={visit}
+                  setEncounter={setVisit}
+                  refresh={refresh}
+                  action={action}
+                  busy={busy}
+                  notify={notify}
+                  setDirty={setDirty}
+                  openDoc={async (id) =>
+                    setDocOpen(await api("/documents/" + id))
+                  }
+                  lang={lang}
+                  back={() => go("encounters")}
+                  ask={ask}
+                />
+              )}
+              {page === "settings" && (
+                <Account
+                  profile={profile}
+                  update={setProfile}
+                  lang={lang}
+                  changeLang={changeLang}
+                  action={action}
+                  notify={notify}
+                  refresh={refresh}
+                  ask={ask}
+                  logout={() => {
+                    setUser(null);
+                    setVisit(null);
+                    setPatients([]);
+                    setVisits([]);
+                    setDocs([]);
+                    setDocOpen(null);
+                    setDirty(false);
+                  }}
+                  install={
+                    deferredInstall
+                      ? async () => {
+                          await deferredInstall.prompt();
+                          const result = await deferredInstall.userChoice;
+                          if (result.outcome === "accepted") {
+                            setDeferredInstall(null);
+                            notify("Приложение установлено");
+                          }
+                        }
+                      : null
+                  }
+                />
+              )}
+            </Suspense>
           </div>
-        </Modal>
-      )}
-      {docOpen && (
-        <DocumentModal
-          doc={docOpen}
-          edit={async (body) => {
-            await api("/documents/" + docOpen.id + "/contents", "PUT", body);
-            setDocOpen(await api("/documents/" + docOpen.id));
-            await refresh();
-            if (visit) setVisit(await api("/encounters/" + visit.id));
-            notify("Документ сохранён");
-          }}
-          close={() => setDocOpen(null)}
-          lang={lang}
-          busy={!!busy}
-          review={() =>
-            action("review", async () => {
-              await api("/documents/" + docOpen.id + "/review", "POST");
+          <LegalNotice compact />
+        </main>
+        {modal === "patient" && (
+          <PatientModal
+            patient={patientEdit}
+            close={() => setModal(null)}
+            save={async (body) => {
+              await action("patient", async () => {
+                await api(
+                  patientEdit ? "/patients/" + patientEdit.id : "/patients",
+                  patientEdit ? "PUT" : "POST",
+                  body,
+                );
+                await refresh();
+                setModal(null);
+                notify(patientEdit ? "Карточка обновлена" : "Пациент добавлен");
+              });
+            }}
+            busy={busy !== ""}
+          />
+        )}
+        {modal === "newVisit" && (
+          <NewVisitModal
+            patients={patients}
+            close={() => setModal(null)}
+            addPatient={() => {
+              setPatientEdit(null);
+              setModal("patient");
+            }}
+            demo={() => setModal("demo")}
+            busy={busy !== ""}
+            create={async (patient_id, title) =>
+              action("newVisit", async () => {
+                const e = await api<Encounter>("/encounters", "POST", {
+                  patient_id,
+                  title,
+                });
+                setVisit(e);
+                setDirty(false);
+                setPage("visit");
+                setModal(null);
+                await refresh();
+              })
+            }
+          />
+        )}
+        {modal === "demo" && (
+          <Modal
+            title={t("Выберите пример приёма", "Choose a visit example")}
+            onClose={() => setModal(null)}
+          >
+            <p className="modal-intro">
+              {t(
+                "Вымышленные пациенты, подготовленные диалоги и воспроизводимый разбор. Микрофон не требуется.",
+                "Fictional patients, prepared conversations and reproducible results. No microphone required.",
+              )}
+            </p>
+            <div className="scenario-list">
+              {scenarios.map((s, i) => (
+                <button
+                  key={s.id}
+                  disabled={!!busy}
+                  onClick={() => {
+                    if (
+                      dirty &&
+                      !window.confirm(
+                        "Открыть пример без сохранения текущих изменений?",
+                      )
+                    )
+                      return;
+                    action("demo", async () => {
+                      const e = await api<Encounter>(
+                        "/scenarios/" + s.id + "/start",
+                        "POST",
+                      );
+                      setVisit(e);
+                      setDirty(false);
+                      setPage("visit");
+                      setModal(null);
+                      await refresh();
+                      notify("Пример приёма открыт");
+                    });
+                  }}
+                >
+                  <span className="scenario-number">0{i + 1}</span>
+                  <div>
+                    <strong>{s.title}</strong>
+                    <span>{s.subtitle}</span>
+                  </div>
+                  <span className="badge">{s.language.toUpperCase()}</span>
+                  <ArrowUpRight size={20} />
+                </button>
+              ))}
+            </div>
+            <div className="notice">
+              <ShieldCheck size={17} />
+              {t(
+                "Результаты примеров подготовлены заранее. Произвольный текст не выдаётся за результат работы нейросети.",
+                "Example results are prepared in advance. Arbitrary text is not presented as AI analysis.",
+              )}
+            </div>
+          </Modal>
+        )}
+        {docOpen && (
+          <DocumentModal
+            doc={docOpen}
+            edit={async (body) => {
+              await api("/documents/" + docOpen.id + "/contents", "PUT", body);
               setDocOpen(await api("/documents/" + docOpen.id));
               await refresh();
               if (visit) setVisit(await api("/encounters/" + visit.id));
-              notify("Документ проверен. Экспорт доступен.");
-            })
-          }
-          exportDoc={(format) =>
-            action("export", async () => {
-              await download(
-                "/documents/" + docOpen.id + "/export/" + format,
-                `priem-${docOpen.id.slice(0, 8)}.${format}`,
-              );
-              notify("Файл подготовлен");
-            })
-          }
-          remove={() =>
-            ask(
-              "Удалить документ?",
-              "Будет удалена только выбранная версия.",
-              async () => {
-                await api("/documents/" + docOpen.id, "DELETE");
-                setDocOpen(null);
+              notify("Документ сохранён");
+            }}
+            close={() => setDocOpen(null)}
+            lang={lang}
+            busy={!!busy}
+            review={() =>
+              action("review", async () => {
+                await api("/documents/" + docOpen.id + "/review", "POST");
+                setDocOpen(await api("/documents/" + docOpen.id));
                 await refresh();
                 if (visit) setVisit(await api("/encounters/" + visit.id));
-              },
-            )
-          }
-        />
-      )}
-      {confirm && (
-        <Modal title={confirm.title} onClose={() => setConfirm(null)}>
-          <p className="modal-intro">{confirm.text}</p>
-          <div className="modal-actions">
-            <Button onClick={() => setConfirm(null)}>Отмена</Button>
-            <Button
-              variant="danger"
-              disabled={!!busy}
-              onClick={() =>
-                action("confirm", async () => {
-                  await confirm.run();
-                  setConfirm(null);
-                })
-              }
-            >
-              {busy ? (
-                <Loader2 className="spin" size={16} />
-              ) : (
-                <Trash2 size={16} />
-              )}
-              Подтвердить
-            </Button>
-          </div>
-        </Modal>
-      )}
-      {toastNode}
-    </div>
+                notify("Документ проверен. Экспорт доступен.");
+              })
+            }
+            exportDoc={(format) =>
+              action("export", async () => {
+                await download(
+                  "/documents/" + docOpen.id + "/export/" + format,
+                  `priem-${docOpen.id.slice(0, 8)}.${format}`,
+                );
+                notify("Файл подготовлен");
+              })
+            }
+            remove={() =>
+              ask(
+                "Удалить документ?",
+                "Будет удалена только выбранная версия.",
+                async () => {
+                  await api("/documents/" + docOpen.id, "DELETE");
+                  setDocOpen(null);
+                  await refresh();
+                  if (visit) setVisit(await api("/encounters/" + visit.id));
+                },
+              )
+            }
+          />
+        )}
+        {confirm && (
+          <Modal title={confirm.title} onClose={() => setConfirm(null)}>
+            <p className="modal-intro">{confirm.text}</p>
+            <div className="modal-actions">
+              <Button onClick={() => setConfirm(null)}>Отмена</Button>
+              <Button
+                variant="danger"
+                disabled={!!busy}
+                onClick={() =>
+                  action("confirm", async () => {
+                    await confirm.run();
+                    setConfirm(null);
+                  })
+                }
+              >
+                {busy ? (
+                  <Loader2 className="spin" size={16} />
+                ) : (
+                  <Trash2 size={16} />
+                )}
+                Подтвердить
+              </Button>
+            </div>
+          </Modal>
+        )}
+        {toastNode}
+      </div>
+    );
+  }
+  return (
+    <>
+      <LoadingScreen
+        active={(loading || entering) && !landing}
+        error={!landing ? loadError : ""}
+      />
+      {renderContent()}
+    </>
   );
 }

@@ -70,6 +70,28 @@ export default function Library({
     }
   });
   const [previewReady, setPreviewReady] = useState(false);
+  const [zoomed, setZoomed] = useState(false);
+  const [sourceOpen, setSourceOpen] = useState(false);
+  const [closing, setClosing] = useState(false);
+  const closeTimer = useRef<ReturnType<typeof setTimeout> | undefined>(
+    undefined,
+  );
+  useEffect(() => () => clearTimeout(closeTimer.current), []);
+  function closePreview() {
+    if (closing || !canLeaveEditor()) return;
+    if (
+      matchMedia("(prefers-reduced-motion: reduce)").matches ||
+      document.documentElement.dataset.reducedMotion === "true"
+    ) {
+      setSelected(null);
+      return;
+    }
+    setClosing(true);
+    closeTimer.current = setTimeout(() => {
+      setSelected(null);
+      setClosing(false);
+    }, 160);
+  }
   const [editing, setEditing] = useState(false);
   const [fillingDirty, setFillingDirty] = useState(false);
   function canLeaveEditor() {
@@ -107,6 +129,8 @@ export default function Library({
   }, []);
   useEffect(() => {
     setPreviewReady(false);
+    setZoomed(false);
+    setSourceOpen(false);
     setEditing(false);
     setFillingDirty(false);
     if (selected) dialog.current?.showModal();
@@ -321,7 +345,16 @@ export default function Library({
         <span aria-live="polite">
           {loading
             ? t("Загружаем библиотеку…", "Loading library…")
-            : `${filtered.length} ${t("бланков", "forms")}`}
+            : `${filtered.length} ${t(
+                (
+                  { one: "бланк", few: "бланка", many: "бланков" } as Record<
+                    string,
+                    string
+                  >
+                )[new Intl.PluralRules("ru").select(filtered.length)] ??
+                  "бланков",
+                filtered.length === 1 ? "form" : "forms",
+              )}`}
         </span>
         <a
           href="/workspace/api/library/archive"
@@ -408,6 +441,9 @@ export default function Library({
                   {f.pages} {t("стр.", "pp.")}
                 </span>
               </div>
+              <button className="form-title" onClick={() => setSelected(f)}>
+                {f.title}
+              </button>
               <div className="form-region">
                 {f.region} ·{" "}
                 {f.scope === "clinic"
@@ -416,10 +452,6 @@ export default function Library({
                     ? t("Федеральная форма", "Federal form")
                     : t("Общая подборка", "General collection")}
               </div>
-              <button className="form-title" onClick={() => setSelected(f)}>
-                {f.title}
-              </button>
-              <p>{f.description}</p>
               <div className="form-bottom">
                 <span className={"form-status " + f.status}>
                   <i />
@@ -471,10 +503,14 @@ export default function Library({
       {selected && (
         <dialog
           ref={dialog}
-          className="modal wide form-modal"
+          className={
+            "modal wide form-modal document-viewer library-document-viewer" +
+            (closing ? " is-closing" : "")
+          }
           onCancel={(e) => {
             e.preventDefault();
-            if (canLeaveEditor()) setSelected(null);
+            if (sourceOpen) setSourceOpen(false);
+            else closePreview();
           }}
         >
           <header>
@@ -488,90 +524,148 @@ export default function Library({
               className="icon-button"
               aria-label="Закрыть бланк"
               onClick={() => {
-                if (canLeaveEditor()) setSelected(null);
+                closePreview();
               }}
             >
               <X size={22} />
             </button>
           </header>
-          <div className="form-modal-actions">
-            <span className={"form-status " + selected.status}>
-              <i />
-              {selected.status_label}
-            </span>
-            <button
-              className="button"
-              onClick={() => {
-                if (!editing || canLeaveEditor()) {
-                  setEditing(!editing);
-                  setFillingDirty(false);
-                }
-              }}
-            >
-              {editing
-                ? t("К пустому бланку", "Blank preview")
-                : t("Заполнить бланк", "Fill form")}
-            </button>
-            {!editing && (
-              <button className="button" onClick={() => save(selected)}>
-                <Download size={16} />
-                {t("Скачать PDF", "Download PDF")}
-              </button>
-            )}
-            <button
-              className="button primary"
-              onClick={print}
-              disabled={!previewReady || editing}
-              hidden={editing}
-            >
-              <Printer size={16} />
-              {t("Распечатать", "Print")}
-            </button>
-          </div>
+          {!editing && (
+            <div className="document-toolbar form-preview-meta">
+              <span className={"form-status " + selected.status}>
+                <i />
+                {selected.status_label}
+              </span>
+              <div className="form-source">
+                <button
+                  type="button"
+                  className="text-button form-source-toggle"
+                  aria-expanded={sourceOpen}
+                  aria-controls="library-form-source"
+                  onClick={() => setSourceOpen(!sourceOpen)}
+                >
+                  {t("Источник", "Source")}
+                  <ArrowUpRight size={15} />
+                </button>
+                {sourceOpen && (
+                  <div
+                    className="form-source-content"
+                    id="library-form-source"
+                    role="region"
+                    aria-label={t("Источник бланка", "Form source")}
+                  >
+                    <p>
+                      {selected.region} · {selected.source_name}
+                      {selected.publisher_region &&
+                      selected.publisher_region !== selected.region
+                        ? ` · Место публикации: ${selected.publisher_region}`
+                        : ""}
+                      . {t("Проверка источника", "Source reviewed")}:{" "}
+                      {selected.checked_at.split("-").reverse().join(".")}.
+                    </p>
+                    <p>
+                      {selected.order}.{" "}
+                      {t("Страницы оригинала", "Original pages")}:{" "}
+                      {selected.source_pages.join(", ")}.
+                    </p>
+                    <p>{selected.note}</p>
+                    <a
+                      href={
+                        "/workspace/api/library/" + selected.id + "/original"
+                      }
+                      download
+                    >
+                      <Download size={14} />
+                      {t("Скачать исходный файл", "Download original source")}
+                    </a>
+                    <a
+                      href={selected.source_url}
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      {selected.source_name}
+                      <ArrowUpRight size={14} />
+                    </a>
+                  </div>
+                )}
+              </div>
+            </div>
+          )}
           {editing ? (
-            <BlankFilling
-              formId={selected.id}
-              notify={notify}
-              onDirtyChange={setFillingDirty}
-            />
+            <div className="library-editor">
+              <BlankFilling
+                formId={selected.id}
+                notify={notify}
+                onDirtyChange={setFillingDirty}
+                onFinish={closePreview}
+              />
+            </div>
           ) : (
             <PDFPreview
               ref={preview}
+              fitPages
+              zoomed={zoomed}
+              onZoom={() => setZoomed(!zoomed)}
               onReady={setPreviewReady}
               url={"/workspace/api/library/" + selected.id + "/file"}
             />
           )}
-          <details className="form-source">
-            <summary>
-              {t("Источник и редакция", "Source and version")}
-              <ArrowUpRight size={15} />
-            </summary>
-            <p>
-              {selected.region} · {selected.source_name}
-              {selected.publisher_region &&
-              selected.publisher_region !== selected.region
-                ? ` · Место публикации: ${selected.publisher_region}`
-                : ""}
-              . {t("Проверка источника", "Source reviewed")}:{" "}
-              {selected.checked_at.split("-").reverse().join(".")}.
-            </p>
-            <p>
-              {selected.order}. {t("Страницы оригинала", "Original pages")}:{" "}
-              {selected.source_pages.join(", ")}.
-            </p>
-            <p>{selected.note}</p>
-            <a
-              href={"/workspace/api/library/" + selected.id + "/original"}
-              download
-            >
-              <Download size={14} />
-              {t("Скачать исходный файл", "Download original source")}
-            </a>
-            <a href={selected.source_url} target="_blank" rel="noreferrer">
-              {selected.source_name}
-              <ArrowUpRight size={14} />
-            </a>
-          </details>
+          {!editing && (
+            <div className="document-actions form-modal-actions">
+              {!editing && (
+                <button
+                  type="button"
+                  className="text-button document-zoom-toggle"
+                  aria-pressed={zoomed}
+                  disabled={!previewReady}
+                  onClick={() => setZoomed(!zoomed)}
+                >
+                  {zoomed
+                    ? t("Уместить лист", "Fit page")
+                    : t("Увеличить", "Enlarge")}
+                </button>
+              )}
+              <button
+                className="button"
+                aria-label={
+                  editing
+                    ? t("К пустому бланку", "Blank preview")
+                    : t("Заполнить бланк", "Fill form")
+                }
+                onClick={() => {
+                  if (!editing || canLeaveEditor()) {
+                    setEditing(!editing);
+                    setSourceOpen(false);
+                    setZoomed(false);
+                    setFillingDirty(false);
+                  }
+                }}
+              >
+                {editing
+                  ? t("К бланку", "Blank preview")
+                  : t("Заполнить", "Fill")}
+              </button>
+              {!editing && (
+                <button
+                  className="button primary"
+                  aria-label={t("Скачать PDF", "Download PDF")}
+                  onClick={() => save(selected)}
+                >
+                  <Download size={16} />
+                  PDF
+                </button>
+              )}
+              <button
+                className="button"
+                onClick={print}
+                disabled={!previewReady || editing}
+                hidden={editing}
+              >
+                <Printer size={16} />
+                {t("Печать", "Print")}
+              </button>
+            </div>
+          )}
         </dialog>
       )}
     </section>
