@@ -1,6 +1,6 @@
 import { Files, Search, X } from "./WorkspaceIcons";
 import type { LucideIcon } from "./WorkspaceIcons";
-import { useEffect, useId, useRef, type ReactNode } from "react";
+import { useEffect, useId, useRef, useState, type ReactNode } from "react";
 
 export function Button({
   children,
@@ -97,22 +97,44 @@ export function Empty({
 }
 export function PageHeading({
   title,
-  subtitle,
   children,
 }: {
   title: string;
-  subtitle: string;
+  subtitle?: string;
   children?: ReactNode;
 }) {
   return (
     <div className="page-heading">
       <div>
         <h1>{title}</h1>
-        <p>{subtitle}</p>
       </div>
       {children}
     </div>
   );
+}
+export function CompactSearch({value, set, placeholder}: {value: string; set: (s: string) => void; placeholder: string}) {
+  const [open, setOpen] = useState(false);
+  const [pinned, setPinned] = useState(false);
+  const input = useRef<HTMLInputElement>(null);
+  const container = useRef<HTMLDivElement>(null);
+  const id = useId();
+  const expanded = open || pinned || !!value;
+  useEffect(() => {
+    if (!pinned) return;
+    const timer = window.setTimeout(() => input.current?.focus(), 230);
+    return () => window.clearTimeout(timer);
+  }, [pinned]);
+  return <div ref={container} className={"compact-search" + (expanded ? " is-open" : "")}
+    onMouseEnter={() => { if (window.matchMedia("(hover: hover)").matches) setOpen(true); }}
+    onMouseLeave={() => { if (!pinned && !container.current?.contains(document.activeElement)) setOpen(false); }}
+    onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget as Node)) { setPinned(false); setOpen(false); } }}>
+    <button className="icon-button" type="button" aria-label={placeholder} aria-expanded={expanded} aria-controls={id}
+      onClick={() => { setOpen(true); setPinned(true); }}><Search size={18}/></button>
+    <input ref={input} id={id} type="search" aria-label={placeholder} placeholder={placeholder} value={value}
+      aria-hidden={!expanded} disabled={!expanded} tabIndex={expanded ? 0 : -1} onChange={(e) => set(e.target.value)} onFocus={() => setOpen(true)}
+      onKeyDown={(e) => { if(e.key === "Escape") { set(""); setPinned(false); setOpen(false); input.current?.blur(); } }}/>
+    {value && <button className="icon-button" type="button" aria-label="Очистить поиск" onClick={() => { set(""); input.current?.focus(); }}><X size={15}/></button>}
+  </div>;
 }
 export function SearchBar({
   value,

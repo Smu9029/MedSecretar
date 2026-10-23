@@ -9,7 +9,6 @@ export default function Dashboard({
   lang,
   openVisit,
   newVisit,
-  demo,
 }: {
   patients: Patient[];
   visits: Visit[];
@@ -19,7 +18,6 @@ export default function Dashboard({
   go: (page: Page) => void;
   openVisit: (id: string) => void;
   newVisit: () => void;
-  demo: () => void;
 }) {
   const [search, setSearch] = useState("");
   const [filter, setFilter] = useState("all");
@@ -82,8 +80,8 @@ export default function Dashboard({
           }
         >
           {!search && filter === "all" && (
-            <Button onClick={demo}>
-              {t("Открыть учебный пример", "Explore an example")}
+            <Button onClick={newVisit}>
+              {t("Новый приём", "New visit")}
             </Button>
           )}
         </Empty>

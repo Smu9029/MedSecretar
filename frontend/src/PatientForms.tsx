@@ -1,4 +1,4 @@
-import { BookOpen, FileText, Plus, ShieldCheck, Users } from "./WorkspaceIcons";
+import { Plus, Users } from "./WorkspaceIcons";
 import { useState } from "react";
 
 import type { Patient } from "./domain";
@@ -58,10 +58,7 @@ export function PatientModal({
             placeholder="Необязательные сведения"
           />
         </label>
-        <div className="notice">
-          <ShieldCheck size={16} />
-          Для учебных примеров используйте вымышленные данные.
-        </div>
+
         <div className="modal-actions">
           <Button onClick={close}>Отмена</Button>
           <Button
@@ -80,14 +77,12 @@ export function NewVisitModal({
   patients,
   close,
   addPatient,
-  demo,
   create,
   busy,
 }: {
   patients: Patient[];
   close: () => void;
   addPatient: () => void;
-  demo: () => void;
   create: (p: string, t: string) => void;
   busy: boolean;
 }) {
@@ -125,16 +120,9 @@ export function NewVisitModal({
             <Plus size={16} />
             Добавить нового пациента
           </button>
-          <div className="notice">
-            <BookOpen size={17} />
-            На приёме можно записать разговор, загрузить аудио или добавить
-            заметки вручную.
-          </div>
+
           <div className="modal-actions">
-            <Button onClick={demo}>
-              <FileText size={16} />
-              Пример приёма
-            </Button>
+            <Button onClick={close}>Отмена</Button>
             <Button variant="primary" type="submit" disabled={busy}>
               Создать приём
             </Button>
@@ -144,10 +132,9 @@ export function NewVisitModal({
         <Empty
           icon={Users}
           title="Сначала добавьте пациента"
-          text="Или откройте готовый пример приёма."
+          text=""
         >
           <div className="button-row">
-            <Button onClick={demo}>Открыть пример</Button>
             <Button variant="primary" onClick={addPatient}>
               <Plus size={16} />
               Добавить пациента

@@ -1,7 +1,6 @@
 import MedicalAnalysis from "./MedicalAnalysis";
 import { PatientModal } from "./PatientForms";
 import {
-  ArrowRight,
   ArrowUpRight,
   BookOpen,
   Check,
@@ -57,8 +56,6 @@ export function VisitWorkspace({
     [notes, setNotes] = useState(e.notes),
     [textDirty, setTextDirty] = useState(false),
     [cardDirty, setCardDirty] = useState(false),
-    [job, setJob] = useState(""),
-    [stage, setStage] = useState(""),
     [translation, setTranslation] = useState(false),
     [docType, setDocType] = useState(""),
     [study, setStudy] = useState(""),
@@ -105,39 +102,6 @@ export function VisitWorkspace({
   useEffect(() => {
     setDirty(textDirty || cardDirty || medicalDirty);
   }, [textDirty, cardDirty, medicalDirty]);
-  useEffect(() => {
-    if (!job) return;
-    let active = true;
-    let timer: ReturnType<typeof setTimeout>;
-    const poll = async () => {
-      try {
-        const j = await api("/jobs/" + job);
-        if (!active) return;
-        setStage(j.status);
-        if (j.status === "completed") {
-          setJob("");
-          setEncounter(await api("/encounters/" + e.id));
-          notify("Подготовленный разбор открыт. Проверьте поля карточки.");
-          await refresh();
-          const preferences = await api("/preferences");
-          if (preferences.auto_suggestions) setSuggestionsOpen(true);
-        } else if (j.status === "failed") {
-          setJob("");
-          notify(j.error || "Обработка прервана", true);
-        } else timer = setTimeout(poll, 600);
-      } catch (err) {
-        if (active) {
-          setJob("");
-          notify((err as Error).message, true);
-        }
-      }
-    };
-    poll();
-    return () => {
-      active = false;
-      clearTimeout(timer);
-    };
-  }, [job]);
   async function saveText() {
     const next = await api<Encounter>(
       "/encounters/" + e.id + "/transcript",
@@ -336,7 +300,7 @@ export function VisitWorkspace({
               onClick={() => actionMenuRef.current?.removeAttribute("open")}
             >
               <Button
-                disabled={!!busy || !!job}
+                disabled={!!busy}
                 onClick={() =>
                   action("proposals", async () => {
                     if (textDirty) await saveText();
@@ -370,7 +334,7 @@ export function VisitWorkspace({
             </div>
           </details>
           <Button
-            disabled={!!busy || !!job}
+            disabled={!!busy}
             onClick={() =>
               action("status", async () => {
                 if (textDirty) await saveText();
@@ -603,7 +567,7 @@ export function VisitWorkspace({
               >
                 <Button
                   variant="ghost"
-                  disabled={!!job}
+                  disabled={!!busy}
                   onClick={() => {
                     setEditingText(true);
                     setSegments([
@@ -621,7 +585,7 @@ export function VisitWorkspace({
                   {t("Добавить фрагмент", "Add segment")}
                 </Button>
                 <Button
-                  disabled={!textDirty || !!busy || !!job}
+                  disabled={!textDirty || !!busy}
                   onClick={() =>
                     action("saveText", async () => {
                       await saveText();
@@ -643,64 +607,7 @@ export function VisitWorkspace({
                 onUpdate={setEncounter}
                 onDirty={setMedicalDirty}
               />
-              <details className="prepared-analysis">
-                <summary>
-                  {t("Подготовленный пример", "Prepared example")}
-                </summary>
-                <div className="process-area">
-                  <Button
-                    variant="primary"
-                    disabled={!!busy || !!job || !e.scenario_id || textDirty}
-                    onClick={() =>
-                      action("process", async () => {
-                        if (cardDirty) await saveCard();
-                        const j = await api(
-                          "/encounters/" + e.id + "/process",
-                          "POST",
-                        );
-                        setJob(j.id);
-                        setStage("queued");
-                      })
-                    }
-                  >
-                    {job ? (
-                      <Loader2 className="spin" size={17} />
-                    ) : (
-                      <FileText size={17} />
-                    )}{" "}
-                    {job
-                      ? t("Загрузка разбора…", "Loading prepared analysis…")
-                      : t(
-                          "Открыть подготовленный разбор",
-                          "Open prepared analysis",
-                        )}
-                    <ArrowRight size={16} />
-                  </Button>
-                  <p>
-                    {job
-                      ? t(
-                          "Подготовленный результат · имитация обработки",
-                          "Prepared result · simulated processing",
-                        )
-                      : e.scenario_id
-                        ? t(
-                            "Для исходного текста выбранного сценария",
-                            "For the original text of this scenario",
-                          )
-                        : t(
-                            "Для ручного текста заполните карточку самостоятельно",
-                            "Fill in the record manually for custom text",
-                          )}
-                  </p>
-                  {job && (
-                    <div className="processing-track">
-                      <span
-                        style={{ width: stage === "queued" ? "30%" : "75%" }}
-                      />
-                    </div>
-                  )}
-                </div>
-              </details>
+
             </section>
             <section className="panel clinical-card">
               <div className="panel-heading">
@@ -892,7 +799,7 @@ export function VisitWorkspace({
               </div>
               <button
                 className="create-sheet-document"
-                disabled={!!busy || !!job}
+                disabled={!!busy}
                 onClick={() =>
                   action("proposals", async () => {
                     if (textDirty) await saveText();

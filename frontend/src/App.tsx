@@ -18,6 +18,7 @@ import {
   ShieldCheck,
   Trash2,
   Users,
+  UserRound,
   X,
 } from "./WorkspaceIcons";
 import { lazy, Suspense, useEffect, useLayoutEffect, useState } from "react";
@@ -34,7 +35,7 @@ import { DocumentModal } from "./DocumentModal";
 import type { Doc, Encounter, Page, Patient, Visit } from "./domain";
 import { date, initials, TEMPLATES, pageForHash, pathForPage } from "./domain";
 import { NewVisitModal, PatientModal } from "./PatientForms";
-import { Button, Empty, Filter, Modal, PageHeading, SearchBar } from "./ui";
+import { Button, Empty, Filter, Modal, PageHeading, SearchBar, CompactSearch } from "./ui";
 import { VisitTable } from "./VisitTable";
 import { VisitWorkspace } from "./VisitWorkspace";
 const Account = lazy(() => import("./Account"));
@@ -379,12 +380,13 @@ export default function App() {
           <div className="sidebar-bottom">
             <div className="doctor-profile">
               <button
-                className="avatar doctor-avatar"
+                className={"sidebar-account " + (page === "settings" ? "active" : "")}
                 aria-label={t("Открыть настройки", "Open settings")}
                 aria-current={page === "settings" ? "page" : undefined}
                 onClick={() => go("settings")}
               >
-                {initials(profile.doctor_name || "Врач")}
+                <span className="avatar"><UserRound size={18} /></span>
+                <span className="sidebar-account-copy"><strong>{t("Профиль", "Profile")}</strong><span>{t("Настройки", "Settings")}</span></span>
               </button>
               <button
                 className="icon-button"
@@ -452,18 +454,15 @@ export default function App() {
                   go={go}
                   openVisit={openVisit}
                   newVisit={() => setModal("newVisit")}
-                  demo={() => setModal("demo")}
                 />
               )}
               {page === "patients" && (
-                <>
+                <section className="patient-page">
                   <PageHeading
                     title={t("Пациенты", "Patients")}
-                    subtitle={t(
-                      "Карточки пациентов и история ваших приёмов.",
-                      "Patient records and consultation history.",
-                    )}
                   >
+                    <div className="patient-heading-actions">
+                      <CompactSearch value={search} set={setSearch} placeholder={t("Найти пациента", "Find a patient")} />
                     <Button
                       variant="primary"
                       onClick={() => {
@@ -474,15 +473,9 @@ export default function App() {
                       <Plus size={18} />
                       {t("Добавить пациента", "Add patient")}
                     </Button>
+                    </div>
                   </PageHeading>
-                  <SearchBar
-                    value={search}
-                    set={setSearch}
-                    placeholder={t(
-                      "Найти пациента по имени…",
-                      "Search patients by name…",
-                    )}
-                  />
+
                   <section className="panel">
                     {filteredPatients.length ? (
                       <div className="table-scroll">
@@ -613,16 +606,12 @@ export default function App() {
                       </Empty>
                     )}
                   </section>
-                </>
+                </section>
               )}
               {page === "encounters" && (
                 <>
                   <PageHeading
                     title={t("Приёмы", "Visits")}
-                    subtitle={t(
-                      "История разговоров, сведений и документов.",
-                      "Your consultation history and documents.",
-                    )}
                   >
                     <Button
                       variant="primary"
@@ -663,13 +652,13 @@ export default function App() {
                         icon={ClipboardList}
                         title={t("Приёмов пока нет", "No visits found")}
                         text={t(
-                          "Создайте новый приём или откройте пример.",
-                          "Create a visit or open an example.",
+                          "Создайте новый приём.",
+                          "Create a new visit.",
                         )}
                       >
-                        <Button onClick={() => setModal("demo")}>
-                          <FileText size={16} />
-                          {t("Примеры приёмов", "Visit examples")}
+                        <Button onClick={() => setModal("newVisit")}>
+                          <Plus size={16} />
+                          {t("Новый приём", "New visit")}
                         </Button>
                       </Empty>
                     )}
@@ -681,10 +670,6 @@ export default function App() {
                 <>
                   <PageHeading
                     title={t("Документы", "Documents")}
-                    subtitle={t(
-                      "Черновики и проверенные версии документов ваших приёмов.",
-                      "Drafts and reviewed versions of your consultation documents.",
-                    )}
                   />
                   <div className="list-tools">
                     <SearchBar
@@ -845,7 +830,6 @@ export default function App() {
               setPatientEdit(null);
               setModal("patient");
             }}
-            demo={() => setModal("demo")}
             busy={busy !== ""}
             create={async (patient_id, title) =>
               action("newVisit", async () => {

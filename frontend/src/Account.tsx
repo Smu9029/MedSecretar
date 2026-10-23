@@ -3,7 +3,6 @@ import {
   UserRound,
   ShieldCheck,
   Palette,
-  Database,
   KeyRound,
   Monitor,
   Check,
@@ -13,7 +12,7 @@ import {
   Copy,
   Smartphone,
 } from "./WorkspaceIcons";
-import { api, download } from "./api";
+import { api } from "./api";
 import {
   PasswordInput,
   PasswordStrength,
@@ -24,25 +23,7 @@ const sectionNames = [
   ["profile", "Профиль", UserRound],
   ["security", "Безопасность", ShieldCheck],
   ["appearance", "Оформление", Palette],
-  ["data", "Данные и история", Database],
 ] as const;
-const actionLabels: Record<string, string> = {
-  login: "Вход в рабочее место",
-  password_changed: "Изменён пароль",
-  profile_updated: "Обновлён профиль",
-  username_changed: "Изменён логин",
-  account_recovered: "Восстановлен доступ",
-  totp_enabled: "Включён двухэтапный вход",
-  totp_disabled: "Отключён двухэтапный вход",
-  recovery_codes_created: "Созданы резервные коды",
-  other_sessions_revoked: "Завершены другие сессии",
-  session_revoked: "Завершена сессия",
-  security_updated: "Обновлены настройки безопасности",
-  preferences_updated: "Обновлено оформление",
-  proposal_accepted: "Создан предложенный документ",
-  proposal_rejected: "Отклонено предложение",
-  document_reviewed: "Подтверждён документ",
-};
 export default function Account({
   profile,
   update,
@@ -50,7 +31,6 @@ export default function Account({
   changeLang,
   notify,
   refresh,
-  ask,
   logout,
   install,
 }: any) {
@@ -58,7 +38,6 @@ export default function Account({
     [form, setForm] = useState<any>(profile),
     [sec, setSec] = useState<any>(null),
     [prefs, setPrefs] = useState<any>(defaults),
-    [audit, setAudit] = useState<any[]>([]),
     [busy, setBusy] = useState(false),
     [current, setCurrent] = useState(""),
     [next, setNext] = useState(""),
@@ -70,15 +49,13 @@ export default function Account({
     [verify, setVerify] = useState("");
   useEffect(() => setForm(profile), [JSON.stringify(profile)]);
   async function load() {
-    const [s, p, a] = await Promise.all([
+    const [s, p] = await Promise.all([
       api("/auth/security"),
       api("/preferences"),
-      api("/audit"),
     ]);
     setSec(s);
     setUsername(s.username);
     setPrefs(p);
-    setAudit(a);
   }
   useEffect(() => {
     load().catch((e: any) => notify(e.message, true));
@@ -462,8 +439,8 @@ export default function Account({
                   </button>
                 )}
               </section>
-              <section className="account-card">
-                <h2>Резервные коды</h2>
+              <details className="account-card account-recovery">
+                <summary>Резервные коды</summary>
                 <p className="hint">
                   8 одноразовых кодов для восстановления пароля или входа без
                   аутентификатора. Показываются только при создании; новый набор
@@ -513,7 +490,7 @@ export default function Account({
                     Создать резервные коды
                   </button>
                 )}
-              </section>
+              </details>
             </div>
           </div>
           <section className="account-card">
@@ -736,88 +713,23 @@ export default function Account({
                   }
                 />
               </label>
-              <button
-                className="text-button"
-                onClick={() => run(() => preference(defaults))}
-              >
+
+            </fieldset>
+            <div className="account-appearance-actions">
+              <button className="button" disabled={busy} onClick={() => run(() => preference(defaults))}>
                 Вернуть исходное оформление
               </button>
-            </fieldset>
             {install && (
               <button className="button" onClick={install}>
                 Установить приложение
                 <ArrowUpRight size={16} />
               </button>
             )}
-          </section>
-        </div>
-      )}
-      {tab === "data" && (
-        <div className="account-layout">
-          <section className="account-card">
-            <h2>Данные рабочего места</h2>
-            <p className="hint">
-              Архив содержит сведения пациентов, вложения, хеш пароля и секрет
-              аутентификатора. Храните его в защищённом месте. Восстановление
-              выполняется по README при остановленном сервере.
-            </p>
-            <button
-              className="button primary"
-              disabled={busy}
-              onClick={() =>
-                run(async () => {
-                  await download("/backup", "priem-backup.zip");
-                  notify("Резервная копия подготовлена");
-                })
-              }
-            >
-              <Download size={16} />
-              Скачать копию
-            </button>
-            <hr />
-            <h2>Учебные примеры</h2>
-            <p className="hint">
-              Можно удалить учебные примеры. Пациенты, добавленные вручную,
-              сохранятся.
-            </p>
-            <button
-              className="button danger-outline"
-              onClick={() =>
-                ask(
-                  "Удалить учебные примеры?",
-                  "Удалятся только вымышленные пациенты из учебных примеров, их приёмы и документы.",
-                  async () => {
-                    await api("/demo/reset", "POST");
-                    await refresh();
-                    await load();
-                    notify("Учебные примеры удалены");
-                  },
-                )
-              }
-            >
-              Удалить примеры
-            </button>
-          </section>
-          <section className="account-card">
-            <h2>История действий</h2>
-            <p className="hint">
-              Последние 100 событий. Пароли, резервные коды и содержимое
-              документов в журнал не записываются.
-            </p>
-            <div className="account-audit">
-              {audit.slice(0, 30).map((a) => (
-                <div key={a.id}>
-                  <span>{actionLabels[a.action] || "Действие с данными"}</span>
-                  <time>{new Date(a.date).toLocaleString("ru-RU")}</time>
-                </div>
-              ))}
             </div>
-            <button className="text-button" onClick={() => run(load)}>
-              Обновить историю
-            </button>
           </section>
         </div>
       )}
+
     </div>
   );
 }
