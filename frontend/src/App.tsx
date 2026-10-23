@@ -280,15 +280,6 @@ export default function App() {
         .includes(search.toLowerCase()) &&
       (filter === "all" || d.status === filter),
   );
-  const titles: Record<Page, [string, string]> = {
-    dashboard: ["Обзор", "Overview"],
-    patients: ["Пациенты", "Patients"],
-    encounters: ["Приёмы", "Visits"],
-    documents: ["Документы", "Documents"],
-    library: ["Бланки", "Blank forms"],
-    settings: ["Настройки", "Settings"],
-    visit: ["Рабочее место", "Workspace"],
-  };
   const nav: [Page, any, string, string][] = [
     ["dashboard", LayoutDashboard, "Обзор", "Overview"],
     ["patients", Users, "Пациенты", "Patients"],
@@ -432,9 +423,6 @@ export default function App() {
               >
                 <Menu size={22} />
               </button>
-              <span className="breadcrumb">
-                <strong>{t(...titles[page])}</strong>
-              </span>
             </div>
             <div className="topbar-right">
               <AppearanceControl notify={notify} lang={lang} />

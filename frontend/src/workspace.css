@@ -176,9 +176,9 @@ html[data-app-open] .app-shell .main {
   min-width: 0;
 }
 html[data-app-open] .app-shell .topbar {
-  background: color-mix(in srgb, var(--bg) 91%, transparent);
-  backdrop-filter: blur(18px);
-  border-color: var(--line);
+  background: var(--bg);
+  backdrop-filter: none;
+  border: 0;
   padding: 0 28px;
   min-height: 70px;
 }
@@ -1187,8 +1187,8 @@ html[data-app-open] .app-shell .topbar {
   min-height: 56px;
   height: 56px;
   padding: 0 28px;
-  background: color-mix(in srgb, var(--bg) 96%, var(--ink));
-  backdrop-filter: blur(16px);
+  background: var(--bg);
+  backdrop-filter: none;
 }
 html[data-app-open] .app-shell .breadcrumb {
   color: var(--muted);
