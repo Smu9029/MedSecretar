@@ -2,6 +2,7 @@
 import hashlib, json, re
 from pathlib import Path
 import os
+from functools import lru_cache
 from typing import Literal
 import pymupdf as fitz
 from fastapi import Depends, HTTPException
@@ -88,11 +89,17 @@ def validate_values(fields, values):
                     if not re.fullmatch(r'\d{4}-\d{2}-\d{2}',value):raise ValueError('ISO date required')
                     date.fromisoformat(value)
                 except ValueError:raise HTTPException(422,'Дата должна быть в формате YYYY-MM-DD')
-def template(form_id):
-    f=form_library.form_by_id(form_id)
-    path=form_library.LIBRARY/'files'/(f['id']+'.pdf')
-    actual=hashlib.sha256(path.read_bytes()).hexdigest()
-    if actual!=f['sha256']:raise HTTPException(409,'PDF изменился: сначала обновите каталог и разметку')
+@lru_cache(maxsize=1)
+def predefined_layouts():
+    path=Path(__file__).with_name('form_layouts.json')
+    return json.loads(path.read_text()) if path.exists() else {'revision':0,'forms':{}}
+
+def source_protected_fields(form_id):
+    return [f for f in template(form_id)['fields'] if is_protected(f)]
+
+@lru_cache(maxsize=64)
+def native_layout(form_id, pdf_sha256):
+    path=form_library.LIBRARY/'files'/(form_id+'.pdf')
     fields=[]; pages=[]
     with fitz.open(path) as doc:
         for i,page in enumerate(doc):
@@ -103,7 +110,22 @@ def template(form_id):
                 field=dict(id=f'p{i}_widget{j}',label=label,semantic_key='',page=i,box=dict(x=rect.x0/page.rect.width,y=rect.y0/page.rect.height,width=rect.width/page.rect.width,height=rect.height/page.rect.height),kind='checkbox' if w.field_type==fitz.PDF_WIDGET_TYPE_CHECKBOX else 'text',font_size=10,max_length=1000,required=False)
                 if w.field_type==fitz.PDF_WIDGET_TYPE_SIGNATURE or w.field_flags & 1 or FORBIDDEN.search(label):field['kind']='protected'
                 fields.append(field)
-    return dict(schema_version='1.0',form_id=form_id,pdf_sha256=actual,pages=pages,fields=fields,template_sha256=schema_hash(fields),layout_reviewed=False,coverage='native_widgets_only' if fields else 'unmapped')
+    return fields,pages
+
+def template(form_id):
+    f=form_library.form_by_id(form_id)
+    path=form_library.LIBRARY/'files'/(f['id']+'.pdf')
+    actual=hashlib.sha256(path.read_bytes()).hexdigest()
+    if actual!=f['sha256']:raise HTTPException(409,'PDF изменился: сначала обновите каталог и разметку')
+    native,pages=native_layout(form_id,actual)
+    fields=list(native)
+    presets=predefined_layouts()
+    preset=presets['forms'].get(form_id)
+    if preset:
+        if preset['pdf_sha256']!=actual:raise HTTPException(409,'Разметка относится к другой версии PDF')
+        fields.extend(preset['fields'])
+    validate_fields(fields,len(pages))
+    return dict(schema_version='1.1',form_id=form_id,pdf_sha256=actual,pages=pages,fields=fields,template_sha256=schema_hash(fields),layout_revision=presets['revision'] if preset else 0,layout_reviewed=False,coverage='predefined' if preset else 'native_widgets_only' if fields else 'unmapped')
 
 def render(draft, preview=False):
     if not preview and not draft['reviewed']:raise HTTPException(409,'Перед экспортом врач должен проверить заполнение')
@@ -158,7 +180,7 @@ def install(app, db, require_user, audit, uid, now):
             rows=c.execute('SELECT payload FROM form_drafts WHERE form_id=? AND user_id=? ORDER BY updated DESC',(form_id,user)).fetchall()
         for row in rows:
             t=json.loads(row['payload'])['template']
-            if t['layout_reviewed'] and t['pdf_sha256']==base['pdf_sha256']:
+            if t['layout_reviewed'] and t['pdf_sha256']==base['pdf_sha256'] and t.get('layout_revision',0)>=base.get('layout_revision',0):
                 return t
         return base
     @app.get('/api/library/{form_id}/template')
@@ -179,7 +201,11 @@ def install(app, db, require_user, audit, uid, now):
     @app.put('/api/form-drafts/{id}')
     def update(id:str,body:DraftBody,user=Depends(require_user)):
         with db() as c:
-            d=read(c,id,user);fields=[f.model_dump() for f in body.fields];validate_fields(fields,len(d['template']['pages']));validate_values(fields,body.values)
+            d=read(c,id,user);fields=[f.model_dump() for f in body.fields]
+            trusted=source_protected_fields(d['template']['form_id'])
+            trusted_ids={f['id'] for f in trusted}
+            fields=[f for f in fields if f['id'] not in trusted_ids]+trusted
+            validate_fields(fields,len(d['template']['pages']));validate_values(fields,body.values)
             changed=schema_hash(fields)!=d['template']['template_sha256']
             if changed:d['proposals']={};d['provenance']={}
             if body.reviewed:
@@ -190,7 +216,7 @@ def install(app, db, require_user, audit, uid, now):
             for key,value in body.values.items():
                 if d['values'].get(key)!=value:d['provenance'][key]={'source':'human','updated':now()}
             d['provenance']={k:v for k,v in d['provenance'].items() if k in body.values}
-            d['template'].update(fields=fields,template_sha256=schema_hash(fields),layout_reviewed=body.layout_reviewed,coverage='human_reviewed' if body.layout_reviewed else 'draft')
+            d['template'].update(fields=fields,template_sha256=schema_hash(fields),layout_reviewed=body.layout_reviewed,coverage='human_reviewed' if body.layout_reviewed else 'draft',layout_revision=predefined_layouts()['revision'])
             d.update(values=body.values,reviewed=body.reviewed)
             if body.reviewed:render(d,preview=True)
             return save(c,d,user,body.expected_version,'blank_draft_updated')
