@@ -1,4 +1,4 @@
-import { createRoot, hydrateRoot } from "react-dom/client";
+import { createRoot } from "react-dom/client";
 import App from "./App";
 import { initializeAppearance } from "./appearance";
 import { ErrorBoundary } from "./ErrorBoundary";
@@ -11,14 +11,12 @@ import "@fontsource/cormorant-garamond/500.css";
 import "@fontsource/cormorant-garamond/500-italic.css";
 import "./style.css";
 import "./account.css";
-import "./landing-cinematic.css";
 import "./responsive.css";
 import "./workspace.css";
 
-// Resolve one shared theme before the first React paint on either surface.
+// Resolve one shared theme before the first React paint.
 initializeAppearance();
-if (location.pathname === "/app" || location.pathname === "/app/")
-  document.documentElement.dataset.appOpen = "true";
+document.documentElement.dataset.appOpen = "true";
 
 const root = document.getElementById("root");
 if (!root) throw new Error("Не найден корневой элемент приложения");
@@ -27,7 +25,6 @@ const application = (
     <App />
   </ErrorBoundary>
 );
-if (location.pathname === "/") hydrateRoot(root, application);
-else createRoot(root).render(application);
+createRoot(root).render(application);
 if ("serviceWorker" in navigator && import.meta.env.PROD)
   navigator.serviceWorker.register("/sw.js").catch(() => {});

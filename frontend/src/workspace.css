@@ -2437,7 +2437,21 @@ html[data-app-open] .app-shell .account-heading { margin-bottom: 20px; }
 html[data-app-open] .app-shell .sidebar-bottom { padding-top: 16px; }
 html[data-app-open] .app-shell .doctor-profile { border: 0; padding: 0; gap: 4px; align-items: center; }
 html[data-app-open] .app-shell .sidebar-account { display: flex; align-items: center; gap: 10px; flex: 1; min-width: 0; padding: 10px 8px; background: transparent; color: var(--ink); border: 0; border-radius: 12px; text-align: left; cursor: pointer; }
-html[data-app-open] .app-shell .sidebar-account:is(:hover,.active) { background: var(--ws-soft); }
+html[data-app-open] .app-shell .sidebar-account {
+  transition: background-color 180ms ease, color 180ms ease;
+}
+html[data-app-open] .app-shell .sidebar-account:hover {
+  background: color-mix(in srgb, var(--ws-hover) 55%, var(--ws-soft));
+}
+html[data-app-open] .app-shell .sidebar-account.active {
+  background: color-mix(in srgb, var(--ws-hover) 80%, var(--ws-soft));
+}
+html[data-app-open] .app-shell .sidebar-account.active:hover {
+  background: var(--ws-hover);
+}
+html[data-app-open] .app-shell .sidebar-account > .avatar {
+  background: transparent;
+}
 html[data-app-open] .app-shell .sidebar-account > .avatar { flex-shrink: 0; width: 32px; height: 32px; font-size: 12px; border: 0; }
 html[data-app-open] .app-shell .sidebar-account-copy { display: grid; gap: 3px; min-width: 0; }
 html[data-app-open] .app-shell .sidebar-account-copy strong { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13px; font-weight: 500; }
@@ -2505,4 +2519,219 @@ html[data-app-open] .app-shell .account-recovery > .hint { margin-top: 16px; }
 }
 @media (max-width: 600px) {
   html[data-app-open] .app-shell .compact-search input { font-size: 16px; }
+}
+
+/* Align global controls to the page grid and keep space before page actions. */
+html[data-app-open] .app-shell .topbar {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  min-height: 80px;
+  height: auto;
+  padding: 16px 36px;
+  align-items: center;
+}
+html[data-app-open] .app-shell .page-content { padding-top: 16px; }
+html[data-app-open] .app-shell .account-legal { max-width: 840px; }
+html[data-app-open] .app-shell .account-legal .legal-notice {
+  width: 100%; max-width: none; margin: 0; padding: 0; border: 0;
+  background: transparent; box-shadow: none;
+}
+html[data-app-open] .app-shell .account-legal .legal-notice summary {
+  padding: 0; font-size: 16px; line-height: 1.5; font-weight: 500;
+  color: var(--ink);
+}
+html[data-app-open] .app-shell .account-legal .legal-notice-content {
+  margin-top: 24px; max-width: 72ch; font-size: 13px; line-height: 1.8;
+}
+@media (max-width: 600px) {
+  html[data-app-open] .app-shell .topbar { min-height: 76px; padding: 12px 18px; }
+  html[data-app-open] .app-shell .page-content { padding-top: 12px; }
+}
+
+/* Settings share a centered reading column and a content-sized section switcher. */
+html[data-app-open] .app-shell .account-tabs {
+  width: fit-content;
+  max-width: 100%;
+  margin: 22px auto 28px;
+  padding: 5px;
+  gap: 4px;
+  border-radius: 16px;
+  overflow: visible;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+html[data-app-open] .app-shell .account-tabs > button {
+  min-height: 42px;
+  padding: 10px 16px;
+  border-radius: 11px;
+  justify-content: center;
+  transition: background-color 160ms ease, color 160ms ease;
+}
+html[data-app-open] .app-shell .account-page > :is(.account-layout,.account-security,.account-legal) {
+  width: 100%;
+  max-width: 840px;
+  margin-inline: auto;
+}
+@media (max-width: 600px) {
+  html[data-app-open] .app-shell .account-tabs {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    width: 100%;
+    margin: 18px auto 24px;
+    gap: 4px;
+  }
+  html[data-app-open] .app-shell .account-tabs > button { min-width: 0; padding: 10px 8px; }
+}
+html[data-app-open] .app-shell .recovery-confirm { margin-top: 20px; }
+html[data-app-open] .app-shell .recovery-confirm-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+html[data-app-open] .app-shell .recovery-confirm-actions > button { white-space: normal; line-height: 1.5; }
+html[data-app-open] .app-shell .recovery-error { color: var(--ws-danger); margin: 12px 0; }
+
+/* Compact settings with side navigation and local forms. */
+html[data-app-open] .app-shell .main-settings .topbar { min-height:64px;padding:12px 32px; }
+html[data-app-open] .app-shell .main-settings .topbar-right { gap:16px; }
+html[data-app-open] .app-shell .main-settings .appearance-switch { padding:3px;border-radius:13px; }
+html[data-app-open] .app-shell .main-settings .appearance-switch button { width:32px;height:32px;min-height:32px;border-radius:9px; }
+html[data-app-open] .app-shell .main-settings .page-content { padding-top:8px; }
+html[data-app-open] .app-shell .account-page { max-width:1120px; }
+html[data-app-open] .app-shell .account-page .account-heading { margin:0 0 24px; }
+html[data-app-open] .app-shell .account-workbench { display:grid;grid-template-columns:224px minmax(0,1fr);gap:36px;align-items:start; }
+html[data-app-open] .app-shell .account-navigation { min-width:0; }
+html[data-app-open] .app-shell .account-navigation .account-identity { display:flex;gap:12px;padding:6px 10px 24px;margin:0;border:0;background:transparent;border-radius:0; }
+html[data-app-open] .app-shell .account-navigation .account-monogram { width:42px;height:42px;border-radius:14px;font-size:16px; }
+html[data-app-open] .app-shell .account-navigation .account-identity h2 { font-size:15px;font-weight:500;line-height:1.5;margin:0;overflow-wrap:anywhere; }
+html[data-app-open] .app-shell .account-navigation .account-identity p { font-size:13px;margin:3px 0 0; }
+html[data-app-open] .app-shell .account-navigation .account-tabs { position:relative;display:flex;flex-direction:column;width:100%;padding:4px;margin:0;gap:7px;background:transparent;align-items:stretch;border-radius:16px; }
+html[data-app-open] .app-shell .account-navigation .account-tabs > button { position:relative;z-index:1;flex:none;justify-content:flex-start;min-height:54px;padding:14px 16px;gap:12px;font-size:15px;line-height:1.5;border-radius:14px;background:transparent;transition:color 160ms ease,background-color 160ms ease; }
+html[data-app-open] .app-shell .account-navigation .account-tabs > button:hover { background:color-mix(in srgb,var(--ws-soft) 60%,transparent); }
+html[data-app-open] .app-shell .account-navigation .account-tabs > button.active { background:transparent;color:var(--ink); }
+html[data-app-open] .app-shell .account-tab-indicator { position:absolute;pointer-events:none;border-radius:14px;background:var(--ws-soft);transition:top 240ms ease,left 240ms ease,width 240ms ease,height 240ms ease; }
+html[data-app-open] .app-shell .account-panel { min-width:0;animation:settings-panel-in 180ms ease both; }
+@keyframes settings-panel-in { from { opacity:0;transform:translateY(5px); } to { opacity:1;transform:translateY(0); } }
+html[data-app-open] .app-shell .account-panel :is(.account-layout,.account-security,.account-legal) { max-width:none;width:100%;margin:0; }
+html[data-app-open] .app-shell .account-panel .account-card { padding:22px;border-radius:18px;box-shadow:none; }
+html[data-app-open] .app-shell .account-panel .account-card-heading { margin-bottom:18px;gap:12px;align-items:center;flex-wrap:wrap; }
+html[data-app-open] .app-shell .account-panel h2 { font-size:17px;line-height:1.5; }
+html[data-app-open] .app-shell .account-panel .field { margin-bottom:16px; }
+html[data-app-open] .app-shell .account-panel .account-fields { gap:0 18px; }
+html[data-app-open] .app-shell .account-panel :is(input,select) { min-height:42px; }
+html[data-app-open] .app-shell .account-panel .button { min-height:40px;white-space:normal;line-height:1.5; }
+html[data-app-open] .app-shell .account-security { gap:18px; }
+html[data-app-open] .app-shell .security-overview { display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted);padding:0 2px; }
+html[data-app-open] .app-shell .account-security .account-columns { display:block; }
+html[data-app-open] .app-shell .account-security .account-stack { display:grid;grid-template-columns:1fr 1fr;align-items:stretch;gap:18px;margin-top:18px; }
+html[data-app-open] .app-shell .account-disclosure { min-width:0; }
+html[data-app-open] .app-shell .account-disclosure > summary { display:flex;align-items:center;gap:12px;list-style:none;cursor:pointer;font-size:15px;font-weight:500; }
+html[data-app-open] .app-shell .account-disclosure > summary::-webkit-details-marker { display:none; }
+html[data-app-open] .app-shell .account-disclosure > summary > svg { flex-shrink:0; }
+html[data-app-open] .app-shell .account-disclosure > summary > span { flex:1;min-width:0; }
+html[data-app-open] .app-shell .account-disclosure > summary small { display:block;font-weight:400;font-size:12px;color:var(--muted);margin-top:4px; }
+html[data-app-open] .app-shell .account-disclosure > summary::after { content:'+';font-size:20px;font-weight:400;color:var(--muted);margin-left:auto; }
+html[data-app-open] .app-shell .account-disclosure[open] > summary::after { content:'−'; }
+html[data-app-open] .app-shell .account-disclosure-body { margin-top:20px;animation:settings-panel-in 180ms ease both; }
+html[data-app-open] .app-shell .account-disclosure[open] { grid-column:1 / -1; }
+html[data-app-open] .app-shell .account-session-settings { display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:18px; }
+html[data-app-open] .app-shell .account-session-settings .inline-setting { display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;width:100%;max-width:none;margin:0;padding:14px;border-radius:12px;background:var(--ws-soft); }
+html[data-app-open] .app-shell .account-session-settings select { flex:0 1 126px;width:126px;margin:0;max-width:100%; }
+html[data-app-open] .app-shell .account-session-limit { display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:14px;border-radius:12px;background:var(--ws-soft);font-size:13px; }
+html[data-app-open] .app-shell .account-session-limit strong { font-size:13px;font-weight:500; }
+html[data-app-open] .app-shell .account-panel .session-list > div { padding:14px 0; }
+@media(max-width:1000px) {
+html[data-app-open] .app-shell .account-workbench { grid-template-columns:190px minmax(0,1fr);gap:24px; }
+html[data-app-open] .app-shell .account-session-settings { grid-template-columns:1fr;gap:10px; }
+}
+@media(max-width:700px) {
+html[data-app-open] .app-shell .main-settings .topbar { min-height:64px;padding:12px 18px; }
+html[data-app-open] .app-shell .account-workbench { grid-template-columns:1fr;gap:20px; }
+html[data-app-open] .app-shell .account-navigation .account-identity { display:none; }
+html[data-app-open] .app-shell .account-navigation .account-tabs { display:grid;grid-template-columns:repeat(2,minmax(0,1fr));background:var(--ws-surface); }
+html[data-app-open] .app-shell .account-navigation .account-tabs > button { justify-content:center;min-height:50px;padding:12px 8px;gap:8px;font-size:14px; }
+html[data-app-open] .app-shell .account-security .account-stack { grid-template-columns:1fr; }
+html[data-app-open] .app-shell .account-panel .account-card { padding:18px; }
+html[data-app-open] .app-shell .account-page .account-heading { margin-bottom:18px; }
+}
+@media(prefers-reduced-motion:reduce) {
+html[data-app-open] .app-shell :is(.account-panel,.account-disclosure-body) { animation:none; }
+html[data-app-open] .app-shell .account-tab-indicator { transition:none; }
+}
+
+html[data-reduced-motion="true"] .app-shell :is(.account-panel,.account-disclosure-body) { animation:none; }
+html[data-reduced-motion="true"] .app-shell .account-tab-indicator { transition:none; }
+html[data-app-open] .app-shell .account-session-settings .inline-setting { flex-direction:row; }
+html[data-app-open] .app-shell .account-session-settings select { flex:none;height:42px; }
+
+html[data-app-open] .app-shell .account-navigation .account-tabs > button svg { width:21px;height:21px;flex-shrink:0; }
+@media(max-width:380px) {
+html[data-app-open] .app-shell .account-navigation .account-tabs > button { font-size:13px;gap:6px;padding-inline:6px; }
+html[data-app-open] .app-shell .account-navigation .account-tabs > button svg { width:18px;height:18px; }
+}
+
+html[data-app-open] .app-shell .profile-field-title { display:inline-flex;align-items:baseline;gap:5px; }
+html[data-app-open] .app-shell .profile-required { color:var(--muted);font-size:12px;font-weight:500;line-height:1; }
+html[data-app-open] .app-shell .profile-about { margin:2px 0 20px; }
+html[data-app-open] .app-shell .profile-about-toggle { display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:44px;padding:10px 12px;background:transparent;color:var(--muted);border:0;border-radius:10px;text-align:left;font:inherit;font-size:13px;cursor:pointer;transition:background-color 180ms ease,color 180ms ease; }
+html[data-app-open] .app-shell .profile-about-toggle:is(:hover,[aria-expanded="true"]) { background:var(--ws-soft);color:var(--ink); }
+html[data-app-open] .app-shell .profile-about-symbol { font-size:20px;line-height:1;transition:transform 220ms ease; }
+html[data-app-open] .app-shell .profile-about.is-open .profile-about-symbol { transform:rotate(45deg); }
+html[data-app-open] .app-shell .profile-about-content { display:grid;grid-template-rows:0fr;opacity:0;visibility:hidden;transition:grid-template-rows 240ms ease,opacity 180ms ease,visibility 240ms; }
+html[data-app-open] .app-shell .profile-about.is-open .profile-about-content { grid-template-rows:1fr;opacity:1;visibility:visible; }
+html[data-app-open] .app-shell .profile-about-inner { min-height:0;overflow:hidden; }
+html[data-app-open] .app-shell .profile-about-inner .field { margin:0;padding-top:12px; }
+html[data-app-open] .app-shell .profile-about-inner textarea { display:block; }
+@media(prefers-reduced-motion:reduce) {
+html[data-app-open] .app-shell :is(.profile-about-toggle,.profile-about-symbol,.profile-about-content) { transition:none; }
+}
+html[data-reduced-motion="true"] .app-shell :is(.profile-about-toggle,.profile-about-symbol,.profile-about-content) { transition:none; }
+/* Bring the profile form alongside the page heading on wide screens. */
+@media(min-width:701px) {
+html[data-app-open] .app-shell .account-panel { margin-top:-54px; }
+html[data-app-open] .app-shell .account-panel-profile .account-card { padding:20px 22px; }
+html[data-app-open] .app-shell .account-panel-profile .account-card-heading { margin-bottom:14px; }
+html[data-app-open] .app-shell .account-panel-profile .account-fields .field { margin-bottom:12px; }
+html[data-app-open] .app-shell .account-panel-profile .profile-about { margin-bottom:14px; }
+}
+html[data-app-open] .app-shell .account-legal .legal-notice.compact .legal-notice-content { padding:0; margin-top:0; max-width:none; border-top:0; }
+html[data-app-open] .app-shell .account-legal .legal-sections-heading { margin:0 0 10px; }
+html[data-app-open] .app-shell .account-legal .legal-section h3 { margin:0;color:var(--ink);font-size:14px; }
+
+html[data-app-open] .app-shell .account-legal .legal-section h3 > button { height:auto;min-height:44px;padding:10px 12px;font-size:13px;line-height:1.5; }
+html[data-app-open] .app-shell .account-legal .legal-section-symbol { line-height:1; }
+
+/* Settings use a quiet canvas; primary navigation is an on-demand drawer. */
+html[data-app-open] .app-shell[data-page="settings"] .sidebar {
+  transform: translateX(-100%);
+  visibility: hidden;
+  transition: transform 240ms ease, visibility 240ms;
+  z-index: 70;
+}
+html[data-app-open] .app-shell[data-page="settings"] .sidebar.visible {
+  transform: translateX(0);
+  visibility: visible;
+}
+html[data-app-open] .app-shell[data-page="settings"] .main {
+  margin-left: 0;
+  width: 100%;
+}
+html[data-app-open] .app-shell[data-page="settings"] .mobile-menu {
+  display: inline-flex;
+  width: 36px;
+  height: 36px;
+  border-radius: 12px;
+  color: var(--muted);
+  background: transparent;
+  transition: color 180ms, background 180ms;
+}
+html[data-app-open] .app-shell[data-page="settings"] .mobile-menu:hover {
+  color: var(--ink);
+  background: var(--ws-soft);
+}
+html[data-app-open] .app-shell[data-page="settings"] .menu-scrim {
+  display: block;
+  position: fixed;
+  inset: 0;
+  z-index: 65;
+  background: color-mix(in srgb, var(--bg) 65%, transparent);
+  backdrop-filter: blur(3px);
 }

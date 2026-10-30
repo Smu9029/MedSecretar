@@ -3,7 +3,7 @@ from contextlib import asynccontextmanager
 from pathlib import Path
 
 from fastapi import FastAPI, HTTPException, Request
-from fastapi.responses import FileResponse, JSONResponse
+from fastapi.responses import FileResponse, JSONResponse, RedirectResponse
 from fastapi.staticfiles import StaticFiles
 
 from . import main as engine
@@ -45,6 +45,8 @@ if DIST.exists():
         file = (DIST / path).resolve()
         if file.is_relative_to(DIST) and file.is_file():
             return FileResponse(file)
-        if path in ("", "app", "app/"):
+        if path == "":
+            return RedirectResponse(url="/app", status_code=307)
+        if path in ("app", "app/"):
             return FileResponse(DIST / "index.html", headers={"Cache-Control": "no-cache"})
         raise HTTPException(404, "Страница не найдена")

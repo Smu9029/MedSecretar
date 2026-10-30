@@ -24,8 +24,6 @@ import {
 import { lazy, Suspense, useEffect, useLayoutEffect, useState } from "react";
 import { applyPreferences, IdleGuard } from "./account-utils";
 import { api, download } from "./api";
-import Landing from "./Landing";
-import LegalNotice from "./LegalNotice";
 import Login from "./Login";
 import LoadingScreen from "./LoadingScreen";
 import Dashboard from "./Dashboard";
@@ -35,7 +33,15 @@ import { DocumentModal } from "./DocumentModal";
 import type { Doc, Encounter, Page, Patient, Visit } from "./domain";
 import { date, initials, TEMPLATES, pageForHash, pathForPage } from "./domain";
 import { NewVisitModal, PatientModal } from "./PatientForms";
-import { Button, Empty, Filter, Modal, PageHeading, SearchBar, CompactSearch } from "./ui";
+import {
+  Button,
+  Empty,
+  Filter,
+  Modal,
+  PageHeading,
+  SearchBar,
+  CompactSearch,
+} from "./ui";
 import { VisitTable } from "./VisitTable";
 import { VisitWorkspace } from "./VisitWorkspace";
 const Account = lazy(() => import("./Account"));
@@ -43,10 +49,7 @@ const Library = lazy(() => import("./Library"));
 
 export default function App() {
   const [user, setUser] = useState<any>(null),
-    [loading, setLoading] = useState(true),
-    [landing, setLanding] = useState(
-      location.pathname !== "/app" && location.pathname !== "/app/",
-    );
+    [loading, setLoading] = useState(true);
   const [entering, setEntering] = useState(false);
   const [loadError, setLoadError] = useState("");
   const [page, setPage] = useState<Page>(() => pageForHash(location.hash)),
@@ -119,13 +122,17 @@ export default function App() {
     };
   }, []);
   useEffect(() => {
+    if (location.pathname === "/" || location.pathname === "") {
+      history.replaceState({ surface: "workspace" }, "", "/app" + location.hash);
+    }
     const navigate = () => {
-      setLanding(location.pathname !== "/app" && location.pathname !== "/app/");
+      if (location.pathname === "/" || location.pathname === "") {
+        history.replaceState({ surface: "workspace" }, "", "/app" + location.hash);
+      }
       setMenu(false);
       setDocOpen(null);
       setModal(null);
-      if (location.pathname.startsWith("/app"))
-        setPage(pageForHash(location.hash));
+      setPage(pageForHash(location.hash));
     };
     window.addEventListener("popstate", navigate);
     window.addEventListener("hashchange", navigate);
@@ -158,12 +165,14 @@ export default function App() {
     document.querySelector(".main")?.scrollTo(0, 0);
   }, [page]);
   useEffect(() => {
-    if (!menu || !smallScreen) return;
+    if (!menu || (!smallScreen && page !== "settings")) return;
     const overflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
-    document
-      .querySelector<HTMLButtonElement>("#app-navigation button")
-      ?.focus();
+    const focusFrame = requestAnimationFrame(() => {
+      document
+        .querySelector<HTMLButtonElement>("#app-navigation button")
+        ?.focus();
+    });
     const escape = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         setMenu(false);
@@ -172,10 +181,11 @@ export default function App() {
     };
     window.addEventListener("keydown", escape);
     return () => {
+      cancelAnimationFrame(focusFrame);
       document.body.style.overflow = overflow;
       window.removeEventListener("keydown", escape);
     };
-  }, [menu, smallScreen]);
+  }, [menu, smallScreen, page]);
   async function refresh() {
     const [p, v, d, pr, s] = await Promise.all([
       api<Patient[]>("/patients"),
@@ -191,10 +201,9 @@ export default function App() {
     setScenarios(s);
   }
   useEffect(() => {
-    if (user && !landing) {
+    if (user) {
       api("/preferences")
         .then((p) => {
-          if (!location.pathname.startsWith("/app")) return;
           applyPreferences({
             ...p,
             appearance:
@@ -204,11 +213,10 @@ export default function App() {
         })
         .catch(() => {});
     }
-  }, [user, landing]);
+  }, [user]);
   useLayoutEffect(() => {
-    if (landing) document.documentElement.removeAttribute("data-app-open");
-    else document.documentElement.dataset.appOpen = "true";
-  }, [landing]);
+    document.documentElement.dataset.appOpen = "true";
+  }, []);
   async function action(key: string, fn: () => Promise<void>) {
     if (busy) return;
     setBusy(key);
@@ -249,7 +257,6 @@ export default function App() {
   }
   function enter(destination = "/app") {
     const target = new URL(destination, location.origin);
-    setLanding(false);
     if (target.hash) setPage(pageForHash(target.hash));
     history.pushState(
       { surface: "workspace" },
@@ -301,14 +308,7 @@ export default function App() {
     </div>
   );
   function renderContent() {
-    if (loading && !landing) return null;
-    if (landing)
-      return (
-        <>
-          <Landing enter={enter} />
-          {toastNode}
-        </>
-      );
+    if (loading) return null;
     if (!user)
       return (
         <>
@@ -317,10 +317,6 @@ export default function App() {
               const currentUser = await api("/auth/me");
               await refresh();
               setUser(currentUser);
-            }}
-            onBack={() => {
-              setLanding(true);
-              history.pushState({ surface: "site" }, "", "/");
             }}
             notify={notify}
             onBusyChange={setEntering}
@@ -332,19 +328,15 @@ export default function App() {
       <div className="app-shell" data-page={page}>
         <IdleGuard />
         <aside
-          inert={smallScreen && !menu}
+          inert={(smallScreen || page === "settings") && !menu}
           className={"sidebar " + (menu ? "visible" : "")}
         >
           <a
-            href="/"
+            href="/app"
             className="brand-link"
             onClick={(e) => {
               e.preventDefault();
-              if (dirty && !window.confirm("Покинуть несохранённый приём?"))
-                return;
-              setDirty(false);
-              setLanding(true);
-              history.pushState({ surface: "site" }, "", "/");
+              go("dashboard");
             }}
           >
             <span className="workspace-wordmark">Приём</span>
@@ -380,13 +372,20 @@ export default function App() {
           <div className="sidebar-bottom">
             <div className="doctor-profile">
               <button
-                className={"sidebar-account " + (page === "settings" ? "active" : "")}
+                className={
+                  "sidebar-account " + (page === "settings" ? "active" : "")
+                }
                 aria-label={t("Открыть настройки", "Open settings")}
                 aria-current={page === "settings" ? "page" : undefined}
                 onClick={() => go("settings")}
               >
-                <span className="avatar"><UserRound size={18} /></span>
-                <span className="sidebar-account-copy"><strong>{t("Профиль", "Profile")}</strong><span>{t("Настройки", "Settings")}</span></span>
+                <span className="avatar">
+                  <UserRound size={18} />
+                </span>
+                <span className="sidebar-account-copy">
+                  <strong>{t("Профиль", "Profile")}</strong>
+                  <span>{t("Настройки", "Settings")}</span>
+                </span>
               </button>
               <button
                 className="icon-button"
@@ -413,7 +412,10 @@ export default function App() {
             onClick={() => setMenu(false)}
           />
         )}
-        <main className="main" inert={smallScreen && menu}>
+        <main
+          className={"main" + (page === "settings" ? " main-settings" : "")}
+          inert={(smallScreen || page === "settings") && menu}
+        >
           <header className="topbar">
             <div className="topbar-left">
               <button
@@ -458,21 +460,23 @@ export default function App() {
               )}
               {page === "patients" && (
                 <section className="patient-page">
-                  <PageHeading
-                    title={t("Пациенты", "Patients")}
-                  >
+                  <PageHeading title={t("Пациенты", "Patients")}>
                     <div className="patient-heading-actions">
-                      <CompactSearch value={search} set={setSearch} placeholder={t("Найти пациента", "Find a patient")} />
-                    <Button
-                      variant="primary"
-                      onClick={() => {
-                        setPatientEdit(null);
-                        setModal("patient");
-                      }}
-                    >
-                      <Plus size={18} />
-                      {t("Добавить пациента", "Add patient")}
-                    </Button>
+                      <CompactSearch
+                        value={search}
+                        set={setSearch}
+                        placeholder={t("Найти пациента", "Find a patient")}
+                      />
+                      <Button
+                        variant="primary"
+                        onClick={() => {
+                          setPatientEdit(null);
+                          setModal("patient");
+                        }}
+                      >
+                        <Plus size={18} />
+                        {t("Добавить пациента", "Add patient")}
+                      </Button>
                     </div>
                   </PageHeading>
 
@@ -610,9 +614,7 @@ export default function App() {
               )}
               {page === "encounters" && (
                 <>
-                  <PageHeading
-                    title={t("Приёмы", "Visits")}
-                  >
+                  <PageHeading title={t("Приёмы", "Visits")}>
                     <Button
                       variant="primary"
                       onClick={() => setModal("newVisit")}
@@ -651,10 +653,7 @@ export default function App() {
                       <Empty
                         icon={ClipboardList}
                         title={t("Приёмов пока нет", "No visits found")}
-                        text={t(
-                          "Создайте новый приём.",
-                          "Create a new visit.",
-                        )}
+                        text={t("Создайте новый приём.", "Create a new visit.")}
                       >
                         <Button onClick={() => setModal("newVisit")}>
                           <Plus size={16} />
@@ -668,9 +667,7 @@ export default function App() {
               {page === "library" && <Library lang={lang} notify={notify} />}
               {page === "documents" && (
                 <>
-                  <PageHeading
-                    title={t("Документы", "Documents")}
-                  />
+                  <PageHeading title={t("Документы", "Documents")} />
                   <div className="list-tools">
                     <SearchBar
                       value={search}
@@ -801,7 +798,6 @@ export default function App() {
               )}
             </Suspense>
           </div>
-          <LegalNotice compact />
         </main>
         {modal === "patient" && (
           <PatientModal
@@ -980,8 +976,8 @@ export default function App() {
   return (
     <>
       <LoadingScreen
-        active={(loading || entering) && !landing}
-        error={!landing ? loadError : ""}
+        active={loading || entering}
+        error={loadError}
       />
       {renderContent()}
     </>

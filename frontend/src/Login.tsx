@@ -10,7 +10,7 @@ export default function Login({
 }: {
   onBusyChange?: (busy: boolean) => void;
   onLogin: () => Promise<void>;
-  onBack: () => void;
+  onBack?: () => void;
   notify: (s: string, error?: boolean) => void;
 }) {
   const [username, setUsername] = useState("doctor"),
@@ -44,9 +44,11 @@ export default function Login({
         </span>
       </div>
       <div className="login-side">
-        <button className="text-button" onClick={onBack}>
-          ← На сайт
-        </button>
+        {onBack && (
+          <button className="text-button" onClick={onBack}>
+            ← На сайт
+          </button>
+        )}
         <form
           className="login-form"
           onSubmit={async (e) => {
