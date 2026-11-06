@@ -1,0 +1,96 @@
+import type { PDFOverlay } from "./PDFPreview";
+export type FormField = PDFOverlay & {
+  semantic_key: string;
+  font_size: number;
+  max_length: number;
+  required: boolean;
+};
+export type FormTemplate = {
+  schema_version: string;
+  form_id: string;
+  pdf_sha256: string;
+  template_sha256: string;
+  layout_revision?: number;
+  pages: { page: number; width: number; height: number; rotation: number }[];
+  fields: FormField[];
+  layout_reviewed: boolean;
+  coverage: string;
+};
+export type FormDraft = {
+  id: string;
+  version: number;
+  updated: string;
+  template: FormTemplate;
+  values: Record<string, string | boolean>;
+  proposals: Record<
+    string,
+    {
+      field_id: string;
+      value: string | boolean;
+      confidence: number;
+      evidence: string[];
+      model_id: string;
+    }
+  >;
+  reviewed: boolean;
+};
+export type FieldBox = PDFOverlay["box"];
+const clamp = (value: number, min: number, max: number) =>
+  Math.min(max, Math.max(min, value));
+export function adjustFieldBox(
+  box: FieldBox,
+  dx: number,
+  dy: number,
+  resize = false,
+): FieldBox {
+  if (resize)
+    return {
+      ...box,
+      width: clamp(box.width + dx, 0.015, 1 - box.x),
+      height: clamp(box.height + dy, 0.012, 1 - box.y),
+    };
+  return {
+    ...box,
+    x: clamp(box.x + dx, 0, 1 - box.width),
+    y: clamp(box.y + dy, 0, 1 - box.height),
+  };
+}
+export function boxesOverlap(a: FieldBox, b: FieldBox) {
+  return (
+    Math.min(a.x + a.width, b.x + b.width) > Math.max(a.x, b.x) + 1e-8 &&
+    Math.min(a.y + a.height, b.y + b.height) > Math.max(a.y, b.y) + 1e-8
+  );
+}
+export function isManualField(field: PDFOverlay) {
+  return field.id.startsWith("f_");
+}
+export function upgradeFormTemplate(
+  current: FormTemplate,
+  base: FormTemplate,
+): FormTemplate {
+  if (
+    current.pdf_sha256 !== base.pdf_sha256 ||
+    !base.layout_revision ||
+    (current.layout_revision ?? 0) >= base.layout_revision
+  )
+    return current;
+  const existing = new Set(current.fields.map((field) => field.id));
+  const additions = base.fields.filter(
+    (field) =>
+      !existing.has(field.id) &&
+      (field.kind === "protected" ||
+        !current.fields.some(
+          (other) =>
+            other.page === field.page &&
+            other.kind !== "protected" &&
+            boxesOverlap(other.box, field.box),
+        )),
+  );
+  return {
+    ...current,
+    fields: [...current.fields, ...additions],
+    layout_revision: base.layout_revision,
+    layout_reviewed: false,
+    coverage: "preset_upgrade",
+  };
+}

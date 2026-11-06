@@ -1,0 +1,3 @@
+# Optional development-only dependencies for scripts/build_form_layouts.py.
+# Requires the tesseract executable and Russian language data separately.
+opencv-python-headless>=4.11,<5

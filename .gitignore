@@ -1,9 +1,9 @@
 .env
-.venv/
+.venv
 __pycache__/
 .pytest_cache/
 *.pyc
-node_modules/
+node_modules
 dist/
 *.db
 *.sqlite3
@@ -11,3 +11,7 @@ dist/
 *.wav
 *.webm
 *.mp3
+
+/backend/app/workspace/library/
+/data/
+/artifacts/

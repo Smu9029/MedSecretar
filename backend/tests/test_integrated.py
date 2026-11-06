@@ -1,0 +1,192 @@
+import os
+import tempfile
+os.environ.setdefault("PRIEM_DATA_DIR", tempfile.mkdtemp(prefix="priem-integration-test-"))
+from fastapi.testclient import TestClient
+from app.integrated import app
+
+
+def authenticated():
+    client = TestClient(app)
+    client.headers.update({"X-Requested-With": "priem"})
+    return client
+
+
+def login(client):
+    assert client.post("/workspace/api/auth/login", json={"username": "doctor", "password": "PriemDemo2026!"}).status_code == 200
+
+
+def visit(client, speaker="Пациент"):
+    patient = client.post("/workspace/api/patients", json={"name": "Проверка интеграции", "birth_date": "1995-03-12"}).json()
+    record = client.post("/workspace/api/encounters", json={"patient_id": patient["id"]}).json()
+    return client.put(f"/workspace/api/encounters/{record['id']}/transcript", json={"expected_version": record["input_version"], "segments": [{"speaker": speaker, "text": "Третий день болит горло. Температура около 38. Принимал парацетамол."}]}).json()
+
+
+def test_authentication_and_csrf_for_both_apis():
+    with authenticated() as client:
+        assert client.get("/api/health").status_code == 200
+        assert client.get("/api/encounters").status_code == 401
+        assert client.get("/workspace/api/patients").status_code == 401
+        login(client)
+        assert client.get("/api/encounters").status_code == 200
+        assert client.post("/api/speakers/analyze", json={"transcript": "Пациент: кашель"}, headers={"X-Requested-With": ""}).status_code == 403
+        assert client.post("/workspace/api/patients", json={"name": "test"}, headers={"Origin": "https://other.example"}).status_code == 403
+
+
+def test_main_record_to_card_and_pdf(monkeypatch):
+    monkeypatch.delenv("OLLAMA_MODEL", raising=False)
+    with authenticated() as client:
+        login(client)
+        encounter = visit(client)
+        base = f"/workspace/api/encounters/{encounter['id']}"
+        link = client.post(base + "/medical", json={"expected_input_version": encounter["input_version"]}).json()
+        record = link["record"]
+        assert record["extraction_mode"] == "rules" and record["draft"]["complaints"]
+        assert client.post(base + "/medical", json={"expected_input_version": encounter["input_version"]}).json()["record"]["id"] == record["id"]
+        apply = {"expected_version": record["version"], "expected_input_version": encounter["input_version"], "card_fingerprint": link["card_fingerprint"]}
+        assert client.post(base + "/medical/apply", json=apply).status_code == 409
+        confirmed = client.post(f"/api/encounters/{record['id']}/confirm", json={"expected_version": record["version"]}).json()
+        assert confirmed["status"] == "confirmed"
+        apply["expected_version"] = confirmed["version"]
+        result = client.post(base + "/medical/apply", json=apply)
+        assert result.status_code == 200, result.text
+        card = result.json()
+        assert "боль в горле" in card["card"]["complaints"]["value"]
+        assert "38" in card["notes"]
+        assert card["card"]["complaints"]["status"] == "confirmed"
+        document = client.post(base + "/documents", json={"type": "protocol", "language": "ru"}).json()
+        assert client.post(f"/workspace/api/documents/{document['id']}/review").status_code == 200
+        for extension, signature in [("pdf", b"%PDF-"), ("docx", b"PK")]:
+            response = client.get(f"/workspace/api/documents/{document['id']}/export/{extension}")
+            assert response.status_code == 200 and response.content.startswith(signature)
+            if extension == "pdf":
+                import pymupdf
+                with pymupdf.open(stream=response.content, filetype="pdf") as pdf:
+                    assert "38" in "".join(page.get_text() for page in pdf)
+        assert client.post(base + "/medical/apply", json=apply).status_code == 409
+
+
+def test_stale_transcript_cannot_be_applied(monkeypatch):
+    monkeypatch.delenv("OLLAMA_MODEL", raising=False)
+    with authenticated() as client:
+        login(client)
+        encounter = visit(client)
+        base = f"/workspace/api/encounters/{encounter['id']}"
+        link = client.post(base + "/medical", json={"expected_input_version": encounter["input_version"]}).json()
+        record = link["record"]
+        confirmed = client.post(f"/api/encounters/{record['id']}/confirm", json={"expected_version": record["version"]}).json()
+        updated = client.put(base + "/transcript", json={"expected_version": encounter["input_version"], "segments": [{"speaker": "Пациент", "text": "Теперь кашель"}]}).json()
+        assert client.get(base + "/medical").json()["stale"] is True
+        assert client.post(base + "/medical/apply", json={"expected_version": confirmed["version"], "expected_input_version": updated["input_version"], "card_fingerprint": link["card_fingerprint"]}).status_code == 409
+        assert client.post(base + "/medical", json={"expected_input_version": encounter["input_version"]}).status_code == 409
+
+
+def test_unreviewed_roles_and_stale_versions_are_rejected(monkeypatch):
+    monkeypatch.delenv("OLLAMA_MODEL", raising=False)
+    with authenticated() as client:
+        login(client)
+        encounter = visit(client, speaker="Говорящий 1")
+        record = client.post(f"/workspace/api/encounters/{encounter['id']}/medical", json={"expected_input_version": encounter["input_version"]}).json()["record"]
+        path = f"/api/encounters/{record['id']}"
+        assert client.post(path + "/confirm", json={"expected_version": record["version"]}).status_code == 409
+        roles = record["speaker_roles"]
+        roles["Говорящий 1"].update(role="patient", confirmed=True, origin="manual")
+        saved = client.put(path + "/draft", json={"expected_version": record["version"], "draft": record["draft"], "speaker_roles": roles}).json()
+        assert client.put(path + "/draft", json={"expected_version": record["version"], "draft": record["draft"]}).status_code == 409
+        assert client.post(path + "/confirm", json={"expected_version": saved["version"]}).status_code == 200
+
+
+def test_library_and_account():
+    with authenticated() as client:
+        login(client)
+        assert client.get("/workspace/api/preferences").status_code == 200
+        assert client.get("/workspace/api/auth/security").status_code == 200
+        catalog = client.get("/workspace/api/library").json()
+        forms = catalog["forms"] if isinstance(catalog, dict) else catalog
+        assert forms
+        form = forms[0]["id"]
+        result = client.get(f"/workspace/api/library/{form}/file")
+        assert result.status_code == 200 and result.content.startswith(b"%PDF-")
+        assert client.get(f"/workspace/api/library/{form}/template").status_code == 200
+
+
+def test_system_and_manual_appearance_preferences_persist():
+    with authenticated() as client:
+        login(client)
+        path = "/workspace/api/preferences"
+        original = client.get(path).json()
+        for appearance in ["system", "night", "ivory", "stone"]:
+            payload = {**original, "appearance": appearance, "reduced_motion": True}
+            response = client.put(path, json=payload)
+            assert response.status_code == 200, response.text
+            saved = client.get(path).json()
+            assert saved["appearance"] == appearance
+            assert saved["reduced_motion"] is True
+            assert saved["start_page"] == original["start_page"]
+        assert client.put(path, json={**original, "appearance": "unknown"}).status_code == 422
+        assert client.put(path, json=original).status_code == 200
+
+
+def test_speaker_label_alone_is_not_medical_evidence():
+    from app.extraction import verified
+    from app.models import Draft, Fact
+    from app.main import validate_fact_sources
+    from fastapi import HTTPException
+    import pytest
+    transcript = "Пациент: Три дня болит горло."
+    fake = Draft(temperature=[Fact(value="38", source="Пациент")])
+    assert verified(fake, transcript).temperature == []
+    with pytest.raises(HTTPException):
+        validate_fact_sources(fake, transcript, Draft())
+
+
+def test_combined_backup_contains_engine_and_restores(monkeypatch, tmp_path):
+    import io
+    import zipfile
+    import json
+    import subprocess
+    import sys
+    import sqlite3
+    from pathlib import Path
+    monkeypatch.delenv("OLLAMA_MODEL", raising=False)
+    with authenticated() as client:
+        login(client)
+        encounter = visit(client)
+        record = client.post(f"/workspace/api/encounters/{encounter['id']}/medical", json={"expected_input_version": encounter["input_version"]}).json()["record"]
+        response = client.get("/workspace/api/backup")
+        assert response.status_code == 200
+        with zipfile.ZipFile(io.BytesIO(response.content)) as bundle:
+            assert any(item["id"] == record["id"] for item in json.loads(bundle.read("medical-records.json")))
+        archive = tmp_path / "backup.zip"
+        archive.write_bytes(response.content)
+        destination = tmp_path / "restored"
+        script = Path(__file__).resolve().parents[2] / "scripts" / "restore.py"
+        result = subprocess.run([sys.executable, str(script), str(archive), str(destination)], capture_output=True, text=True)
+        assert result.returncode == 0, result.stderr
+        with sqlite3.connect(destination / "medsecretar.db") as db:
+            assert db.execute("SELECT id FROM encounters WHERE id=?", (record["id"],)).fetchone()
+
+
+def test_deleting_patient_removes_linked_medical_records(monkeypatch):
+    monkeypatch.delenv("OLLAMA_MODEL", raising=False)
+    with authenticated() as client:
+        login(client)
+        encounter = visit(client)
+        record = client.post(f"/workspace/api/encounters/{encounter['id']}/medical", json={"expected_input_version": encounter["input_version"]}).json()["record"]
+        assert client.delete(f"/workspace/api/patients/{encounter['patient_id']}").status_code == 200
+        assert client.get(f"/api/encounters/{record['id']}").status_code == 404
+
+
+def test_every_bundled_form_and_original_is_available():
+    with authenticated() as client:
+        login(client)
+        forms = client.get("/workspace/api/library").json()
+        if isinstance(forms, dict):
+            forms = forms["forms"]
+        assert len(forms) == 37
+        for form in forms:
+            prefix = f"/workspace/api/library/{form['id']}"
+            pdf = client.get(prefix + "/file")
+            assert pdf.status_code == 200 and pdf.content.startswith(b"%PDF-"), form["id"]
+            assert client.get(prefix + "/original").status_code == 200, form["id"]
+            assert client.get(prefix + "/preview").status_code == 200, form["id"]
+            assert client.get(prefix + "/template").status_code == 200, form["id"]

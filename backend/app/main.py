@@ -13,7 +13,7 @@ from .audio import transcribe
 from .db import Encounter, SessionLocal, init_db
 from .extraction import extract
 from .models import Draft, EncounterCreate, EncounterConfirm, EncounterUpdate, EncounterView, RoleAnalysis, RoleAnalysisRequest, utc_now
-from .speakers import analyze_roles, attribute_draft, role_model, validate_assignments
+from .speakers import transcript_turns, analyze_roles, attribute_draft, role_model, validate_assignments
 
 MAX_AUDIO_BYTES = 25 * 1024 * 1024
 ALLOWED_AUDIO = {".webm", ".wav", ".mp3", ".m4a", ".ogg"}
@@ -130,7 +130,7 @@ def validate_fact_sources(draft: Draft, transcript: str, previous: Draft) -> Dra
         data[field] = []
         for fact in facts:
             manual = fact.source == "Внесено врачом"
-            if not manual and fact.source not in transcript:
+            if not manual and (fact.source not in transcript or fact.source.strip().rstrip(":").casefold() in {turn.label.casefold() for turn in transcript_turns(transcript) if turn.label}):
                 raise HTTPException(422, "Цитата не найдена в расшифровке. Для нового ручного факта используйте источник «Внесено врачом».")
             previous_fact = old.get((fact.value, fact.source))
             # Provenance is derived on the server; the client cannot erase an edit.

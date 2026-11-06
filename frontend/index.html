@@ -2,11 +2,57 @@
 <html lang="ru">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Медсекретарь — черновик приёма</title>
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#353330" />
+    <script>
+      (() => {
+        let choice = "system";
+        try {
+          choice = localStorage.getItem("priem-appearance") || "system";
+        } catch {}
+        if (!["ivory", "night", "system"].includes(choice)) choice = "system";
+        document.documentElement.dataset.themeChoice = choice;
+        document.documentElement.dataset.appearance =
+          choice === "system"
+            ? matchMedia("(prefers-color-scheme: dark)").matches
+              ? "night"
+              : "ivory"
+            : choice;
+      })();
+    </script>
+    <style>
+      html[data-appearance="night"],
+      html[data-appearance="night"] body {
+        background: #242525;
+        color: #eceeeb;
+        color-scheme: dark;
+      }
+      html[data-appearance="ivory"],
+      html[data-appearance="ivory"] body {
+        background: #fff;
+        color: #292b2a;
+        color-scheme: light;
+      }
+    </style>
+    <meta
+      name="description"
+      content="Приём — рабочее место врача. От разговора к проверенному документу."
+    />
+    <link rel="icon" href="/icon.svg" type="image/svg+xml" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+    <title>Приём — рабочее пространство врача</title>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root"><!--PUBLIC_LANDING--></div>
+    <noscript
+      ><p class="noscript-note">
+        Публичный сайт доступен без JavaScript. Для входа в рабочее место и
+        работы с данными включите JavaScript в браузере.
+      </p></noscript
+    >
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

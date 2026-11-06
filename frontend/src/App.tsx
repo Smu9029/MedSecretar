@@ -1,192 +1,985 @@
-import { useEffect, useRef, useState } from 'react'
-import SpeakerRolesPanel from './SpeakerRolesPanel'
-import { defaultRoles, roleNames, sameRoles, transcriptSpeakers, type RoleAnalysis, type SpeakerRoles } from './speakers'
+import {
+  AlertCircle,
+  ArrowRight,
+  ArrowUpRight,
+  BookOpen,
+  CheckCircle2,
+  ChevronRight,
+  ClipboardList,
+  Files,
+  FileText,
+  Globe,
+  LayoutDashboard,
+  Loader2,
+  LogOut,
+  Menu,
+  Pencil,
+  Plus,
+  ShieldCheck,
+  Trash2,
+  Users,
+  UserRound,
+  X,
+} from "./WorkspaceIcons";
+import { lazy, Suspense, useEffect, useLayoutEffect, useState } from "react";
+import { applyPreferences, IdleGuard } from "./account-utils";
+import { api, download } from "./api";
+import Login from "./Login";
+import LoadingScreen from "./LoadingScreen";
+import Dashboard from "./Dashboard";
+import { AppearanceControl } from "./AppearanceControl";
 
-type Field = 'complaints' | 'duration' | 'temperature' | 'medications' | 'anamnesis'
-type Fact = { value: string; source: string; speaker: 'doctor' | 'patient' | 'unknown'; speaker_label?: string | null; edited: boolean }
-type Draft = Record<Field, Fact[]>
-type Encounter = { id: number; version: number; extraction_mode: string; extraction_model: string | null; extraction_warning: string | null; transcript: string; speaker_roles: SpeakerRoles; draft: Draft; confirmed: Draft | null; status: 'draft' | 'confirmed'; confirmed_at: string | null }
-type Features = { audio: boolean; diarization: boolean; llm: boolean; roles_model?: boolean; diarization_status?: 'configured' | 'requires_token' | 'not_installed' }
-
-const fields: { key: Field; title: string; hint: string }[] = [
-  { key: 'complaints', title: 'Жалобы', hint: 'Проверьте симптом и роль говорящего' },
-  { key: 'duration', title: 'Длительность', hint: 'Когда начались симптомы' },
-  { key: 'temperature', title: 'Температура', hint: 'Указанные значения' },
-  { key: 'medications', title: 'Препараты', hint: 'Упомянутые лекарства' },
-  { key: 'anamnesis', title: 'Анамнез', hint: 'Важные сведения из беседы' },
-]
-
-async function api<T>(path: string, options?: RequestInit): Promise<T> {
-  const response = await fetch(path, options)
-  if (!response.ok) {
-    let message = `Ошибка ${response.status}`
-    try { const data = await response.json(); message = typeof data.detail === 'string' ? data.detail : message } catch { /* response has no JSON */ }
-    throw new Error(message)
-  }
-  return response.status === 204 ? undefined as T : response.json()
-}
+import { DocumentModal } from "./DocumentModal";
+import type { Doc, Encounter, Page, Patient, Visit } from "./domain";
+import { date, initials, TEMPLATES, pageForHash, pathForPage } from "./domain";
+import { NewVisitModal, PatientModal } from "./PatientForms";
+import {
+  Button,
+  Empty,
+  Filter,
+  Modal,
+  PageHeading,
+  SearchBar,
+  CompactSearch,
+} from "./ui";
+import { VisitTable } from "./VisitTable";
+import { VisitWorkspace } from "./VisitWorkspace";
+const Account = lazy(() => import("./Account"));
+const Library = lazy(() => import("./Library"));
 
 export default function App() {
-  const [transcript, setTranscript] = useState('')
-  const [encounter, setEncounter] = useState<Encounter | null>(null)
-  const [draft, setDraft] = useState<Draft | null>(null)
-  const [busy, setBusy] = useState(false)
-  const [error, setError] = useState('')
-  const [recording, setRecording] = useState(false)
-  const [history, setHistory] = useState<Encounter[]>([])
-  const [features, setFeatures] = useState<Features | null>(null)
-  const [speakerRoles, setSpeakerRoles] = useState<SpeakerRoles>({})
-  const [roleWarning, setRoleWarning] = useState('')
-  const [analyzingRoles, setAnalyzingRoles] = useState(false)
-  const recorder = useRef<MediaRecorder | null>(null)
-  const stream = useRef<MediaStream | null>(null)
-  const upload = useRef<HTMLInputElement | null>(null)
-
+  const [user, setUser] = useState<any>(null),
+    [loading, setLoading] = useState(true);
+  const [entering, setEntering] = useState(false);
+  const [loadError, setLoadError] = useState("");
+  const [page, setPage] = useState<Page>(() => pageForHash(location.hash)),
+    [menu, setMenu] = useState(false),
+    [lang, setLang] = useState(localStorage.getItem("priem-language") || "ru");
+  const [patients, setPatients] = useState<Patient[]>([]),
+    [visits, setVisits] = useState<Visit[]>([]),
+    [docs, setDocs] = useState<Doc[]>([]),
+    [profile, setProfile] = useState({ doctor_name: "", clinic_name: "" }),
+    [scenarios, setScenarios] = useState<any[]>([]);
+  const [visit, setVisit] = useState<Encounter | null>(null),
+    [modal, setModal] = useState<"patient" | "newVisit" | "demo" | null>(null),
+    [patientEdit, setPatientEdit] = useState<Patient | null>(null),
+    [docOpen, setDocOpen] = useState<Doc | null>(null);
+  const [toast, setToast] = useState<{ text: string; error: boolean } | null>(
+      null,
+    ),
+    [busy, setBusy] = useState(""),
+    [confirm, setConfirm] = useState<{
+      title: string;
+      text: string;
+      run: () => Promise<void>;
+    } | null>(null),
+    [search, setSearch] = useState(""),
+    [filter, setFilter] = useState("all"),
+    [dirty, setDirty] = useState(false),
+    [deferredInstall, setDeferredInstall] = useState<any>(null);
+  const [smallScreen, setSmallScreen] = useState(
+    () => window.matchMedia("(max-width: 1023px)").matches,
+  );
+  const t = (ru: string, en: string) => (lang === "ru" ? ru : en);
+  function notify(text: string, error = false) {
+    setToast({ text, error });
+  }
   useEffect(() => {
-    void api<Encounter[]>('/api/encounters').then(setHistory).catch(() => setError('Не удалось загрузить историю приёмов'))
-    void api<Features>('/api/features').then(setFeatures).catch(() => setFeatures({ audio: false, diarization: false, llm: false }))
-  }, [])
-
-  async function refreshHistory() { setHistory(await api<Encounter[]>('/api/encounters')) }
-
-  const hasUnsavedChanges = !!encounter && (
-    JSON.stringify(draft) !== JSON.stringify(encounter.confirmed ?? encounter.draft) ||
-    !sameRoles(speakerRoles, { ...defaultRoles(transcript), ...encounter.speaker_roles })
-  )
-
+    if (toast) {
+      const timer = setTimeout(() => setToast(null), 5500);
+      return () => clearTimeout(timer);
+    }
+  }, [toast]);
   useEffect(() => {
-    const warn = (event: BeforeUnloadEvent) => { if (hasUnsavedChanges || recording) { event.preventDefault(); event.returnValue = '' } }
-    window.addEventListener('beforeunload', warn)
-    return () => window.removeEventListener('beforeunload', warn)
-  }, [hasUnsavedChanges, recording])
-
-  function mayLeave() { return !hasUnsavedChanges || window.confirm('Есть несохранённые изменения. Покинуть запись без сохранения?') }
-
-  function selectEncounter(item: Encounter) {
-    if (!mayLeave()) return
-    setEncounter(item); setDraft(item.confirmed ?? item.draft); setTranscript(item.transcript); setError('')
-    setSpeakerRoles({ ...defaultRoles(item.transcript), ...item.speaker_roles }); setRoleWarning('')
-  }
-
-  function startNew() { if (!mayLeave()) return; setEncounter(null); setDraft(null); setTranscript(''); setError(''); setSpeakerRoles({}); setRoleWarning('') }
-
-  function changeTranscript(value: string) {
-    setTranscript(value); setSpeakerRoles(defaultRoles(value)); setRoleWarning('')
-  }
-
-  async function requestRoleSuggestions(text: string, previous: SpeakerRoles) {
-    setAnalyzingRoles(true)
-    try {
-      const result = await api<RoleAnalysis>('/api/speakers/analyze', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ transcript: text }) })
-      setSpeakerRoles(Object.fromEntries(Object.entries(result.speakers).map(([label, suggestion]) => [label, previous[label]?.confirmed ? previous[label] : suggestion])))
-      setRoleWarning(result.warning ?? '')
-    } finally { setAnalyzingRoles(false) }
-  }
-
-  async function run(action: () => Promise<void>) {
-    setError(''); setBusy(true)
-    try { await action() } catch (reason) { setError(reason instanceof Error ? reason.message : 'Неизвестная ошибка') } finally { setBusy(false) }
-  }
-
-  async function create() {
-    await run(async () => {
-      const result = await api<Encounter>('/api/encounters', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ transcript, speaker_roles: speakerRoles }) })
-      setEncounter(result); setDraft(result.draft); setSpeakerRoles(result.speaker_roles)
-      await refreshHistory()
-    })
-  }
-
-  async function transcribe(file: File) {
-    await run(async () => {
-      const form = new FormData(); form.append('file', file)
-      const result = await api<{ transcript: string; warning?: string }>('/api/transcribe', { method: 'POST', body: form })
-      setTranscript(result.transcript)
-      setEncounter(null); setDraft(null)
-      const initialRoles = defaultRoles(result.transcript)
-      setSpeakerRoles(initialRoles); setRoleWarning('')
-      if (result.warning) setError(result.warning)
-      if (features?.roles_model && Object.values(initialRoles).some(value => !value.confirmed)) await requestRoleSuggestions(result.transcript, initialRoles)
-    })
-  }
-
-  async function toggleRecording() {
-    if (recording) { recorder.current?.stop(); setRecording(false); return }
-    try {
-      const source = await navigator.mediaDevices.getUserMedia({ audio: true })
-      const mimeType = MediaRecorder.isTypeSupported('audio/webm') ? 'audio/webm' : ''
-      const media = new MediaRecorder(source, mimeType ? { mimeType } : undefined)
-      const chunks: BlobPart[] = []
-      media.ondataavailable = event => { if (event.data.size) chunks.push(event.data) }
-      media.onstop = () => {
-        stream.current?.getTracks().forEach(track => track.stop())
-        const type = media.mimeType || 'audio/webm'
-        const extension = type.includes('mp4') ? 'm4a' : type.includes('ogg') ? 'ogg' : 'webm'
-        void transcribe(new File(chunks, `recording.${extension}`, { type }))
+    api("/auth/me")
+      .then(async (currentUser) => {
+        await refresh();
+        setUser(currentUser);
+      })
+      .catch((error) => {
+        if (error.status !== 401) setLoadError("Не удалось подключиться.");
+      })
+      .finally(() => setLoading(false));
+    const f = () => {
+      setUser(null);
+      setPatients([]);
+      setVisits([]);
+      setDocs([]);
+      setVisit(null);
+      setDocOpen(null);
+      setDirty(false);
+      notify("Сессия завершена. Войдите снова.", true);
+    };
+    window.addEventListener("session-expired", f);
+    const install = (e: Event) => {
+      e.preventDefault();
+      setDeferredInstall(e);
+    };
+    window.addEventListener("beforeinstallprompt", install);
+    return () => {
+      window.removeEventListener("session-expired", f);
+      window.removeEventListener("beforeinstallprompt", install);
+    };
+  }, []);
+  useEffect(() => {
+    if (location.pathname === "/" || location.pathname === "") {
+      history.replaceState({ surface: "workspace" }, "", "/app" + location.hash);
+    }
+    const navigate = () => {
+      if (location.pathname === "/" || location.pathname === "") {
+        history.replaceState({ surface: "workspace" }, "", "/app" + location.hash);
       }
-      recorder.current = media; stream.current = source; media.start(); setRecording(true)
-    } catch { setError('Не удалось получить доступ к микрофону') }
+      setMenu(false);
+      setDocOpen(null);
+      setModal(null);
+      setPage(pageForHash(location.hash));
+    };
+    window.addEventListener("popstate", navigate);
+    window.addEventListener("hashchange", navigate);
+    return () => {
+      window.removeEventListener("popstate", navigate);
+      window.removeEventListener("hashchange", navigate);
+    };
+  }, []);
+  useEffect(() => {
+    const f = (e: BeforeUnloadEvent) => {
+      if (dirty) {
+        e.preventDefault();
+        e.returnValue = "";
+      }
+    };
+    window.addEventListener("beforeunload", f);
+    return () => window.removeEventListener("beforeunload", f);
+  }, [dirty]);
+  useEffect(() => {
+    const media = window.matchMedia("(max-width: 1023px)");
+    const resize = () => {
+      setSmallScreen(media.matches);
+      if (!media.matches) setMenu(false);
+    };
+    media.addEventListener("change", resize);
+    return () => media.removeEventListener("change", resize);
+  }, []);
+  useEffect(() => {
+    window.scrollTo(0, 0);
+    document.querySelector(".main")?.scrollTo(0, 0);
+  }, [page]);
+  useEffect(() => {
+    if (!menu || (!smallScreen && page !== "settings")) return;
+    const overflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const focusFrame = requestAnimationFrame(() => {
+      document
+        .querySelector<HTMLButtonElement>("#app-navigation button")
+        ?.focus();
+    });
+    const escape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setMenu(false);
+        document.querySelector<HTMLButtonElement>(".mobile-menu")?.focus();
+      }
+    };
+    window.addEventListener("keydown", escape);
+    return () => {
+      cancelAnimationFrame(focusFrame);
+      document.body.style.overflow = overflow;
+      window.removeEventListener("keydown", escape);
+    };
+  }, [menu, smallScreen, page]);
+  async function refresh() {
+    const [p, v, d, pr, s] = await Promise.all([
+      api<Patient[]>("/patients"),
+      api<Visit[]>("/encounters"),
+      api<Doc[]>("/documents"),
+      api("/profile"),
+      api<any[]>("/scenarios"),
+    ]);
+    setPatients(p);
+    setVisits(v);
+    setDocs(d);
+    setProfile(pr);
+    setScenarios(s);
   }
-
-  function editFact(field: Field, index: number, value: string) {
-    setDraft(current => current && { ...current, [field]: current[field].map((fact, i) => i === index ? { ...fact, value, edited: true } : fact) })
+  useEffect(() => {
+    if (user) {
+      api("/preferences")
+        .then((p) => {
+          applyPreferences({
+            ...p,
+            appearance:
+              document.documentElement.dataset.themeChoice ?? p.appearance,
+          });
+          if (!location.hash) setPage(p.start_page);
+        })
+        .catch(() => {});
+    }
+  }, [user]);
+  useLayoutEffect(() => {
+    document.documentElement.dataset.appOpen = "true";
+  }, []);
+  async function action(key: string, fn: () => Promise<void>) {
+    if (busy) return;
+    setBusy(key);
+    try {
+      await fn();
+    } catch (e) {
+      notify((e as Error).message, true);
+    } finally {
+      setBusy("");
+    }
   }
-
-  function addFact(field: Field) {
-    setDraft(current => current && { ...current, [field]: [...current[field], { value: '', source: 'Внесено врачом', speaker: 'unknown', edited: true }] })
+  function go(p: Page) {
+    if (
+      dirty &&
+      !window.confirm("Есть несохранённые изменения. Покинуть приём?")
+    )
+      return;
+    setDirty(false);
+    setPage(p);
+    history.replaceState(null, "", pathForPage(p));
+    setSearch("");
+    setFilter("all");
+    setMenu(false);
   }
-
-  function removeFact(field: Field, index: number) {
-    setDraft(current => current && { ...current, [field]: current[field].filter((_, i) => i !== index) })
+  async function openVisit(id: string) {
+    if (
+      dirty &&
+      !window.confirm("Есть несохранённые изменения. Покинуть приём?")
+    )
+      return;
+    await action("open", async () => {
+      const e = await api<Encounter>("/encounters/" + id);
+      setDirty(false);
+      setVisit(e);
+      setPage("visit");
+      setMenu(false);
+    });
   }
-
-  async function save() {
-    if (!encounter || !draft) return
-    await run(async () => {
-      const result = await api<Encounter>(`/api/encounters/${encounter.id}/draft`, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ draft, speaker_roles: speakerRoles, expected_version: encounter.version }) })
-      setEncounter(result); setDraft(result.draft); setSpeakerRoles(result.speaker_roles)
-      await refreshHistory()
-    })
+  function enter(destination = "/app") {
+    const target = new URL(destination, location.origin);
+    if (target.hash) setPage(pageForHash(target.hash));
+    history.pushState(
+      { surface: "workspace" },
+      "",
+      target.pathname + target.hash,
+    );
   }
-
-  async function confirm() {
-    if (!encounter || !draft) return
-    await run(async () => {
-      const saved = await api<Encounter>(`/api/encounters/${encounter.id}/draft`, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ draft, speaker_roles: speakerRoles, expected_version: encounter.version }) })
-      setEncounter(saved); setDraft(saved.draft); setSpeakerRoles(saved.speaker_roles)
-      const result = await api<Encounter>(`/api/encounters/${saved.id}/confirm`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ expected_version: saved.version }) })
-      setEncounter(result); setDraft(result.confirmed); setSpeakerRoles(result.speaker_roles)
-      await refreshHistory()
-    })
+  function changeLang() {
+    const next = lang === "ru" ? "en" : "ru";
+    setLang(next);
+    localStorage.setItem("priem-language", next);
   }
+  const ask = (title: string, text: string, run: () => Promise<void>) =>
+    setConfirm({ title, text, run });
+  const filteredPatients = patients.filter((p) =>
+    p.name.toLowerCase().includes(search.toLowerCase()),
+  );
+  const filteredVisits = visits.filter(
+    (v) =>
+      (v.patient_name + " " + v.title)
+        .toLowerCase()
+        .includes(search.toLowerCase()) &&
+      (filter === "all" || v.status === filter),
+  );
+  const filteredDocs = docs.filter(
+    (d) =>
+      (d.patient_name + " " + d.title)
+        .toLowerCase()
+        .includes(search.toLowerCase()) &&
+      (filter === "all" || d.status === filter),
+  );
+  const nav: [Page, any, string, string][] = [
+    ["dashboard", LayoutDashboard, "Обзор", "Overview"],
+    ["patients", Users, "Пациенты", "Patients"],
+    ["encounters", ClipboardList, "Приёмы", "Visits"],
+    ["documents", Files, "Документы", "Documents"],
+    ["library", BookOpen, "Бланки", "Blank forms"],
+  ];
+  const toastNode = toast && (
+    <div
+      className={"toast " + (toast.error ? "error" : "")}
+      role={toast.error ? "alert" : "status"}
+    >
+      {toast.error ? <AlertCircle size={19} /> : <CheckCircle2 size={19} />}
+      <span>{toast.text}</span>
+      <button aria-label="Закрыть уведомление" onClick={() => setToast(null)}>
+        <X size={16} />
+      </button>
+    </div>
+  );
+  function renderContent() {
+    if (loading) return null;
+    if (!user)
+      return (
+        <>
+          <Login
+            onLogin={async () => {
+              const currentUser = await api("/auth/me");
+              await refresh();
+              setUser(currentUser);
+            }}
+            notify={notify}
+            onBusyChange={setEntering}
+          />
+          {toastNode}
+        </>
+      );
+    return (
+      <div className="app-shell" data-page={page}>
+        <IdleGuard />
+        <aside
+          inert={(smallScreen || page === "settings") && !menu}
+          className={"sidebar " + (menu ? "visible" : "")}
+        >
+          <a
+            href="/app"
+            className="brand-link"
+            onClick={(e) => {
+              e.preventDefault();
+              go("dashboard");
+            }}
+          >
+            <span className="workspace-wordmark">Приём</span>
+          </a>
+          <nav
+            id="app-navigation"
+            aria-label={t("Разделы приложения", "Application navigation")}
+          >
+            {nav.map(([p, Icon, ru, en]) => (
+              <button
+                key={p}
+                aria-current={
+                  page === p || (p === "encounters" && page === "visit")
+                    ? "page"
+                    : undefined
+                }
+                className={
+                  "nav-item " +
+                  (page === p || (p === "encounters" && page === "visit")
+                    ? "active"
+                    : "")
+                }
+                onClick={() => go(p)}
+              >
+                <Icon size={19} />
+                <span>{t(ru, en)}</span>
+                {p === "patients" && patients.length > 0 && (
+                  <span className="nav-count">{patients.length}</span>
+                )}
+              </button>
+            ))}
+          </nav>
+          <div className="sidebar-bottom">
+            <div className="doctor-profile">
+              <button
+                className={
+                  "sidebar-account " + (page === "settings" ? "active" : "")
+                }
+                aria-label={t("Открыть настройки", "Open settings")}
+                aria-current={page === "settings" ? "page" : undefined}
+                onClick={() => go("settings")}
+              >
+                <span className="avatar">
+                  <UserRound size={18} />
+                </span>
+                <span className="sidebar-account-copy">
+                  <strong>{t("Профиль", "Profile")}</strong>
+                  <span>{t("Настройки", "Settings")}</span>
+                </span>
+              </button>
+              <button
+                className="icon-button"
+                aria-label="Выйти"
+                onClick={() => {
+                  if (dirty && !window.confirm("Выйти без сохранения?")) return;
+                  action("logout", async () => {
+                    await api("/auth/logout", "POST");
+                    setUser(null);
+                    setVisit(null);
+                    setDirty(false);
+                  });
+                }}
+              >
+                <LogOut size={17} />
+              </button>
+            </div>
+          </div>
+        </aside>
+        {menu && (
+          <button
+            className="menu-scrim"
+            aria-label="Закрыть меню"
+            onClick={() => setMenu(false)}
+          />
+        )}
+        <main
+          className={"main" + (page === "settings" ? " main-settings" : "")}
+          inert={(smallScreen || page === "settings") && menu}
+        >
+          <header className="topbar">
+            <div className="topbar-left">
+              <button
+                className="icon-button mobile-menu"
+                aria-label="Меню"
+                aria-expanded={menu}
+                aria-controls="app-navigation"
+                onClick={() => setMenu(!menu)}
+              >
+                <Menu size={22} />
+              </button>
+            </div>
+            <div className="topbar-right">
+              <AppearanceControl notify={notify} lang={lang} />
+              <span className="connection">
+                <i />
+                {t("Локальный режим", "Local mode")}
+              </span>
+              <button
+                className="language-button"
+                onClick={changeLang}
+                aria-label="Сменить язык"
+              >
+                <Globe size={15} />
+                {lang.toUpperCase()}
+              </button>
+            </div>
+          </header>
+          <div className="page-content">
+            <Suspense fallback={<LoadingScreen inline />}>
+              {page === "dashboard" && (
+                <Dashboard
+                  patients={patients}
+                  visits={visits}
+                  docs={docs}
+                  lang={lang}
+                  doctor={profile.doctor_name}
+                  go={go}
+                  openVisit={openVisit}
+                  newVisit={() => setModal("newVisit")}
+                />
+              )}
+              {page === "patients" && (
+                <section className="patient-page">
+                  <PageHeading title={t("Пациенты", "Patients")}>
+                    <div className="patient-heading-actions">
+                      <CompactSearch
+                        value={search}
+                        set={setSearch}
+                        placeholder={t("Найти пациента", "Find a patient")}
+                      />
+                      <Button
+                        variant="primary"
+                        onClick={() => {
+                          setPatientEdit(null);
+                          setModal("patient");
+                        }}
+                      >
+                        <Plus size={18} />
+                        {t("Добавить пациента", "Add patient")}
+                      </Button>
+                    </div>
+                  </PageHeading>
 
-  async function discard() {
-    if (!encounter || !window.confirm('Удалить эту запись приёма без возможности восстановления?')) return
-    await run(async () => { await api<void>(`/api/encounters/${encounter.id}`, { method: 'DELETE' }); setEncounter(null); setDraft(null); setTranscript(''); setSpeakerRoles({}); setRoleWarning(''); await refreshHistory() })
+                  <section className="panel">
+                    {filteredPatients.length ? (
+                      <div className="table-scroll">
+                        <table className="patient-table">
+                          <thead>
+                            <tr>
+                              <th>{t("Пациент", "Patient")}</th>
+                              <th>{t("Дата рождения", "Date of birth")}</th>
+                              <th>{t("Приёмы", "Visits")}</th>
+                              <th>{t("Примечание", "Note")}</th>
+                              <th>
+                                <span className="sr-only">Действия</span>
+                              </th>
+                            </tr>
+                          </thead>
+                          <tbody>
+                            {filteredPatients.map((p) => (
+                              <tr key={p.id}>
+                                <td>
+                                  <div className="person-cell">
+                                    <span className="avatar">
+                                      {initials(p.name)}
+                                    </span>
+                                    <div>
+                                      <strong>{p.name}</strong>
+                                    </div>
+                                  </div>
+                                </td>
+                                <td
+                                  data-label={t(
+                                    "Дата рождения",
+                                    "Date of birth",
+                                  )}
+                                >
+                                  {p.birth_date ? date(p.birth_date) : "—"}
+                                </td>
+                                <td data-label={t("Приёмы", "Visits")}>
+                                  {p.encounters_count}
+                                </td>
+                                <td
+                                  className="note-cell"
+                                  data-label={t("Примечание", "Note")}
+                                >
+                                  {p.note || "—"}
+                                </td>
+                                <td>
+                                  <div className="row-actions">
+                                    <button
+                                      className="icon-button"
+                                      aria-label={"Редактировать " + p.name}
+                                      onClick={() => {
+                                        setPatientEdit(p);
+                                        setModal("patient");
+                                      }}
+                                    >
+                                      <Pencil size={16} />
+                                    </button>
+                                    <button
+                                      className="icon-button"
+                                      aria-label={"Удалить " + p.name}
+                                      onClick={() =>
+                                        ask(
+                                          "Удалить пациента?",
+                                          "Будут удалены его приёмы, вложения и документы. Это действие нельзя отменить.",
+                                          async () => {
+                                            await api(
+                                              "/patients/" + p.id,
+                                              "DELETE",
+                                            );
+                                            await refresh();
+                                            notify("Пациент удалён");
+                                          },
+                                        )
+                                      }
+                                    >
+                                      <Trash2 size={16} />
+                                    </button>
+                                    <Button
+                                      onClick={() =>
+                                        action("new", async () => {
+                                          const e = await api<Encounter>(
+                                            "/encounters",
+                                            "POST",
+                                            { patient_id: p.id },
+                                          );
+                                          setVisit(e);
+                                          setPage("visit");
+                                          await refresh();
+                                        })
+                                      }
+                                    >
+                                      <Plus size={15} />
+                                      {t("Приём", "Visit")}
+                                    </Button>
+                                  </div>
+                                </td>
+                              </tr>
+                            ))}
+                          </tbody>
+                        </table>
+                      </div>
+                    ) : (
+                      <Empty
+                        icon={Users}
+                        title={
+                          search
+                            ? t("Ничего не найдено", "No matches")
+                            : t("В картотеке пока пусто", "No patients yet")
+                        }
+                        text={
+                          search
+                            ? t("Попробуйте другое имя.", "Try another name.")
+                            : t(
+                                "Добавьте первого пациента.",
+                                "Add your first patient.",
+                              )
+                        }
+                      >
+                        <Button
+                          onClick={() => {
+                            setPatientEdit(null);
+                            setModal("patient");
+                          }}
+                        >
+                          <Plus size={16} />
+                          {t("Добавить пациента", "Add patient")}
+                        </Button>
+                      </Empty>
+                    )}
+                  </section>
+                </section>
+              )}
+              {page === "encounters" && (
+                <>
+                  <PageHeading title={t("Приёмы", "Visits")}>
+                    <Button
+                      variant="primary"
+                      onClick={() => setModal("newVisit")}
+                    >
+                      <Plus size={18} />
+                      {t("Новый приём", "New visit")}
+                    </Button>
+                  </PageHeading>
+                  <div className="list-tools">
+                    <SearchBar
+                      value={search}
+                      set={setSearch}
+                      placeholder={t(
+                        "Поиск по пациенту или приёму…",
+                        "Search patient or visit…",
+                      )}
+                    />
+                    <Filter
+                      value={filter}
+                      set={setFilter}
+                      options={[
+                        ["all", t("Все", "All")],
+                        ["draft", t("В работе", "In progress")],
+                        ["completed", t("Завершённые", "Completed")],
+                      ]}
+                    />
+                  </div>
+                  <section className="panel">
+                    {filteredVisits.length ? (
+                      <VisitTable
+                        rows={filteredVisits}
+                        open={openVisit}
+                        lang={lang}
+                      />
+                    ) : (
+                      <Empty
+                        icon={ClipboardList}
+                        title={t("Приёмов пока нет", "No visits found")}
+                        text={t("Создайте новый приём.", "Create a new visit.")}
+                      >
+                        <Button onClick={() => setModal("newVisit")}>
+                          <Plus size={16} />
+                          {t("Новый приём", "New visit")}
+                        </Button>
+                      </Empty>
+                    )}
+                  </section>
+                </>
+              )}
+              {page === "library" && <Library lang={lang} notify={notify} />}
+              {page === "documents" && (
+                <>
+                  <PageHeading title={t("Документы", "Documents")} />
+                  <div className="list-tools">
+                    <SearchBar
+                      value={search}
+                      set={setSearch}
+                      placeholder={t(
+                        "Найти документ или пациента…",
+                        "Search document or patient…",
+                      )}
+                    />
+                    <Filter
+                      value={filter}
+                      set={setFilter}
+                      options={[
+                        ["all", t("Все", "All")],
+                        ["draft", t("Черновики", "Drafts")],
+                        ["reviewed", t("Проверенные", "Reviewed")],
+                      ]}
+                    />
+                  </div>
+                  <section className="panel">
+                    {filteredDocs.length ? (
+                      <div className="document-list">
+                        {filteredDocs.map((d) => (
+                          <button
+                            className="document-row"
+                            key={d.id}
+                            onClick={() =>
+                              action("doc", async () =>
+                                setDocOpen(await api("/documents/" + d.id)),
+                              )
+                            }
+                          >
+                            <span className="document-icon">
+                              <FileText size={21} />
+                            </span>
+                            <div>
+                              <strong>{t(...TEMPLATES[d.type])}</strong>
+                              <span>
+                                {d.patient_name} · {date(d.created)} · v
+                                {d.version}
+                              </span>
+                            </div>
+                            <span
+                              className={
+                                "badge " +
+                                (d.status === "reviewed" ? "green" : "")
+                              }
+                            >
+                              {d.status === "reviewed"
+                                ? t("Проверен", "Reviewed")
+                                : t("Черновик", "Draft")}
+                            </span>
+                            <ChevronRight size={18} />
+                          </button>
+                        ))}
+                      </div>
+                    ) : (
+                      <Empty
+                        icon={FileText}
+                        title={t(
+                          "Здесь появятся документы",
+                          "Documents will appear here",
+                        )}
+                        text={t(
+                          "Откройте приём, проверьте карточку и выберите шаблон.",
+                          "Open a visit, review the record and choose a template.",
+                        )}
+                      >
+                        <Button onClick={() => go("encounters")}>
+                          {t("К приёмам", "View visits")}
+                          <ArrowRight size={16} />
+                        </Button>
+                      </Empty>
+                    )}
+                  </section>
+                </>
+              )}
+              {page === "visit" && visit && (
+                <VisitWorkspace
+                  key={visit.id}
+                  encounter={visit}
+                  setEncounter={setVisit}
+                  refresh={refresh}
+                  action={action}
+                  busy={busy}
+                  notify={notify}
+                  setDirty={setDirty}
+                  openDoc={async (id) =>
+                    setDocOpen(await api("/documents/" + id))
+                  }
+                  lang={lang}
+                  back={() => go("encounters")}
+                  ask={ask}
+                />
+              )}
+              {page === "settings" && (
+                <Account
+                  profile={profile}
+                  update={setProfile}
+                  lang={lang}
+                  changeLang={changeLang}
+                  action={action}
+                  notify={notify}
+                  refresh={refresh}
+                  ask={ask}
+                  logout={() => {
+                    setUser(null);
+                    setVisit(null);
+                    setPatients([]);
+                    setVisits([]);
+                    setDocs([]);
+                    setDocOpen(null);
+                    setDirty(false);
+                  }}
+                  install={
+                    deferredInstall
+                      ? async () => {
+                          await deferredInstall.prompt();
+                          const result = await deferredInstall.userChoice;
+                          if (result.outcome === "accepted") {
+                            setDeferredInstall(null);
+                            notify("Приложение установлено");
+                          }
+                        }
+                      : null
+                  }
+                />
+              )}
+            </Suspense>
+          </div>
+        </main>
+        {modal === "patient" && (
+          <PatientModal
+            patient={patientEdit}
+            close={() => setModal(null)}
+            save={async (body) => {
+              await action("patient", async () => {
+                await api(
+                  patientEdit ? "/patients/" + patientEdit.id : "/patients",
+                  patientEdit ? "PUT" : "POST",
+                  body,
+                );
+                await refresh();
+                setModal(null);
+                notify(patientEdit ? "Карточка обновлена" : "Пациент добавлен");
+              });
+            }}
+            busy={busy !== ""}
+          />
+        )}
+        {modal === "newVisit" && (
+          <NewVisitModal
+            patients={patients}
+            close={() => setModal(null)}
+            addPatient={() => {
+              setPatientEdit(null);
+              setModal("patient");
+            }}
+            busy={busy !== ""}
+            create={async (patient_id, title) =>
+              action("newVisit", async () => {
+                const e = await api<Encounter>("/encounters", "POST", {
+                  patient_id,
+                  title,
+                });
+                setVisit(e);
+                setDirty(false);
+                setPage("visit");
+                setModal(null);
+                await refresh();
+              })
+            }
+          />
+        )}
+        {modal === "demo" && (
+          <Modal
+            title={t("Выберите пример приёма", "Choose a visit example")}
+            onClose={() => setModal(null)}
+          >
+            <p className="modal-intro">
+              {t(
+                "Вымышленные пациенты, подготовленные диалоги и воспроизводимый разбор. Микрофон не требуется.",
+                "Fictional patients, prepared conversations and reproducible results. No microphone required.",
+              )}
+            </p>
+            <div className="scenario-list">
+              {scenarios.map((s, i) => (
+                <button
+                  key={s.id}
+                  disabled={!!busy}
+                  onClick={() => {
+                    if (
+                      dirty &&
+                      !window.confirm(
+                        "Открыть пример без сохранения текущих изменений?",
+                      )
+                    )
+                      return;
+                    action("demo", async () => {
+                      const e = await api<Encounter>(
+                        "/scenarios/" + s.id + "/start",
+                        "POST",
+                      );
+                      setVisit(e);
+                      setDirty(false);
+                      setPage("visit");
+                      setModal(null);
+                      await refresh();
+                      notify("Пример приёма открыт");
+                    });
+                  }}
+                >
+                  <span className="scenario-number">0{i + 1}</span>
+                  <div>
+                    <strong>{s.title}</strong>
+                    <span>{s.subtitle}</span>
+                  </div>
+                  <span className="badge">{s.language.toUpperCase()}</span>
+                  <ArrowUpRight size={20} />
+                </button>
+              ))}
+            </div>
+            <div className="notice">
+              <ShieldCheck size={17} />
+              {t(
+                "Результаты примеров подготовлены заранее. Произвольный текст не выдаётся за результат работы нейросети.",
+                "Example results are prepared in advance. Arbitrary text is not presented as AI analysis.",
+              )}
+            </div>
+          </Modal>
+        )}
+        {docOpen && (
+          <DocumentModal
+            doc={docOpen}
+            edit={async (body) => {
+              await api("/documents/" + docOpen.id + "/contents", "PUT", body);
+              setDocOpen(await api("/documents/" + docOpen.id));
+              await refresh();
+              if (visit) setVisit(await api("/encounters/" + visit.id));
+              notify("Документ сохранён");
+            }}
+            close={() => setDocOpen(null)}
+            lang={lang}
+            busy={!!busy}
+            review={() =>
+              action("review", async () => {
+                await api("/documents/" + docOpen.id + "/review", "POST");
+                setDocOpen(await api("/documents/" + docOpen.id));
+                await refresh();
+                if (visit) setVisit(await api("/encounters/" + visit.id));
+                notify("Документ проверен. Экспорт доступен.");
+              })
+            }
+            exportDoc={(format) =>
+              action("export", async () => {
+                await download(
+                  "/documents/" + docOpen.id + "/export/" + format,
+                  `priem-${docOpen.id.slice(0, 8)}.${format}`,
+                );
+                notify("Файл подготовлен");
+              })
+            }
+            remove={() =>
+              ask(
+                "Удалить документ?",
+                "Будет удалена только выбранная версия.",
+                async () => {
+                  await api("/documents/" + docOpen.id, "DELETE");
+                  setDocOpen(null);
+                  await refresh();
+                  if (visit) setVisit(await api("/encounters/" + visit.id));
+                },
+              )
+            }
+          />
+        )}
+        {confirm && (
+          <Modal title={confirm.title} onClose={() => setConfirm(null)}>
+            <p className="modal-intro">{confirm.text}</p>
+            <div className="modal-actions">
+              <Button onClick={() => setConfirm(null)}>Отмена</Button>
+              <Button
+                variant="danger"
+                disabled={!!busy}
+                onClick={() =>
+                  action("confirm", async () => {
+                    await confirm.run();
+                    setConfirm(null);
+                  })
+                }
+              >
+                {busy ? (
+                  <Loader2 className="spin" size={16} />
+                ) : (
+                  <Trash2 size={16} />
+                )}
+                Подтвердить
+              </Button>
+            </div>
+          </Modal>
+        )}
+        {toastNode}
+      </div>
+    );
   }
-
-  const isConfirmed = encounter?.status === 'confirmed'
-  const speakers = transcriptSpeakers(transcript)
-  const rolesReviewed = speakers.every(({ label }) => speakerRoles[label]?.confirmed)
-  const rolesDirty = !!encounter && !sameRoles(speakerRoles, { ...defaultRoles(transcript), ...encounter.speaker_roles })
-  return <div className="app-shell">
-    <header className="topbar"><div className="brand-mark">✳</div><div className="brand"><strong>Медсекретарь</strong><span>Документация под контролем врача</span></div><span className="top-label">Локальный прототип</span></header>
-    <main>
-      <section className="hero"><div><span className="eyebrow">РАБОЧЕЕ МЕСТО ВРАЧА · MVP</span><h1>Внимание — пациенту.<br /><em>Записи — помощнику.</em></h1><p>Запишите беседу или вставьте расшифровку. Система подготовит структурированный черновик с указанием исходных фраз. Проверьте каждый факт перед подтверждением.</p></div><div className="hero-graphic" aria-hidden="true"><div className="graphic-line" /><div className="graphic-orb">✳</div><div className="graphic-caption">СЛУШАТЬ → ИЗВЛЕЧЬ → ПРОВЕРИТЬ</div></div></section>
-      <div className="steps"><span className={encounter ? 'done' : 'active'}>01 · Разговор</span><span className={encounter && !isConfirmed ? 'active' : ''}>02 · Черновик</span><span className={isConfirmed ? 'active' : ''}>03 · Подтверждение</span></div>
-      {error && <div className="alert" role="alert">{error}</div>}
-      {encounter?.extraction_warning && <div className="alert" role="status">{encounter.extraction_warning}</div>}
-      <section className="history"><div><span className="section-kicker">ПОСЛЕДНИЕ ПРИЁМЫ</span><strong>История черновиков и записей</strong></div><div className="history-items">{history.length ? history.map(item => <button key={item.id} className={encounter?.id === item.id ? 'selected' : ''} disabled={busy || recording} onClick={() => selectEncounter(item)}>№ {item.id} <small>{item.status === 'confirmed' ? 'Подтверждён' : 'Черновик'}</small></button>) : <span>Пока нет записей</span>}</div><button className="new-button" disabled={busy || recording} onClick={startNew}>＋ Новый приём</button></section>
-      <div className="workspace">
-        <section className="panel transcript-panel"><div className="panel-heading"><div><span className="section-kicker">01 / ИСТОЧНИК</span><h2>Расшифровка беседы</h2></div><span className="subtle">{transcript.length} символов</span></div><p className="helper">После расшифровки проверьте распределение ролей под текстом. Для вставленного текста используйте метки «Говорящий 1:», «Говорящий 2:» или явные «Врач:», «Пациент:».</p><textarea aria-label="Расшифровка беседы" value={transcript} disabled={!!encounter || busy || recording} onChange={event => changeTranscript(event.target.value)} placeholder={'Пациент: Третий день температура около 38 градусов, болит горло. Принимал парацетамол.\nВрач: Когда появились симптомы?'} />
-          {!encounter && <><div className="source-actions"><button className={recording ? 'recording' : 'secondary'} onClick={() => void toggleRecording()} disabled={busy || !features?.audio}>{recording ? '■ Остановить запись' : '● Записать разговор'}</button><button className="secondary" onClick={() => upload.current?.click()} disabled={busy || !features?.audio}>Загрузить аудио</button><input ref={upload} type="file" accept="audio/webm,audio/wav,audio/mpeg,audio/mp4,audio/ogg,.m4a" hidden onChange={event => { const file = event.target.files?.[0]; if (file) void transcribe(file); event.target.value = '' }} /></div>{features && !features.audio && <p className="helper">Для аудио установите дополнительные зависимости, как описано в README.</p>}{features?.audio && <p className="helper">{features.diarization_status === 'requires_token' ? 'Модуль разделения голосов установлен. Для включения нужен HF_TOKEN с доступом к модели pyannote.' : features.diarization ? 'Разделение голосов настроено: в расшифровке появятся «Говорящий 1», «Говорящий 2». Роли врача и пациента предложит локальная модель; проверьте их перед созданием черновика.' : 'Разделение голосов не установлено.'}</p>}</>}
-          <SpeakerRolesPanel speakers={speakers} assignments={speakerRoles} onChange={(label, assignment) => setSpeakerRoles(current => ({ ...current, [label]: assignment }))} onAnalyze={() => void run(() => requestRoleSuggestions(transcript, speakerRoles))} busy={busy || recording} analyzing={analyzingRoles} readOnly={isConfirmed} modelConfigured={!!features?.roles_model} warning={roleWarning} dirty={rolesDirty} onSave={() => void save()} />
-          {!isConfirmed && speakers.length > 0 && !rolesReviewed && <p className="role-warning" role="status">Проверьте и подтвердите роли всех говорящих. Неясную роль можно оставить неопределённой.</p>}
-          <div className="panel-footer">{encounter ? <span>Исходная расшифровка сохранена. {hasUnsavedChanges ? 'Есть несохранённые изменения.' : `Сохранено · версия ${encounter.version}.`} Разбор: {encounter.extraction_mode === 'ollama' ? 'Ollama' : encounter.extraction_mode === 'rules' ? 'правила' : 'ранее сохранённый'}.</span> : <span>Аудио обрабатывается локально и не сохраняется.</span>}{!encounter && <button className="primary" disabled={busy || recording || !rolesReviewed || transcript.trim().length < 3} onClick={() => void create()}>{busy ? 'Обработка…' : 'Создать черновик →'}</button>}</div>
-        </section>
-        <section className="panel draft-panel"><div className="panel-heading"><div><span className="section-kicker">02 / ДОКУМЕНТ</span><h2>{isConfirmed ? 'Подтверждённая запись' : 'Черновик приёма'}</h2></div>{encounter && <span className={`status ${isConfirmed ? 'confirmed' : ''}`}>{isConfirmed ? 'Подтверждено' : 'Требует проверки'}</span>}</div>
-          {!draft ? <div className="empty"><div className="empty-icon">✳</div><strong>Здесь появится черновик</strong><p>Добавьте расшифровку слева и запустите обработку.</p></div> : <><p className="helper">{isConfirmed ? 'Запись подтверждена и доступна только для просмотра.' : 'Нажмите на поле, чтобы исправить его. Для каждого извлечённого факта показана исходная фраза.'}</p><div className="field-list">{fields.map(field => <div className="field-group" key={field.key}><div className="field-heading"><div><h3>{field.title}</h3><span>{field.hint}</span></div>{!isConfirmed && <button className="add" disabled={busy} onClick={() => addFact(field.key)} aria-label={`Добавить: ${field.title}`}>＋</button>}</div>{draft[field.key].length ? draft[field.key].map((fact, index) => <div className="fact" key={`${field.key}-${index}`}><div className="fact-row"><input aria-label={`${field.title}, факт ${index + 1}`} value={fact.value} disabled={isConfirmed || busy} onChange={event => editFact(field.key, index, event.target.value)} />{!isConfirmed && <button className="remove" disabled={busy} aria-label="Удалить факт" onClick={() => removeFact(field.key, index)}>×</button>}</div><div className={`fact-role ${rolesDirty ? 'pending' : fact.speaker}`}>{rolesDirty ? 'Сохраните роли для обновления подписи' : `${roleNames[fact.speaker]}${fact.speaker_label ? ` · ${fact.speaker_label}` : ''}`}</div><div className="citation">{fact.edited ? '✎ Изменено врачом' : '↳ Источник'} · {fact.source}</div></div>) : <p className="no-facts">Факты не обнаружены</p>}</div>)}</div><div className="draft-actions">{!isConfirmed && <><button className="secondary" disabled={busy} onClick={() => void save()}>Сохранить черновик</button><button className="primary" disabled={busy || rolesDirty || !rolesReviewed || fields.some(field => draft[field.key].some(fact => !fact.value.trim()))} onClick={() => void confirm()}>Проверил и подтверждаю →</button></>}<button className="text-button" disabled={busy} onClick={() => void discard()}>Удалить запись</button></div></>}
-        </section>
-      </div><footer>Прототип помогает оформить запись. Диагноз и клиническое решение принимает врач. Перед использованием с реальными данными необходимы аутентификация и проверка требований к защите медицинской информации.</footer>
-    </main>
-  </div>
+  return (
+    <>
+      <LoadingScreen
+        active={loading || entering}
+        error={loadError}
+      />
+      {renderContent()}
+    </>
+  );
 }

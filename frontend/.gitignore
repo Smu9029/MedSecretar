@@ -1,0 +1,26 @@
+node_modules
+dist/
+*.tsbuildinfo
+.env
+.DS_Store
+
+# Restored from assets/assets-*.json before build/dev
+/public/icon-192.png
+/public/icon-512.png
+/public/pdfjs/wasm/jbig2.wasm
+/public/pdfjs/wasm/openjpeg.wasm
+/public/pdfjs/wasm/qcms_bg.wasm
+/public/pdfjs/wasm/quickjs-eval.wasm
+/public/visuals/clouds-editorial-v1.webp
+/public/visuals/clouds-hills.webp
+/public/visuals/doctor-documents.webp
+/public/visuals/doctor-sanctuary.webp
+/public/visuals/encounter-hills.webp
+/public/visuals/history-hills-v2.webp
+/public/visuals/library-clouds-v2.webp
+/public/visuals/order-priem-v1.webp
+/public/visuals/pasture-priem-v1.webp
+/public/visuals/patient-photo.webp
+/public/visuals/patient-winter-queue.webp
+/public/visuals/project-landscape.webp
+/public/visuals/role-choice-photo.webp
