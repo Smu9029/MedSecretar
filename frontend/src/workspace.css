@@ -1950,7 +1950,7 @@ html[data-app-open] .app-shell .visit-sheet .workspace-tabs > button { padding: 
 html[data-app-open] .app-shell .visit-sheet .workspace-tabs > button.active { background: var(--ws-soft); box-shadow: none; }
 html[data-app-open] .app-shell .visit-sheet .workspace-tabs > button > svg { display: none; }
 html[data-app-open] .app-shell .visit-sheet .clinical-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: start; gap: clamp(24px, 4vw, 54px); }
-html[data-app-open] .app-shell .visit-sheet :is(.transcript-panel, .clinical-card) { padding: 0; background: transparent; border: 0; box-shadow: none; min-width: 0; border-radius: 0; }
+html[data-app-open] .app-shell .visit-sheet :is(.transcript-panel, .clinical-card) { padding: 0; background: transparent; border: 0; box-shadow: none; min-width: 0; border-radius: 0; overflow: visible; }
 html[data-app-open] .app-shell .visit-sheet .panel-heading { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
 html[data-app-open] .app-shell .visit-sheet .panel-heading h2 { font-size: 17px; font-weight: 500; margin: 0; }
 html[data-app-open] .app-shell .visit-sheet .panel-heading .subtle { display: none; }

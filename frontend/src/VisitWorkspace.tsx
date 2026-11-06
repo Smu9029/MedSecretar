@@ -1,4 +1,5 @@
 import MedicalAnalysis from "./MedicalAnalysis";
+import AutoGrowTextarea from "./AutoGrowTextarea";
 import { PatientModal } from "./PatientForms";
 import {
   ArrowUpRight,
@@ -675,7 +676,7 @@ export function VisitWorkspace({
                     <label className="sr-only" htmlFor={"field-" + key}>
                       {t(...labels)}
                     </label>
-                    <textarea
+                    <AutoGrowTextarea
                       id={"field-" + key}
                       value={card[key].value}
                       rows={2}

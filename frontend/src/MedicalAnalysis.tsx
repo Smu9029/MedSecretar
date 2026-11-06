@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Activity, Plus, Trash2 } from "./WorkspaceIcons";
 import { api, medicalApi, ApiError } from "./api";
 import AudioInput from "./AudioInput";
+import AutoGrowTextarea from "./AutoGrowTextarea";
 import SpeakerRolesPanel from "./SpeakerRolesPanel";
 import {
   transcriptSpeakers,
@@ -278,7 +279,7 @@ export default function MedicalAnalysis({
                         <div className="medical-fact" key={`${field}-${index}`}>
                           <label>
                             {title} · {index + 1}
-                            <textarea
+                            <AutoGrowTextarea
                               rows={2}
                               aria-label={`${title} · факт ${index + 1}`}
                               maxLength={500}
