@@ -46,11 +46,19 @@ import {
 import { VisitTable } from "./VisitTable";
 import { VisitWorkspace } from "./VisitWorkspace";
 const Account = lazy(() => import("./Account"));
-const Library = lazy(() => import("./Library"));
+import Library from "./Library";
+import { loadForms } from "./library-data";
 
 export default function App() {
   const [user, setUser] = useState<any>(null),
     [loading, setLoading] = useState(true);
+  useEffect(() => {
+    if (!user) return;
+    const timer = setTimeout(() => {
+      void loadForms().catch(() => {});
+    }, 250);
+    return () => clearTimeout(timer);
+  }, [user]);
   const [entering, setEntering] = useState(false);
   const [loadError, setLoadError] = useState("");
   const [page, setPage] = useState<Page>(() => pageForHash(location.hash)),

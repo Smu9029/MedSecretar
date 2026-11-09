@@ -1950,7 +1950,7 @@ html[data-app-open] .app-shell .visit-sheet .workspace-tabs > button { padding: 
 html[data-app-open] .app-shell .visit-sheet .workspace-tabs > button.active { background: var(--ws-soft); box-shadow: none; }
 html[data-app-open] .app-shell .visit-sheet .workspace-tabs > button > svg { display: none; }
 html[data-app-open] .app-shell .visit-sheet .clinical-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); align-items: start; gap: clamp(24px, 4vw, 54px); }
-html[data-app-open] .app-shell .visit-sheet :is(.transcript-panel, .clinical-card) { padding: 0; background: transparent; border: 0; box-shadow: none; min-width: 0; border-radius: 0; }
+html[data-app-open] .app-shell .visit-sheet :is(.transcript-panel, .clinical-card) { padding: 0; background: transparent; border: 0; box-shadow: none; min-width: 0; border-radius: 0; overflow: visible; }
 html[data-app-open] .app-shell .visit-sheet .panel-heading { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 18px; }
 html[data-app-open] .app-shell .visit-sheet .panel-heading h2 { font-size: 17px; font-weight: 500; margin: 0; }
 html[data-app-open] .app-shell .visit-sheet .panel-heading .subtle { display: none; }
@@ -2969,3 +2969,65 @@ html[data-app-open] .app-shell .form-library .library-heading {
 /* Language controls keep a stable hit area in both locales. */
 .language-button { min-width: 56px; min-height: 40px; white-space: nowrap; }
 .login-language-row { display: flex; justify-content: flex-end; width: 100%; margin-bottom: 16px; }
+
+/* Library data and thumbnails arrive without moving the controls above them. */
+html[data-app-open] .app-shell .library-results > span { min-width: 0; line-height: 24px; }
+html[data-app-open] .app-shell .form-open { position: relative; }
+html[data-app-open] .app-shell .form-open img {
+  opacity: 0;
+  transition: opacity 240ms ease, transform 250ms ease;
+}
+html[data-app-open] .app-shell .form-open img.is-ready { opacity: 1; }
+.form-preview-placeholder {
+  position: absolute;
+  width: 44%; height: 76%; left: 28%; top: 24%;
+  border-radius: 3px;
+  background: color-mix(in srgb, var(--ink) 5%, var(--bg));
+  pointer-events: none;
+}
+.form-card-skeleton .form-info { min-height: 200px; align-content: start; }
+.form-card-skeleton .form-info > span {
+  display: block; height: 14px; width: 70%; border-radius: 5px;
+  background: color-mix(in srgb, var(--ink) 6%, var(--bg));
+}
+.form-card-skeleton .form-info > span:nth-child(2) { width: 90%; height: 22px; }
+@keyframes form-card-arrive { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@keyframes form-placeholder-breathe { from { opacity: .45; } to { opacity: .85; } }
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-reduced-motion="true"]) .form-card-arriving { animation: form-card-arrive 260ms ease-out both; }
+  html:not([data-reduced-motion="true"]) .form-card-skeleton { animation: form-placeholder-breathe 1s ease-in-out infinite alternate; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-app-open] .app-shell .form-open img { transition: none; }
+}
+html[data-reduced-motion="true"] .app-shell .form-open img { transition: none; }
+
+/* A quiet, tactile language control; its hit area stays fixed. */
+html .language-button {
+  justify-content: center;
+  border-radius: 12px;
+  transition: background-color 200ms ease, color 200ms ease, box-shadow 200ms ease, transform 160ms ease;
+}
+html .language-button > svg {
+  transform-origin: center;
+  transition: transform 360ms cubic-bezier(.22, 1, .36, 1);
+}
+html .language-button:focus-visible {
+  outline: 2px solid var(--muted);
+  outline-offset: 3px;
+}
+@media (hover: hover) {
+  html .language-button:hover {
+    background: color-mix(in srgb, var(--ink) 6%, transparent);
+    color: var(--ink);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink) 5%, transparent);
+    transform: translateY(-1px);
+  }
+  html .language-button:hover > svg { transform: rotate(-16deg) scale(1.08); }
+}
+html .language-button:active { transform: scale(.96); }
+@media (prefers-reduced-motion: reduce) {
+  html .language-button, html .language-button > svg { transition: none; transform: none; }
+}
+html[data-reduced-motion="true"] .language-button,
+html[data-reduced-motion="true"] .language-button > svg { transition: none; transform: none; }

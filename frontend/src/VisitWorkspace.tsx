@@ -1,3 +1,4 @@
+import AutoGrowTextarea from "./AutoGrowTextarea";
 import { L } from "./i18n";
 import { tr } from "./i18n";
 import MedicalAnalysis from "./MedicalAnalysis";
@@ -678,7 +679,7 @@ export function VisitWorkspace({
                     <label className="sr-only" htmlFor={"field-" + key}>
                       {t(...labels)}
                     </label>
-                    <textarea
+                    <AutoGrowTextarea
                       id={"field-" + key}
                       value={card[key].value}
                       rows={2}

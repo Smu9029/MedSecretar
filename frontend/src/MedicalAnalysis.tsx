@@ -1,3 +1,4 @@
+import AutoGrowTextarea from "./AutoGrowTextarea";
 import { L, tr } from "./i18n";
 import { useEffect, useState } from "react";
 import { Activity, Plus, Trash2 } from "./WorkspaceIcons";
@@ -293,7 +294,7 @@ export default function MedicalAnalysis({
                         <div className="medical-fact" key={`${field}-${index}`}>
                           <label>
                             {tr(title)} · {index + 1}
-                            <textarea
+                            <AutoGrowTextarea
                               rows={2}
                               aria-label={`${tr(title)} · ${tr("факт")} ${index + 1}`}
                               maxLength={500}

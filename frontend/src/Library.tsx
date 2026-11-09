@@ -1,6 +1,6 @@
 import { L } from "./i18n";
 import { tr } from "./i18n";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import {
   Search,
   X,
@@ -11,29 +11,10 @@ import {
   BookOpen,
   ShieldCheck,
 } from "./WorkspaceIcons";
-import { api, download } from "./api";
+import { download } from "./api";
 import PDFPreview, { type PDFPreviewHandle } from "./PDFPreview";
 import BlankFilling from "./BlankFilling";
-type Form = {
-  id: string;
-  code: string;
-  title: string;
-  category: string;
-  description: string;
-  aliases: string[];
-  status: string;
-  status_label: string;
-  order: string;
-  source_url: string;
-  source_name: string;
-  pages: number;
-  note: string;
-  checked_at: string;
-  source_pages: number[];
-  region: string;
-  scope: string;
-  publisher_region?: string;
-};
+import { cachedForms, loadForms, type Form } from "./library-data";
 const normalize = (s: string) =>
   s
     .toLowerCase()
@@ -41,6 +22,30 @@ const normalize = (s: string) =>
     .replace(/[\s/\\–—-]+/g, "")
     .replaceAll("y", "у")
     .replaceAll("u", "у");
+function FormThumbnail({ form, eager }: { form: Form; eager: boolean }) {
+  const [ready, setReady] = useState(false);
+  const [failed, setFailed] = useState(false);
+  const imageRef = useCallback((image: HTMLImageElement | null) => {
+    if (image?.complete && image.naturalWidth) setReady(true);
+  }, []);
+  return (
+    <>
+      {!ready && !failed && (
+        <span className="form-preview-placeholder" aria-hidden="true" />
+      )}
+      <img
+        src={"/workspace/api/library/" + form.id + "/preview"}
+        alt={tr("Пустой бланк ") + form.code}
+        loading={eager ? "eager" : "lazy"}
+        decoding="async"
+        className={ready ? "is-ready" : ""}
+        ref={imageRef}
+        onLoad={() => setReady(true)}
+        onError={() => setFailed(true)}
+      />
+    </>
+  );
+}
 export default function Library({
   lang,
   notify,
@@ -50,8 +55,8 @@ export default function Library({
 }) {
   const en = lang === "en";
   const t = (ru: string, eng: string) => (en ? eng : ru);
-  const [forms, setForms] = useState<Form[]>([]),
-    [loading, setLoading] = useState(true),
+  const [forms, setForms] = useState<Form[]>(() => cachedForms() ?? []),
+    [loading, setLoading] = useState(() => !cachedForms()),
     [failed, setFailed] = useState(false);
   const [favoritesOnly, setFavoritesOnly] = useState(false);
   const [query, setQuery] = useState(""),
@@ -108,7 +113,7 @@ export default function Library({
     input = useRef<HTMLInputElement>(null);
   useEffect(() => {
     let live = true;
-    api<Form[]>("/library")
+    loadForms()
       .then((v) => {
         if (live) {
           setForms(v);
@@ -422,20 +427,37 @@ export default function Library({
           </button>
         </div>
       )}
-      <div className="form-grid">
-        {filtered.map((f) => (
-          <article className="form-card" key={f.id}>
+      <div className="form-grid" aria-busy={loading}>
+        {loading &&
+          Array.from({ length: 6 }, (_, index) => (
+            <div
+              className="form-card form-card-skeleton"
+              key={index}
+              aria-hidden="true"
+            >
+              <div className="form-cover">
+                <span className="form-preview-placeholder" />
+              </div>
+              <div className="form-info">
+                <span />
+                <span />
+                <span />
+              </div>
+            </div>
+          ))}
+        {filtered.map((f, index) => (
+          <article
+            className="form-card form-card-arriving"
+            key={f.id}
+            style={{ animationDelay: `${Math.min(index, 5) * 35}ms` }}
+          >
             <div className="form-cover">
               <button
                 className="form-open"
                 onClick={() => setSelected(f)}
                 aria-label={tr("Открыть ") + f.code + " " + tr(f.title)}
               >
-                <img
-                  src={"/workspace/api/library/" + f.id + "/preview"}
-                  alt={tr("Пустой бланк ") + f.code}
-                  loading="lazy"
-                />
+                <FormThumbnail form={f} eager={index < 3} />
                 <span className="form-preview-label">
                   <BookOpen size={15} />
                   {t("Посмотреть бланк", "Preview form")}
