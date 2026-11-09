@@ -1,3 +1,4 @@
+import { L, tr } from "./i18n";
 import { useEffect, useState } from "react";
 import { Activity, Plus, Trash2 } from "./WorkspaceIcons";
 import { api, medicalApi, ApiError } from "./api";
@@ -119,14 +120,19 @@ export default function MedicalAnalysis({
     (segment) => segment.text.trim().length >= 3,
   );
   return (
-    <section className="panel medical-analysis" aria-label="Разбор MedSecretar">
+    <section
+      className="panel medical-analysis"
+      aria-label={tr("Разбор MedSecretar")}
+    >
       <div className="panel-heading">
         <div>
           <h2>
             <Activity size={20} />
-            Разбор разговора
+            <L text="Разбор разговора" />
           </h2>
-          <p className="hint">Факты, цитаты и проверенные роли участников.</p>
+          <p className="hint">
+            <L text="Факты, цитаты и проверенные роли участников." />
+          </p>
         </div>
         <span className="badge">MedSecretar</span>
       </div>
@@ -137,7 +143,9 @@ export default function MedicalAnalysis({
           onDirty={setAudioDirty}
           onUse={async (text) => {
             if (workspaceDirty)
-              throw new Error("Сначала сохраните правки текста и карточки.");
+              throw new Error(
+                tr("Сначала сохраните правки текста и карточки."),
+              );
             const updated = await api<Encounter>(
               `/encounters/${encounter.id}/transcript`,
               "PUT",
@@ -150,10 +158,12 @@ export default function MedicalAnalysis({
           }}
         />
         <details className="medical-analysis-details">
-          <summary>Разбор и роли участников</summary>
+          <summary>
+            <L text="Разбор и роли участников" />
+          </summary>
           {workspaceDirty && (
             <p role="status">
-              Сначала сохраните изменения текста и карточки приёма.
+              <L text="Сначала сохраните изменения текста и карточки приёма." />
             </p>
           )}
           {!record && (
@@ -175,15 +185,14 @@ export default function MedicalAnalysis({
               }
             >
               {busy === "analyze"
-                ? "Разбираем разговор…"
-                : "Разобрать сохранённый текст"}
+                ? tr("Разбираем разговор…")
+                : tr("Разобрать сохранённый текст")}
             </Button>
           )}
           {link?.stale && (
             <div className="notice warning">
               <p>
-                Текст приёма изменён. Этот разбор сохранён для просмотра;
-                выполните новый разбор перед применением.
+                <L text="Текст приёма изменён. Этот разбор сохранён для просмотра; выполните новый разбор перед применением." />
               </p>
               <Button
                 disabled={workspaceDirty || Boolean(busy) || !hasText}
@@ -199,23 +208,25 @@ export default function MedicalAnalysis({
                   })
                 }
               >
-                Разобрать обновлённый текст
+                <L text="Разобрать обновлённый текст" />
               </Button>
             </div>
           )}
           {record && draft && (
             <>
               <p className="hint">
-                Запись №{record.id} · версия {record.version} ·{" "}
+                <L text="Запись №" />
+                {record.id} <L text=" · версия " />
+                {record.version} ·{" "}
                 {record.status === "confirmed"
-                  ? "Подтверждено врачом"
-                  : "Черновик"}{" "}
+                  ? tr("Подтверждено врачом")
+                  : tr("Черновик")}{" "}
                 ·{" "}
                 {record.extraction_mode === "ollama"
-                  ? `Модель: ${record.extraction_model}`
+                  ? `${tr("Модель:")} ${record.extraction_model}`
                   : record.extraction_mode === "rules"
-                    ? "Извлечение по правилам"
-                    : "Режим старой записи"}
+                    ? tr("Извлечение по правилам")
+                    : tr("Режим старой записи")}
               </p>
               {record.extraction_warning && (
                 <p className="notice warning" role="status">
@@ -223,7 +234,9 @@ export default function MedicalAnalysis({
                 </p>
               )}
               <details>
-                <summary>Исходный текст разбора</summary>
+                <summary>
+                  <L text="Исходный текст разбора" />
+                </summary>
                 <pre className="medical-source">{record.transcript}</pre>
               </details>
               <SpeakerRolesPanel
@@ -261,7 +274,7 @@ export default function MedicalAnalysis({
                 onSave={() =>
                   run("save", async () => {
                     await save();
-                    setStatus("Черновик и роли сохранены.");
+                    setStatus(tr("Черновик и роли сохранены."));
                   })
                 }
               />
@@ -269,18 +282,20 @@ export default function MedicalAnalysis({
                 {Object.entries(medicalFields).map(([key, title]) => {
                   const field = key as MedicalField;
                   return (
-                    <section key={field} aria-label={title}>
-                      <h3>{title}</h3>
+                    <section key={field} aria-label={tr(title)}>
+                      <h3>{tr(title)}</h3>
                       {!draft[field].length && (
-                        <p className="hint">Сведений не найдено.</p>
+                        <p className="hint">
+                          <L text="Сведений не найдено." />
+                        </p>
                       )}
                       {draft[field].map((fact, index) => (
                         <div className="medical-fact" key={`${field}-${index}`}>
                           <label>
-                            {title} · {index + 1}
+                            {tr(title)} · {index + 1}
                             <textarea
                               rows={2}
-                              aria-label={`${title} · факт ${index + 1}`}
+                              aria-label={`${tr(title)} · ${tr("факт")} ${index + 1}`}
                               maxLength={500}
                               value={fact.value}
                               disabled={locked || Boolean(busy) || conflict}
@@ -290,19 +305,19 @@ export default function MedicalAnalysis({
                             />
                           </label>
                           <p className="hint">
-                            {fact.source === "Внесено врачом"
-                              ? "Внесено врачом"
-                              : `${fact.speaker_label || "Участник не определён"} · ${fact.speaker === "patient" ? "Пациент" : fact.speaker === "doctor" ? "Врач" : "Роль не определена"}`}
-                            {fact.edited ? " · Правка врача" : ""}
+                            {fact.source === tr("Внесено врачом")
+                              ? tr("Внесено врачом")
+                              : `${fact.speaker_label || tr("Участник не определён")} · ${fact.speaker === "patient" ? tr("Пациент") : fact.speaker === "doctor" ? tr("Врач") : tr("Роль не определена")}`}
+                            {fact.edited ? tr(" · Правка врача") : ""}
                           </p>
-                          {fact.source !== "Внесено врачом" && (
+                          {fact.source !== tr("Внесено врачом") && (
                             <blockquote>{fact.source}</blockquote>
                           )}
                           {!locked && (
                             <button
                               className="text-button"
                               disabled={Boolean(busy) || conflict}
-                              aria-label={`Удалить ${title} · факт ${index + 1}`}
+                              aria-label={`${tr("Удалить")} ${tr(title)} · ${tr("факт")} ${index + 1}`}
                               onClick={() => {
                                 setDraft(
                                   (current) =>
@@ -317,7 +332,7 @@ export default function MedicalAnalysis({
                               }}
                             >
                               <Trash2 size={14} />
-                              Удалить факт
+                              <L text="Удалить факт" />
                             </button>
                           )}
                         </div>
@@ -335,7 +350,7 @@ export default function MedicalAnalysis({
                                     ...current[field],
                                     {
                                       value: "",
-                                      source: "Внесено врачом",
+                                      source: tr("Внесено врачом"),
                                       speaker: "doctor",
                                       speaker_label: null,
                                       edited: true,
@@ -347,7 +362,8 @@ export default function MedicalAnalysis({
                           }}
                         >
                           <Plus size={14} />
-                          Добавить: {title.toLowerCase()}
+                          <L text="Добавить: " />
+                          {title.toLowerCase()}
                         </button>
                       )}
                     </section>
@@ -363,11 +379,11 @@ export default function MedicalAnalysis({
                     onClick={() =>
                       run("save", async () => {
                         await save();
-                        setStatus("Черновик сохранён.");
+                        setStatus(tr("Черновик сохранён."));
                       })
                     }
                   >
-                    Сохранить разбор
+                    <L text="Сохранить разбор" />
                   </Button>
                   <Button
                     variant="primary"
@@ -381,20 +397,18 @@ export default function MedicalAnalysis({
                           { expected_version: current.version },
                         );
                         accept({ ...link!, record: confirmed });
-                        setStatus("Медицинская запись подтверждена.");
+                        setStatus(tr("Медицинская запись подтверждена."));
                       })
                     }
                   >
-                    Проверил и подтверждаю разбор
+                    <L text="Проверил и подтверждаю разбор" />
                   </Button>
                 </div>
               )}
               {record.status === "confirmed" && !link?.stale && (
                 <>
                   <p className="hint">
-                    При применении найденные факты заменят соответствующие поля
-                    карточки. Поля без новых сведений сохранятся. Температура
-                    попадёт в заметки врача.
+                    <L text="При применении найденные факты заменят соответствующие поля карточки. Поля без новых сведений сохранятся. Температура попадёт в заметки врача." />
                   </p>
                   <Button
                     variant="primary"
@@ -413,12 +427,12 @@ export default function MedicalAnalysis({
                         onUpdate(updated);
                         await reload();
                         setStatus(
-                          "Проверенные сведения перенесены в карточку.",
+                          tr("Проверенные сведения перенесены в карточку."),
                         );
                       })
                     }
                   >
-                    Применить проверенный разбор к карточке
+                    <L text="Применить проверенный разбор к карточке" />
                   </Button>
                 </>
               )}
@@ -427,20 +441,19 @@ export default function MedicalAnalysis({
           {busy && (
             <p role="status">
               {busy === "analyze"
-                ? "Обрабатываем текст…"
-                : "Сохраняем изменения…"}
+                ? tr("Обрабатываем текст…")
+                : tr("Сохраняем изменения…")}
             </p>
           )}
           {status && <p role="status">{status}</p>}
-          {error && <p role="alert">{error}</p>}
+          {error && <p role="alert">{tr(error)}</p>}
           {conflict && (
             <div className="notice warning">
               <p>
-                Правки не перезаписаны. Скопируйте нужные изменения перед
-                загрузкой последней версии.
+                <L text="Правки не перезаписаны. Скопируйте нужные изменения перед загрузкой последней версии." />
               </p>
               <Button onClick={() => run("reload", reload)}>
-                Загрузить актуальный разбор
+                <L text="Загрузить актуальный разбор" />
               </Button>
             </div>
           )}

@@ -1,4 +1,5 @@
-import React, { useState } from "react";
+import { L, tr, useLanguage } from "./i18n";
+import { useState } from "react";
 import { ArrowRight, LockKeyhole } from "./WorkspaceIcons";
 import { api } from "./api";
 import { PasswordInput, PasswordStrength } from "./account-utils";
@@ -13,6 +14,7 @@ export default function Login({
   onBack?: () => void;
   notify: (s: string, error?: boolean) => void;
 }) {
+  const { lang, changeLang } = useLanguage();
   const [username, setUsername] = useState("doctor"),
     [password, setPassword] = useState(""),
     [code, setCode] = useState(""),
@@ -24,29 +26,41 @@ export default function Login({
     <div className="login-page">
       <div className="login-decoration">
         <span className="account-brand">
-          приём<span>®</span>
+          <L text="приём" />
+          <span>®</span>
         </span>
         <div>
           <h1>
-            Больше времени
+            <L text="Больше времени" />
             <br />
-            для человека.
+            <L text="для человека." />
             <br />
             <em>
-              Меньше забот
-              <br />о документах.
+              <L text="Меньше забот" />
+              <br />
+              <L text="о документах." />
             </em>
           </h1>
         </div>
         <span className="login-footer">
           <LockKeyhole size={16} />
-          Доступ только для вас
+          <L text="Доступ только для вас" />
         </span>
       </div>
       <div className="login-side">
+        <div className="login-language-row">
+          <button
+            type="button"
+            className="language-button"
+            onClick={changeLang}
+            aria-label={tr("Сменить язык")}
+          >
+            {lang.toUpperCase()}
+          </button>
+        </div>
         {onBack && (
           <button className="text-button" onClick={onBack}>
-            ← На сайт
+            <L text="← На сайт" />
           </button>
         )}
         <form
@@ -75,7 +89,9 @@ export default function Login({
                 setNext("");
                 setConfirm("");
                 notify(
-                  "Доступ восстановлен. Двухэтапный вход сброшен. Войдите с новым паролем.",
+                  tr(
+                    "Доступ восстановлен. Двухэтапный вход сброшен. Войдите с новым паролем.",
+                  ),
                 );
               }
             } catch (err: any) {
@@ -86,14 +102,18 @@ export default function Login({
             }
           }}
         >
-          <h2>{mode === "login" ? "С возвращением." : "Вернуть доступ."}</h2>
+          <h2>
+            {mode === "login" ? tr("С возвращением.") : tr("Вернуть доступ.")}
+          </h2>
           <p>
             {mode === "login"
-              ? "Войдите, чтобы продолжить работу."
-              : "Используйте один из резервных кодов, сохранённых в личном кабинете."}
+              ? tr("Войдите, чтобы продолжить работу.")
+              : tr(
+                  "Используйте один из резервных кодов, сохранённых в личном кабинете.",
+                )}
           </p>
           <label className="field">
-            Логин
+            <L text="Логин" />
             <input
               autoComplete="username"
               value={username}
@@ -105,14 +125,16 @@ export default function Login({
           {mode === "login" ? (
             <>
               <PasswordInput
-                label="Пароль"
+                label={tr("Пароль")}
                 value={password}
                 onChange={setPassword}
               />
               <details className="login-factor">
-                <summary>Двухэтапный вход</summary>
+                <summary>
+                  <L text="Двухэтапный вход" />
+                </summary>
                 <label className="field">
-                  Код аутентификатора или резервный код
+                  <L text="Код аутентификатора или резервный код" />
                   <input
                     autoComplete="one-time-code"
                     value={code}
@@ -125,7 +147,7 @@ export default function Login({
           ) : (
             <>
               <label className="field">
-                Резервный код
+                <L text="Резервный код" />
                 <input
                   value={code}
                   onChange={(e) => setCode(e.target.value)}
@@ -135,7 +157,7 @@ export default function Login({
                 />
               </label>
               <PasswordInput
-                label="Новый пароль"
+                label={tr("Новый пароль")}
                 value={next}
                 onChange={setNext}
                 autoComplete="new-password"
@@ -143,25 +165,23 @@ export default function Login({
               />
               <PasswordStrength value={next} />
               <PasswordInput
-                label="Повторите пароль"
+                label={tr("Повторите пароль")}
                 value={confirm}
                 onChange={setConfirm}
                 autoComplete="new-password"
                 minLength={12}
               />
               <p className="hint">
-                Восстановление завершит все сессии и сбросит двухэтапный вход.
-                Код можно использовать один раз. Отправка писем и SMS не
-                подключена.
+                <L text="Восстановление завершит все сессии и сбросит двухэтапный вход. Код можно использовать один раз. Отправка писем и SMS не подключена." />
               </p>
             </>
           )}
           <button className="button primary full-width" disabled={busy}>
             {busy
-              ? "Подождите…"
+              ? tr("Подождите…")
               : mode === "login"
-                ? "Войти"
-                : "Восстановить доступ"}
+                ? tr("Войти")
+                : tr("Восстановить доступ")}
             <ArrowRight size={17} />
           </button>
           <button
@@ -172,10 +192,12 @@ export default function Login({
               setCode("");
             }}
           >
-            {mode === "login" ? "Забыли пароль?" : "Вернуться ко входу"}
+            {mode === "login" ? tr("Забыли пароль?") : tr("Вернуться ко входу")}
           </button>
         </form>
-        <span className="subtle">Приём · Private workspace</span>
+        <span className="subtle">
+          <L text="Приём · Private workspace" />
+        </span>
       </div>
     </div>
   );

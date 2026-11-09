@@ -1,3 +1,4 @@
+import { L, tr } from "./i18n";
 import {
   roleNames,
   type SpeakerAssignment,
@@ -25,9 +26,14 @@ export default function SpeakerRolesPanel(props: Props) {
     ({ label }) => !props.assignments[label]?.confirmed,
   );
   return (
-    <section className="speaker-roles" aria-label="Роли участников разговора">
+    <section
+      className="speaker-roles"
+      aria-label={tr("Роли участников разговора")}
+    >
       <div className="speaker-roles-heading">
-        <h3>Кто участвует в разговоре</h3>
+        <h3>
+          <L text="Кто участвует в разговоре" />
+        </h3>
         {!props.readOnly && (
           <button
             className="secondary"
@@ -35,19 +41,21 @@ export default function SpeakerRolesPanel(props: Props) {
             onClick={props.onAnalyze}
           >
             {props.analyzing
-              ? "Модель определяет роли…"
-              : "Предложить роли (ML)"}
+              ? tr("Модель определяет роли…")
+              : tr("Предложить роли (ML)")}
           </button>
         )}
       </div>
       <p className="helper">
         {props.readOnly
-          ? "Сохранённое распределение ролей участников."
-          : "Проверьте роль каждого голоса. Предложение модели начнёт применяться после вашего подтверждения. Неясную роль можно оставить неопределённой."}
+          ? tr("Сохранённое распределение ролей участников.")
+          : tr(
+              "Проверьте роль каждого голоса. Предложение модели начнёт применяться после вашего подтверждения. Неясную роль можно оставить неопределённой.",
+            )}
       </p>
       {!props.readOnly && !props.modelConfigured && (
         <p className="helper">
-          Локальная модель не настроена. Роли можно выбрать вручную.
+          <L text="Локальная модель не настроена. Роли можно выбрать вручную." />
         </p>
       )}
       {props.warning && (
@@ -65,10 +73,10 @@ export default function SpeakerRolesPanel(props: Props) {
                 <strong>{label}</strong>
                 <span className="speaker-review-state">
                   {assignment.confirmed
-                    ? "Подтверждено"
+                    ? tr("Подтверждено")
                     : assignment.origin === "model"
-                      ? "Предложение модели"
-                      : "Требует проверки"}
+                      ? tr("Предложение модели")
+                      : tr("Требует проверки")}
                 </span>
               </div>
               {sample && (
@@ -77,9 +85,9 @@ export default function SpeakerRolesPanel(props: Props) {
                 </p>
               )}
               <label className="speaker-role-select">
-                Роль
+                <L text="Роль" />
                 <select
-                  aria-label={`Роль: ${label}`}
+                  aria-label={`${tr("Роль:")} ${label}`}
                   value={assignment.role}
                   disabled={props.busy || props.readOnly}
                   onChange={(event) =>
@@ -93,14 +101,16 @@ export default function SpeakerRolesPanel(props: Props) {
                 >
                   {Object.entries(roleNames).map(([role, name]) => (
                     <option key={role} value={role}>
-                      {name}
+                      {tr(name)}
                     </option>
                   ))}
                 </select>
               </label>
               {assignment.evidence.length > 0 && (
                 <div className="speaker-evidence">
-                  <span>Фразы-основания</span>
+                  <span>
+                    <L text="Фразы-основания" />
+                  </span>
                   {assignment.evidence.map((quote, index) => (
                     <blockquote key={index}>{quote}</blockquote>
                   ))}
@@ -110,7 +120,7 @@ export default function SpeakerRolesPanel(props: Props) {
                 <label className="speaker-confirm">
                   <input
                     type="checkbox"
-                    aria-label={`Подтвердить роль: ${label}`}
+                    aria-label={`${tr("Подтвердить роль:")} ${label}`}
                     checked={assignment.confirmed}
                     disabled={props.busy}
                     onChange={(event) =>
@@ -120,9 +130,9 @@ export default function SpeakerRolesPanel(props: Props) {
                       })
                     }
                   />
-                  Роль проверена
+                  <L text="Роль проверена" />
                   {assignment.role === "unknown"
-                    ? ", оставляю неопределённой"
+                    ? tr(", оставляю неопределённой")
                     : ""}
                 </label>
               )}
@@ -133,14 +143,14 @@ export default function SpeakerRolesPanel(props: Props) {
       {props.dirty && !props.readOnly && (
         <div className="role-save">
           <p className="helper">
-            Роли изменены. Сохраните их, чтобы обновить подписи фактов.
+            <L text="Роли изменены. Сохраните их, чтобы обновить подписи фактов." />
           </p>
           <button
             className="secondary"
             disabled={props.busy}
             onClick={props.onSave}
           >
-            Сохранить роли
+            <L text="Сохранить роли" />
           </button>
         </div>
       )}

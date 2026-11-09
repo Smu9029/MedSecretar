@@ -1,3 +1,4 @@
+import { L, tr } from "./i18n";
 import { Plus, Users } from "./WorkspaceIcons";
 import { useState } from "react";
 
@@ -19,7 +20,7 @@ export function PatientModal({
     [note, setNote] = useState(patient?.note || "");
   return (
     <Modal
-      title={patient ? "Редактировать пациента" : "Новый пациент"}
+      title={patient ? tr("Редактировать пациента") : tr("Новый пациент")}
       onClose={close}
     >
       <form
@@ -29,18 +30,18 @@ export function PatientModal({
         }}
       >
         <label className="field">
-          Имя пациента
+          <L text="Имя пациента" />
           <input
             required
             maxLength={150}
             autoFocus
             value={name}
             onChange={(e) => setName(e.target.value)}
-            placeholder="Фамилия и имя"
+            placeholder={tr("Фамилия и имя")}
           />
         </label>
         <label className="field">
-          Дата рождения
+          <L text="Дата рождения" />
           <input
             type="date"
             value={birth}
@@ -49,24 +50,26 @@ export function PatientModal({
           />
         </label>
         <label className="field">
-          Примечание
+          <L text="Примечание" />
           <textarea
             rows={3}
             maxLength={2000}
             value={note}
             onChange={(e) => setNote(e.target.value)}
-            placeholder="Необязательные сведения"
+            placeholder={tr("Необязательные сведения")}
           />
         </label>
 
         <div className="modal-actions">
-          <Button onClick={close}>Отмена</Button>
+          <Button onClick={close}>
+            <L text="Отмена" />
+          </Button>
           <Button
             variant="primary"
             type="submit"
             disabled={busy || !name.trim()}
           >
-            Сохранить пациента
+            <L text="Сохранить пациента" />
           </Button>
         </div>
       </form>
@@ -89,7 +92,7 @@ export function NewVisitModal({
   const [pid, setPid] = useState(patients[0]?.id || ""),
     [title, setTitle] = useState("Очный приём");
   return (
-    <Modal title="Новый приём" onClose={close}>
+    <Modal title={tr("Новый приём")} onClose={close}>
       {patients.length ? (
         <form
           onSubmit={(e) => {
@@ -98,7 +101,7 @@ export function NewVisitModal({
           }}
         >
           <label className="field">
-            Пациент
+            <L text="Пациент" />
             <select value={pid} onChange={(e) => setPid(e.target.value)}>
               {patients.map((p) => (
                 <option key={p.id} value={p.id}>
@@ -108,7 +111,7 @@ export function NewVisitModal({
             </select>
           </label>
           <label className="field">
-            Название приёма
+            <L text="Название приёма" />
             <input
               maxLength={200}
               required
@@ -118,26 +121,24 @@ export function NewVisitModal({
           </label>
           <button type="button" className="text-button" onClick={addPatient}>
             <Plus size={16} />
-            Добавить нового пациента
+            <L text="Добавить нового пациента" />
           </button>
 
           <div className="modal-actions">
-            <Button onClick={close}>Отмена</Button>
+            <Button onClick={close}>
+              <L text="Отмена" />
+            </Button>
             <Button variant="primary" type="submit" disabled={busy}>
-              Создать приём
+              <L text="Создать приём" />
             </Button>
           </div>
         </form>
       ) : (
-        <Empty
-          icon={Users}
-          title="Сначала добавьте пациента"
-          text=""
-        >
+        <Empty icon={Users} title={tr("Сначала добавьте пациента")} text="">
           <div className="button-row">
             <Button variant="primary" onClick={addPatient}>
               <Plus size={16} />
-              Добавить пациента
+              <L text="Добавить пациента" />
             </Button>
           </div>
         </Empty>

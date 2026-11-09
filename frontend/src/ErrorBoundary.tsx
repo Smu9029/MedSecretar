@@ -1,3 +1,4 @@
+import { tr } from "./i18n";
 import { Component, type ReactNode } from "react";
 import LoadingScreen from "./LoadingScreen";
 
@@ -17,8 +18,8 @@ export class ErrorBoundary extends Component<
       return (
         <LoadingScreen
           active={false}
-          error="Не удалось открыть страницу."
-          detail="Несохранённые изменения могут быть потеряны."
+          error={tr("Не удалось открыть страницу.")}
+          detail={tr("Несохранённые изменения могут быть потеряны.")}
         />
       );
     }

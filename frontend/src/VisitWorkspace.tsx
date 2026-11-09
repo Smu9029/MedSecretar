@@ -1,3 +1,5 @@
+import { L } from "./i18n";
+import { tr } from "./i18n";
 import MedicalAnalysis from "./MedicalAnalysis";
 import { PatientModal } from "./PatientForms";
 import {
@@ -314,11 +316,13 @@ export function VisitWorkspace({
               </Button>
               <button
                 className="icon-button"
-                aria-label="Удалить приём"
+                aria-label={tr("Удалить приём")}
                 onClick={() =>
                   ask(
-                    "Удалить приём?",
-                    "Будут удалены текст, карточка, вложения и документы этого приёма.",
+                    tr("Удалить приём?"),
+                    tr(
+                      "Будут удалены текст, карточка, вложения и документы этого приёма.",
+                    ),
                     async () => {
                       await api("/encounters/" + e.id, "DELETE");
                       setDirty(false);
@@ -347,8 +351,8 @@ export function VisitWorkspace({
                 await refresh();
                 notify(
                   e.status === "completed"
-                    ? "Приём возвращён в работу"
-                    : "Приём завершён",
+                    ? tr("Приём возвращён в работу")
+                    : tr("Приём завершён"),
                 );
               })
             }
@@ -367,7 +371,7 @@ export function VisitWorkspace({
       <div
         className="workspace-tabs"
         role="tablist"
-        aria-label="Разделы приёма"
+        aria-label={tr("Разделы приёма")}
       >
         {[
           ["record", t("Приём", "Visit"), BookOpen],
@@ -507,13 +511,13 @@ export function VisitWorkspace({
                               (/врач|doctor/i.test(s.speaker) ? "doctor" : "")
                             }
                           >
-                            {s.speaker || t("Участник", "Speaker")}
+                            {tr(s.speaker) || t("Участник", "Speaker")}
                           </span>
                           <span>{s.time || "—"}</span>
                           <button
                             hidden={!editingText}
                             className="icon-button"
-                            aria-label={"Удалить фрагмент " + (i + 1)}
+                            aria-label={tr("Удалить фрагмент ") + (i + 1)}
                             onClick={() => {
                               setSegments(segments.filter((_, j) => i !== j));
                               setTextDirty(true);
@@ -528,7 +532,7 @@ export function VisitWorkspace({
                           </p>
                         ) : (
                           <textarea
-                            aria-label={"Текст фрагмента " + (i + 1)}
+                            aria-label={tr("Текст фрагмента ") + (i + 1)}
                             value={s.text}
                             rows={Math.max(2, Math.ceil(s.text.length / 65))}
                             maxLength={20000}
@@ -607,7 +611,6 @@ export function VisitWorkspace({
                 onUpdate={setEncounter}
                 onDirty={setMedicalDirty}
               />
-
             </section>
             <section className="panel clinical-card">
               <div className="panel-heading">
@@ -670,7 +673,7 @@ export function VisitWorkspace({
                       </span>
                     </summary>
                     <div className={"field-status " + card[key].status}>
-                      {STATUS[card[key].status]}
+                      {tr(STATUS[card[key].status])}
                     </div>
                     <label className="sr-only" htmlFor={"field-" + key}>
                       {t(...labels)}
@@ -897,8 +900,8 @@ export function VisitWorkspace({
                   <div>
                     <strong>{a.name}</strong>
                     <span>
-                      {a.source} · {(a.size / 1024).toFixed(1)} КБ ·{" "}
-                      {date(a.created)}
+                      {a.source} · {(a.size / 1024).toFixed(1)}{" "}
+                      <L text=" КБ ·" /> {date(a.created)}
                     </span>
                   </div>
                   <a
@@ -912,9 +915,9 @@ export function VisitWorkspace({
                   </a>
                   <button
                     className="icon-button"
-                    aria-label={"Удалить вложение " + a.name}
+                    aria-label={tr("Удалить вложение ") + a.name}
                     onClick={() =>
-                      ask("Удалить вложение?", a.name, async () => {
+                      ask(tr("Удалить вложение?"), a.name, async () => {
                         await api("/attachments/" + a.id, "DELETE");
                         setEncounter(await api("/encounters/" + e.id));
                         notify("Вложение удалено");
@@ -1067,7 +1070,9 @@ export function VisitWorkspace({
                 value={docLang}
                 onChange={(ev) => setDocLang(ev.target.value)}
               >
-                <option value="ru">Русский</option>
+                <option value="ru">
+                  <L text="Русский" />
+                </option>
                 <option value="en">English</option>
               </select>
             </label>

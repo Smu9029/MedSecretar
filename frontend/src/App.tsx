@@ -1,3 +1,5 @@
+import { useLanguage } from "./i18n";
+import { L, tr } from "./i18n";
 import {
   AlertCircle,
   ArrowRight,
@@ -26,7 +28,6 @@ import { applyPreferences, IdleGuard } from "./account-utils";
 import { api, download } from "./api";
 import Login from "./Login";
 import LoadingScreen from "./LoadingScreen";
-import Dashboard from "./Dashboard";
 import { AppearanceControl } from "./AppearanceControl";
 
 import { DocumentModal } from "./DocumentModal";
@@ -53,8 +54,8 @@ export default function App() {
   const [entering, setEntering] = useState(false);
   const [loadError, setLoadError] = useState("");
   const [page, setPage] = useState<Page>(() => pageForHash(location.hash)),
-    [menu, setMenu] = useState(false),
-    [lang, setLang] = useState(localStorage.getItem("priem-language") || "ru");
+    [menu, setMenu] = useState(false);
+  const { lang, changeLang } = useLanguage();
   const [patients, setPatients] = useState<Patient[]>([]),
     [visits, setVisits] = useState<Visit[]>([]),
     [docs, setDocs] = useState<Doc[]>([]),
@@ -123,11 +124,19 @@ export default function App() {
   }, []);
   useEffect(() => {
     if (location.pathname === "/" || location.pathname === "") {
-      history.replaceState({ surface: "workspace" }, "", "/app" + location.hash);
+      history.replaceState(
+        { surface: "workspace" },
+        "",
+        "/app" + location.hash,
+      );
     }
     const navigate = () => {
       if (location.pathname === "/" || location.pathname === "") {
-        history.replaceState({ surface: "workspace" }, "", "/app" + location.hash);
+        history.replaceState(
+          { surface: "workspace" },
+          "",
+          "/app" + location.hash,
+        );
       }
       setMenu(false);
       setDocOpen(null);
@@ -209,7 +218,8 @@ export default function App() {
             appearance:
               document.documentElement.dataset.themeChoice ?? p.appearance,
           });
-          if (!location.hash) setPage(p.start_page);
+          if (!location.hash)
+            setPage(p.start_page === "dashboard" ? "encounters" : p.start_page);
         })
         .catch(() => {});
     }
@@ -231,11 +241,11 @@ export default function App() {
   function go(p: Page) {
     if (
       dirty &&
-      !window.confirm("Есть несохранённые изменения. Покинуть приём?")
+      !window.confirm(tr("Есть несохранённые изменения. Покинуть приём?"))
     )
       return;
     setDirty(false);
-    setPage(p);
+    setPage(p === "dashboard" ? "encounters" : p);
     history.replaceState(null, "", pathForPage(p));
     setSearch("");
     setFilter("all");
@@ -244,7 +254,7 @@ export default function App() {
   async function openVisit(id: string) {
     if (
       dirty &&
-      !window.confirm("Есть несохранённые изменения. Покинуть приём?")
+      !window.confirm(tr("Есть несохранённые изменения. Покинуть приём?"))
     )
       return;
     await action("open", async () => {
@@ -254,20 +264,6 @@ export default function App() {
       setPage("visit");
       setMenu(false);
     });
-  }
-  function enter(destination = "/app") {
-    const target = new URL(destination, location.origin);
-    if (target.hash) setPage(pageForHash(target.hash));
-    history.pushState(
-      { surface: "workspace" },
-      "",
-      target.pathname + target.hash,
-    );
-  }
-  function changeLang() {
-    const next = lang === "ru" ? "en" : "ru";
-    setLang(next);
-    localStorage.setItem("priem-language", next);
   }
   const ask = (title: string, text: string, run: () => Promise<void>) =>
     setConfirm({ title, text, run });
@@ -289,10 +285,9 @@ export default function App() {
       (filter === "all" || d.status === filter),
   );
   const nav: [Page, any, string, string][] = [
-    ["dashboard", LayoutDashboard, "Обзор", "Overview"],
     ["patients", Users, "Пациенты", "Patients"],
-    ["encounters", ClipboardList, "Приёмы", "Visits"],
-    ["documents", Files, "Документы", "Documents"],
+    ["encounters", LayoutDashboard, "Главная", "Home"],
+    ["documents", Files, "Протоколы", "Records"],
     ["library", BookOpen, "Бланки", "Blank forms"],
   ];
   const toastNode = toast && (
@@ -301,8 +296,11 @@ export default function App() {
       role={toast.error ? "alert" : "status"}
     >
       {toast.error ? <AlertCircle size={19} /> : <CheckCircle2 size={19} />}
-      <span>{toast.text}</span>
-      <button aria-label="Закрыть уведомление" onClick={() => setToast(null)}>
+      <span>{tr(toast.text)}</span>
+      <button
+        aria-label={tr("Закрыть уведомление")}
+        onClick={() => setToast(null)}
+      >
         <X size={16} />
       </button>
     </div>
@@ -336,38 +334,69 @@ export default function App() {
             className="brand-link"
             onClick={(e) => {
               e.preventDefault();
-              go("dashboard");
+              go("encounters");
             }}
           >
-            <span className="workspace-wordmark">Приём</span>
+            <span className="workspace-wordmark">
+              <L text="Приём" />
+            </span>
           </a>
           <nav
             id="app-navigation"
             aria-label={t("Разделы приложения", "Application navigation")}
           >
-            {nav.map(([p, Icon, ru, en]) => (
-              <button
-                key={p}
-                aria-current={
-                  page === p || (p === "encounters" && page === "visit")
-                    ? "page"
-                    : undefined
-                }
-                className={
-                  "nav-item " +
-                  (page === p || (p === "encounters" && page === "visit")
-                    ? "active"
-                    : "")
-                }
-                onClick={() => go(p)}
-              >
-                <Icon size={19} />
-                <span>{t(ru, en)}</span>
-                {p === "patients" && patients.length > 0 && (
-                  <span className="nav-count">{patients.length}</span>
-                )}
-              </button>
-            ))}
+            {nav
+              .filter(([p]) => p === "encounters")
+              .map(([p, Icon, ru, en]) => (
+                <button
+                  key={p}
+                  aria-current={
+                    page === p || (p === "encounters" && page === "visit")
+                      ? "page"
+                      : undefined
+                  }
+                  className={
+                    "nav-item " +
+                    (page === p || (p === "encounters" && page === "visit")
+                      ? "active"
+                      : "")
+                  }
+                  onClick={() => go(p)}
+                >
+                  <Icon size={19} />
+                  <span>{t(ru, en)}</span>
+                  {p === "patients" && patients.length > 0 && (
+                    <span className="nav-count">{patients.length}</span>
+                  )}
+                </button>
+              ))}
+            <div className="nav-children">
+              {nav
+                .filter(([p]) => p !== "encounters")
+                .map(([p, Icon, ru, en]) => (
+                  <button
+                    key={p}
+                    aria-current={
+                      page === p || (p === "encounters" && page === "visit")
+                        ? "page"
+                        : undefined
+                    }
+                    className={
+                      "nav-item " +
+                      (page === p || (p === "encounters" && page === "visit")
+                        ? "active"
+                        : "")
+                    }
+                    onClick={() => go(p)}
+                  >
+                    <Icon size={19} />
+                    <span>{t(ru, en)}</span>
+                    {p === "patients" && patients.length > 0 && (
+                      <span className="nav-count">{patients.length}</span>
+                    )}
+                  </button>
+                ))}
+            </div>
           </nav>
           <div className="sidebar-bottom">
             <div className="doctor-profile">
@@ -389,9 +418,10 @@ export default function App() {
               </button>
               <button
                 className="icon-button"
-                aria-label="Выйти"
+                aria-label={tr("Выйти")}
                 onClick={() => {
-                  if (dirty && !window.confirm("Выйти без сохранения?")) return;
+                  if (dirty && !window.confirm(tr("Выйти без сохранения?")))
+                    return;
                   action("logout", async () => {
                     await api("/auth/logout", "POST");
                     setUser(null);
@@ -407,7 +437,7 @@ export default function App() {
         </aside>
         <button
           className={"menu-scrim" + (menu ? " is-open" : "")}
-          aria-label="Закрыть меню"
+          aria-label={tr("Закрыть меню")}
           aria-hidden={!menu}
           tabIndex={menu ? 0 : -1}
           onClick={() => setMenu(false)}
@@ -420,7 +450,7 @@ export default function App() {
             <div className="topbar-left">
               <button
                 className="icon-button mobile-menu"
-                aria-label="Меню"
+                aria-label={tr("Меню")}
                 aria-expanded={menu}
                 aria-controls="app-navigation"
                 onClick={() => setMenu(!menu)}
@@ -437,7 +467,7 @@ export default function App() {
               <button
                 className="language-button"
                 onClick={changeLang}
-                aria-label="Сменить язык"
+                aria-label={tr("Сменить язык")}
               >
                 <Globe size={15} />
                 {lang.toUpperCase()}
@@ -446,18 +476,6 @@ export default function App() {
           </header>
           <div className="page-content">
             <Suspense fallback={<LoadingScreen inline />}>
-              {page === "dashboard" && (
-                <Dashboard
-                  patients={patients}
-                  visits={visits}
-                  docs={docs}
-                  lang={lang}
-                  doctor={profile.doctor_name}
-                  go={go}
-                  openVisit={openVisit}
-                  newVisit={() => setModal("newVisit")}
-                />
-              )}
               {page === "patients" && (
                 <section className="patient-page">
                   <PageHeading title={t("Пациенты", "Patients")}>
@@ -491,7 +509,9 @@ export default function App() {
                               <th>{t("Приёмы", "Visits")}</th>
                               <th>{t("Примечание", "Note")}</th>
                               <th>
-                                <span className="sr-only">Действия</span>
+                                <span className="sr-only">
+                                  <L text="Действия" />
+                                </span>
                               </th>
                             </tr>
                           </thead>
@@ -529,7 +549,7 @@ export default function App() {
                                   <div className="row-actions">
                                     <button
                                       className="icon-button"
-                                      aria-label={"Редактировать " + p.name}
+                                      aria-label={tr("Редактировать ") + p.name}
                                       onClick={() => {
                                         setPatientEdit(p);
                                         setModal("patient");
@@ -539,11 +559,13 @@ export default function App() {
                                     </button>
                                     <button
                                       className="icon-button"
-                                      aria-label={"Удалить " + p.name}
+                                      aria-label={tr("Удалить ") + p.name}
                                       onClick={() =>
                                         ask(
-                                          "Удалить пациента?",
-                                          "Будут удалены его приёмы, вложения и документы. Это действие нельзя отменить.",
+                                          tr("Удалить пациента?"),
+                                          tr(
+                                            "Будут удалены его приёмы, вложения и документы. Это действие нельзя отменить.",
+                                          ),
                                           async () => {
                                             await api(
                                               "/patients/" + p.id,
@@ -614,7 +636,7 @@ export default function App() {
               )}
               {page === "encounters" && (
                 <>
-                  <PageHeading title={t("Приёмы", "Visits")}>
+                  <PageHeading title={t("Главная", "Home")}>
                     <Button
                       variant="primary"
                       onClick={() => setModal("newVisit")}
@@ -667,7 +689,7 @@ export default function App() {
               {page === "library" && <Library lang={lang} notify={notify} />}
               {page === "documents" && (
                 <>
-                  <PageHeading title={t("Документы", "Documents")} />
+                  <PageHeading title={t("Протоколы", "Records")} />
                   <div className="list-tools">
                     <SearchBar
                       value={search}
@@ -812,7 +834,11 @@ export default function App() {
                 );
                 await refresh();
                 setModal(null);
-                notify(patientEdit ? "Карточка обновлена" : "Пациент добавлен");
+                notify(
+                  patientEdit
+                    ? tr("Карточка обновлена")
+                    : tr("Пациент добавлен"),
+                );
               });
             }}
             busy={busy !== ""}
@@ -862,7 +888,7 @@ export default function App() {
                     if (
                       dirty &&
                       !window.confirm(
-                        "Открыть пример без сохранения текущих изменений?",
+                        tr("Открыть пример без сохранения текущих изменений?"),
                       )
                     )
                       return;
@@ -932,8 +958,8 @@ export default function App() {
             }
             remove={() =>
               ask(
-                "Удалить документ?",
-                "Будет удалена только выбранная версия.",
+                tr("Удалить документ?"),
+                tr("Будет удалена только выбранная версия."),
                 async () => {
                   await api("/documents/" + docOpen.id, "DELETE");
                   setDocOpen(null);
@@ -948,7 +974,9 @@ export default function App() {
           <Modal title={confirm.title} onClose={() => setConfirm(null)}>
             <p className="modal-intro">{confirm.text}</p>
             <div className="modal-actions">
-              <Button onClick={() => setConfirm(null)}>Отмена</Button>
+              <Button onClick={() => setConfirm(null)}>
+                <L text="Отмена" />
+              </Button>
               <Button
                 variant="danger"
                 disabled={!!busy}
@@ -964,7 +992,7 @@ export default function App() {
                 ) : (
                   <Trash2 size={16} />
                 )}
-                Подтвердить
+                <L text="Подтвердить" />
               </Button>
             </div>
           </Modal>
@@ -975,10 +1003,7 @@ export default function App() {
   }
   return (
     <>
-      <LoadingScreen
-        active={loading || entering}
-        error={loadError}
-      />
+      <LoadingScreen active={loading || entering} error={loadError} />
       {renderContent()}
     </>
   );

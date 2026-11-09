@@ -24,7 +24,6 @@ const { api, medicalApi, ApiError } = await loadModule("api");
 
 test("all navigable sections survive reload through their URL", () => {
   for (const page of [
-    "dashboard",
     "patients",
     "encounters",
     "documents",
@@ -35,8 +34,16 @@ test("all navigable sections survive reload through their URL", () => {
     assert.equal(pageForHash(url.hash), page);
   }
   assert.equal(pathForPage("visit"), "/app");
+  assert.equal(pathForPage("encounters"), "/app");
+  assert.equal(
+    pageForHash(
+      new URL(pathForPage("dashboard"), "https://priem.example").hash,
+    ),
+    "encounters",
+  );
+  assert.equal(pageForHash("#encounters"), "encounters");
   for (const hash of ["", "#unknown", "#visit", "#constructor", "#PATIENTS"]) {
-    assert.equal(pageForHash(hash), "dashboard");
+    assert.equal(pageForHash(hash), "encounters");
   }
 });
 
@@ -159,9 +166,17 @@ test("system appearance follows the device and invalid stored choices recover", 
   }
 });
 
-const { loadingStage, shuffledLoadingCaptions } = await loadModule("loading-state");
+const { loadingStage, shuffledLoadingCaptions } =
+  await loadModule("loading-state");
 test("loading captions progress without claiming an early connection failure", () => {
-  for (const [time, message] of [[-1, "Одно мгновение."], [3999, "Одно мгновение."], [4000, "Ещё чуть-чуть."], [9000, "Скоро продолжим."], [16000, "Дольше, чем обычно."], [30000, "Кажется, что-то пошло не так."]]) {
+  for (const [time, message] of [
+    [-1, "Одно мгновение."],
+    [3999, "Одно мгновение."],
+    [4000, "Ещё чуть-чуть."],
+    [9000, "Скоро продолжим."],
+    [16000, "Дольше, чем обычно."],
+    [30000, "Кажется, что-то пошло не так."],
+  ]) {
     assert.equal(loadingStage(time).message, message);
   }
 });
@@ -175,7 +190,7 @@ test("long loading offers recovery before reaching a stalled state", () => {
 
 test("captions shuffle once per request without repeats and preserve timed recovery", () => {
   const first = shuffledLoadingCaptions(() => 0);
-  const second = shuffledLoadingCaptions(() => .999);
+  const second = shuffledLoadingCaptions(() => 0.999);
   assert.notDeepEqual(first, second);
   assert.equal(new Set(first).size, first.length);
   assert.deepEqual([...first].sort(), [...second].sort());
@@ -185,25 +200,123 @@ test("captions shuffle once per request without repeats and preserve timed recov
   assert.equal(loadingStage(30000, first).stalled, true);
 });
 
-const {adjustFieldBox, boxesOverlap, upgradeFormTemplate} = await loadModule('form-editor');
-test('manual fields stay on the page when moved and resized by pointer or keyboard', () => {
-  const box={x:.2,y:.3,width:.4,height:.1};
-  assert.deepEqual(adjustFieldBox(box,2,-2),{...box,x:.6,y:0});
-  assert.deepEqual(adjustFieldBox(box,-2,2),{...box,x:0,y:.9});
-  const large=adjustFieldBox(box,2,2,true);
-  assert.equal(large.x+large.width,1);assert.equal(large.y+large.height,1);
-  const small=adjustFieldBox(box,-2,-2,true);
-  assert.ok(small.width>0&&small.height>0);
-  assert.equal(boxesOverlap(box,{x:.6,y:.3,width:.1,height:.1}),false);
-  assert.equal(boxesOverlap(box,{x:.4,y:.3,width:.1,height:.1}),true);
+const { adjustFieldBox, boxesOverlap, upgradeFormTemplate } =
+  await loadModule("form-editor");
+test("manual fields stay on the page when moved and resized by pointer or keyboard", () => {
+  const box = { x: 0.2, y: 0.3, width: 0.4, height: 0.1 };
+  assert.deepEqual(adjustFieldBox(box, 2, -2), { ...box, x: 0.6, y: 0 });
+  assert.deepEqual(adjustFieldBox(box, -2, 2), { ...box, x: 0, y: 0.9 });
+  const large = adjustFieldBox(box, 2, 2, true);
+  assert.equal(large.x + large.width, 1);
+  assert.equal(large.y + large.height, 1);
+  const small = adjustFieldBox(box, -2, -2, true);
+  assert.ok(small.width > 0 && small.height > 0);
+  assert.equal(
+    boxesOverlap(box, { x: 0.6, y: 0.3, width: 0.1, height: 0.1 }),
+    false,
+  );
+  assert.equal(
+    boxesOverlap(box, { x: 0.4, y: 0.3, width: 0.1, height: 0.1 }),
+    true,
+  );
 });
-test('adding presets preserves existing manual fields and rejects a mismatched PDF', () => {
-  const field={id:'f_manual',kind:'text',page:0,box:{x:.2,y:.3,width:.4,height:.1}};
-  const current={pdf_sha256:'same',fields:[field],layout_revision:0};
-  const base={pdf_sha256:'same',layout_revision:1,fields:[{...field,id:'auto_overlapping'},{...field,id:'auto_new',page:1},{...field,id:'auto_protected',kind:'protected',box:{x:.8,y:.8,width:.1,height:.1}}]};
-  const upgraded=upgradeFormTemplate(current,base);
-  assert.deepEqual(upgraded.fields.map(f=>f.id),['f_manual','auto_new','auto_protected']);
-  assert.equal(upgraded.layout_reviewed,false);
-  assert.equal(upgradeFormTemplate(upgraded,base),upgraded);
-  assert.equal(upgradeFormTemplate(current,{...base,pdf_sha256:'different'}),current);
+test("adding presets preserves existing manual fields and rejects a mismatched PDF", () => {
+  const field = {
+    id: "f_manual",
+    kind: "text",
+    page: 0,
+    box: { x: 0.2, y: 0.3, width: 0.4, height: 0.1 },
+  };
+  const current = { pdf_sha256: "same", fields: [field], layout_revision: 0 };
+  const base = {
+    pdf_sha256: "same",
+    layout_revision: 1,
+    fields: [
+      { ...field, id: "auto_overlapping" },
+      { ...field, id: "auto_new", page: 1 },
+      {
+        ...field,
+        id: "auto_protected",
+        kind: "protected",
+        box: { x: 0.8, y: 0.8, width: 0.1, height: 0.1 },
+      },
+    ],
+  };
+  const upgraded = upgradeFormTemplate(current, base);
+  assert.deepEqual(
+    upgraded.fields.map((f) => f.id),
+    ["f_manual", "auto_new", "auto_protected"],
+  );
+  assert.equal(upgraded.layout_reviewed, false);
+  assert.equal(upgradeFormTemplate(upgraded, base), upgraded);
+  assert.equal(
+    upgradeFormTemplate(current, { ...base, pdf_sha256: "different" }),
+    current,
+  );
+});
+
+const { interfaceText, languageChoice } = await loadModule("i18n-core");
+const translations = JSON.parse(
+  await readFile(new URL("../src/translations.json", import.meta.url), "utf8"),
+);
+
+test("language choice and interface translations preserve original data", () => {
+  assert.equal(languageChoice("en"), "en");
+  for (const value of [null, "ru", "invalid", "EN"])
+    assert.equal(languageChoice(value), "ru");
+  assert.equal(interfaceText("Профиль", "en", translations), "Profile");
+  assert.equal(interfaceText("Профиль", "ru", translations), "Профиль");
+  assert.equal(interfaceText("  Открыть ", "en", translations), "  Open ");
+  assert.equal(
+    interfaceText("Анна Смирнова", "en", translations),
+    "Анна Смирнова",
+  );
+  assert.equal(
+    interfaceText("Боль в животе, 3 дня", "en", translations),
+    "Боль в животе, 3 дня",
+  );
+});
+
+test("every literal UI translation has an English catalog entry", async () => {
+  const { readdir } = await import("node:fs/promises");
+  const root = new URL("../src/", import.meta.url);
+  for (const file of (await readdir(root)).filter((file) =>
+    file.endsWith(".tsx"),
+  )) {
+    const source = ts.createSourceFile(
+      file,
+      await readFile(new URL(file, root), "utf8"),
+      ts.ScriptTarget.Latest,
+      true,
+      ts.ScriptKind.TSX,
+    );
+    function check(node) {
+      let key;
+      if (
+        ts.isCallExpression(node) &&
+        node.expression.getText(source) === "tr" &&
+        node.arguments[0] &&
+        ts.isStringLiteral(node.arguments[0])
+      )
+        key = node.arguments[0].text;
+      if (
+        ts.isJsxSelfClosingElement(node) &&
+        node.tagName.getText(source) === "L"
+      ) {
+        const attr = node.attributes.properties.find(
+          (attr) =>
+            ts.isJsxAttribute(attr) && attr.name.getText(source) === "text",
+        );
+        if (attr?.initializer && ts.isStringLiteral(attr.initializer))
+          key = attr.initializer.text;
+      }
+      if (key)
+        assert.ok(
+          Object.hasOwn(translations, key.trim()),
+          `${file}: missing translation for ${key}`,
+        );
+      ts.forEachChild(node, check);
+    }
+    check(source);
+  }
 });

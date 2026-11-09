@@ -1,6 +1,3 @@
-import os
-import tempfile
-os.environ.setdefault("PRIEM_DATA_DIR", tempfile.mkdtemp(prefix="priem-integration-test-"))
 from fastapi.testclient import TestClient
 from app.integrated import app
 

@@ -1,3 +1,4 @@
+import { L, tr } from "./i18n";
 import { useEffect, useRef, useState } from "react";
 import { Mic, Square, Upload } from "./WorkspaceIcons";
 import { medicalApi } from "./api";
@@ -121,19 +122,19 @@ export default function AudioInput({
     }
   }
   return (
-    <section className="medical-audio" aria-label="Аудио разговора">
+    <section className="medical-audio" aria-label={tr("Аудио разговора")}>
       <div className="button-row">
         <Button
           disabled={disabled || busy || recording || !features?.audio}
           onClick={() => input.current?.click()}
         >
           <Upload size={16} />
-          Загрузить аудио
+          <L text="Загрузить аудио" />
         </Button>
         {recording ? (
           <Button onClick={() => recorder.current?.stop()}>
             <Square size={16} />
-            Остановить запись
+            <L text="Остановить запись" />
           </Button>
         ) : (
           <Button
@@ -141,7 +142,7 @@ export default function AudioInput({
             onClick={start}
           >
             <Mic size={16} />
-            Записать разговор
+            <L text="Записать разговор" />
           </Button>
         )}
       </div>
@@ -150,7 +151,7 @@ export default function AudioInput({
         type="file"
         accept=".webm,.wav,.mp3,.m4a,.ogg"
         hidden
-        aria-label="Аудиофайл разговора"
+        aria-label={tr("Аудиофайл разговора")}
         onChange={(event) => {
           const file = event.target.files?.[0];
           event.target.value = "";
@@ -159,38 +160,39 @@ export default function AudioInput({
       />
       {!features?.audio && (
         <p className="hint">
-          Распознавание аудио недоступно на сервере. Можно добавить текст
-          вручную.
+          <L text="Распознавание аудио недоступно на сервере. Можно добавить текст вручную." />
         </p>
       )}
       {features?.audio && (
         <p className="hint">
-          До 25 МБ.{" "}
+          <L text="До 25 МБ." />{" "}
           {features.diarization
-            ? "Разделение голосов включено."
-            : "Разделение голосов не настроено; роли можно проверить вручную."}
+            ? tr("Разделение голосов включено.")
+            : tr(
+                "Разделение голосов не настроено; роли можно проверить вручную.",
+              )}
         </p>
       )}
       {busy && (
         <p role="status">
-          Распознаём разговор. При первом запуске загружается модель…
+          <L text="Распознаём разговор. При первом запуске загружается модель…" />
         </p>
       )}
       {warning && <p role="status">{warning}</p>}
-      {error && <p role="alert">{error}</p>}
+      {error && <p role="alert">{tr(error)}</p>}
       {result && (
         <>
           <label>
-            Расшифровка аудио
+            <L text="Расшифровка аудио" />
             <textarea
-              aria-label="Расшифровка аудио"
+              aria-label={tr("Расшифровка аудио")}
               rows={6}
               value={result}
               onChange={(event) => setResult(event.target.value)}
             />
           </label>
           <p className="hint">
-            Проверьте текст. Применение заменит сохранённый текст этого приёма.
+            <L text="Проверьте текст. Применение заменит сохранённый текст этого приёма." />
           </p>
           <div className="button-row">
             <Button
@@ -208,10 +210,10 @@ export default function AudioInput({
                 }
               }}
             >
-              Использовать расшифровку
+              <L text="Использовать расшифровку" />
             </Button>
             <Button disabled={busy} onClick={() => setResult("")}>
-              Отменить расшифровку
+              <L text="Отменить расшифровку" />
             </Button>
           </div>
         </>

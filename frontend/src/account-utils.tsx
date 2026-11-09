@@ -1,4 +1,5 @@
-import React, { useState, useEffect } from "react";
+import { tr } from "./i18n";
+import { useState, useEffect } from "react";
 import { Eye, EyeOff } from "./WorkspaceIcons";
 import { api } from "./api";
 import { applyAppearance } from "./appearance";
@@ -35,10 +36,10 @@ export function PasswordInput({
   const [show, setShow] = useState(false);
   return (
     <label className="field">
-      {label}
+      {tr(label)}
       <span className="password-wrap">
         <input
-          aria-label={label}
+          aria-label={tr(label)}
           type={show ? "text" : "password"}
           value={value}
           onChange={(e) => onChange(e.target.value)}
@@ -51,8 +52,8 @@ export function PasswordInput({
           type="button"
           aria-label={
             show
-              ? "Скрыть " + label.toLowerCase()
-              : "Показать " + label.toLowerCase()
+              ? tr("Скрыть ") + label.toLowerCase()
+              : tr("Показать ") + label.toLowerCase()
           }
           onClick={() => setShow(!show)}
         >
@@ -74,10 +75,10 @@ export function PasswordStrength({ value }: { value: string }) {
       </div>
       <small>
         {value.length < 12
-          ? "Не менее 12 символов. Лучше — длинная уникальная фраза."
+          ? tr("Не менее 12 символов. Лучше — длинная уникальная фраза.")
           : score === 3
-            ? "Длинный пароль. Используйте его только здесь."
-            : "Достаточная длина. Длинная фраза будет надёжнее."}
+            ? tr("Длинный пароль. Используйте его только здесь.")
+            : tr("Достаточная длина. Длинная фраза будет надёжнее.")}
       </small>
     </div>
   );

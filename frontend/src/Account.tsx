@@ -1,3 +1,4 @@
+import { L, tr } from "./i18n";
 import React, { useState, useEffect, useLayoutEffect, useRef } from "react";
 import {
   UserRound,
@@ -150,21 +151,23 @@ export default function Account({
   return (
     <div className="account-page">
       <header className="account-heading">
-        <h1>Настройки</h1>
+        <h1>
+          <L text="Настройки" />
+        </h1>
       </header>
       <div className="account-workbench">
         <aside className="account-navigation">
           <div className="account-identity">
             <div className="account-monogram">{initials}</div>
             <div>
-              <h2>{profile.doctor_name || "Ваш профиль"}</h2>
-              <p>{profile.specialty || "Врач"}</p>
+              <h2>{profile.doctor_name || tr("Ваш профиль")}</h2>
+              <p>{profile.specialty || tr("Врач")}</p>
             </div>
           </div>
           <nav
             ref={navRef}
             className="account-tabs"
-            aria-label="Разделы личного кабинета"
+            aria-label={tr("Разделы личного кабинета")}
           >
             <span
               className="account-tab-indicator"
@@ -183,18 +186,26 @@ export default function Account({
                 }}
               >
                 <Icon size={17} />
-                {title}
+                {tr(title)}
               </button>
             ))}
           </nav>
         </aside>
-        <div className={"account-panel" + (tab === "profile" ? " account-panel-profile" : "")} key={tab}>
+        <div
+          className={
+            "account-panel" +
+            (tab === "profile" ? " account-panel-profile" : "")
+          }
+          key={tab}
+        >
           {tab === "profile" && (
             <div className="account-layout account-layout-minimal">
               <section className="account-card">
                 <div className="account-card-heading">
                   <div>
-                    <h2>Профессиональный профиль</h2>
+                    <h2>
+                      <L text="Профессиональный профиль" />
+                    </h2>
                   </div>
                 </div>
                 <form
@@ -210,18 +221,22 @@ export default function Account({
                 >
                   <div className="account-fields">
                     {[
-                      ["doctor_name", "Имя и фамилия", true],
-                      ["specialty", "Специальность", true],
-                      ["position", "Должность", true],
-                      ["clinic_name", "Клиника", true],
-                      ["email", "Рабочая почта", false],
-                      ["phone", "Телефон", false],
-                      ["clinic_address", "Адрес клиники", false],
-                      ["signature_text", "Строка подписи в документах", false],
+                      ["doctor_name", tr("Имя и фамилия"), true],
+                      ["specialty", tr("Специальность"), true],
+                      ["position", tr("Должность"), true],
+                      ["clinic_name", tr("Клиника"), true],
+                      ["email", tr("Рабочая почта"), false],
+                      ["phone", tr("Телефон"), false],
+                      ["clinic_address", tr("Адрес клиники"), false],
+                      [
+                        "signature_text",
+                        tr("Строка подписи в документах"),
+                        false,
+                      ],
                     ].map(([key, label, required]) => (
                       <label className="field" key={String(key)}>
                         <span className="profile-field-title">
-                          {label}
+                          {tr(String(label))}
                           {required && (
                             <span
                               className="profile-required"
@@ -267,7 +282,9 @@ export default function Account({
                       aria-controls="profile-about-content"
                       onClick={() => setAboutOpen(!aboutOpen)}
                     >
-                      <span>О себе</span>
+                      <span>
+                        <L text="О себе" />
+                      </span>
                       <span className="profile-about-symbol" aria-hidden="true">
                         +
                       </span>
@@ -279,7 +296,9 @@ export default function Account({
                     >
                       <div className="profile-about-inner">
                         <label className="field">
-                          <span className="sr-only">О себе</span>
+                          <span className="sr-only">
+                            <L text="О себе" />
+                          </span>
                           <textarea
                             value={form.about || ""}
                             onChange={(e) =>
@@ -293,7 +312,7 @@ export default function Account({
                     </div>
                   </div>
                   <button className="button primary" disabled={busy}>
-                    Сохранить профиль
+                    <L text="Сохранить профиль" />
                     <Check size={16} />
                   </button>
                 </form>
@@ -306,8 +325,8 @@ export default function Account({
                 <ShieldCheck size={17} />
                 <span>
                   {sec.totp_enabled
-                    ? "Двухэтапный вход включён"
-                    : "Вход защищён паролем"}
+                    ? tr("Двухэтапный вход включён")
+                    : tr("Вход защищён паролем")}
                 </span>
               </div>
               <div className="account-columns">
@@ -320,18 +339,19 @@ export default function Account({
                   <summary>
                     <KeyRound size={20} />
                     <span>
-                      Логин и пароль<small>{sec.username}</small>
+                      <L text="Логин и пароль" />
+                      <small>{sec.username}</small>
                     </span>
                   </summary>
                   <div className="account-disclosure-body">
                     <PasswordInput
-                      label="Текущий пароль"
+                      label={tr("Текущий пароль")}
                       value={current}
                       onChange={setCurrent}
                     />
                     {sec.totp_enabled && (
                       <label className="field">
-                        Код второго этапа
+                        <L text="Код второго этапа" />
                         <input
                           value={factor}
                           onChange={(e) => setFactor(e.target.value)}
@@ -356,7 +376,7 @@ export default function Account({
                       }}
                     >
                       <label className="field">
-                        Логин
+                        <L text="Логин" />
                         <input
                           value={username}
                           onChange={(e) => setUsername(e.target.value)}
@@ -367,7 +387,7 @@ export default function Account({
                         />
                       </label>
                       <button className="button" disabled={busy || !current}>
-                        Изменить логин
+                        <L text="Изменить логин" />
                       </button>
                     </form>
                     <hr />
@@ -383,13 +403,15 @@ export default function Account({
                             ...credentials,
                             new: next,
                           });
-                          notify("Пароль изменён. Войдите с новым паролем.");
+                          notify(
+                            tr("Пароль изменён. Войдите с новым паролем."),
+                          );
                           logout();
                         });
                       }}
                     >
                       <PasswordInput
-                        label="Новый пароль"
+                        label={tr("Новый пароль")}
                         value={next}
                         onChange={setNext}
                         autoComplete="new-password"
@@ -397,20 +419,20 @@ export default function Account({
                       />
                       <PasswordStrength value={next} />
                       <PasswordInput
-                        label="Повторите новый пароль"
+                        label={tr("Повторите новый пароль")}
                         value={repeat}
                         onChange={setRepeat}
                         autoComplete="new-password"
                         minLength={12}
                       />
                       <p className="hint">
-                        После смены пароля все сессии завершатся.
+                        <L text="После смены пароля все сессии завершатся." />
                       </p>
                       <button
                         className="button primary"
                         disabled={busy || !current}
                       >
-                        Изменить пароль
+                        <L text="Изменить пароль" />
                       </button>
                     </form>
                   </div>
@@ -425,24 +447,26 @@ export default function Account({
                     <summary>
                       <Smartphone size={20} />
                       <span>
-                        Двухэтапный вход
+                        <L text="Двухэтапный вход" />
                         <small>
-                          {sec.totp_enabled ? "Включён" : "Не подключён"}
+                          {sec.totp_enabled
+                            ? tr("Включён")
+                            : tr("Не подключён")}
                         </small>
                       </span>
                     </summary>
                     <div className="account-disclosure-body">
                       <p className="hint">
-                        Для подключения сначала сохраните резервные коды.
+                        <L text="Для подключения сначала сохраните резервные коды." />
                       </p>
                       <PasswordInput
-                        label="Пароль для двухэтапного входа"
+                        label={tr("Пароль для двухэтапного входа")}
                         value={current}
                         onChange={setCurrent}
                       />
                       {sec.totp_enabled && (
                         <label className="field">
-                          Код аутентификатора или резервный код
+                          <L text="Код аутентификатора или резервный код" />
                           <input
                             value={factor}
                             onChange={(event) => setFactor(event.target.value)}
@@ -454,8 +478,7 @@ export default function Account({
                       {setup ? (
                         <div className="totp-setup">
                           <p>
-                            Добавьте новую запись в аутентификатор: ключ
-                            вручную, TOTP, 6 цифр, 30 секунд.
+                            <L text="Добавьте новую запись в аутентификатор: ключ вручную, TOTP, 6 цифр, 30 секунд." />
                           </p>
                           <code>{setup.secret}</code>
                           <button
@@ -470,7 +493,7 @@ export default function Account({
                             }
                           >
                             <Copy size={14} />
-                            Скопировать ключ
+                            <L text="Скопировать ключ" />
                           </button>
                           <form
                             onSubmit={(e) => {
@@ -488,7 +511,7 @@ export default function Account({
                             }}
                           >
                             <label className="field">
-                              Код из аутентификатора
+                              <L text="Код из аутентификатора" />
                               <input
                                 inputMode="numeric"
                                 pattern="[0-9]{6}"
@@ -500,14 +523,14 @@ export default function Account({
                               />
                             </label>
                             <button className="button primary" disabled={busy}>
-                              Подтвердить подключение
+                              <L text="Подтвердить подключение" />
                             </button>
                             <button
                               type="button"
                               className="text-button"
                               onClick={() => setSetup(null)}
                             >
-                              Отмена
+                              <L text="Отмена" />
                             </button>
                           </form>
                         </div>
@@ -523,7 +546,9 @@ export default function Account({
                             run(async () => {
                               if (sec.totp_enabled) {
                                 if (
-                                  !window.confirm("Отключить двухэтапный вход?")
+                                  !window.confirm(
+                                    tr("Отключить двухэтапный вход?"),
+                                  )
                                 )
                                   return;
                                 await api(
@@ -547,8 +572,8 @@ export default function Account({
                           }
                         >
                           {sec.totp_enabled
-                            ? "Отключить"
-                            : "Подключить аутентификатор"}
+                            ? tr("Отключить")
+                            : tr("Подключить аутентификатор")}
                         </button>
                       )}
                     </div>
@@ -562,17 +587,16 @@ export default function Account({
                     <summary>
                       <KeyRound size={20} />
                       <span>
-                        Резервные коды
+                        <L text="Резервные коды" />
                         <small>
                           {sec.recovery_remaining
-                            ? `Осталось: ${sec.recovery_remaining}`
-                            : "Ещё не созданы"}
+                            ? `${tr("Осталось:")} ${sec.recovery_remaining}`
+                            : tr("Ещё не созданы")}
                         </small>
                       </span>
                     </summary>
                     <p className="hint">
-                      8 одноразовых кодов. Сохраните их после создания —
-                      повторно они не показываются.
+                      <L text="8 одноразовых кодов. Сохраните их после создания — повторно они не показываются." />
                     </p>
                     {codes.length > 0 ? (
                       <div className="recovery-sheet">
@@ -583,13 +607,13 @@ export default function Account({
                         </div>
                         <button className="button" onClick={downloadCodes}>
                           <Download size={15} />
-                          Сохранить коды
+                          <L text="Сохранить коды" />
                         </button>
                         <button
                           className="text-button"
                           onClick={() => setCodes([])}
                         >
-                          Я сохранил, скрыть
+                          <L text="Я сохранил, скрыть" />
                         </button>
                       </div>
                     ) : recoveryConfirm ? (
@@ -602,7 +626,9 @@ export default function Account({
                             if (
                               sec.recovery_remaining &&
                               !window.confirm(
-                                "Создать новый набор? Прежние резервные коды перестанут действовать.",
+                                tr(
+                                  "Создать новый набор? Прежние резервные коды перестанут действовать.",
+                                ),
                               )
                             )
                               return;
@@ -622,20 +648,22 @@ export default function Account({
                               setRecoveryError(
                                 error instanceof Error
                                   ? error.message
-                                  : "Не удалось создать коды. Попробуйте ещё раз.",
+                                  : tr(
+                                      "Не удалось создать коды. Попробуйте ещё раз.",
+                                    ),
                               );
                             }
                           });
                         }}
                       >
                         <PasswordInput
-                          label="Пароль для создания кодов"
+                          label={tr("Пароль для создания кодов")}
                           value={recoveryPassword}
                           onChange={setRecoveryPassword}
                         />
                         {sec.totp_enabled && (
                           <label className="field">
-                            Код аутентификатора или резервный код
+                            <L text="Код аутентификатора или резервный код" />
                             <input
                               value={recoveryFactor}
                               onChange={(event) =>
@@ -649,7 +677,7 @@ export default function Account({
                         )}
                         {recoveryError && (
                           <p className="recovery-error" role="alert">
-                            {recoveryError}
+                            {tr(recoveryError)}
                           </p>
                         )}
                         <div className="recovery-confirm-actions">
@@ -661,7 +689,9 @@ export default function Account({
                               (sec.totp_enabled && !recoveryFactor)
                             }
                           >
-                            {busy ? "Создаём…" : "Подтвердить и создать"}
+                            {busy
+                              ? tr("Создаём…")
+                              : tr("Подтвердить и создать")}
                           </button>
                           <button
                             type="button"
@@ -669,7 +699,7 @@ export default function Account({
                             disabled={busy}
                             onClick={closeRecovery}
                           >
-                            Отмена
+                            <L text="Отмена" />
                           </button>
                         </div>
                       </form>
@@ -683,8 +713,8 @@ export default function Account({
                         }}
                       >
                         {sec.recovery_remaining
-                          ? "Создать новые коды"
-                          : "Создать резервные коды"}
+                          ? tr("Создать новые коды")
+                          : tr("Создать резервные коды")}
                       </button>
                     )}
                   </details>
@@ -694,7 +724,9 @@ export default function Account({
                 <div className="account-card-heading">
                   <Monitor size={20} />
                   <div>
-                    <h2>Устройства и сессии</h2>
+                    <h2>
+                      <L text="Устройства и сессии" />
+                    </h2>
                   </div>
                   <button
                     className="button"
@@ -707,14 +739,14 @@ export default function Account({
                       })
                     }
                   >
-                    Завершить другие
+                    <L text="Завершить другие" />
                   </button>
                 </div>
                 <div className="account-session-settings">
                   <label className="field inline-setting">
-                    Выход при бездействии
+                    <L text="Выход при бездействии" />
                     <select
-                      aria-label="Выход при бездействии"
+                      aria-label={tr("Выход при бездействии")}
                       value={sec.idle_minutes}
                       onChange={(e) =>
                         run(async () => {
@@ -733,17 +765,21 @@ export default function Account({
                       {[5, 15, 30, 60, 120, 240].map((v) => (
                         <option key={v} value={v}>
                           {v < 60
-                            ? `${v} минут`
+                            ? `${v} ${tr("минут")}`
                             : v === 60
-                              ? "1 час"
-                              : `${v / 60} часа`}
+                              ? tr("1 час")
+                              : `${v / 60} ${tr("часа")}`}
                         </option>
                       ))}
                     </select>
                   </label>
                   <div className="account-session-limit">
-                    <span>Срок сессии</span>
-                    <strong>До 12 часов</strong>
+                    <span>
+                      <L text="Срок сессии" />
+                    </span>
+                    <strong>
+                      <L text="До 12 часов" />
+                    </strong>
                   </div>
                 </div>
                 <div className="session-list">
@@ -756,17 +792,21 @@ export default function Account({
                             ? "Chrome"
                             : s.agent.includes("Safari")
                               ? "Safari"
-                              : s.agent || "Браузер"}
+                              : s.agent || tr("Браузер")}
                           {s.current && (
-                            <span className="account-pill">Это устройство</span>
+                            <span className="account-pill">
+                              <L text="Это устройство" />
+                            </span>
                           )}
                         </strong>
                         <p>
-                          Вход:{" "}
-                          {new Date(s.created * 1000).toLocaleString("ru-RU")} ·
-                          Активность:{" "}
+                          <L text="Вход:" />{" "}
+                          {new Date(s.created * 1000).toLocaleString(
+                            lang === "en" ? "en-GB" : "ru-RU",
+                          )}{" "}
+                          <L text=" · Активность:" />{" "}
                           {new Date(s.last_seen * 1000).toLocaleTimeString(
-                            "ru-RU",
+                            lang === "en" ? "en-GB" : "ru-RU",
                           )}
                         </p>
                       </div>
@@ -774,8 +814,8 @@ export default function Account({
                         className="icon-button"
                         aria-label={
                           s.current
-                            ? "Выйти на этом устройстве"
-                            : "Завершить сессию"
+                            ? tr("Выйти на этом устройстве")
+                            : tr("Завершить сессию")
                         }
                         onClick={() =>
                           run(async () => {
@@ -800,15 +840,17 @@ export default function Account({
                   disabled={busy}
                   className="account-preferences-controls"
                 >
-                  <h2>Ваше оформление</h2>
+                  <h2>
+                    <L text="Ваше оформление" />
+                  </h2>
                   <p className="hint">
-                    Выберите палитру и удобный размер интерфейса.
+                    <L text="Выберите палитру и удобный размер интерфейса." />
                   </p>
                   <div className="theme-options">
                     {[
-                      ["system", "Как на устройстве"],
-                      ["ivory", "Светлая"],
-                      ["night", "Тёмная"],
+                      ["system", tr("Как на устройстве")],
+                      ["ivory", tr("Светлая")],
+                      ["night", tr("Тёмная")],
                     ].map(([v, title]) => (
                       <button
                         key={v}
@@ -828,7 +870,7 @@ export default function Account({
                           <b />
                         </span>
                         <span>
-                          {title}
+                          {tr(title)}
                           {prefs.appearance === v && <Check size={14} />}
                         </span>
                       </button>
@@ -836,9 +878,9 @@ export default function Account({
                   </div>
                   <div className="account-fields">
                     <label className="field">
-                      Плотность
+                      <L text="Плотность" />
                       <select
-                        aria-label="Плотность"
+                        aria-label={tr("Плотность")}
                         value={prefs.density}
                         onChange={(e) =>
                           run(() =>
@@ -846,14 +888,18 @@ export default function Account({
                           )
                         }
                       >
-                        <option value="comfortable">Свободная</option>
-                        <option value="compact">Компактная</option>
+                        <option value="comfortable">
+                          <L text="Свободная" />
+                        </option>
+                        <option value="compact">
+                          <L text="Компактная" />
+                        </option>
                       </select>
                     </label>
                     <label className="field">
-                      Размер текста
+                      <L text="Размер текста" />
                       <select
-                        aria-label="Размер текста"
+                        aria-label={tr("Размер текста")}
                         value={prefs.text_size}
                         onChange={(e) =>
                           run(() =>
@@ -861,15 +907,23 @@ export default function Account({
                           )
                         }
                       >
-                        <option value="normal">Обычный</option>
-                        <option value="large">Увеличенный</option>
+                        <option value="normal">
+                          <L text="Обычный" />
+                        </option>
+                        <option value="large">
+                          <L text="Увеличенный" />
+                        </option>
                       </select>
                     </label>
                     <label className="field">
-                      Стартовая страница
+                      <L text="Стартовая страница" />
                       <select
-                        aria-label="Стартовая страница"
-                        value={prefs.start_page}
+                        aria-label={tr("Стартовая страница")}
+                        value={
+                          prefs.start_page === "dashboard"
+                            ? "encounters"
+                            : prefs.start_page
+                        }
                         onChange={(e) =>
                           run(() =>
                             preference({
@@ -879,29 +933,34 @@ export default function Account({
                           )
                         }
                       >
-                        <option value="dashboard">Обзор</option>
-                        <option value="encounters">Приёмы</option>
-                        <option value="library">Бланки</option>
+                        <option value="encounters">
+                          <L text="Главная" />
+                        </option>
+                        <option value="library">
+                          <L text="Бланки" />
+                        </option>
                       </select>
                     </label>
                     <label className="field">
-                      Язык интерфейса
+                      <L text="Язык интерфейса" />
                       <button
                         type="button"
                         className="button"
                         onClick={changeLang}
                       >
                         {lang === "ru"
-                          ? "Русский → English"
-                          : "English → Русский"}
+                          ? tr("Русский → English")
+                          : tr("English → Русский")}
                       </button>
                     </label>
                   </div>
                   <label className="account-toggle">
                     <div>
-                      <strong>Предлагать документы после разбора</strong>
+                      <strong>
+                        <L text="Предлагать документы после разбора" />
+                      </strong>
                       <p>
-                        Открывать окно с заполненными вариантами автоматически.
+                        <L text="Открывать окно с заполненными вариантами автоматически." />
                       </p>
                     </div>
                     <input
@@ -919,8 +978,12 @@ export default function Account({
                   </label>
                   <label className="account-toggle">
                     <div>
-                      <strong>Меньше анимации</strong>
-                      <p>Спокойные переходы между состояниями.</p>
+                      <strong>
+                        <L text="Меньше анимации" />
+                      </strong>
+                      <p>
+                        <L text="Спокойные переходы между состояниями." />
+                      </p>
                     </div>
                     <input
                       type="checkbox"
@@ -942,11 +1005,11 @@ export default function Account({
                     disabled={busy}
                     onClick={() => run(() => preference(defaults))}
                   >
-                    Вернуть исходное оформление
+                    <L text="Вернуть исходное оформление" />
                   </button>
                   {install && (
                     <button className="button" onClick={install}>
-                      Установить приложение
+                      <L text="Установить приложение" />
                       <ArrowUpRight size={16} />
                     </button>
                   )}

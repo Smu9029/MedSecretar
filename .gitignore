@@ -37,3 +37,7 @@ dist/
 *.db-wal
 *.sqlite3-shm
 *.sqlite3-wal
+
+output/
+
+.playwright-cli/

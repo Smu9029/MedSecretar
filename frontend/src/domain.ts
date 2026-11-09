@@ -79,8 +79,11 @@ export const STATUS: Record<string, string> = {
   confirmed: "Подтверждено",
   conflict: "Противоречие",
 };
-export const date = (s: string) =>
-  new Date(s).toLocaleDateString("ru-RU", {
+export const date = (
+  s: string,
+  locale = document.documentElement.lang === "en" ? "en-GB" : "ru-RU",
+) =>
+  new Date(s).toLocaleDateString(locale, {
     day: "numeric",
     month: "short",
     year: "numeric",
@@ -106,12 +109,13 @@ export function pageForHash(hash: string): Page {
     case "#library":
       return "library";
     default:
-      return "dashboard";
+      return "encounters";
   }
 }
 
 export function pathForPage(page: Page): string {
   if (page === "settings") return "/app#account";
-  if (page === "dashboard" || page === "visit") return "/app";
+  if (page === "dashboard" || page === "encounters" || page === "visit")
+    return "/app";
   return `/app#${page}`;
 }

@@ -1,4 +1,6 @@
-import React, {
+import { L } from "./i18n";
+import { tr } from "./i18n";
+import {
   forwardRef,
   useEffect,
   useImperativeHandle,
@@ -255,26 +257,31 @@ const PDFPreview = forwardRef<
           (fitPages ? " pdf-document-pages" : "") +
           (zoomed ? " is-zoomed" : "")
         }
-        aria-label="Просмотр пустого PDF-бланка"
+        aria-label={tr("Просмотр пустого PDF-бланка")}
       >
         {error ? (
           <div className="pdf-preview-message" role="alert">
             <AlertCircle size={25} />
-            <p>Не удалось показать бланк.</p>
-            <small>{error}</small>
-            <p>Скачайте PDF и откройте его на устройстве.</p>
+            <p>
+              <L text="Не удалось показать бланк." />
+            </p>
+            <small>{tr(error)}</small>
+            <p>
+              <L text="Скачайте PDF и откройте его на устройстве." />
+            </p>
           </div>
         ) : (
           <>
             {pages.length < total || !total ? (
               <div className="pdf-preview-progress" role="status">
                 <Loader2 size={16} className="spin" />
-                Подготавливаем бланк
-                {total ? ` · ${pages.length} из ${total}` : "…"}
+                <L text="Подготавливаем бланк" />
+                {total ? ` · ${pages.length} ${tr("из")} ${total}` : "…"}
               </div>
             ) : !fitPages ? (
               <div className="pdf-preview-progress">
-                {total} стр. · {documentLabel}
+                {total} <L text=" стр. · " />
+                {documentLabel}
               </div>
             ) : null}
             {pages.map((p, i) =>
@@ -317,7 +324,7 @@ const PDFPreview = forwardRef<
                   >
                     <img
                       src={p.url}
-                      alt={`Пустой бланк, страница ${i + 1}`}
+                      alt={`${tr("Пустой бланк")}, ${tr("Страница")} ${i + 1}`}
                       loading={i ? "lazy" : "eager"}
                       width={p.width}
                       height={p.height}
@@ -328,8 +335,8 @@ const PDFPreview = forwardRef<
                         className="pdf-page-zoom"
                         aria-label={
                           zoomed
-                            ? `Уместить страницу ${i + 1}`
-                            : `Увеличить страницу ${i + 1}`
+                            ? `${tr("Уместить страницу")} ${i + 1}`
+                            : `${tr("Увеличить страницу")} ${i + 1}`
                         }
                         onClick={() => {
                           onZoom();
@@ -366,7 +373,7 @@ const PDFPreview = forwardRef<
                               fontSize: `${(100 * (f.font_size || 10)) / p.width}cqw`,
                             }}
                             title={f.label}
-                            aria-label={`Поле ${f.label}`}
+                            aria-label={`${tr("Поле")} ${f.label}`}
                             onClick={(e) => {
                               e.stopPropagation();
                               onSelectField?.(f.id);
@@ -385,18 +392,23 @@ const PDFPreview = forwardRef<
                   </div>
                   {!fitPages && (
                     <figcaption>
-                      Страница {i + 1} из {total}
+                      <L text="Страница " />
+                      {i + 1} <L text=" из " />
+                      {total}
                     </figcaption>
                   )}
                 </figure>
               ),
             )}
             {fitPages && pages.length > 0 && (
-              <nav className="pdf-page-navigation" aria-label="Страницы бланка">
+              <nav
+                className="pdf-page-navigation"
+                aria-label={tr("Страницы бланка")}
+              >
                 {total > 1 && (
                   <button
                     type="button"
-                    aria-label="Предыдущая страница"
+                    aria-label={tr("Предыдущая страница")}
                     disabled={activePage === 0}
                     onClick={() => setActivePage(activePage - 1)}
                   >
@@ -409,7 +421,7 @@ const PDFPreview = forwardRef<
                 {total > 1 && (
                   <button
                     type="button"
-                    aria-label="Следующая страница"
+                    aria-label={tr("Следующая страница")}
                     disabled={activePage >= pages.length - 1}
                     onClick={() => setActivePage(activePage + 1)}
                   >

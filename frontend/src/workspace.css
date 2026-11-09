@@ -2784,3 +2784,188 @@ html[data-reduced-motion="true"] .app-shell :is(.sidebar, .menu-scrim) { transit
 html.theme-capturing *, html.theme-capturing *::before, html.theme-capturing *::after {
   transition: none !important;
 }
+
+/* Collection navigation stays with the heading, separate from export actions. */
+html[data-app-open] .app-shell .library-collection-switch {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 4px;
+  margin: 0 0 20px;
+  max-width: 100%;
+  border-radius: 14px;
+  background: var(--ws-soft);
+}
+html[data-app-open] .app-shell .library-collection-switch button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 9px 16px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  cursor: pointer;
+  transition: background-color 180ms ease, color 180ms ease;
+}
+html[data-app-open] .app-shell .library-collection-switch button:hover,
+html[data-app-open] .app-shell .library-collection-switch button[aria-pressed="true"] {
+  background: var(--bg);
+  color: var(--ink);
+}
+html[data-app-open] .app-shell .library-results {
+  flex-wrap: wrap;
+  gap: 12px 24px;
+}
+html[data-app-open] .app-shell .library-provenance {
+  position: static;
+  clear: both;
+  margin: 32px 0 0;
+  padding: 0;
+  border: 0;
+  border-radius: 14px;
+  background: transparent;
+}
+html[data-app-open] .app-shell .library-provenance summary {
+  min-height: 48px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+  transition: background-color 180ms ease;
+}
+html[data-app-open] .app-shell .library-provenance summary:hover,
+html[data-app-open] .app-shell .library-provenance[open] summary {
+  background: var(--ws-soft);
+}
+html[data-app-open] .app-shell .library-provenance summary svg {
+  flex-shrink: 0;
+}
+html[data-app-open] .app-shell .library-provenance p {
+  margin: 12px 16px 16px;
+}
+
+/* Library: collection controls share the heading; search and exports have their own rows. */
+html[data-app-open] .app-shell .form-library .library-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 20px 32px;
+  margin: 0 0 28px;
+  text-align: left;
+}
+html[data-app-open] .app-shell .library-heading .library-collection-switch {
+  flex: 0 1 auto;
+  margin: 0;
+}
+html[data-app-open] .app-shell .form-library .library-search {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+}
+html[data-app-open] .app-shell .form-library .library-results {
+  margin: 20px 0 28px;
+  min-height: 40px;
+  gap: 12px 28px;
+}
+html[data-app-open] .app-shell .library-results > .text-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 8px 0;
+  white-space: normal;
+  text-align: left;
+}
+@media (max-width: 600px) {
+  html[data-app-open] .app-shell .library-heading .library-collection-switch {
+    width: 100%;
+  }
+  html[data-app-open] .app-shell .library-heading .library-collection-switch button {
+    flex: 1;
+  }
+  html[data-app-open] .app-shell .form-library .library-results {
+    margin: 16px 0 24px;
+  }
+}
+
+/* Main navigation: one home destination and a quiet, indented branch. */
+html[data-app-open] .app-shell .nav-children {
+  display: grid;
+  gap: 6px;
+  margin: 12px 0 0 22px;
+  padding-left: 12px;
+  border-left: 1px solid var(--line);
+}
+html[data-app-open] .app-shell .nav-children .nav-item {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+}
+html[data-app-open] .app-shell .nav-children .nav-item::before {
+  content: "";
+  position: absolute;
+  left: -13px;
+  width: 8px;
+  height: 1px;
+  background: var(--line);
+}
+html[data-app-open] .app-shell .sidebar .nav-item {
+  transition: background-color 240ms ease, color 240ms ease, transform 240ms ease;
+}
+html[data-app-open] .app-shell .nav-children .nav-item.active {
+  background: color-mix(in srgb, var(--ws-success) 9%, var(--bg));
+  color: color-mix(in srgb, var(--ws-success) 55%, var(--ink));
+}
+@media (hover: hover) {
+  html[data-app-open] .app-shell .nav-children .nav-item:hover {
+    transform: translateX(3px);
+  }
+}
+/* Matching heading rows keep existing full-size searches on the same baseline. */
+html[data-app-open] .app-shell[data-page="encounters"] .page-heading,
+html[data-app-open] .app-shell[data-page="documents"] .page-heading,
+html[data-app-open] .app-shell .form-library .library-heading {
+  min-height: 48px;
+  margin: 0 0 28px;
+  align-items: center;
+}
+html[data-app-open] .app-shell .list-tools .search-field,
+html[data-app-open] .app-shell .form-library .library-search {
+  min-height: 52px;
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-app-open] .app-shell .sidebar .nav-item {
+    transition: none;
+    transform: none;
+  }
+}
+html[data-app-open] .app-shell .form-library .library-heading {
+  padding: 0;
+}
+@media (max-width: 600px) {
+  html[data-app-open] .app-shell[data-page="encounters"] .page-heading,
+  html[data-app-open] .app-shell[data-page="documents"] .page-heading,
+  html[data-app-open] .app-shell .form-library .library-heading {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: 40px 44px;
+    gap: 12px;
+    align-items: center;
+  }
+  html[data-app-open] .app-shell[data-page="encounters"] .page-heading > .button {
+    margin: 0;
+    min-height: 44px;
+  }
+  html[data-app-open] .app-shell .library-heading .library-collection-switch {
+    min-height: 44px;
+  }
+}
+
+/* Language controls keep a stable hit area in both locales. */
+.language-button { min-width: 56px; min-height: 40px; white-space: nowrap; }
+.login-language-row { display: flex; justify-content: flex-end; width: 100%; margin-bottom: 16px; }

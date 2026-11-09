@@ -1,3 +1,4 @@
+import { tr } from "./i18n";
 import {
   useRef,
   type CSSProperties,
@@ -172,8 +173,8 @@ export default function PDFField({
           <button
             type="button"
             className="pdf-field-move"
-            aria-label={"Передвинуть: " + field.label}
-            title="Передвинуть"
+            aria-label={tr("Передвинуть: ") + field.label}
+            title={tr("Передвинуть")}
             onPointerDown={(e) => begin(e)}
             onKeyDown={(e) => key(e)}
           >
@@ -182,8 +183,8 @@ export default function PDFField({
           <button
             type="button"
             className="pdf-field-resize"
-            aria-label={"Изменить размер: " + field.label}
-            title="Изменить размер"
+            aria-label={tr("Изменить размер: ") + field.label}
+            title={tr("Изменить размер")}
             onPointerDown={(e) => begin(e, true)}
             onKeyDown={(e) => key(e, true)}
           >

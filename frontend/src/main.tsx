@@ -1,5 +1,6 @@
 import { createRoot } from "react-dom/client";
 import App from "./App";
+import { LanguageProvider } from "./i18n";
 import { initializeAppearance } from "./appearance";
 import { ErrorBoundary } from "./ErrorBoundary";
 import "@fontsource/manrope/400.css";
@@ -22,7 +23,9 @@ const root = document.getElementById("root");
 if (!root) throw new Error("Не найден корневой элемент приложения");
 const application = (
   <ErrorBoundary>
-    <App />
+    <LanguageProvider>
+      <App />
+    </LanguageProvider>
   </ErrorBoundary>
 );
 createRoot(root).render(application);

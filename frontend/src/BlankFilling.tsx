@@ -1,3 +1,4 @@
+import { L, tr } from "./i18n";
 import { useEffect, useRef, useState } from "react";
 import { api, download } from "./api";
 import {
@@ -250,15 +251,17 @@ export default function BlankFilling({
       <div className="form-studio-loading" role={error ? "alert" : "status"}>
         {error ? (
           <>
-            <p>{error}</p>
+            <p>{tr(error)}</p>
             <button className="button" onClick={() => location.reload()}>
-              Перезагрузить
+              <L text="Перезагрузить" />
             </button>
           </>
         ) : (
           <>
             <Loader2 className="spin" size={20} />
-            <span>Открываем бланк…</span>
+            <span>
+              <L text="Открываем бланк…" />
+            </span>
           </>
         )}
       </div>
@@ -282,7 +285,9 @@ export default function BlankFilling({
               onClick={() => setPanel(!panel)}
             >
               <Menu size={17} />
-              <span>Поля</span>
+              <span>
+                <L text="Поля" />
+              </span>
               <small>{fields.length}</small>
             </button>
             <button
@@ -296,7 +301,7 @@ export default function BlankFilling({
               }}
             >
               <Plus size={17} />
-              <span>{adding ? "Отменить" : "Добавить поле"}</span>
+              <span>{adding ? tr("Отменить") : tr("Добавить поле")}</span>
             </button>
             <button
               type="button"
@@ -311,7 +316,9 @@ export default function BlankFilling({
               }}
             >
               <Settings size={17} />
-              <span>Разметка</span>
+              <span>
+                <L text="Разметка" />
+              </span>
             </button>
           </>
         ) : (
@@ -322,14 +329,16 @@ export default function BlankFilling({
               setReady(false);
             }}
           >
-            ← К заполнению
+            <L text="← К заполнению" />
           </button>
         )}
         {!preview && (
           <button
             type="button"
             className="studio-tool studio-scale"
-            aria-label={"Масштаб бланка: " + Math.round(pageScale * 100) + "%"}
+            aria-label={
+              tr("Масштаб бланка: ") + Math.round(pageScale * 100) + "%"
+            }
             onClick={() =>
               setPageScale(
                 pageScale === 1
@@ -351,25 +360,25 @@ export default function BlankFilling({
             className="studio-tool"
             onClick={() => setPreviewZoom(!previewZoom)}
           >
-            {previewZoom ? "Уместить лист" : "Увеличить"}
+            {previewZoom ? tr("Уместить лист") : tr("Увеличить")}
           </button>
         )}
         <div className="studio-save-state" role="status">
           {saving ? (
-            "Сохраняем…"
+            tr("Сохраняем…")
           ) : dirty ? (
-            "Изменения"
+            tr("Изменения")
           ) : (
             <>
               <Check size={13} />
-              {draft.reviewed ? "Готово" : "Сохранено"}
+              {draft.reviewed ? tr("Готово") : tr("Сохранено")}
             </>
           )}
         </div>
         <div className="studio-more-wrap">
           <button
             className="studio-tool studio-more"
-            aria-label="Другие действия с бланком"
+            aria-label={tr("Другие действия с бланком")}
             aria-expanded={more}
             onClick={() => setMore(!more)}
           >
@@ -378,9 +387,9 @@ export default function BlankFilling({
           {more && (
             <div className="studio-more-panel">
               <label>
-                Сохранённые бланки
+                <L text="Сохранённые бланки" />
                 <select
-                  aria-label="Сохранённые бланки"
+                  aria-label={tr("Сохранённые бланки")}
                   value={draft.id}
                   disabled={dirty || saving || busy}
                   onChange={(e) =>
@@ -398,7 +407,7 @@ export default function BlankFilling({
                 disabled={dirty || saving || busy}
                 onClick={() => create().catch((e) => setError(e.message))}
               >
-                Новый бланк
+                <L text="Новый бланк" />
               </button>
               <button
                 disabled={dirty || saving || busy}
@@ -409,7 +418,7 @@ export default function BlankFilling({
                   ).catch((e) => setError(e.message))
                 }
               >
-                Скачать данные
+                <L text="Скачать данные" />
               </button>
             </div>
           )}
@@ -418,10 +427,10 @@ export default function BlankFilling({
       {(adding || moving) && (
         <div className="studio-mode" role="status">
           {adding
-            ? "Нажмите на нужное место в бланке"
-            : "Передвиньте поле или потяните его угол"}
+            ? tr("Нажмите на нужное место в бланке")
+            : tr("Передвиньте поле или потяните его угол")}
           <button
-            aria-label="Завершить разметку"
+            aria-label={tr("Завершить разметку")}
             onClick={() => {
               setMoving(false);
               setAdding(false);
@@ -439,17 +448,20 @@ export default function BlankFilling({
               (field ? "has-value " : "") +
               (search ? "is-searching" : "")
             }
-            aria-label="Поля бланка"
+            aria-label={tr("Поля бланка")}
           >
             <div className="studio-field-search">
               <Search size={15} />
               <input
-                aria-label="Найти поле"
-                placeholder="Найти поле"
+                aria-label={tr("Найти поле")}
+                placeholder={tr("Найти поле")}
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
               />
-              <button aria-label="Скрыть поля" onClick={() => setPanel(false)}>
+              <button
+                aria-label={tr("Скрыть поля")}
+                onClick={() => setPanel(false)}
+              >
                 <X size={16} />
               </button>
             </div>
@@ -463,7 +475,7 @@ export default function BlankFilling({
                     setSearch("");
                   }}
                 >
-                  Все поля
+                  <L text="Все поля" />
                 </button>
                 <label htmlFor="studio-field-value">{field.label}</label>
                 {field.kind === "checkbox" ? (
@@ -483,7 +495,7 @@ export default function BlankFilling({
                 ) : (
                   <textarea
                     id="studio-field-value"
-                    aria-label={"Значение: " + field.label}
+                    aria-label={tr("Значение: ") + field.label}
                     value={String(draft.values[field.id] ?? "")}
                     disabled={busy}
                     onChange={(e) =>
@@ -498,12 +510,14 @@ export default function BlankFilling({
                 )}
                 {(isManualField(field) || moving) && (
                   <details className="studio-field-options">
-                    <summary>Настроить поле</summary>
+                    <summary>
+                      <L text="Настроить поле" />
+                    </summary>
                     <label>
-                      Название
+                      <L text="Название" />
                       <input
                         value={field.label}
-                        aria-label="Название дополнительного поля"
+                        aria-label={tr("Название дополнительного поля")}
                         maxLength={200}
                         onChange={(e) =>
                           edit(
@@ -519,7 +533,7 @@ export default function BlankFilling({
                       />
                     </label>
                     <label>
-                      Размер текста
+                      <L text="Размер текста" />
                       <input
                         type="number"
                         min={6}
@@ -551,7 +565,7 @@ export default function BlankFilling({
                         setPanel(false);
                       }}
                     >
-                      Передвинуть / изменить размер
+                      <L text="Передвинуть / изменить размер" />
                     </button>
                     <button
                       onClick={() => {
@@ -568,7 +582,7 @@ export default function BlankFilling({
                       }}
                     >
                       <Trash2 size={14} />
-                      Удалить поле
+                      <L text="Удалить поле" />
                     </button>
                   </details>
                 )}
@@ -588,13 +602,16 @@ export default function BlankFilling({
               ))}
               {searchedFields.length > fieldLimit && (
                 <button onClick={() => setFieldLimit(fieldLimit + 80)}>
-                  Показать ещё
+                  <L text="Показать ещё" />
                 </button>
               )}
             </div>
             {proposals.length > 0 && (
               <details className="studio-proposals">
-                <summary>Предложения · {proposals.length}</summary>
+                <summary>
+                  <L text="Предложения · " />
+                  {proposals.length}
+                </summary>
                 {proposals.map((p) => (
                   <div key={p.field_id}>
                     <b>{fields.find((f) => f.id === p.field_id)?.label}</b>
@@ -619,7 +636,7 @@ export default function BlankFilling({
                           }
                         }}
                       >
-                        {action === "accept" ? "Принять" : "Отклонить"}
+                        {action === "accept" ? tr("Принять") : tr("Отклонить")}
                       </button>
                     ))}
                   </div>
@@ -640,7 +657,7 @@ export default function BlankFilling({
               ? `/workspace/api/form-drafts/${draft.id}/pdf?preview=true&v=${draft.version}`
               : `/workspace/api/library/${formId}/file`
           }
-          documentLabel={preview ? "заполненный бланк" : "бланк"}
+          documentLabel={preview ? tr("заполненный бланк") : tr("бланк")}
           overlays={
             preview
               ? undefined
@@ -687,7 +704,7 @@ export default function BlankFilling({
               ? (page, x, y) => {
                   const f: FormField = {
                     id: "f_" + crypto.randomUUID().replaceAll("-", ""),
-                    label: "Дополнительное поле",
+                    label: tr("Дополнительное поле"),
                     semantic_key: "",
                     page,
                     box: {
@@ -723,9 +740,9 @@ export default function BlankFilling({
       </div>
       {error && (
         <div className="studio-error" role="alert">
-          <span>{error}</span>
+          <span>{tr(error)}</span>
           <button onClick={() => persist().catch((e) => setError(e.message))}>
-            Повторить
+            <L text="Повторить" />
           </button>
         </div>
       )}
@@ -752,7 +769,7 @@ export default function BlankFilling({
                 onClick={() => pdf.current?.print()}
               >
                 <Printer size={16} />
-                Печать
+                <L text="Печать" />
               </button>
             </>
           ) : (
@@ -761,7 +778,7 @@ export default function BlankFilling({
               disabled={!dirty || saving || busy}
               onClick={() => persist().catch((e) => setError(e.message))}
             >
-              {saving ? "Сохраняем…" : "Сохранить"}
+              {saving ? tr("Сохраняем…") : tr("Сохранить")}
             </button>
           )}
         </div>
@@ -775,7 +792,7 @@ export default function BlankFilling({
           ) : preview ? (
             <Check size={17} />
           ) : null}
-          {preview ? "Готово" : "Завершить"}
+          {preview ? tr("Готово") : tr("Завершить")}
           {!preview && !finishing && <ArrowRight size={17} />}
         </button>
       </footer>
