@@ -53,7 +53,6 @@ export default function Library({
     [loading, setLoading] = useState(true),
     [failed, setFailed] = useState(false);
   const [query, setQuery] = useState(""),
-    [favoritesOnly, setFavoritesOnly] = useState(false),
     [selected, setSelected] = useState<Form | null>(null);
   const [searchOpen, setSearchOpen] = useState(false);
   const [activeSuggestion, setActiveSuggestion] = useState(-1);
@@ -157,7 +156,6 @@ export default function Library({
     .map(normalize);
   const filtered = forms.filter(
     (f) =>
-      (!favoritesOnly || favorites.includes(f.id)) &&
       tokens.every((v) =>
         normalize(
           [
@@ -331,16 +329,6 @@ export default function Library({
           </ul>
         )}
       </form>
-      <div className="library-filterbar library-filterbar-minimal">
-        <button
-          className={"library-favorites " + (favoritesOnly ? "active" : "")}
-          aria-pressed={favoritesOnly}
-          onClick={() => setFavoritesOnly(!favoritesOnly)}
-        >
-          <Heart size={17} fill={favoritesOnly ? "currentColor" : "none"} />
-          {t("Избранное", "Favorites")}
-        </button>
-      </div>
       <div className="library-results">
         <span aria-live="polite">
           {loading
@@ -389,7 +377,6 @@ export default function Library({
             className="button"
             onClick={() => {
               setQuery("");
-              setFavoritesOnly(false);
             }}
           >
             {t("Очистить поиск", "Clear search")}

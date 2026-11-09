@@ -1,6 +1,7 @@
 import { Monitor, Moon, Sun } from "./WorkspaceIcons";
 import { useEffect, useState } from "react";
 import { api } from "./api";
+import { applyAppearance } from "./appearance";
 import { applyPreferences } from "./account-utils";
 
 export function AppearanceControl({
@@ -23,6 +24,8 @@ export function AppearanceControl({
   async function select(value: string) {
     if (busy || value === choice) return;
     setBusy(true);
+    const previous = choice;
+    applyAppearance(value);
     try {
       const preferences = await api("/preferences");
       const saved = await api("/preferences", "PUT", {
@@ -34,6 +37,7 @@ export function AppearanceControl({
         new CustomEvent("preferences-updated", { detail: saved }),
       );
     } catch (error: any) {
+      applyAppearance(previous);
       notify(error.message, true);
     } finally {
       setBusy(false);

@@ -405,13 +405,13 @@ export default function App() {
             </div>
           </div>
         </aside>
-        {menu && (
-          <button
-            className="menu-scrim"
-            aria-label="Закрыть меню"
-            onClick={() => setMenu(false)}
-          />
-        )}
+        <button
+          className={"menu-scrim" + (menu ? " is-open" : "")}
+          aria-label="Закрыть меню"
+          aria-hidden={!menu}
+          tabIndex={menu ? 0 : -1}
+          onClick={() => setMenu(false)}
+        />
         <main
           className={"main" + (page === "settings" ? " main-settings" : "")}
           inert={(smallScreen || page === "settings") && menu}

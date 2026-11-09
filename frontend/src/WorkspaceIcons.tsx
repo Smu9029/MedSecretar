@@ -276,8 +276,11 @@ export const LockKeyhole = icon(
 export const Palette = icon(
   "Appearance",
   <>
-    <path d="M21 12a9 9 0 1 0-9 9c2 0 1-3 3-4s6 0 6-5Z" />
-    <path d="M7 8h.01M12 6h.01m5 3h.01M6 13h.01" />
+    <path d="M12 3a9 9 0 1 0 0 18h1.2a2.3 2.3 0 0 0 1.7-3.8 1.3 1.3 0 0 1 1-2.2H18a3 3 0 0 0 3-3 9 9 0 0 0-9-9Z" />
+    <circle cx="7.2" cy="10" r="1" fill="currentColor" stroke="none" />
+    <circle cx="10.5" cy="6.9" r="1" fill="currentColor" stroke="none" />
+    <circle cx="15" cy="7.4" r="1" fill="currentColor" stroke="none" />
+    <circle cx="17.5" cy="11" r="1" fill="currentColor" stroke="none" />
   </>,
 );
 export const Printer = icon(

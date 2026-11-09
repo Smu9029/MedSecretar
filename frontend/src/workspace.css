@@ -2735,3 +2735,52 @@ html[data-app-open] .app-shell[data-page="settings"] .menu-scrim {
   background: color-mix(in srgb, var(--bg) 65%, transparent);
   backdrop-filter: blur(3px);
 }
+
+/* Quiet table headings and a drawer that settles gently into place. */
+@media (min-width: 981px) {
+  html[data-app-open] .app-shell .patient-table th {
+    background: color-mix(in srgb, var(--bg) 96%, var(--ink));
+    color: var(--muted);
+    border-bottom: 1px solid color-mix(in srgb, var(--bg) 88%, var(--ink));
+    padding-block: 13px;
+  }
+}
+html[data-app-open] .app-shell .sidebar,
+html[data-app-open] .app-shell[data-page="settings"] .sidebar {
+  transition: transform 340ms cubic-bezier(.22, 1, .36, 1), visibility 340ms;
+}
+html[data-app-open] .app-shell .menu-scrim {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 280ms ease, visibility 340ms;
+}
+html[data-app-open] .app-shell .menu-scrim.is-open {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+/* A single crossfade prevents panels and selected tabs changing at different speeds. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 300ms;
+  animation-timing-function: ease-in-out;
+}
+html.theme-changing,
+html.theme-changing *,
+html.theme-changing *::before,
+html.theme-changing *::after {
+  transition-property: background-color, color, border-color, fill, stroke, box-shadow !important;
+  transition-duration: 300ms !important;
+  transition-timing-function: ease-in-out !important;
+  transition-delay: 0s !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-app-open] .app-shell :is(.sidebar, .menu-scrim) { transition: none !important; }
+  ::view-transition-old(root), ::view-transition-new(root) { animation: none !important; }
+}
+html[data-reduced-motion="true"] .app-shell :is(.sidebar, .menu-scrim) { transition: none !important; }
+
+html.theme-capturing *, html.theme-capturing *::before, html.theme-capturing *::after {
+  transition: none !important;
+}
