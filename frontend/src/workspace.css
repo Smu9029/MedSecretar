@@ -3031,3 +3031,87 @@ html .language-button:active { transform: scale(.96); }
 }
 html[data-reduced-motion="true"] .language-button,
 html[data-reduced-motion="true"] .language-button > svg { transition: none; transform: none; }
+
+/* A single aligned dock: hovering bridges the handle and the sliding petal. */
+html[data-app-open] .app-shell .page-content.has-new-visit-button { padding-bottom: calc(120px + env(safe-area-inset-bottom, 0px)); }
+html[data-app-open] .app-shell .new-visit-float {
+  --petal-size: 64px;
+  position: fixed; z-index: 20;
+  width: calc(var(--petal-size) + 36px); height: var(--petal-size);
+  right: calc(20px + env(safe-area-inset-right, 0px));
+  bottom: calc(28px + env(safe-area-inset-bottom, 0px));
+}
+html[data-app-open] .app-shell .new-visit-float[data-near-edge="true"] { right: calc(12px + env(safe-area-inset-right, 0px)); }
+html[data-app-open] .app-shell .new-visit-petal {
+  position: absolute; top: 0; right: 36px;
+  display: grid; place-items: center; box-sizing: border-box;
+  width: var(--petal-size); height: var(--petal-size); min-height: 0; margin: 0; padding: 0;
+  border: 0; border-radius: 50% 50% 16px 50%;
+  background: var(--ink); color: var(--bg); cursor: pointer;
+  box-shadow: 0 6px 22px color-mix(in srgb, var(--ink) 14%, transparent);
+  transition: transform 740ms cubic-bezier(.22, .8, .25, 1), opacity 480ms ease, visibility 740ms, background-color 240ms ease, color 240ms ease;
+}
+html[data-app-open] .app-shell .new-visit-petal > svg {
+  stroke-width: 1.7;
+  transform-origin: center;
+  transform: rotate(0deg);
+  transition: transform 740ms cubic-bezier(.22, .8, .25, 1);
+}
+html[data-app-open] .app-shell .new-visit-float[data-collapsed="true"] .new-visit-petal > svg {
+  transform: rotate(-90deg);
+}
+html[data-app-open] .app-shell .new-visit-toggle {
+  position: absolute; top: 0; bottom: 0; right: 0; margin: auto 0;
+  display: grid; place-items: center; box-sizing: border-box;
+  width: 28px; height: 44px; min-height: 0; padding: 0;
+  border: 0; border-radius: 14px;
+  background: color-mix(in srgb, var(--ink) 5%, var(--bg));
+  color: var(--muted); cursor: pointer;
+  transition: opacity 420ms ease, transform 640ms cubic-bezier(.22, .8, .25, 1), background-color 240ms ease;
+}
+html[data-app-open] .app-shell .new-visit-toggle svg { display: block; transform: rotate(180deg); transition: transform 740ms cubic-bezier(.22, .8, .25, 1); }
+
+html[data-app-open] .app-shell .new-visit-float[data-collapsed="true"] .new-visit-toggle { pointer-events: auto; }
+html[data-app-open] .app-shell .new-visit-float[data-collapsed="true"] .new-visit-petal { transform: translateX(24px) scale(.96); opacity: 0; visibility: hidden; pointer-events: none; }
+html[data-app-open] .app-shell .new-visit-float[data-collapsed="false"] .new-visit-toggle svg { transform: none; }
+html[data-app-open] .app-shell :is(.new-visit-petal, .new-visit-toggle):focus-visible { outline: 2px solid var(--muted); outline-offset: 3px; }
+html[data-app-open] .app-shell .new-visit-caption {
+  position: absolute; right: 36px; bottom: calc(100% + 14px);
+  width: max-content; max-width: min(240px, calc(100vw - 60px));
+  padding: 12px 18px; border-radius: 16px 16px 5px 16px; border: 1px solid var(--line);
+  background: var(--ws-surface); color: var(--ink); font-size: 14px; font-weight: 600; line-height: 1.5;
+  box-shadow: 0 5px 20px #0000000d; opacity: 0; visibility: hidden; transform: translateY(6px);
+  transition: opacity 420ms ease, transform 420ms ease, visibility 420ms ease;
+}
+html[data-app-open] .app-shell .new-visit-float::before { content: ""; position: absolute; right: 0; bottom: 100%; width: 100%; height: 16px; }
+html[data-app-open] .app-shell .new-visit-float[data-collapsed="false"]:not([data-tooltip-dismissed="true"]):focus-within .new-visit-caption { opacity: 1; visibility: visible; transform: none; }
+@media (hover: hover) and (pointer: fine) {
+  html[data-app-open] .app-shell .new-visit-float[data-collapsed="false"] .new-visit-toggle { opacity: 0; transform: translateX(4px); pointer-events: none; }
+  html[data-app-open] .app-shell .new-visit-float[data-collapsed="false"]:hover .new-visit-toggle,
+  html[data-app-open] .app-shell .new-visit-float .new-visit-toggle:focus-visible { opacity: 1; transform: none; pointer-events: auto; }
+  html[data-app-open] .app-shell .new-visit-float[data-collapsed="false"]:hover:not([data-tooltip-dismissed="true"]) .new-visit-caption { opacity: 1; visibility: visible; transform: none; }
+}
+@media (max-width: 600px) {
+  html[data-app-open] .app-shell .new-visit-float { --petal-size: 58px; right: calc(20px + env(safe-area-inset-right, 0px)); bottom: calc(20px + env(safe-area-inset-bottom, 0px)); }
+  html[data-app-open] .app-shell .new-visit-float[data-near-edge="true"] { right: calc(12px + env(safe-area-inset-right, 0px)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-app-open] .app-shell :is(.new-visit-petal, .new-visit-toggle, .new-visit-caption) { transition: none; }
+}
+html[data-reduced-motion="true"] .app-shell :is(.new-visit-petal, .new-visit-toggle, .new-visit-caption) { transition: none; }
+
+/* Touch devices have a permanent action button, with no hover-only controls. */
+html[data-app-open] .app-shell .new-visit-toggle[hidden] { display: none; }
+html[data-app-open] .app-shell .new-visit-float[data-mouse-navigation="false"] {
+  width: var(--petal-size);
+  right: calc(24px + env(safe-area-inset-right, 0px));
+}
+html[data-app-open] .app-shell .new-visit-float[data-mouse-navigation="false"] .new-visit-petal { right: 0; }
+html[data-app-open] .app-shell .new-visit-float[data-mouse-navigation="false"] .new-visit-caption { right: 0; }
+html[data-app-open] .app-shell .visit-button-setting { display: grid; gap: 10px; margin-block: 24px; }
+html[data-app-open] .app-shell .visit-button-setting .hint { margin: 0; max-width: 64ch; }
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-app-open] .app-shell .new-visit-float[data-collapsed] .new-visit-petal > svg { transition: none; transform: none; }
+}
+html[data-reduced-motion="true"] .app-shell .new-visit-float[data-collapsed] .new-visit-petal > svg { transition: none; transform: none; }

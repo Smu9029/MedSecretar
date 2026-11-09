@@ -15,6 +15,10 @@ import {
   FileText,
 } from "./WorkspaceIcons";
 import { api } from "./api";
+import {
+  useVisitButtonMode,
+  setVisitButtonMode,
+} from "./visit-button-preferences";
 import LegalNotice from "./LegalNotice";
 import {
   PasswordInput,
@@ -51,6 +55,7 @@ export default function Account({
     [codes, setCodes] = useState<string[]>([]),
     [setup, setSetup] = useState<any>(null),
     [verify, setVerify] = useState("");
+  const visitButtonMode = useVisitButtonMode();
   const [aboutOpen, setAboutOpen] = useState(false);
   const navRef = useRef<HTMLElement>(null);
   const [indicator, setIndicator] = useState<React.CSSProperties>({});
@@ -954,6 +959,39 @@ export default function Account({
                       </button>
                     </label>
                   </div>
+                  <div className="visit-button-setting">
+                    <label className="field">
+                      <L text="Кнопка нового приёма на компьютере" />
+                      <select
+                        aria-label={tr("Кнопка нового приёма на компьютере")}
+                        value={visitButtonMode}
+                        onChange={(event) =>
+                          setVisitButtonMode(
+                            event.target.value === "immediate"
+                              ? "immediate"
+                              : "pinned",
+                          )
+                        }
+                      >
+                        <option value="pinned">
+                          <L text="Закрепление при наведении" />
+                        </option>
+                        <option value="immediate">
+                          <L text="Сворачивать сразу при уходе вправо" />
+                        </option>
+                      </select>
+                    </label>
+                    <p className="hint">
+                      <L
+                        text={
+                          visitButtonMode === "pinned"
+                            ? "Наведите, чтобы раскрыть. Кнопка остаётся открытой до ухода курсора вправо; короткая задержка защищает от случайного сворачивания."
+                            : "Кнопка раскрывается при наведении и сразу начинает сворачиваться при уходе курсора вправо."
+                        }
+                      />{" "}
+                      <L text="На сенсорных устройствах кнопка всегда видна. Выбор сохраняется на этом устройстве." />
+                    </p>
+                  </div>
                   <label className="account-toggle">
                     <div>
                       <strong>
@@ -1003,7 +1041,12 @@ export default function Account({
                   <button
                     className="button"
                     disabled={busy}
-                    onClick={() => run(() => preference(defaults))}
+                    onClick={() =>
+                      run(async () => {
+                        await preference(defaults);
+                        setVisitButtonMode("pinned");
+                      })
+                    }
                   >
                     <L text="Вернуть исходное оформление" />
                   </button>

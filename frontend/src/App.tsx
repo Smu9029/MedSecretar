@@ -48,6 +48,7 @@ import { VisitWorkspace } from "./VisitWorkspace";
 const Account = lazy(() => import("./Account"));
 import Library from "./Library";
 import { loadForms } from "./library-data";
+import { NewVisitButton } from "./NewVisitButton";
 
 export default function App() {
   const [user, setUser] = useState<any>(null),
@@ -482,7 +483,12 @@ export default function App() {
               </button>
             </div>
           </header>
-          <div className="page-content">
+          <div
+            className={
+              "page-content" +
+              (page !== "settings" && page !== "visit" ? " has-new-visit-button" : "")
+            }
+          >
             <Suspense fallback={<LoadingScreen inline />}>
               {page === "patients" && (
                 <section className="patient-page">
@@ -829,6 +835,22 @@ export default function App() {
             </Suspense>
           </div>
         </main>
+        {page !== "settings" &&
+          page !== "visit" &&
+          !menu &&
+          !modal &&
+          !docOpen &&
+          !confirm && (
+            <NewVisitButton
+              key={page}
+              initiallyCollapsed={page === "library"}
+              nearEdge={page === "library"}
+              collapseLabel={t("Скрыть кнопку приёма", "Hide new visit button")}
+              expandLabel={t("Показать кнопку приёма", "Show new visit button")}
+              label={t("Новый приём", "New visit")}
+              onClick={() => setModal("newVisit")}
+            />
+          )}
         {modal === "patient" && (
           <PatientModal
             patient={patientEdit}
