@@ -98,6 +98,7 @@ export const initials = (s: string) =>
     .toUpperCase();
 
 export function pageForHash(hash: string): Page {
+  if (visitRoute(hash)) return "visit";
   if (hash === "#account") return "settings";
   switch (hash) {
     case "#patients":
@@ -118,4 +119,11 @@ export function pathForPage(page: Page): string {
   if (page === "dashboard" || page === "encounters" || page === "visit")
     return "/app";
   return `/app#${page}`;
+}
+
+export function visitRoute(hash: string): { id: string; fullText: boolean } | null {
+  const match = /^#visit\/([^/]+)(\/text)?$/.exec(hash);
+  if (!match) return null;
+  try { return { id: decodeURIComponent(match[1]), fullText: Boolean(match[2]) }; }
+  catch { return null; }
 }

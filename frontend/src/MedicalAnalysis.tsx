@@ -1,147 +1,52 @@
-import AutoGrowTextarea from "./AutoGrowTextarea";
-import { L, tr } from "./i18n";
-import { useEffect, useState } from "react";
-import { Activity, Plus, Trash2 } from "./WorkspaceIcons";
-import { api, medicalApi, ApiError } from "./api";
-import AudioInput from "./AudioInput";
-import SpeakerRolesPanel from "./SpeakerRolesPanel";
-import {
-  transcriptSpeakers,
-  type RoleAnalysis,
-  type SpeakerRoles,
-} from "./speakers";
-import {
-  medicalFields,
-  transcriptSegments,
-  type Draft,
-  type MedicalField,
-  type MedicalRecord,
-  type MedicalLink,
-  type Features,
-} from "./medical";
+import type { VoiceActivity } from "./VoiceSession";
+import { tr } from "./i18n";
+import { useEffect, useState, type Ref } from "react";
+import { api, medicalApi } from "./api";
+import AudioInput, { type AudioControls } from "./AudioInput";
+import { transcriptSegments, type MedicalLink, type Features } from "./medical";
 import type { Encounter } from "./domain";
-import { Button } from "./ui";
-import "./medical.css";
 
 type Props = {
+  audioControlRef?: Ref<AudioControls>;
   encounter: Encounter;
   workspaceDirty: boolean;
   onUpdate: (encounter: Encounter) => void;
   onDirty: (dirty: boolean) => void;
+  onActivity?: (activity: VoiceActivity) => void;
+  onAnalyzing?: (analyzing: boolean) => void;
+  onResult?: (result: MedicalLink | null) => void;
 };
 export default function MedicalAnalysis({
-  encounter,
-  workspaceDirty,
-  onUpdate,
-  onDirty,
+  encounter, workspaceDirty, onUpdate, onDirty, onResult, onActivity,
+  onAnalyzing, audioControlRef,
 }: Props) {
-  const [link, setLink] = useState<MedicalLink | null>(null);
-  const [draft, setDraft] = useState<Draft | null>(null);
-  const [roles, setRoles] = useState<SpeakerRoles>({});
   const [features, setFeatures] = useState<Features | null>(null);
-  const [dirty, setDirty] = useState(false);
-  const [audioDirty, setAudioDirty] = useState(false);
-  const [busy, setBusy] = useState("");
-  const [error, setError] = useState("");
-  const [conflict, setConflict] = useState(false);
-  const [roleWarning, setRoleWarning] = useState("");
-  const [status, setStatus] = useState("");
-  const record = link?.record;
-  const locked = record?.status === "confirmed" || Boolean(link?.stale);
-  useEffect(() => {
-    onDirty(dirty || audioDirty || Boolean(busy));
-  }, [dirty, audioDirty, busy, onDirty]);
-  function accept(next: MedicalLink) {
-    setLink(next);
-    setDraft(next.record?.draft || null);
-    setRoles(next.record?.speaker_roles || {});
-    setDirty(false);
-    setConflict(false);
-  }
+  useEffect(() => { onAnalyzing?.(false); }, [onAnalyzing]);
   useEffect(() => {
     let active = true;
+    onResult?.(null);
+    // Retain existing medical annotations for transcript highlighting, without
+    // exposing the internal analysis, model metadata or speaker-role editor.
     api<MedicalLink>(`/encounters/${encounter.id}/medical`)
-      .then((next) => {
-        if (active) accept(next);
-      })
-      .catch((error) => {
-        if (active) setError(error.message);
-      });
-    medicalApi<Features>("/features")
-      .then((next) => {
-        if (active) setFeatures(next);
-      })
-      .catch((error) => {
-        if (active) setError(error.message);
-      });
-    return () => {
-      active = false;
-    };
+      .then((next) => { if (active) onResult?.(next); })
+      .catch(() => { if (active) onResult?.(null); });
+    return () => { active = false; };
   }, [encounter.id, encounter.input_version]);
-  async function run(key: string, operation: () => Promise<void>) {
-    if (busy) return;
-    setBusy(key);
-    setError("");
-    setStatus("");
-    try {
-      await operation();
-    } catch (error) {
-      setError((error as Error).message);
-      if (error instanceof ApiError && error.status === 409) setConflict(true);
-    } finally {
-      setBusy("");
-    }
-  }
-  async function reload() {
-    accept(await api<MedicalLink>(`/encounters/${encounter.id}/medical`));
-  }
-  async function save(): Promise<MedicalRecord> {
-    if (!record || !draft) throw new Error("Сначала выполните разбор");
-    const saved = await medicalApi<MedicalRecord>(
-      `/encounters/${record.id}/draft`,
-      "PUT",
-      { expected_version: record.version, draft, speaker_roles: roles },
-    );
-    accept({ ...link!, record: saved });
-    return saved;
-  }
-  function change(field: MedicalField, index: number, value: string) {
-    setDraft(
-      (current) =>
-        current && {
-          ...current,
-          [field]: current[field].map((fact, position) =>
-            position === index ? { ...fact, value, edited: true } : fact,
-          ),
-        },
-    );
-    setDirty(true);
-  }
-  const hasText = encounter.transcript.some(
-    (segment) => segment.text.trim().length >= 3,
-  );
+  useEffect(() => {
+    let active = true;
+    medicalApi<Features>("/features")
+      .then((next) => { if (active) setFeatures(next); })
+      .catch(() => { if (active) setFeatures(null); });
+    return () => { active = false; };
+  }, []);
   return (
-    <section
-      className="panel medical-analysis"
-      aria-label={tr("Разбор MedSecretar")}
-    >
-      <div className="panel-heading">
-        <div>
-          <h2>
-            <Activity size={20} />
-            <L text="Разбор разговора" />
-          </h2>
-          <p className="hint">
-            <L text="Факты, цитаты и проверенные роли участников." />
-          </p>
-        </div>
-        <span className="badge">MedSecretar</span>
-      </div>
-      <div className="medical-body">
+    <div className="medical-body">
         <AudioInput
+          controlRef={audioControlRef}
           features={features}
-          disabled={workspaceDirty || Boolean(busy)}
-          onDirty={setAudioDirty}
+          disabled={workspaceDirty}
+          onDirty={onDirty}
+          onActivity={onActivity}
           onUse={async (text) => {
             if (workspaceDirty)
               throw new Error(
@@ -152,314 +57,12 @@ export default function MedicalAnalysis({
               "PUT",
               {
                 expected_version: encounter.input_version,
-                segments: transcriptSegments(text),
+                segments: [...encounter.transcript, ...transcriptSegments(text)],
               },
             );
             onUpdate(updated);
           }}
         />
-        <details className="medical-analysis-details">
-          <summary>
-            <L text="Разбор и роли участников" />
-          </summary>
-          {workspaceDirty && (
-            <p role="status">
-              <L text="Сначала сохраните изменения текста и карточки приёма." />
-            </p>
-          )}
-          {!record && (
-            <Button
-              variant="primary"
-              disabled={
-                !hasText || workspaceDirty || Boolean(busy) || audioDirty
-              }
-              onClick={() =>
-                run("analyze", async () => {
-                  accept(
-                    await api<MedicalLink>(
-                      `/encounters/${encounter.id}/medical`,
-                      "POST",
-                      { expected_input_version: encounter.input_version },
-                    ),
-                  );
-                })
-              }
-            >
-              {busy === "analyze"
-                ? tr("Разбираем разговор…")
-                : tr("Разобрать сохранённый текст")}
-            </Button>
-          )}
-          {link?.stale && (
-            <div className="notice warning">
-              <p>
-                <L text="Текст приёма изменён. Этот разбор сохранён для просмотра; выполните новый разбор перед применением." />
-              </p>
-              <Button
-                disabled={workspaceDirty || Boolean(busy) || !hasText}
-                onClick={() =>
-                  run("analyze", async () => {
-                    accept(
-                      await api<MedicalLink>(
-                        `/encounters/${encounter.id}/medical`,
-                        "POST",
-                        { expected_input_version: encounter.input_version },
-                      ),
-                    );
-                  })
-                }
-              >
-                <L text="Разобрать обновлённый текст" />
-              </Button>
-            </div>
-          )}
-          {record && draft && (
-            <>
-              <p className="hint">
-                <L text="Запись №" />
-                {record.id} <L text=" · версия " />
-                {record.version} ·{" "}
-                {record.status === "confirmed"
-                  ? tr("Подтверждено врачом")
-                  : tr("Черновик")}{" "}
-                ·{" "}
-                {record.extraction_mode === "ollama"
-                  ? `${tr("Модель:")} ${record.extraction_model}`
-                  : record.extraction_mode === "rules"
-                    ? tr("Извлечение по правилам")
-                    : tr("Режим старой записи")}
-              </p>
-              {record.extraction_warning && (
-                <p className="notice warning" role="status">
-                  {record.extraction_warning}
-                </p>
-              )}
-              <details>
-                <summary>
-                  <L text="Исходный текст разбора" />
-                </summary>
-                <pre className="medical-source">{record.transcript}</pre>
-              </details>
-              <SpeakerRolesPanel
-                speakers={transcriptSpeakers(record.transcript)}
-                assignments={roles}
-                onChange={(label, assignment) => {
-                  setRoles((current) => ({ ...current, [label]: assignment }));
-                  setDirty(true);
-                }}
-                onAnalyze={() =>
-                  run("roles", async () => {
-                    const response = await medicalApi<RoleAnalysis>(
-                      "/speakers/analyze",
-                      "POST",
-                      { transcript: record.transcript },
-                    );
-                    setRoles((current) => ({
-                      ...current,
-                      ...Object.fromEntries(
-                        Object.entries(response.speakers).filter(
-                          ([label]) => !current[label]?.confirmed,
-                        ),
-                      ),
-                    }));
-                    setRoleWarning(response.warning || "");
-                    setDirty(true);
-                  })
-                }
-                busy={Boolean(busy) || workspaceDirty || conflict}
-                analyzing={busy === "roles"}
-                readOnly={locked}
-                modelConfigured={Boolean(features?.roles_model)}
-                warning={roleWarning}
-                dirty={dirty}
-                onSave={() =>
-                  run("save", async () => {
-                    await save();
-                    setStatus(tr("Черновик и роли сохранены."));
-                  })
-                }
-              />
-              <div className="medical-fields">
-                {Object.entries(medicalFields).map(([key, title]) => {
-                  const field = key as MedicalField;
-                  return (
-                    <section key={field} aria-label={tr(title)}>
-                      <h3>{tr(title)}</h3>
-                      {!draft[field].length && (
-                        <p className="hint">
-                          <L text="Сведений не найдено." />
-                        </p>
-                      )}
-                      {draft[field].map((fact, index) => (
-                        <div className="medical-fact" key={`${field}-${index}`}>
-                          <label>
-                            {tr(title)} · {index + 1}
-                            <AutoGrowTextarea
-                              rows={2}
-                              aria-label={`${tr(title)} · ${tr("факт")} ${index + 1}`}
-                              maxLength={500}
-                              value={fact.value}
-                              disabled={locked || Boolean(busy) || conflict}
-                              onChange={(event) =>
-                                change(field, index, event.target.value)
-                              }
-                            />
-                          </label>
-                          <p className="hint">
-                            {fact.source === tr("Внесено врачом")
-                              ? tr("Внесено врачом")
-                              : `${fact.speaker_label || tr("Участник не определён")} · ${fact.speaker === "patient" ? tr("Пациент") : fact.speaker === "doctor" ? tr("Врач") : tr("Роль не определена")}`}
-                            {fact.edited ? tr(" · Правка врача") : ""}
-                          </p>
-                          {fact.source !== tr("Внесено врачом") && (
-                            <blockquote>{fact.source}</blockquote>
-                          )}
-                          {!locked && (
-                            <button
-                              className="text-button"
-                              disabled={Boolean(busy) || conflict}
-                              aria-label={`${tr("Удалить")} ${tr(title)} · ${tr("факт")} ${index + 1}`}
-                              onClick={() => {
-                                setDraft(
-                                  (current) =>
-                                    current && {
-                                      ...current,
-                                      [field]: current[field].filter(
-                                        (_, position) => index !== position,
-                                      ),
-                                    },
-                                );
-                                setDirty(true);
-                              }}
-                            >
-                              <Trash2 size={14} />
-                              <L text="Удалить факт" />
-                            </button>
-                          )}
-                        </div>
-                      ))}
-                      {!locked && (
-                        <button
-                          className="text-button"
-                          disabled={Boolean(busy) || conflict}
-                          onClick={() => {
-                            setDraft(
-                              (current) =>
-                                current && {
-                                  ...current,
-                                  [field]: [
-                                    ...current[field],
-                                    {
-                                      value: "",
-                                      source: tr("Внесено врачом"),
-                                      speaker: "doctor",
-                                      speaker_label: null,
-                                      edited: true,
-                                    },
-                                  ],
-                                },
-                            );
-                            setDirty(true);
-                          }}
-                        >
-                          <Plus size={14} />
-                          <L text="Добавить: " />
-                          {title.toLowerCase()}
-                        </button>
-                      )}
-                    </section>
-                  );
-                })}
-              </div>
-              {!locked && (
-                <div className="button-row">
-                  <Button
-                    disabled={
-                      !dirty || Boolean(busy) || workspaceDirty || conflict
-                    }
-                    onClick={() =>
-                      run("save", async () => {
-                        await save();
-                        setStatus(tr("Черновик сохранён."));
-                      })
-                    }
-                  >
-                    <L text="Сохранить разбор" />
-                  </Button>
-                  <Button
-                    variant="primary"
-                    disabled={Boolean(busy) || workspaceDirty || conflict}
-                    onClick={() =>
-                      run("confirm", async () => {
-                        const current = dirty ? await save() : record;
-                        const confirmed = await medicalApi<MedicalRecord>(
-                          `/encounters/${current.id}/confirm`,
-                          "POST",
-                          { expected_version: current.version },
-                        );
-                        accept({ ...link!, record: confirmed });
-                        setStatus(tr("Медицинская запись подтверждена."));
-                      })
-                    }
-                  >
-                    <L text="Проверил и подтверждаю разбор" />
-                  </Button>
-                </div>
-              )}
-              {record.status === "confirmed" && !link?.stale && (
-                <>
-                  <p className="hint">
-                    <L text="При применении найденные факты заменят соответствующие поля карточки. Поля без новых сведений сохранятся. Температура попадёт в заметки врача." />
-                  </p>
-                  <Button
-                    variant="primary"
-                    disabled={workspaceDirty || Boolean(busy) || conflict}
-                    onClick={() =>
-                      run("apply", async () => {
-                        const updated = await api<Encounter>(
-                          `/encounters/${encounter.id}/medical/apply`,
-                          "POST",
-                          {
-                            expected_version: record.version,
-                            expected_input_version: encounter.input_version,
-                            card_fingerprint: link!.card_fingerprint,
-                          },
-                        );
-                        onUpdate(updated);
-                        await reload();
-                        setStatus(
-                          tr("Проверенные сведения перенесены в карточку."),
-                        );
-                      })
-                    }
-                  >
-                    <L text="Применить проверенный разбор к карточке" />
-                  </Button>
-                </>
-              )}
-            </>
-          )}
-          {busy && (
-            <p role="status">
-              {busy === "analyze"
-                ? tr("Обрабатываем текст…")
-                : tr("Сохраняем изменения…")}
-            </p>
-          )}
-          {status && <p role="status">{status}</p>}
-          {error && <p role="alert">{tr(error)}</p>}
-          {conflict && (
-            <div className="notice warning">
-              <p>
-                <L text="Правки не перезаписаны. Скопируйте нужные изменения перед загрузкой последней версии." />
-              </p>
-              <Button onClick={() => run("reload", reload)}>
-                <L text="Загрузить актуальный разбор" />
-              </Button>
-            </div>
-          )}
-        </details>
-      </div>
-    </section>
+    </div>
   );
 }

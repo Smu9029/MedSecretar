@@ -87,6 +87,7 @@ export const Plus = icon("Add", <path d="M12 5v14M5 12h14" />);
 export const X = icon("Close", <path d="m6 6 12 12M6 18 18 6" />);
 export const ArrowRight = icon("Next", <path d="M4 12h16m-6-6 6 6-6 6" />);
 export const ArrowUpRight = icon("Open", <path d="M6 18 18 6M7 6h11v11" />);
+export const Minimize2 = icon("Collapse", <path d="m4 4 6 6m0-6v6H4m16 10-6-6m0 6v-6h6" />);
 export const ChevronRight = icon("Chevron", <path d="m9 5 7 7-7 7" />);
 export const Check = icon("Check", <path d="m5 12 5 5L20 7" />);
 export const CheckCheck = icon(
@@ -163,6 +164,10 @@ export const Sun = icon(
 export const Moon = icon(
   "DarkTheme",
   <path d="M20 14A8.5 8.5 0 0 1 10 4a8.5 8.5 0 1 0 10 10Z" />,
+);
+export const AudioWave = icon(
+  "VoiceInput",
+  <path d="M4 10v4m4-7v10m4-14v18m4-14v10m4-7v4" />,
 );
 export const Mic = icon(
   "Microphone",

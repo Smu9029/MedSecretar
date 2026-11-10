@@ -3115,3 +3115,428 @@ html[data-app-open] .app-shell .visit-button-setting .hint { margin: 0; max-widt
   html[data-app-open] .app-shell .new-visit-float[data-collapsed] .new-visit-petal > svg { transition: none; transform: none; }
 }
 html[data-reduced-motion="true"] .app-shell .new-visit-float[data-collapsed] .new-visit-petal > svg { transition: none; transform: none; }
+
+/* Keep visit controls and their affordances inside the dialog's content grid. */
+html[data-app-open] .app-shell .new-visit-form { display: grid; gap: 20px; min-width: 0; }
+html[data-app-open] .app-shell .new-visit-form .field { gap: 9px; margin: 0; min-width: 0; }
+html[data-app-open] .app-shell .new-visit-form :is(input, select) { width: 100%; min-width: 0; box-sizing: border-box; margin: 0; }
+html[data-app-open] .app-shell .new-visit-patient-select { position: relative; display: block; min-width: 0; }
+html[data-app-open] .app-shell .new-visit-patient-select select { appearance: none; padding-inline: 16px 48px; text-overflow: ellipsis; }
+html[data-app-open] .app-shell .new-visit-patient-select > svg { position: absolute; right: 17px; top: 50%; transform: translateY(-50%); pointer-events: none; color: var(--muted); }
+html[data-app-open] .app-shell .new-visit-form > .text-button { justify-self: start; max-width: 100%; white-space: normal; text-align: start; }
+html[data-app-open] .app-shell .new-visit-form .modal-actions { margin-top: 4px; gap: 12px; flex-wrap: wrap; }
+
+/* Focused consultation: one reading column, quiet navigation on the right. */
+html[data-app-open] .app-shell .visit-focus {
+  --visit-medication: light-dark(#41698c, #9dbbd5);
+  --visit-complaint: light-dark(#88672e, #cdb67f);
+  --visit-clarify: light-dark(#9a5b58, #d09a95);
+  --visit-plan: light-dark(#52765f, #9fbea9);
+}
+html[data-app-open] .app-shell .visit-focus .visit-top { margin-bottom: 14px; }
+html[data-app-open] .app-shell .visit-focus .visit-heading { margin-bottom: 22px; align-items: center; }
+html[data-app-open] .app-shell .visit-focus-layout { display: grid; grid-template-columns: minmax(0, 1fr) 186px; gap: clamp(24px, 4vw, 60px); align-items: start; }
+html[data-app-open] .app-shell .visit-focus-aside { grid-column: 2; grid-row: 1; position: sticky; top: 24px; min-width: 0; }
+html[data-app-open] .app-shell .visit-focus-content { grid-column: 1; grid-row: 1; min-width: 0; }
+html[data-app-open] .app-shell .visit-focus .workspace-tabs { display: flex; flex-direction: column; align-items: stretch; width: 100%; border: 0; margin: 0; padding: 0; gap: 6px; overflow: visible; }
+html[data-app-open] .app-shell .visit-focus .workspace-tabs > button { display: flex; justify-content: flex-start; text-align: start; padding: 11px 13px; white-space: normal; min-width: 0; border-radius: 12px; }
+html[data-app-open] .app-shell .visit-focus .workspace-tabs > button > svg { display: block; flex-shrink: 0; }
+html[data-app-open] .app-shell .visit-focus .workspace-tab-count { margin-left: auto; }
+html[data-app-open] .app-shell .visit-semantic-legend { display: grid; gap: 10px; margin-top: 30px; padding: 0 13px; font-size: 13px; }
+html[data-app-open] .app-shell .visit-semantic-legend .legend-title { color: var(--muted); margin-bottom: 3px; font-size: 12px; }
+html[data-app-open] .app-shell .visit-focus .semantic-medication { color: var(--visit-medication); }
+html[data-app-open] .app-shell .visit-focus .semantic-complaint { color: var(--visit-complaint); }
+html[data-app-open] .app-shell .visit-focus .semantic-clarify { color: var(--visit-clarify); }
+html[data-app-open] .app-shell .visit-focus .semantic-plan { color: var(--visit-plan); }
+html[data-app-open] .app-shell .visit-focus .clinical-grid { display: block; }
+html[data-app-open] .app-shell .visit-focus .transcript-panel { max-width: 760px; margin-inline: auto; }
+html[data-app-open] .app-shell .visit-focus .transcript-panel > .panel-heading { justify-content: flex-end; gap: 10px; margin-bottom: 18px; }
+html[data-app-open] .app-shell .visit-focus .transcript-edit { margin: 0; order: 0; }
+html[data-app-open] .app-shell .visit-focus .transcript-expand { order: 1; }
+html[data-app-open] .app-shell .visit-focus .transcript-content { display: grid; gap: 27px; padding: 0; }
+html[data-app-open] .app-shell .visit-focus .transcript-segment { padding: 0 0 24px; margin: 0; border: 0; border-radius: 0; background: transparent; }
+html[data-app-open] .app-shell .visit-focus .segment-meta { gap: 14px; align-items: center; margin-bottom: 8px; }
+html[data-app-open] .app-shell .visit-focus .segment-meta .speaker { font-size: 15px; font-weight: 650; color: var(--ink); }
+html[data-app-open] .app-shell .visit-focus .segment-meta > span:nth-child(2) { margin-left: 0; font-size: 13px; font-weight: 500; color: var(--muted); opacity: 1; font-variant-numeric: tabular-nums; }
+html[data-app-open] .app-shell .visit-focus .segment-text { font-size: 17px; line-height: 1.85; color: var(--ink); }
+html[data-app-open] .app-shell .visit-focus .segment-text mark { background: transparent; text-decoration: underline; text-decoration-color: color-mix(in srgb, currentColor 25%, transparent); text-underline-offset: 4px; }
+html[data-app-open] .app-shell .visit-focus .visit-processing { margin-top: 20px; padding-top: 14px; border-top: 1px solid var(--line); }
+html[data-app-open] .app-shell .visit-focus .visit-processing > summary { cursor: pointer; color: var(--muted); font-size: 14px; padding-block: 8px; }
+html[data-app-open] .app-shell .visit-focus .clinical-card .card-fields { margin-top: 22px; }
+html[data-app-open] .app-shell .visit-focus .visit-materials { margin-bottom: 20px; }
+html[data-app-open] .app-shell .visit-focus .visit-materials > summary { cursor: pointer; padding: 12px 0; }
+html[data-app-open] .app-shell .visit-full-text .visit-focus-layout { grid-template-columns: minmax(0, 1fr); }
+html[data-app-open] .app-shell .visit-full-text .visit-focus-content { grid-column: 1; }
+html[data-app-open] .app-shell .visit-full-text .visit-actions { display: none; }
+html[data-app-open] .app-shell .visit-full-text .transcript-panel { max-width: 860px; }
+html[data-app-open] .app-shell .visit-text-back { margin-bottom: 18px; }
+html[data-app-open] .app-shell .visit-focus .segment-arriving { animation: visit-segment-arrive 550ms cubic-bezier(.22,.8,.25,1) both; }
+@keyframes visit-segment-arrive { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@media (max-width: 900px) {
+  html[data-app-open] .app-shell .visit-focus-layout { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  html[data-app-open] .app-shell .visit-focus-aside { grid-column: 1; grid-row: 1; position: static; }
+  html[data-app-open] .app-shell .visit-focus-content { grid-column: 1; grid-row: 2; }
+  html[data-app-open] .app-shell .visit-focus .workspace-tabs { flex-direction: row; flex-wrap: wrap; }
+  html[data-app-open] .app-shell .visit-semantic-legend { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 14px; padding: 0 8px; }
+  html[data-app-open] .app-shell .visit-semantic-legend .legend-title { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { html[data-app-open] .app-shell .visit-focus .segment-arriving { animation: none; } }
+html[data-app-open][data-reduced-motion="true"] .app-shell .visit-focus .segment-arriving { animation: none; }
+html[data-app-open] .app-shell .visit-focus .clinical-field-name { display: grid; gap: 7px; min-width: 0; }
+html[data-app-open] .app-shell .visit-focus .clinical-value-preview { font-size: 15px; font-weight: 400; line-height: 1.6; color: var(--ink); white-space: pre-wrap; overflow-wrap: anywhere; }
+html[data-app-open] .app-shell .visit-focus .clinical-field[open] .clinical-value-preview { display: none; }
+html[data-app-open] .app-shell .visit-focus .clinical-field.conflict .clinical-value-preview { color: var(--visit-clarify); }
+
+/* Give transcript editing the same readable inset as the rest of the form. */
+html[data-app-open] .app-shell .visit-focus .transcript-segment textarea {
+  display: block;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  min-height: 112px;
+  margin: 0;
+  padding: 16px 18px;
+  border-radius: 12px;
+  font-size: 16px;
+  line-height: 1.75;
+  font-weight: 400;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  resize: vertical;
+}
+
+/* Contextual colour guide: hidden until requested, never floating over the text. */
+html[data-app-open] .app-shell .visit-focus .transcript-legend { margin-top: 24px; padding-top: 17px; border-top: 1px solid var(--line); min-width: 0; }
+html[data-app-open] .app-shell .visit-focus .transcript-legend-trigger { display: flex; align-items: center; gap: 8px; width: 100%; min-width: 0; min-height: 42px; padding: 8px 10px; border: 0; border-radius: 11px; background: transparent; color: var(--muted); text-align: start; font-size: 12px; line-height: 1.5; transition: background-color 220ms ease, color 220ms ease; }
+html[data-app-open] .app-shell .visit-focus .transcript-legend-trigger > span:first-child { flex: 1; min-width: 0; }
+html[data-app-open] .app-shell .visit-focus .legend-palette { display: flex; gap: 3px; flex-shrink: 0; }
+html[data-app-open] .app-shell .visit-focus .legend-palette i { display: block; width: 3px; height: 12px; border-radius: 3px; background: currentColor; transition: transform 260ms ease; }
+html[data-app-open] .app-shell .visit-focus .transcript-legend-trigger > svg { flex-shrink: 0; transition: transform 280ms ease; }
+html[data-app-open] .app-shell .visit-focus .transcript-legend[data-open="true"] .transcript-legend-trigger > svg { transform: rotate(90deg); }
+html[data-app-open] .app-shell .visit-focus .transcript-legend-reveal { display: grid; grid-template-rows: 0fr; opacity: 0; visibility: hidden; transition: grid-template-rows 320ms cubic-bezier(.22,.8,.25,1), opacity 220ms ease, visibility 320ms; }
+html[data-app-open] .app-shell .visit-focus .transcript-legend[data-open="true"] .transcript-legend-reveal { grid-template-rows: 1fr; opacity: 1; visibility: visible; }
+html[data-app-open] .app-shell .visit-focus .transcript-legend-inner { overflow: hidden; min-height: 0; }
+html[data-app-open] .app-shell .visit-focus .transcript-legend-category { display: flex; align-items: center; gap: 9px; width: 100%; min-width: 0; min-height: 40px; margin-top: 4px; padding: 9px 11px; border: 0; border-radius: 10px; background: transparent; text-align: start; font-size: 13px; transition: background-color 220ms ease, transform 260ms ease; }
+html[data-app-open] .app-shell .visit-focus .transcript-legend-category[aria-pressed="true"] { background: var(--ws-soft); }
+html[data-app-open] .app-shell .visit-focus .legend-category-dot { width: 6px; height: 6px; background: currentColor; border-radius: 50%; flex-shrink: 0; }
+html[data-app-open] .app-shell .visit-focus .transcript-legend-description { padding: 13px 11px 4px; font-size: 12px; line-height: 1.65; color: var(--muted); overflow-wrap: anywhere; margin: 0; }
+html[data-app-open] .app-shell .visit-focus .segment-text .transcript-annotation { display: inline; width: auto; max-width: 100%; min-width: 0; min-height: 0; margin: 0; padding: 0 1px; border: 0; border-radius: 4px; background: transparent; box-shadow: none; font: inherit; text-align: start; vertical-align: baseline; white-space: normal; overflow-wrap: anywhere; text-decoration: underline; text-decoration-color: color-mix(in srgb, currentColor 25%, transparent); text-underline-offset: 4px; transition: background-color 220ms ease, text-decoration-color 220ms ease; }
+html[data-app-open] .app-shell .visit-focus .segment-text .transcript-annotation[aria-expanded="true"] { background: var(--ws-soft); text-decoration-color: currentColor; }
+html[data-app-open] .app-shell .visit-focus .transcript-annotation-detail { margin-top: 14px; padding: 14px 16px; border-radius: 12px; background: var(--ws-soft); color: var(--ink); font-size: 13px; line-height: 1.7; overflow-wrap: anywhere; animation: visit-segment-arrive 240ms ease both; }
+html[data-app-open] .app-shell .visit-focus .annotation-detail-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 5px; }
+html[data-app-open] .app-shell .visit-focus .annotation-detail-heading strong { font-size: 13px; font-weight: 600; }
+html[data-app-open] .app-shell .visit-focus .transcript-annotation-detail p { margin: 0; }
+html[data-app-open] .app-shell .visit-focus .annotation-detail-source { display: block; margin-top: 8px; color: var(--muted); font-size: 12px; }
+html[data-app-open] .app-shell .visit-focus .workspace-tabs > button { transition: background-color 240ms ease, color 240ms ease, transform 280ms cubic-bezier(.22,.8,.25,1); }
+html[data-app-open] .app-shell .visit-focus .workspace-tabs > button > svg { transition: transform 280ms cubic-bezier(.22,.8,.25,1); }
+@media (hover: hover) and (pointer: fine) {
+  html[data-app-open] .app-shell .visit-focus .workspace-tabs > button:hover { transform: translateX(3px); }
+  html[data-app-open] .app-shell .visit-focus .workspace-tabs > button:hover > svg { transform: scale(1.08); }
+  html[data-app-open] .app-shell .visit-focus .transcript-legend-trigger:hover { background: var(--ws-soft); color: var(--ink); }
+  html[data-app-open] .app-shell .visit-focus .transcript-legend-trigger:hover .legend-palette i:nth-child(2n) { transform: translateY(-2px); }
+  html[data-app-open] .app-shell .visit-focus .transcript-legend-category:hover { background: var(--ws-soft); transform: translateX(2px); }
+  html[data-app-open] .app-shell .visit-focus .segment-text .transcript-annotation:hover { background: var(--ws-soft); text-decoration-color: currentColor; }
+}
+@media (max-width: 900px) {
+  html[data-app-open] .app-shell .visit-focus .transcript-legend { margin-top: 10px; padding-top: 8px; }
+  html[data-app-open] .app-shell .visit-focus .transcript-legend-trigger { width: fit-content; max-width: 100%; }
+  html[data-app-open] .app-shell .visit-focus .transcript-legend-inner { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 8px; }
+  html[data-app-open] .app-shell .visit-focus .transcript-legend-description { grid-column: 1 / -1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-app-open] .app-shell .visit-focus :is(.transcript-legend-trigger, .transcript-legend-trigger > svg, .legend-palette i, .transcript-legend-reveal, .transcript-legend-category, .transcript-annotation, .workspace-tabs > button, .workspace-tabs > button > svg) { transition: none; transform: none; }
+  html[data-app-open] .app-shell .visit-focus .transcript-annotation-detail { animation: none; }
+}
+html[data-app-open][data-reduced-motion="true"] .app-shell .visit-focus :is(.transcript-legend-trigger, .transcript-legend-trigger > svg, .legend-palette i, .transcript-legend-reveal, .transcript-legend-category, .transcript-annotation, .workspace-tabs > button, .workspace-tabs > button > svg) { transition: none; }
+html[data-app-open][data-reduced-motion="true"] .app-shell .visit-focus .transcript-annotation-detail { animation: none; }
+
+/* Keep edit/done affordances rounded and stable as their labels change. */
+html[data-app-open] .app-shell .visit-focus .clinical-grid > section > .panel-heading .transcript-edit {
+  justify-content: center;
+  min-width: 102px;
+  min-height: 38px;
+  padding: 8px 13px;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--muted);
+  transition: background-color 220ms ease, color 220ms ease;
+}
+html[data-app-open] .app-shell .visit-focus .clinical-grid > section > .panel-heading .transcript-edit:is(:hover, [aria-pressed="true"]) {
+  background: var(--ws-soft);
+  color: var(--ink);
+}
+@media (pointer: coarse) {
+  html[data-app-open] .app-shell .visit-focus .clinical-grid > section > .panel-heading .transcript-edit { min-height: 44px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-app-open] .app-shell .visit-focus .clinical-grid > section > .panel-heading .transcript-edit { transition: none; }
+}
+html[data-app-open][data-reduced-motion="true"] .app-shell .visit-focus .clinical-grid > section > .panel-heading .transcript-edit { transition: none; }
+
+/* The reading view has one labelled collapse control in the text toolbar. */
+html[data-app-open] .app-shell .visit-focus .transcript-expand { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-width: 38px; min-height: 38px; padding: 8px; border: 0; border-radius: 12px; background: transparent; color: var(--muted); transition: background-color 220ms ease, color 220ms ease; }
+html[data-app-open] .app-shell .visit-focus .transcript-expand.is-expanded { padding: 8px 13px; background: transparent; color: var(--muted); font-size: 12px; line-height: 1.5; white-space: normal; text-align: start; }
+html[data-app-open] .app-shell .visit-focus .transcript-expand > svg { flex-shrink: 0; transition: transform 260ms ease; }
+@media (hover: hover) and (pointer: fine) {
+  html[data-app-open] .app-shell .visit-focus .transcript-expand:hover { background: var(--ws-soft); color: var(--ink); }
+  html[data-app-open] .app-shell .visit-focus .transcript-expand:not(.is-expanded):hover > svg { transform: translate(1px, -1px); }
+  html[data-app-open] .app-shell .visit-focus .transcript-expand.is-expanded:hover > svg { transform: scale(.92); }
+}
+@media (pointer: coarse) { html[data-app-open] .app-shell .visit-focus .transcript-expand { min-width: 44px; min-height: 44px; } }
+@media (prefers-reduced-motion: reduce) { html[data-app-open] .app-shell .visit-focus .transcript-expand, html[data-app-open] .app-shell .visit-focus .transcript-expand > svg { transition: none; } }
+html[data-app-open][data-reduced-motion="true"] .app-shell .visit-focus .transcript-expand, html[data-app-open][data-reduced-motion="true"] .app-shell .visit-focus .transcript-expand > svg { transition: none; }
+
+html[data-app-open] .app-shell .visit-focus .transcript-expand:focus-visible { background: var(--ws-soft); color: var(--ink); }
+
+/* Disc-to-ribbon voice control: quiet at rest, a live waveform when open. */
+html[data-app-open] .app-shell .visit-focus .voice-session { min-width: 0; }
+html[data-app-open] .app-shell .visit-focus .voice-sidebar-launcher {
+  display: grid; grid-template-rows: 1fr; opacity: 1; visibility: visible;
+  transform: translateY(0);
+  transition: grid-template-rows 480ms cubic-bezier(.22,.8,.25,1), opacity 260ms ease, transform 480ms ease, visibility 480ms;
+}
+html[data-app-open] .app-shell .visit-focus .voice-sidebar-launcher[data-hidden="true"] {
+  grid-template-rows: 0fr; opacity: 0; visibility: hidden; transform: translateY(-8px);
+}
+html[data-app-open] .app-shell .visit-focus .voice-sidebar-launcher-inner {
+  overflow: hidden; min-height: 0; padding: 5px 8px;
+}
+html[data-app-open] .app-shell .visit-focus .voice-sidebar-launcher[data-hidden="true"] .voice-sidebar-launcher-inner { padding-block: 0; }
+html[data-app-open] .app-shell .visit-focus .visit-focus-aside .voice-session {
+  display: flex; justify-content: center; width: min(100%, 186px);
+  margin: 12px auto 0; padding: 12px 8px 8px; box-sizing: border-box;
+  border: 0; border-radius: 0; background: transparent;
+}
+html[data-app-open] .app-shell .visit-focus .voice-session-trigger {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 90px; height: 90px; min-width: 0; min-height: 0; max-width: 100%;
+  margin: 0; padding: 6px; border: 0; border-radius: 20px;
+  background: transparent; color: var(--ink); box-shadow: none;
+  -webkit-tap-highlight-color: transparent;
+}
+html[data-app-open] .app-shell .visit-focus .voice-reel {
+  position: relative; isolation: isolate; display: grid; place-items: center;
+  width: 78px; height: 78px; flex-shrink: 0; border-radius: 50%;
+  background: var(--ws-soft); color: var(--ink);
+  transition: border-radius 620ms cubic-bezier(.22,.8,.25,1), transform 620ms cubic-bezier(.22,.8,.25,1), background-color 280ms ease;
+}
+html[data-app-open] .app-shell .visit-focus .voice-reel::before {
+  content: ""; position: absolute; inset: 0; border-radius: inherit;
+  background: repeating-radial-gradient(circle, transparent 0 3px, color-mix(in srgb, var(--ink) 12%, transparent) 3px 4px);
+  opacity: .8; transform: rotate(0deg) scale(1);
+  transition: opacity 480ms ease, transform 700ms cubic-bezier(.22,.8,.25,1);
+}
+html[data-app-open] .app-shell .visit-focus .voice-reel-engraving {
+  position: absolute; display: grid; place-items: center;
+  width: 42px; height: 42px; border-radius: 50%;
+  background: var(--ws-soft); color: color-mix(in srgb, var(--ink) 70%, var(--ws-soft));
+  box-shadow: inset 0 1px 2px color-mix(in srgb, var(--ink) 10%, transparent), 0 1px 0 color-mix(in srgb, var(--bg) 65%, transparent);
+  opacity: 1; transform: scale(1);
+  transition: opacity 320ms ease, transform 500ms cubic-bezier(.22,.8,.25,1), background-color 280ms ease;
+}
+html[data-app-open] .app-shell .visit-focus .voice-reel-engraving > svg {
+  filter: drop-shadow(0 1px 0 light-dark(#fff, #474b47));
+  stroke-width: 1.6;
+}
+html[data-app-open] .app-shell .visit-focus .voice-reel-wave {
+  position: absolute; display: flex; align-items: center; justify-content: center; gap: 3px;
+  opacity: 0; transform: scaleX(.45); transition: opacity 320ms ease, transform 620ms cubic-bezier(.22,.8,.25,1);
+}
+html[data-app-open] .app-shell .visit-focus .voice-reel-wave > span {
+  display: block; width: 3px; height: 11px; background: currentColor;
+  border-radius: 3px; transform-origin: center; transition: transform 160ms linear;
+}
+html[data-app-open] .app-shell .visit-focus .voice-reel-wave > span:nth-child(2n) { height: 19px; }
+html[data-app-open] .app-shell .visit-focus .voice-reel-wave > span:nth-child(3) { height: 26px; }
+html[data-app-open] .app-shell .visit-focus .voice-session[data-open="true"] .voice-reel { border-radius: 23px; transform: rotate(-4deg); }
+html[data-app-open] .app-shell .visit-focus .voice-session[data-open="true"] .voice-reel::before { opacity: 0; transform: rotate(35deg) scale(.75); }
+html[data-app-open] .app-shell .visit-focus .voice-session:is([data-phase="recording"],[data-phase="requesting"],[data-phase="transcribing"],[data-phase="analyzing"],[data-phase="saving"]) .voice-reel-engraving { opacity: 0; transform: scale(.65); }
+html[data-app-open] .app-shell .visit-focus .voice-session:is([data-phase="recording"],[data-phase="requesting"],[data-phase="transcribing"],[data-phase="analyzing"],[data-phase="saving"]) .voice-reel-wave { opacity: 1; transform: rotate(4deg) scaleX(1); }
+html[data-app-open] .app-shell .visit-focus .voice-session[data-phase="recording"] .voice-reel-wave > span { transform: scaleY(calc(.3 + var(--voice-level, 0) * 1.2)); }
+html[data-app-open] .app-shell .visit-focus .voice-session:is([data-phase="requesting"],[data-phase="transcribing"],[data-phase="analyzing"],[data-phase="saving"]) .voice-reel-wave { animation: voice-working 1800ms ease-in-out infinite; }
+html[data-app-open] .app-shell .visit-focus .voice-session[data-phase="error"] .voice-reel { color: var(--visit-clarify); }
+@keyframes voice-working { 0%,100% { opacity: 1; } 50% { opacity: .4; } }
+@media (hover:hover) and (pointer:fine) {
+  html[data-app-open] .app-shell .visit-focus .voice-session-trigger:hover .voice-reel { transform: translateY(-2px) rotate(-8deg); }
+  html[data-app-open] .app-shell .visit-focus .voice-session-trigger:hover .voice-reel::before { transform: rotate(25deg); }
+}
+html[data-app-open] .app-shell .visit-focus .voice-session-trigger:active .voice-reel { transform: scale(.95); }
+html[data-app-open] .app-shell .visit-focus .voice-session-trigger:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+html[data-app-open] .app-shell .visit-focus .voice-session-reveal {
+  display: grid; grid-template-rows: 0fr; opacity: 0; visibility: hidden;
+  transition: grid-template-rows 520ms cubic-bezier(.22,.8,.25,1), opacity 320ms ease, visibility 520ms;
+}
+html[data-app-open] .app-shell .visit-focus .voice-session[data-open="true"] .voice-session-reveal { grid-template-rows: 1fr; opacity: 1; visibility: visible; }
+html[data-app-open] .app-shell .visit-focus .voice-session-inner { overflow: hidden; min-height: 0; }
+html[data-app-open] .app-shell .visit-focus .voice-session .medical-analysis { margin-top: 18px; }
+html[data-app-open] .app-shell .visit-focus .voice-session-panel { max-width: 760px; margin-inline: auto; margin-top: 0; }
+html[data-app-open] .app-shell .visit-focus .voice-session-panel[data-open="true"] { padding-top: 18px; }
+html[data-app-open] .app-shell .visit-focus .voice-controls-host { min-width: 0; }
+@media (prefers-reduced-motion:reduce) {
+  html[data-app-open] .app-shell .visit-focus :is(.voice-reel,.voice-reel::before,.voice-reel-engraving,.voice-reel-wave,.voice-reel-wave > span,.voice-session-reveal,.voice-sidebar-launcher) { animation: none!important; transition: none; transform: none!important; }
+}
+html[data-app-open][data-reduced-motion="true"] .app-shell .visit-focus :is(.voice-reel,.voice-reel::before,.voice-reel-engraving,.voice-reel-wave,.voice-reel-wave > span,.voice-session-reveal,.voice-sidebar-launcher) { animation: none!important; transition: none; transform: none!important; }
+
+/* One recording control; the acknowledgement fades without moving neighbours. */
+html[data-app-open] .app-shell .visit-focus .voice-direct-control {
+  position: relative; display: grid; justify-items: center; align-content: start;
+  grid-template-rows: 90px minmax(24px, auto); gap: 6px;
+  width: 100%; min-width: 0;
+}
+html[data-app-open] .app-shell .visit-focus .voice-session-notice {
+  display: block; width: 100%; min-width: 0; align-self: start;
+  color: var(--muted); font-size: 12px; line-height: 1.6; font-weight: 600;
+  text-align: center; overflow-wrap: anywhere; pointer-events: none;
+  opacity: 0; transform: translateY(-3px);
+  transition: opacity 1000ms ease, transform 1000ms cubic-bezier(.22,.8,.25,1);
+}
+html[data-app-open] .app-shell .visit-focus .voice-session-notice[data-visible="true"] { opacity: 1; transform: translateY(0); transition-duration: 240ms; }
+html[data-app-open] .app-shell .visit-focus .voice-session-trigger:disabled { cursor: default; opacity: .6; }
+html[data-app-open] .app-shell .visit-focus .voice-session-trigger:disabled .voice-reel { transform: none; }
+html[data-app-open] .app-shell .visit-focus .voice-stop-fallback { display: flex; justify-content: center; max-width: 186px; margin-inline: auto; }
+@media (prefers-reduced-motion: reduce) { html[data-app-open] .app-shell .visit-focus .voice-session-notice { transition: none; transform: none; } }
+html[data-app-open][data-reduced-motion="true"] .app-shell .visit-focus .voice-session-notice { transition: none; transform: none; }
+
+/* Consultation variant: a quiet timeline; the existing sidebar stays independent. */
+html[data-app-open] .app-shell .visit-timeline .visit-timeline-toolbar {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 12px 20px;
+  width: 100%; max-width: 760px; margin: 0 auto 28px;
+}
+html[data-app-open] .app-shell .visit-timeline .visit-transcript-tools {
+  display: flex; align-items: center; flex-wrap: wrap; gap: 8px;
+  margin: 0; padding: 0; border: 0; background: transparent; min-width: 0;
+}
+html[data-app-open] .app-shell .visit-timeline .visit-timeline-toolbar .visit-actions {
+  margin-left: auto; max-width: 100%;
+}
+html[data-app-open] .app-shell .visit-timeline .visit-transcript-tools .transcript-edit {
+  display: inline-flex; justify-content: center; gap: 7px; min-width: 102px;
+  min-height: 40px; margin: 0; padding: 8px 13px; border: 0; border-radius: 12px;
+  background: transparent; color: var(--muted); font-size: 12px;
+  transition: background-color 220ms ease, color 220ms ease;
+}
+html[data-app-open] .app-shell .visit-timeline .visit-transcript-tools .transcript-edit:is(:hover, [aria-pressed="true"]) {
+  background: var(--ws-soft); color: var(--ink);
+}
+html[data-app-open] .app-shell .visit-timeline .visit-transcript-tools > .subtle { display: none; }
+html[data-app-open] .app-shell .visit-timeline .transcript-content:has(.transcript-segment) {
+  position: relative; --timeline-gap: 22px; --timeline-node-y: 11px; gap: var(--timeline-gap); padding: 0;
+}
+html[data-app-open] .app-shell .visit-timeline .transcript-content:has(.transcript-segment)::before {
+  content: none;
+}
+html[data-app-open] .app-shell .visit-timeline .transcript-segment {
+  position: relative; padding: 0 0 10px 28px; min-width: 0;
+}
+html[data-app-open] .app-shell .visit-timeline .transcript-segment::before {
+  content: ""; position: absolute; top: calc(var(--timeline-node-y) - 4px); left: 0; width: 8px; height: 8px;
+  border-radius: 50%; background: var(--muted); box-shadow: 0 0 0 5px var(--paper); z-index: 1;
+  pointer-events: none;
+}
+html[data-app-open] .app-shell .visit-timeline .transcript-segment:not(:last-child)::after {
+  content: ""; position: absolute; top: var(--timeline-node-y);
+  bottom: calc(-1 * var(--timeline-gap) - var(--timeline-node-y));
+  left: 3px; width: 2px;
+  background: color-mix(in srgb, var(--muted) 22%, transparent); pointer-events: none;
+}
+html[data-app-open] .app-shell .visit-timeline .segment-text {
+  max-width: 66ch; margin: 0; line-height: 1.75; white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+html[data-app-open] .app-shell .visit-timeline .segment-meta { min-height: 22px; }
+html[data-app-open] .app-shell .visit-timeline.visit-full-text .visit-timeline-toolbar { max-width: 860px; }
+@media (max-width: 600px) {
+  html[data-app-open] .app-shell .visit-timeline .visit-timeline-toolbar { gap: 12px; margin-bottom: 24px; }
+  html[data-app-open] .app-shell .visit-timeline .visit-timeline-toolbar .visit-actions { width: 100%; justify-content: flex-end; }
+  html[data-app-open] .app-shell .visit-timeline .visit-actions > .button { min-width: 0; white-space: normal; }
+  html[data-app-open] .app-shell .visit-timeline .transcript-content:has(.transcript-segment) { --timeline-gap: 20px; }
+}
+@media (pointer: coarse) {
+  html[data-app-open] .app-shell .visit-timeline .visit-transcript-tools .transcript-edit { min-height: 44px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-app-open] .app-shell .visit-timeline .visit-transcript-tools .transcript-edit { transition: none; }
+}
+html[data-app-open][data-reduced-motion="true"] .app-shell .visit-timeline .visit-transcript-tools .transcript-edit { transition: none; }
+
+/* Expanded reading: one continuous conversation, with a separate speaker margin. */
+html[data-app-open] .app-shell .visit-timeline.visit-full-text :is(.transcript-panel, .visit-timeline-toolbar) {
+  width: 100%; max-width: 1200px; box-sizing: border-box;
+}
+html[data-app-open] .app-shell .visit-timeline.visit-full-text .visit-timeline-toolbar {
+  position: sticky; top: 12px; z-index: 8; width: fit-content; max-width: 100%;
+  margin-left: auto; margin-right: 0; padding: 8px 12px; border-radius: 16px;
+  background: color-mix(in srgb, var(--paper) 94%, transparent);
+  backdrop-filter: blur(12px);
+}
+html[data-app-open] .app-shell .visit-timeline.visit-full-text .transcript-content:has(.transcript-segment) {
+  --timeline-gap: 30px;
+}
+html[data-app-open] .app-shell .visit-timeline.visit-full-text .segment-text,
+html[data-app-open] .app-shell .visit-timeline.visit-full-text .transcript-segment textarea {
+  font-size: clamp(18px, 1.5vw, 21px); line-height: 1.8; max-width: 78ch; min-width: 0;
+}
+@media (min-width: 901px) {
+  html[data-app-open] .app-shell .visit-timeline.visit-full-text .transcript-segment {
+    --timeline-node-y: 17px; display: grid; grid-template-columns: minmax(100px, 150px) minmax(0, 1fr);
+    column-gap: clamp(24px, 3vw, 48px); align-items: start;
+  }
+  html[data-app-open] .app-shell .visit-timeline.visit-full-text .segment-meta {
+    flex-wrap: nowrap; align-items: baseline; padding-top: 5px; gap: 12px; overflow-wrap: anywhere;
+  }
+  html[data-app-open] .app-shell .visit-timeline.visit-full-text .segment-meta .speaker { min-width: 0; font-size: 16px; }
+  html[data-app-open] .app-shell .visit-timeline.visit-full-text .segment-meta > span:nth-child(2) { flex-shrink: 0; white-space: nowrap; }
+  html[data-app-open] .app-shell .visit-timeline.visit-full-text .transcript-segment > :not(.segment-meta) { grid-column: 2; }
+}
+
+/* Readable visit navigation; scoped away from the app menu and clinical panels. */
+@media (min-width: 901px) {
+  html[data-app-open] .app-shell .visit-focus:not(.visit-full-text) .visit-focus-layout {
+    grid-template-columns: minmax(0, 1fr) 240px;
+  }
+}
+html[data-app-open] .app-shell .visit-focus-aside .workspace-tabs {
+  gap: 8px;
+}
+html[data-app-open] .app-shell .visit-focus-aside .workspace-tabs > button {
+  min-height: 52px;
+  padding: 14px 16px;
+  gap: 12px;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 1.5;
+  color: color-mix(in srgb, var(--ink) 88%, var(--muted));
+}
+html[data-app-open] .app-shell .visit-focus-aside .workspace-tabs > button.active {
+  color: var(--ink);
+  font-weight: 600;
+}
+html[data-app-open] .app-shell .visit-focus-aside .workspace-tabs > button > svg {
+  width: 21px;
+  height: 21px;
+}
+html[data-app-open] .app-shell .visit-focus-aside .workspace-tab-count {
+  min-width: 22px;
+  font-size: 14px;
+  line-height: 22px;
+  color: inherit;
+}
+html[data-app-open] .app-shell .visit-focus-aside .transcript-legend-trigger {
+  min-height: 48px;
+  padding: 10px 12px;
+  font-size: 14px;
+  font-weight: 500;
+  color: color-mix(in srgb, var(--ink) 82%, var(--muted));
+}
+html[data-app-open] .app-shell .visit-focus-aside .legend-palette i {
+  width: 4px;
+  height: 15px;
+}
+html[data-app-open] .app-shell .visit-focus-aside .transcript-legend-category {
+  font-size: 15px;
+}
+html[data-app-open] .app-shell .visit-focus-aside .transcript-legend-description {
+  font-size: 14px;
+}

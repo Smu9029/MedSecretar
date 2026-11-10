@@ -95,6 +95,7 @@ export function NewVisitModal({
     <Modal title={tr("Новый приём")} onClose={close}>
       {patients.length ? (
         <form
+          className="new-visit-form"
           onSubmit={(e) => {
             e.preventDefault();
             create(pid, title);
@@ -102,13 +103,28 @@ export function NewVisitModal({
         >
           <label className="field">
             <L text="Пациент" />
-            <select value={pid} onChange={(e) => setPid(e.target.value)}>
-              {patients.map((p) => (
-                <option key={p.id} value={p.id}>
-                  {p.name}
-                </option>
-              ))}
-            </select>
+            <span className="new-visit-patient-select">
+              <select value={pid} onChange={(e) => setPid(e.target.value)}>
+                {patients.map((p) => (
+                  <option key={p.id} value={p.id}>
+                    {p.name}
+                  </option>
+                ))}
+              </select>
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="1.7"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                aria-hidden="true"
+              >
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+            </span>
           </label>
           <label className="field">
             <L text="Название приёма" />

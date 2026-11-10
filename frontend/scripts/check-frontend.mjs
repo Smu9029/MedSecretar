@@ -320,3 +320,30 @@ test("every literal UI translation has an English catalog entry", async () => {
     check(source);
   }
 });
+
+const { transcriptMarks } = await loadModule("transcript-highlights");
+const { visitRoute } = await loadModule("domain");
+test("full transcript URLs restore the encounter and reject malformed routes", () => {
+  assert.deepEqual(visitRoute("#visit/visit-123/text"), { id: "visit-123", fullText: true });
+  assert.deepEqual(visitRoute("#visit/visit-123"), { id: "visit-123", fullText: false });
+  assert.equal(pageForHash("#visit/visit-123/text"), "visit");
+  assert.equal(visitRoute("#visit/%broken/text"), null);
+  assert.equal(pageForHash("#visit/%broken/text"), "encounters");
+});
+
+test("transcript marks require unique, current, verbatim backend evidence", () => {
+  const segments = [{ speaker: "Пациент", text: "🙂 Принимаю парацетамол. Болит голова.", time: "00:12" }];
+  const link = { stale: false, record: { draft: {
+    medications: [{ source: "парацетамол", edited: false }],
+    complaints: [{ source: "Болит голова", edited: false }],
+  } } };
+  const marks = transcriptMarks(segments, link)[0];
+  assert.equal(marks.length, 2);
+  assert.equal(segments[0].text.slice(marks[0].start, marks[0].end), "парацетамол");
+  assert.equal(marks[0].start, segments[0].text.indexOf("парацетамол"));
+  assert.equal(marks[1].category, "complaint");
+  assert.deepEqual(transcriptMarks(segments, { ...link, stale: true }), [[]]);
+  assert.deepEqual(transcriptMarks([...segments, ...segments], link), [[], []]);
+  assert.deepEqual(transcriptMarks(segments, { stale: false, record: { draft: { medications: [{ source: "парацетамол", edited: true }] } } }), [[]]);
+  assert.deepEqual(transcriptMarks(segments, null), [[]]);
+});

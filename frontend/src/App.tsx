@@ -1,3 +1,4 @@
+import { visitRoute } from "./domain";
 import { useLanguage } from "./i18n";
 import { L, tr } from "./i18n";
 import {
@@ -233,6 +234,26 @@ export default function App() {
         .catch(() => {});
     }
   }, [user]);
+  useEffect(() => {
+    if (!user) return;
+    let active = true;
+    const restoreVisit = () => {
+      const route = visitRoute(location.hash);
+      if (!route || route.id === visit?.id) return;
+      api<Encounter>("/encounters/" + encodeURIComponent(route.id))
+        .then((next) => {
+          if (active && visitRoute(location.hash)?.id === next.id) {
+            setVisit(next);
+            setPage("visit");
+          }
+        })
+        .catch((error) => { if (active) { notify(error.message, true); setPage("encounters"); } });
+    };
+    restoreVisit();
+    window.addEventListener("hashchange", restoreVisit);
+    window.addEventListener("popstate", restoreVisit);
+    return () => { active = false; window.removeEventListener("hashchange", restoreVisit); window.removeEventListener("popstate", restoreVisit); };
+  }, [user, visit?.id]);
   useLayoutEffect(() => {
     document.documentElement.dataset.appOpen = "true";
   }, []);
@@ -270,6 +291,7 @@ export default function App() {
       const e = await api<Encounter>("/encounters/" + id);
       setDirty(false);
       setVisit(e);
+      history.pushState(null, "", "/app#visit/" + encodeURIComponent(e.id));
       setPage("visit");
       setMenu(false);
     });
@@ -890,6 +912,7 @@ export default function App() {
                   title,
                 });
                 setVisit(e);
+                history.pushState(null, "", "/app#visit/" + encodeURIComponent(e.id));
                 setDirty(false);
                 setPage("visit");
                 setModal(null);

@@ -1,3 +1,10 @@
+import type { AudioControls } from "./AudioInput";
+import { VoiceSession, type VoiceActivity } from "./VoiceSession";
+import {
+  TranscriptLegend,
+  semanticDescription,
+  type SemanticCategory,
+} from "./TranscriptLegend";
 import AutoGrowTextarea from "./AutoGrowTextarea";
 import { L } from "./i18n";
 import { tr } from "./i18n";
@@ -5,7 +12,9 @@ import MedicalAnalysis from "./MedicalAnalysis";
 import { PatientModal } from "./PatientForms";
 import {
   ArrowUpRight,
+  Minimize2,
   BookOpen,
+  ClipboardList,
   Check,
   CheckCheck,
   ChevronRight,
@@ -20,12 +29,14 @@ import {
   Trash2,
   X,
 } from "./WorkspaceIcons";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { api } from "./api";
+import { transcriptMarks } from "./transcript-highlights";
+import type { MedicalLink } from "./medical";
 import DocumentSuggestions from "./DocumentSuggestions";
 
 import type { Encounter, Segment } from "./domain";
-import { date, FIELD_LABELS, STATUS, TEMPLATES } from "./domain";
+import { date, FIELD_LABELS, STATUS, TEMPLATES, visitRoute } from "./domain";
 import { Button, Empty, Modal } from "./ui";
 export function VisitWorkspace({
   encounter: e,
@@ -67,6 +78,91 @@ export function VisitWorkspace({
     [docLang, setDocLang] = useState("ru"),
     [focusSource, setFocusSource] = useState<number | null>(null),
     [suggestionsOpen, setSuggestionsOpen] = useState(false);
+  const [fullText, setFullText] = useState(
+    () => visitRoute(location.hash)?.fullText ?? false,
+  );
+  const [voicePanelHost, setVoicePanelHost] = useState<HTMLDivElement | null>(
+    null,
+  );
+  const [legendOpen, setLegendOpen] = useState(false);
+  const [voiceActivity, setVoiceActivity] = useState<VoiceActivity>({
+    phase: "idle",
+    level: 0,
+  });
+  const audioControlRef = useRef<AudioControls | null>(null);
+  const [voiceAnalyzing, setVoiceAnalyzing] = useState(false);
+  const [selectedCategory, setSelectedCategory] =
+    useState<SemanticCategory | null>(null);
+  const [selectedAnnotation, setSelectedAnnotation] = useState<{
+    segment: number;
+    start: number;
+    category: SemanticCategory;
+  } | null>(null);
+  const [arrivalFrom, setArrivalFrom] = useState<number | null>(null);
+  const previousCount = useRef(e.transcript.length);
+  const [medicalLink, setMedicalLink] = useState<MedicalLink | null>(null);
+  useEffect(() => {
+    const before = previousCount.current;
+    previousCount.current = segments.length;
+    if (segments.length <= before) return;
+    setArrivalFrom(before);
+    const timer = setTimeout(() => setArrivalFrom(null), 650);
+    return () => {
+      clearTimeout(timer);
+    };
+  }, [segments.length]);
+  const marks = transcriptMarks(
+    segments,
+    textDirty || e.analysis_stale ? null : medicalLink,
+  );
+  const readingPosition = useRef<{ id: string; top: number; fraction: number } | null>(null);
+  const transcriptPanelRef = useRef<HTMLElement>(null);
+  function rememberReadingPosition() {
+    const visible = Array.from(
+      transcriptPanelRef.current?.querySelectorAll<HTMLElement>(".transcript-segment") ?? [],
+    ).find((element) => element.getBoundingClientRect().bottom > 100);
+    const rect = visible?.getBoundingClientRect();
+    readingPosition.current = visible && rect
+      ? {
+          id: visible.id,
+          top: Math.max(96, rect.top),
+          fraction: Math.max(0, (96 - rect.top) / Math.max(1, rect.height)),
+        }
+      : null;
+  }
+  useLayoutEffect(() => {
+    const position = readingPosition.current;
+    if (!position) return;
+    const element = document.getElementById(position.id);
+    if (element) window.scrollBy({
+      top: element.getBoundingClientRect().top +
+        element.getBoundingClientRect().height * position.fraction - position.top,
+      behavior: "instant",
+    });
+    readingPosition.current = null;
+  }, [fullText]);
+  useEffect(() => {
+    const sync = () => {
+      rememberReadingPosition();
+      setFullText(visitRoute(location.hash)?.fullText ?? false);
+    };
+    window.addEventListener("hashchange", sync);
+    window.addEventListener("popstate", sync);
+    return () => {
+      window.removeEventListener("hashchange", sync);
+      window.removeEventListener("popstate", sync);
+    };
+  }, []);
+  function textPage(expand: boolean) {
+    rememberReadingPosition();
+    history.pushState(
+      null,
+      "",
+      `/app#visit/${encodeURIComponent(e.id)}${expand ? "/text" : ""}`,
+    );
+    setFullText(expand);
+    setTab("record");
+  }
   const [editingText, setEditingText] = useState(false);
   const [patientOpen, setPatientOpen] = useState(false);
   const [patientPinned, setPatientPinned] = useState(false);
@@ -94,9 +190,8 @@ export function VisitWorkspace({
   const [medicalDirty, setMedicalDirty] = useState(false);
   const uploadRef = useRef<HTMLInputElement>(null);
   useEffect(() => {
-    setSegments(e.transcript);
-    setTextDirty(false);
-  }, [JSON.stringify(e.transcript)]);
+    if (!textDirty) setSegments(e.transcript);
+  }, [JSON.stringify(e.transcript), textDirty]);
   useEffect(() => {
     setCard(e.card);
     setNotes(e.notes);
@@ -149,8 +244,151 @@ export function VisitWorkspace({
     (f) => f.value.trim() && f.status === "confirmed",
   ).length;
   const filled = Object.values(card).filter((f) => f.value.trim()).length;
+  const visitActions = (
+    <div className="button-row visit-actions">
+      <details
+        className="visit-action-menu"
+        ref={actionMenuRef}
+        onKeyDown={(event) => {
+          if (event.key === "Escape") {
+            event.currentTarget.removeAttribute("open");
+            event.currentTarget.querySelector("summary")?.focus();
+          }
+        }}
+      >
+        <summary
+          aria-label={t("Другие действия с приёмом", "More visit actions")}
+        >
+          ···
+        </summary>
+        <div
+          className="visit-action-options"
+          onClick={() => actionMenuRef.current?.removeAttribute("open")}
+        >
+          <Button
+            disabled={!!busy}
+            onClick={() =>
+              action("proposals", async () => {
+                if (textDirty) await saveText();
+                if (cardDirty) await saveCard();
+                setSuggestionsOpen(true);
+              })
+            }
+          >
+            <FileText size={16} />
+            {t("Подготовить документы", "Prepare documents")}
+          </Button>
+          <button
+            className="icon-button"
+            aria-label={tr("Удалить приём")}
+            onClick={() =>
+              ask(
+                tr("Удалить приём?"),
+                tr(
+                  "Будут удалены текст, карточка, вложения и документы этого приёма.",
+                ),
+                async () => {
+                  await api("/encounters/" + e.id, "DELETE");
+                  setDirty(false);
+                  await refresh();
+                  back();
+                },
+              )
+            }
+          >
+            <Trash2 size={18} />
+            <span>{t("Удалить приём", "Delete visit")}</span>
+          </button>
+        </div>
+      </details>
+      <Button
+        disabled={!!busy}
+        onClick={() =>
+          action("status", async () => {
+            if (textDirty) await saveText();
+            if (cardDirty) await saveCard();
+            setEncounter(
+              await api("/encounters/" + e.id + "/status", "PUT", {
+                status: e.status === "completed" ? "draft" : "completed",
+              }),
+            );
+            await refresh();
+            notify(
+              e.status === "completed"
+                ? tr("Приём возвращён в работу")
+                : tr("Приём завершён"),
+            );
+          })
+        }
+      >
+        {e.status === "completed" ? (
+          <RotateCcw size={16} />
+        ) : (
+          <CheckCheck size={17} />
+        )}{" "}
+        {e.status === "completed"
+          ? t("Вернуть в работу", "Reopen")
+          : t("Завершить приём", "Complete visit")}
+      </Button>
+    </div>
+  );
+  const transcriptTools = (
+    <div className="panel-heading visit-transcript-tools">
+      {e.analysis?.translation && !e.analysis_stale && (
+        <button
+          className="icon-button"
+          aria-label={
+            translation
+              ? t("Оригинал", "Original")
+              : t("Перевод", "Translation")
+          }
+          onClick={() => setTranslation(!translation)}
+        >
+          <Globe size={16} />
+        </button>
+      )}
+      <button
+        className={
+          "icon-button transcript-expand" + (fullText ? " is-expanded" : "")
+        }
+        aria-expanded={fullText}
+        aria-controls="visit-transcript-content"
+        aria-label={
+          fullText
+            ? t("Свернуть текст", "Collapse transcript")
+            : t("Открыть полный текст", "Open full transcript")
+        }
+        onClick={() => textPage(!fullText)}
+      >
+        {fullText ? (
+          <>
+            <Minimize2 size={18} />
+            <span>{t("Свернуть текст", "Collapse transcript")}</span>
+          </>
+        ) : (
+          <ArrowUpRight size={19} />
+        )}
+      </button>
+      <button
+        className="text-button transcript-edit"
+        aria-pressed={editingText}
+        onClick={() => setEditingText(!editingText)}
+      >
+        <Pencil size={14} />
+        {editingText ? t("Готово", "Done") : t("Изменить", "Edit")}
+      </button>
+      <span className="subtle">
+        v{e.input_version} · {segments.length} {t("фрагментов", "segments")}
+      </span>
+    </div>
+  );
   return (
-    <div className="visit-sheet">
+    <div
+      className={
+        "visit-sheet visit-focus visit-timeline" +
+        (fullText ? " visit-full-text" : "")
+      }
+    >
       {patientEditing && (
         <PatientModal
           patient={e.patient}
@@ -183,13 +421,6 @@ export function VisitWorkspace({
         <button className="text-button muted" onClick={back}>
           ← {t("Все приёмы", "All visits")}
         </button>
-        <span
-          className={"badge " + (e.status === "completed" ? "green" : "amber")}
-        >
-          {e.status === "completed"
-            ? t("Завершён", "Completed")
-            : t("В работе", "In progress")}
-        </span>
       </div>
       <div className="page-heading visit-heading">
         <div
@@ -239,7 +470,6 @@ export function VisitWorkspace({
                 <ChevronRight className="patient-name-chevron" size={16} />
               </button>
             </h1>
-            <p className="visit-meta">{e.title}</p>
           </div>
           {patientOpen && (
             <section
@@ -282,755 +512,830 @@ export function VisitWorkspace({
             </section>
           )}
         </div>
-        <div className="button-row visit-actions">
-          <details
-            className="visit-action-menu"
-            ref={actionMenuRef}
-            onKeyDown={(event) => {
-              if (event.key === "Escape") {
-                event.currentTarget.removeAttribute("open");
-                event.currentTarget.querySelector("summary")?.focus();
-              }
-            }}
-          >
-            <summary
-              aria-label={t("Другие действия с приёмом", "More visit actions")}
-            >
-              ···
-            </summary>
-            <div
-              className="visit-action-options"
-              onClick={() => actionMenuRef.current?.removeAttribute("open")}
-            >
-              <Button
-                disabled={!!busy}
-                onClick={() =>
-                  action("proposals", async () => {
-                    if (textDirty) await saveText();
-                    if (cardDirty) await saveCard();
-                    setSuggestionsOpen(true);
-                  })
-                }
-              >
-                <FileText size={16} />
-                {t("Подготовить документы", "Prepare documents")}
-              </Button>
-              <button
-                className="icon-button"
-                aria-label={tr("Удалить приём")}
-                onClick={() =>
-                  ask(
-                    tr("Удалить приём?"),
-                    tr(
-                      "Будут удалены текст, карточка, вложения и документы этого приёма.",
-                    ),
-                    async () => {
-                      await api("/encounters/" + e.id, "DELETE");
-                      setDirty(false);
-                      await refresh();
-                      back();
-                    },
-                  )
-                }
-              >
-                <Trash2 size={18} />
-                <span>{t("Удалить приём", "Delete visit")}</span>
-              </button>
-            </div>
-          </details>
-          <Button
-            disabled={!!busy}
-            onClick={() =>
-              action("status", async () => {
-                if (textDirty) await saveText();
-                if (cardDirty) await saveCard();
-                setEncounter(
-                  await api("/encounters/" + e.id + "/status", "PUT", {
-                    status: e.status === "completed" ? "draft" : "completed",
-                  }),
-                );
-                await refresh();
-                notify(
-                  e.status === "completed"
-                    ? tr("Приём возвращён в работу")
-                    : tr("Приём завершён"),
-                );
-              })
-            }
-          >
-            {e.status === "completed" ? (
-              <RotateCcw size={16} />
-            ) : (
-              <CheckCheck size={17} />
-            )}{" "}
-            {e.status === "completed"
-              ? t("Вернуть в работу", "Reopen")
-              : t("Завершить приём", "Complete visit")}
-          </Button>
-        </div>
       </div>
-      <div
-        className="workspace-tabs"
-        role="tablist"
-        aria-label={tr("Разделы приёма")}
-      >
-        {[
-          ["record", t("Приём", "Visit"), BookOpen],
-          ["attachments", t("Вложения", "Attachments"), Paperclip],
-          ["documents", t("Документы", "Documents"), FileText],
-        ].map(([key, title, Icon]) => {
-          const I = Icon as any;
-          return (
-            <button
-              key={key as string}
-              type="button"
-              role="tab"
-              aria-selected={tab === key}
-              tabIndex={tab === key ? 0 : -1}
-              className={tab === key ? "active" : ""}
-              onClick={() => setTab(key as string)}
-              onKeyDown={(event) => {
-                if (
-                  !["ArrowLeft", "ArrowRight", "Home", "End"].includes(
-                    event.key,
-                  )
-                )
-                  return;
-                event.preventDefault();
-                const buttons = Array.from(
-                  event.currentTarget.parentElement!.querySelectorAll<HTMLButtonElement>(
-                    '[role="tab"]',
-                  ),
-                );
-                const index = buttons.indexOf(event.currentTarget);
-                const next =
-                  event.key === "Home"
-                    ? 0
-                    : event.key === "End"
-                      ? buttons.length - 1
-                      : (index +
-                          (event.key === "ArrowRight" ? 1 : -1) +
-                          buttons.length) %
-                        buttons.length;
-                buttons[next].focus();
-                buttons[next].click();
-              }}
-            >
-              <I size={17} aria-hidden="true" />
-              <span className="workspace-tab-label">{title as string}</span>
-              {key === "attachments" && (
-                <span className="workspace-tab-count">
-                  {e.attachments.length}
-                </span>
-              )}
-              {key === "documents" && (
-                <span className="workspace-tab-count">
-                  {e.documents.length}
-                </span>
-              )}
-            </button>
-          );
-        })}
-      </div>
-      {tab === "record" && (
-        <>
-          {e.analysis_stale && (
-            <p className="sheet-warning" role="status">
-              {t(
-                "Разбор устарел — проверьте изменения текста.",
-                "Analysis outdated — review transcript changes.",
-              )}
-            </p>
-          )}
-          <div className="clinical-grid">
-            <section className="panel transcript-panel">
-              <div className="panel-heading">
-                <h2>{t("Разговор", "Conversation")}</h2>
+      <div className="visit-focus-layout">
+        <aside className="visit-focus-aside" hidden={fullText}>
+          <div
+            className="workspace-tabs"
+            role="tablist"
+            aria-label={tr("Разделы приёма")}
+          >
+            {[
+              ["record", t("Приём", "Visit"), BookOpen],
+              ["overview", t("Краткий обзор", "Overview"), ClipboardList],
+              ["documents", t("Документы", "Documents"), FileText],
+            ].map(([key, title, Icon]) => {
+              const I = Icon as any;
+              return (
                 <button
-                  className="text-button transcript-edit"
-                  aria-pressed={editingText}
-                  onClick={() => setEditingText(!editingText)}
-                >
-                  <Pencil size={14} />
-                  {editingText ? t("Готово", "Done") : t("Изменить", "Edit")}
-                </button>
-                <span className="subtle">
-                  v{e.input_version} · {segments.length}{" "}
-                  {t("фрагментов", "segments")}
-                </span>
-              </div>
-              <div className="transcript-tools">
-                <span>
-                  <span className="green-dot" />
-                  {e.scenario_id
-                    ? t("Подготовленный сценарий", "Prepared scenario")
-                    : t("Ручной ввод", "Manual input")}
-                </span>
-                {e.analysis && !e.analysis_stale && (
-                  <button
-                    className="text-button"
-                    onClick={() => setTranslation(!translation)}
-                  >
-                    <Globe size={15} />
-                    {translation
-                      ? t("Оригинал", "Original")
-                      : t("Перевод", "Translation")}
-                  </button>
-                )}
-              </div>
-              {translation && e.analysis && !e.analysis_stale ? (
-                <div className="translation-box">
-                  <span className="tiny-label">
-                    {t("ПОДГОТОВЛЕННЫЙ ПЕРЕВОД", "PREPARED TRANSLATION")}
-                  </span>
-                  <p>{e.analysis.translation}</p>
-                  <Button onClick={() => setTranslation(false)}>
-                    {t("Вернуться к оригиналу", "Back to original")}
-                  </Button>
-                </div>
-              ) : (
-                <div className="transcript-content">
-                  {segments.length ? (
-                    segments.map((s, i) => (
-                      <div
-                        className={
-                          "transcript-segment " +
-                          (/^(врач|doctor)$/i.test(s.speaker.trim())
-                            ? "speaker-doctor "
-                            : /^(пациент|patient)$/i.test(s.speaker.trim())
-                              ? "speaker-patient "
-                              : "speaker-unknown ") +
-                          (focusSource === i ? "highlighted" : "")
-                        }
-                        id={"source-" + i}
-                        key={i}
-                      >
-                        <div className="segment-meta">
-                          <span
-                            className={
-                              "speaker " +
-                              (/врач|doctor/i.test(s.speaker) ? "doctor" : "")
-                            }
-                          >
-                            {tr(s.speaker) || t("Участник", "Speaker")}
-                          </span>
-                          <span>{s.time || "—"}</span>
-                          <button
-                            hidden={!editingText}
-                            className="icon-button"
-                            aria-label={tr("Удалить фрагмент ") + (i + 1)}
-                            onClick={() => {
-                              setSegments(segments.filter((_, j) => i !== j));
-                              setTextDirty(true);
-                            }}
-                          >
-                            <X size={13} />
-                          </button>
-                        </div>
-                        {!editingText ? (
-                          <p className="segment-text">
-                            {s.text || t("Пустой фрагмент", "Empty segment")}
-                          </p>
-                        ) : (
-                          <textarea
-                            aria-label={tr("Текст фрагмента ") + (i + 1)}
-                            value={s.text}
-                            rows={Math.max(2, Math.ceil(s.text.length / 65))}
-                            maxLength={20000}
-                            onChange={(ev) => {
-                              setSegments(
-                                segments.map((seg, j) =>
-                                  i === j
-                                    ? { ...seg, text: ev.target.value }
-                                    : seg,
-                                ),
-                              );
-                              setTextDirty(true);
-                            }}
-                          />
-                        )}
-                      </div>
-                    ))
-                  ) : (
-                    <Empty
-                      icon={BookOpen}
-                      title={t(
-                        "Добавьте текст приёма",
-                        "Add consultation text",
-                      )}
-                      text={t(
-                        "Запишите разговор или краткие заметки вручную. Карточка также доступна для ручного заполнения.",
-                        "Enter the conversation or brief notes manually. You can also fill in the record yourself.",
-                      )}
-                    />
-                  )}
-                </div>
-              )}
-              <div
-                className="transcript-bottom"
-                hidden={!editingText && !textDirty}
-              >
-                <Button
-                  variant="ghost"
-                  disabled={!!busy}
-                  onClick={() => {
-                    setEditingText(true);
-                    setSegments([
-                      ...segments,
-                      {
-                        speaker: segments.length % 2 ? "Врач" : "Пациент",
-                        text: "",
-                        time: "",
-                      },
-                    ]);
-                    setTextDirty(true);
-                  }}
-                >
-                  <Plus size={16} />
-                  {t("Добавить фрагмент", "Add segment")}
-                </Button>
-                <Button
-                  disabled={!textDirty || !!busy}
-                  onClick={() =>
-                    action("saveText", async () => {
-                      await saveText();
-                      notify("Текст сохранён");
-                    })
-                  }
-                >
-                  {busy === "saveText" ? (
-                    <Loader2 className="spin" size={15} />
-                  ) : (
-                    <Check size={15} />
-                  )}{" "}
-                  {t("Сохранить текст", "Save text")}
-                </Button>
-              </div>
-              <MedicalAnalysis
-                encounter={e}
-                workspaceDirty={textDirty || cardDirty}
-                onUpdate={setEncounter}
-                onDirty={setMedicalDirty}
-              />
-            </section>
-            <section className="panel clinical-card">
-              <div className="panel-heading">
-                <h2>{t("Карточка приёма", "Consultation record")}</h2>
-                <span className="badge green">
-                  {confirmed}/{filled} {t("проверено", "reviewed")}
-                </span>
-              </div>
-              {e.analysis && (
-                <details className="analysis-summary">
-                  <summary>
-                    {t("Резюме и уточнения", "Summary and clarifications")}
-                  </summary>
-                  <span className="tiny-label">
-                    <FileText size={13} />
-                    {t("ПОДГОТОВЛЕННОЕ РЕЗЮМЕ", "PREPARED SUMMARY")}
-                  </span>
-                  <p>{e.analysis.summary}</p>
-                  {e.analysis.missing?.length > 0 && (
-                    <details>
-                      <summary>
-                        {t("Требует уточнения", "Needs clarification")} ·{" "}
-                        {e.analysis.missing.length}
-                      </summary>
-                      <ul>
-                        {e.analysis.missing.map((m: string) => (
-                          <li key={m}>{m}</li>
-                        ))}
-                      </ul>
-                    </details>
-                  )}
-                </details>
-              )}
-              <div className="card-fields">
-                {Object.entries(FIELD_LABELS).map(([key, labels]) => (
-                  <details
-                    open={
-                      key === "complaints" ||
-                      card[key].status === "conflict" ||
-                      undefined
-                    }
-                    className={
-                      "clinical-field " +
-                      (card[key].status === "conflict" ? "conflict" : "")
-                    }
-                    key={key}
-                  >
-                    <summary className="clinical-label">
-                      <span className="clinical-field-name">
-                        {t(...labels)}
-                      </span>
-                      <span className="field-toggle">
-                        <span className="when-closed">
-                          {t("Изменить", "Edit")}
-                        </span>
-                        <span className="when-open">
-                          {t("Свернуть", "Collapse")}
-                        </span>
-                        <ChevronRight size={14} />
-                      </span>
-                    </summary>
-                    <div className={"field-status " + card[key].status}>
-                      {tr(STATUS[card[key].status])}
-                    </div>
-                    <label className="sr-only" htmlFor={"field-" + key}>
-                      {t(...labels)}
-                    </label>
-                    <AutoGrowTextarea
-                      id={"field-" + key}
-                      value={card[key].value}
-                      rows={2}
-                      maxLength={10000}
-                      placeholder={t(
-                        "Не указано — заполните вручную",
-                        "Not specified — enter manually",
-                      )}
-                      onChange={(ev) => setField(key, ev.target.value)}
-                    />
-                    <div className="field-bottom">
-                      {card[key].source !== null &&
-                      e.analysis &&
-                      !e.analysis_stale ? (
-                        <button
-                          className="source-link"
-                          onClick={() => {
-                            setTranslation(false);
-                            setFocusSource(card[key].source);
-                            setTimeout(
-                              () =>
-                                document
-                                  .getElementById("source-" + card[key].source)
-                                  ?.scrollIntoView({
-                                    behavior:
-                                      window.matchMedia(
-                                        "(prefers-reduced-motion: reduce)",
-                                      ).matches ||
-                                      document.documentElement.dataset
-                                        .reducedMotion === "true"
-                                        ? "auto"
-                                        : "smooth",
-                                    block: "center",
-                                  }),
-                              30,
-                            );
-                          }}
-                        >
-                          <BookOpen size={12} />
-                          {t("Источник", "Source")} ·{" "}
-                          {(card[key].source || 0) + 1}
-                        </button>
-                      ) : (
-                        <span className="subtle">
-                          {t("Ручное заполнение", "Manual input")}
-                        </span>
-                      )}
-                      <button
-                        className={
-                          "confirm-field " +
-                          (card[key].status === "confirmed" ? "checked" : "")
-                        }
-                        disabled={!card[key].value.trim()}
-                        onClick={() => confirmField(key)}
-                      >
-                        <Check size={13} />
-                        {card[key].status === "confirmed"
-                          ? t("Подтверждено", "Confirmed")
-                          : t("Подтвердить", "Confirm")}
-                      </button>
-                    </div>
-                  </details>
-                ))}
-              </div>
-              <details className="notes-field">
-                <summary>{t("Заметки врача", "Doctor’s notes")}</summary>
-                <label className="field">
-                  {t("Заметки врача", "Doctor’s notes")}
-                  <textarea
-                    rows={3}
-                    maxLength={10000}
-                    value={notes}
-                    onChange={(ev) => {
-                      setNotes(ev.target.value);
-                      setCardDirty(true);
-                    }}
-                    placeholder={t(
-                      "Дополнительные сведения и уточнения",
-                      "Additional details and clarifications",
-                    )}
-                  />
-                </label>
-              </details>
-              <div className="card-actions">
-                <Button
-                  variant="ghost"
-                  onClick={() => {
-                    setCard(
-                      Object.fromEntries(
-                        Object.entries(card).map(([k, v]) => [
-                          k,
-                          v.value.trim() && v.status !== "conflict"
-                            ? { ...v, status: "confirmed" }
-                            : v,
-                        ]),
+                  key={key as string}
+                  type="button"
+                  role="tab"
+                  aria-selected={tab === key}
+                  tabIndex={tab === key ? 0 : -1}
+                  className={tab === key ? "active" : ""}
+                  onClick={() => setTab(key as string)}
+                  onKeyDown={(event) => {
+                    if (
+                      ![
+                        "ArrowLeft",
+                        "ArrowRight",
+                        "ArrowUp",
+                        "ArrowDown",
+                        "Home",
+                        "End",
+                      ].includes(event.key)
+                    )
+                      return;
+                    event.preventDefault();
+                    const buttons = Array.from(
+                      event.currentTarget.parentElement!.querySelectorAll<HTMLButtonElement>(
+                        '[role="tab"]',
                       ),
                     );
-                    setCardDirty(true);
+                    const index = buttons.indexOf(event.currentTarget);
+                    const next =
+                      event.key === "Home"
+                        ? 0
+                        : event.key === "End"
+                          ? buttons.length - 1
+                          : (index +
+                              (["ArrowRight", "ArrowDown"].includes(event.key)
+                                ? 1
+                                : -1) +
+                              buttons.length) %
+                            buttons.length;
+                    buttons[next].focus();
+                    buttons[next].click();
                   }}
                 >
-                  <CheckCheck size={15} />
-                  {t("Подтвердить без конфликтов", "Confirm non-conflicting")}
-                </Button>
-                <Button
-                  variant="primary"
-                  disabled={!cardDirty || !!busy}
-                  onClick={() =>
-                    action("saveCard", async () => {
-                      await saveCard();
-                      notify("Карточка сохранена");
-                    })
-                  }
-                >
-                  {busy === "saveCard" ? (
-                    <Loader2 className="spin" size={16} />
-                  ) : (
-                    <Check size={16} />
-                  )}{" "}
-                  {t("Сохранить", "Save")}
-                </Button>
-              </div>
-              <button
-                className="create-sheet-document"
-                disabled={!!busy}
-                onClick={() =>
-                  action("proposals", async () => {
-                    if (textDirty) await saveText();
-                    if (cardDirty) await saveCard();
-                    setSuggestionsOpen(true);
-                  })
-                }
-              >
-                {t("Создать документ", "Create document")}
-                <ArrowUpRight size={16} />
-              </button>
-            </section>
+                  <I size={17} aria-hidden="true" />
+                  <span className="workspace-tab-label">{title as string}</span>
+                  {key === "attachments" && (
+                    <span className="workspace-tab-count">
+                      {e.attachments.length}
+                    </span>
+                  )}
+                  {key === "documents" && (
+                    <span className="workspace-tab-count">
+                      {e.documents.length}
+                    </span>
+                  )}
+                </button>
+              );
+            })}
           </div>
-          {e.analysis && (
-            <details className="panel suggested-docs">
-              <summary>
-                {t("Предложенные документы", "Suggested documents")}
-              </summary>
-              <div className="panel-heading">
-                <h2>{t("Предложенные документы", "Suggested documents")}</h2>
-                <span className="tiny-label">
-                  <FileText size={13} />
-                  {t("Из сведений приёма", "From visit details")}
-                </span>
-              </div>
-              <div className="suggestion-grid">
-                {e.analysis.suggestions.map((s: any) => (
-                  <button
-                    key={s.type}
+          <TranscriptLegend
+            english={lang !== "ru"}
+            selected={selectedCategory}
+            showDescription={!selectedAnnotation}
+            onOpenChange={setLegendOpen}
+            onSelect={(category) => {
+              setSelectedCategory(category);
+              setSelectedAnnotation(null);
+            }}
+          />
+          <VoiceSession
+            onToggle={() => audioControlRef.current?.toggle()}
+            detachedTrigger={fullText}
+            disabled={textDirty || cardDirty}
+            panelHost={voicePanelHost}
+            hiddenTrigger={legendOpen}
+            activity={voiceActivity}
+            analyzing={voiceAnalyzing}
+            english={lang !== "ru"}
+          >
+            <MedicalAnalysis
+              audioControlRef={audioControlRef}
+              encounter={e}
+              workspaceDirty={textDirty || cardDirty}
+              onUpdate={setEncounter}
+              onDirty={setMedicalDirty}
+              onResult={setMedicalLink}
+              onActivity={setVoiceActivity}
+              onAnalyzing={setVoiceAnalyzing}
+            />
+          </VoiceSession>
+        </aside>
+        <div className="visit-focus-content">
+          <div className="visit-timeline-toolbar">
+            {tab === "record" && transcriptTools}
+            {!fullText && visitActions}
+          </div>
+          <div hidden={tab !== "record" && tab !== "overview"}>
+            {e.analysis_stale && (
+              <p className="sheet-warning" role="status">
+                {t(
+                  "Разбор устарел — проверьте изменения текста.",
+                  "Analysis outdated — review transcript changes.",
+                )}
+              </p>
+            )}
+            <div className="clinical-grid">
+              <section
+                ref={transcriptPanelRef}
+                className="panel transcript-panel"
+                hidden={tab !== "record"}
+                aria-label={t("Текст приёма", "Visit transcript")}
+              >
+                {translation && e.analysis && !e.analysis_stale ? (
+                  <div className="translation-box">
+                    <span className="tiny-label">
+                      {t("ПОДГОТОВЛЕННЫЙ ПЕРЕВОД", "PREPARED TRANSLATION")}
+                    </span>
+                    <p>{e.analysis.translation}</p>
+                    <Button onClick={() => setTranslation(false)}>
+                      {t("Вернуться к оригиналу", "Back to original")}
+                    </Button>
+                  </div>
+                ) : (
+                  <div
+                    className="transcript-content"
+                    id="visit-transcript-content"
+                  >
+                    {segments.length ? (
+                      segments.map((s, i) => (
+                        <div
+                          className={
+                            "transcript-segment " +
+                            (arrivalFrom !== null && i >= arrivalFrom
+                              ? "segment-arriving "
+                              : "") +
+                            (/^(врач|doctor)$/i.test(s.speaker.trim())
+                              ? "speaker-doctor "
+                              : /^(пациент|patient)$/i.test(s.speaker.trim())
+                                ? "speaker-patient "
+                                : "speaker-unknown ") +
+                            (focusSource === i ? "highlighted" : "")
+                          }
+                          id={"source-" + i}
+                          key={i}
+                        >
+                          <div className="segment-meta">
+                            <span
+                              className={
+                                "speaker " +
+                                (/врач|doctor/i.test(s.speaker) ? "doctor" : "")
+                              }
+                            >
+                              {tr(s.speaker) || t("Участник", "Speaker")}
+                            </span>
+                            <span>{s.time || "—"}</span>
+                            <button
+                              hidden={!editingText}
+                              className="icon-button"
+                              aria-label={tr("Удалить фрагмент ") + (i + 1)}
+                              onClick={() => {
+                                setSegments(segments.filter((_, j) => i !== j));
+                                setTextDirty(true);
+                              }}
+                            >
+                              <X size={13} />
+                            </button>
+                          </div>
+                          {!editingText ? (
+                            <p className="segment-text">
+                              {marks[i]?.length
+                                ? (() => {
+                                    let cursor = 0;
+                                    const pieces: React.ReactNode[] = [];
+                                    for (const mark of marks[i]) {
+                                      pieces.push(
+                                        s.text.slice(cursor, mark.start),
+                                      );
+                                      pieces.push(
+                                        <button
+                                          type="button"
+                                          className={
+                                            "transcript-annotation semantic-" +
+                                            mark.category
+                                          }
+                                          key={mark.start}
+                                          aria-label={
+                                            semanticDescription(
+                                              mark.category,
+                                              lang !== "ru",
+                                            ).label +
+                                            ": " +
+                                            s.text.slice(mark.start, mark.end)
+                                          }
+                                          aria-expanded={
+                                            selectedAnnotation?.segment === i &&
+                                            selectedAnnotation.start ===
+                                              mark.start
+                                          }
+                                          aria-controls={
+                                            "annotation-detail-" + i
+                                          }
+                                          onKeyDown={(event) => {
+                                            if (event.key === "Escape") {
+                                              setSelectedAnnotation(null);
+                                              setSelectedCategory(null);
+                                            }
+                                          }}
+                                          onClick={() => {
+                                            const same =
+                                              selectedAnnotation?.segment ===
+                                                i &&
+                                              selectedAnnotation.start ===
+                                                mark.start;
+                                            setSelectedAnnotation(
+                                              same
+                                                ? null
+                                                : {
+                                                    segment: i,
+                                                    start: mark.start,
+                                                    category: mark.category,
+                                                  },
+                                            );
+                                            setSelectedCategory(
+                                              same ? null : mark.category,
+                                            );
+                                          }}
+                                        >
+                                          {s.text.slice(mark.start, mark.end)}
+                                        </button>,
+                                      );
+                                      cursor = mark.end;
+                                    }
+                                    pieces.push(s.text.slice(cursor));
+                                    return pieces;
+                                  })()
+                                : s.text ||
+                                  t("Пустой фрагмент", "Empty segment")}
+                            </p>
+                          ) : (
+                            <textarea
+                              aria-label={tr("Текст фрагмента ") + (i + 1)}
+                              value={s.text}
+                              rows={Math.max(2, Math.ceil(s.text.length / 65))}
+                              maxLength={20000}
+                              onChange={(ev) => {
+                                setSegments(
+                                  segments.map((seg, j) =>
+                                    i === j
+                                      ? { ...seg, text: ev.target.value }
+                                      : seg,
+                                  ),
+                                );
+                                setTextDirty(true);
+                              }}
+                            />
+                          )}
+                          <div
+                            id={"annotation-detail-" + i}
+                            hidden={
+                              editingText ||
+                              selectedAnnotation?.segment !== i ||
+                              !marks[i]?.some(
+                                (mark) =>
+                                  mark.start === selectedAnnotation?.start,
+                              )
+                            }
+                            className="transcript-annotation-detail"
+                          >
+                            {selectedAnnotation?.segment === i && (
+                              <>
+                                <div className="annotation-detail-heading">
+                                  <strong
+                                    className={
+                                      "semantic-" + selectedAnnotation.category
+                                    }
+                                  >
+                                    {
+                                      semanticDescription(
+                                        selectedAnnotation.category,
+                                        lang !== "ru",
+                                      ).label
+                                    }
+                                  </strong>
+                                  <button
+                                    type="button"
+                                    className="icon-button"
+                                    aria-label={t(
+                                      "Закрыть пояснение",
+                                      "Close explanation",
+                                    )}
+                                    onClick={() => {
+                                      setSelectedAnnotation(null);
+                                      setSelectedCategory(null);
+                                      document
+                                        .getElementById("source-" + i)
+                                        ?.querySelector<HTMLButtonElement>(
+                                          '[aria-expanded="true"]',
+                                        )
+                                        ?.focus();
+                                    }}
+                                  >
+                                    <X size={15} />
+                                  </button>
+                                </div>
+                                <p>
+                                  {
+                                    semanticDescription(
+                                      selectedAnnotation.category,
+                                      lang !== "ru",
+                                    ).description
+                                  }
+                                </p>
+                                <span className="annotation-detail-source">
+                                  {tr(s.speaker) || t("Участник", "Speaker")}
+                                  {s.time ? " · " + s.time : ""} ·{" "}
+                                  {t("Источник в тексте", "Verbatim source")}
+                                </span>
+                              </>
+                            )}
+                          </div>
+                        </div>
+                      ))
+                    ) : (
+                      <Empty
+                        icon={BookOpen}
+                        title={t(
+                          "Добавьте текст приёма",
+                          "Add consultation text",
+                        )}
+                        text=""
+                      >
+                        <Button onClick={() => setEditingText(true)}>
+                          {t("Добавить текст", "Add text")}
+                        </Button>
+                      </Empty>
+                    )}
+                  </div>
+                )}
+                <div
+                  className="transcript-bottom"
+                  hidden={!editingText && !textDirty}
+                >
+                  <Button
+                    variant="ghost"
+                    disabled={!!busy}
                     onClick={() => {
-                      setSuggestionsOpen(true);
+                      setEditingText(true);
+                      setSegments([
+                        ...segments,
+                        {
+                          speaker: segments.length % 2 ? "Врач" : "Пациент",
+                          text: "",
+                          time: "",
+                        },
+                      ]);
+                      setTextDirty(true);
                     }}
                   >
-                    <span className="document-icon">
-                      <FileText size={21} />
-                    </span>
-                    <div>
-                      <strong>{t(...TEMPLATES[s.type])}</strong>
-                      <p>{s.reason}</p>
-                    </div>
-                    <ArrowUpRight size={18} />
-                  </button>
-                ))}
-              </div>
-            </details>
-          )}
-        </>
-      )}
-      {tab === "attachments" && (
-        <section className="panel visit-detail-panel">
-          <div className="panel-heading">
-            <h2>{t("Материалы от клиники", "Clinic attachments")}</h2>
-            <Button
-              variant="primary"
-              disabled={!!busy}
-              onClick={() => uploadRef.current?.click()}
-            >
-              <Plus size={16} />
-              {t("Прикрепить справку", "Attach a document")}
-            </Button>
-            <input
-              hidden
-              ref={uploadRef}
-              type="file"
-              accept="application/pdf,image/png,image/jpeg"
-              onChange={(ev) => {
-                const file = ev.target.files?.[0];
-                if (!file) return;
-                ev.target.value = "";
-                if (file.size > 20 * 1024 * 1024) {
-                  notify("Максимальный размер — 20 МБ", true);
-                  return;
-                }
-                action("upload", async () => {
-                  const data = new FormData();
-                  data.append("file", file);
-                  await api(
-                    "/encounters/" + e.id + "/attachments",
-                    "POST",
-                    data,
-                  );
-                  setEncounter(await api("/encounters/" + e.id));
-                  notify("Файл прикреплён от имени клиники");
-                });
-              }}
-            />
-          </div>
-          {e.attachments.length ? (
-            <div className="document-list">
-              {e.attachments.map((a) => (
-                <div className="attachment-row" key={a.id}>
-                  <span className="document-icon">
-                    <Paperclip size={20} />
-                  </span>
-                  <div>
-                    <strong>{a.name}</strong>
-                    <span>
-                      {a.source} · {(a.size / 1024).toFixed(1)}{" "}
-                      <L text=" КБ ·" /> {date(a.created)}
-                    </span>
-                  </div>
-                  <a
-                    className="button"
-                    href={"/workspace/api/attachments/" + a.id + "/file"}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                  >
-                    {t("Открыть", "Open")}
-                    <ArrowUpRight size={15} />
-                  </a>
-                  <button
-                    className="icon-button"
-                    aria-label={tr("Удалить вложение ") + a.name}
+                    <Plus size={16} />
+                    {t("Добавить фрагмент", "Add segment")}
+                  </Button>
+                  <Button
+                    disabled={!textDirty || !!busy}
                     onClick={() =>
-                      ask(tr("Удалить вложение?"), a.name, async () => {
-                        await api("/attachments/" + a.id, "DELETE");
-                        setEncounter(await api("/encounters/" + e.id));
-                        notify("Вложение удалено");
+                      action("saveText", async () => {
+                        await saveText();
+                        notify("Текст сохранён");
                       })
                     }
                   >
-                    <Trash2 size={16} />
-                  </button>
+                    {busy === "saveText" ? (
+                      <Loader2 className="spin" size={15} />
+                    ) : (
+                      <Check size={15} />
+                    )}{" "}
+                    {t("Сохранить текст", "Save text")}
+                  </Button>
                 </div>
-              ))}
-            </div>
-          ) : (
-            <Empty
-              icon={Paperclip}
-              title={t(
-                "Добавьте справку или исследование",
-                "Attach a document or test result",
-              )}
-              text={t(
-                "PDF, JPEG или PNG до 20 МБ. Файл будет сохранён; распознавание содержимого пока не подключено.",
-                "PDF, JPEG or PNG up to 20 MB. The file is saved; content recognition is not connected.",
-              )}
-            >
-              <Button onClick={() => uploadRef.current?.click()}>
-                <Paperclip size={16} />
-                {t("Выбрать файл", "Choose file")}
-              </Button>
-            </Empty>
-          )}
-          <div className="panel-foot">
-            <ShieldCheck size={15} />
-            {t(
-              "Файлы доступны только после входа в рабочее место.",
-              "Files are accessible only after signing in.",
-            )}
-          </div>
-        </section>
-      )}
-      {tab === "documents" && (
-        <section className="panel visit-detail-panel">
-          <div className="panel-heading">
-            <h2>{t("Документы приёма", "Visit documents")}</h2>
-          </div>
-          <details className="document-template-picker">
-            <summary>
-              <Plus size={16} />
-              {t("Создать документ", "Create document")}
-            </summary>
-            <div className="template-grid">
-              {Object.entries(TEMPLATES).map(([type, labels]) => (
-                <button
-                  key={type}
-                  onClick={() => {
-                    setDocType(type);
-                    setStudy("");
-                    setReason("");
-                    setDocNotes(notes);
-                    setDocLang(lang);
-                  }}
-                >
-                  <FileText size={22} />
-                  <strong>{t(...labels)}</strong>
-                  <span>
-                    {t("Создать черновик", "Create draft")}
-                    <Plus size={15} />
+              </section>
+              <section
+                className="panel clinical-card"
+                hidden={tab !== "overview"}
+              >
+                <div className="panel-heading">
+                  <h2>{t("Краткий обзор", "Overview")}</h2>
+                  <span className="badge green">
+                    {confirmed}/{filled} {t("проверено", "reviewed")}
                   </span>
-                </button>
-              ))}
-            </div>
-          </details>
-          {e.documents.length ? (
-            <div className="document-list">
-              {e.documents.map((d) => (
-                <button
-                  className="document-row"
-                  key={d.id}
-                  onClick={() => action("doc", () => openDoc(d.id))}
-                >
-                  <span className="document-icon">
-                    <FileText size={21} />
-                  </span>
-                  <div>
-                    <strong>{t(...TEMPLATES[d.type])}</strong>
-                    <span>
-                      v{d.version} · {date(d.created)}
+                </div>
+                {e.analysis && (
+                  <details className="analysis-summary" open>
+                    <summary>
+                      {t("Резюме и уточнения", "Summary and clarifications")}
+                    </summary>
+                    <span className="tiny-label">
+                      <FileText size={13} />
+                      {t("ПОДГОТОВЛЕННОЕ РЕЗЮМЕ", "PREPARED SUMMARY")}
                     </span>
-                  </div>
-                  <span
-                    className={
-                      "badge " + (d.status === "reviewed" ? "green" : "")
+                    <p>{e.analysis.summary}</p>
+                    {e.analysis.missing?.length > 0 && (
+                      <details>
+                        <summary>
+                          {t("Требует уточнения", "Needs clarification")} ·{" "}
+                          {e.analysis.missing.length}
+                        </summary>
+                        <ul>
+                          {e.analysis.missing.map((m: string) => (
+                            <li key={m}>{m}</li>
+                          ))}
+                        </ul>
+                      </details>
+                    )}
+                  </details>
+                )}
+                <div className="card-fields">
+                  {Object.entries(FIELD_LABELS).map(([key, labels]) => (
+                    <details
+                      open={
+                        key === "complaints" ||
+                        card[key].status === "conflict" ||
+                        undefined
+                      }
+                      className={
+                        "clinical-field " +
+                        (card[key].status === "conflict" ? "conflict" : "")
+                      }
+                      key={key}
+                    >
+                      <summary className="clinical-label">
+                        <span className="clinical-field-name">
+                          {t(...labels)}
+                          <span className="clinical-value-preview">
+                            {card[key].value ||
+                              t("Не указано", "Not specified")}
+                          </span>
+                        </span>
+                        <span className="field-toggle">
+                          <span className="when-closed">
+                            {t("Изменить", "Edit")}
+                          </span>
+                          <span className="when-open">
+                            {t("Свернуть", "Collapse")}
+                          </span>
+                          <ChevronRight size={14} />
+                        </span>
+                      </summary>
+                      <div className={"field-status " + card[key].status}>
+                        {tr(STATUS[card[key].status])}
+                      </div>
+                      <label className="sr-only" htmlFor={"field-" + key}>
+                        {t(...labels)}
+                      </label>
+                      <AutoGrowTextarea
+                        id={"field-" + key}
+                        value={card[key].value}
+                        rows={2}
+                        maxLength={10000}
+                        placeholder={t(
+                          "Не указано — заполните вручную",
+                          "Not specified — enter manually",
+                        )}
+                        onChange={(ev) => setField(key, ev.target.value)}
+                      />
+                      <div className="field-bottom">
+                        {card[key].source !== null &&
+                        e.analysis &&
+                        !e.analysis_stale ? (
+                          <button
+                            className="source-link"
+                            onClick={() => {
+                              setTab("record");
+                              setTranslation(false);
+                              setFocusSource(card[key].source);
+                              setTimeout(
+                                () =>
+                                  document
+                                    .getElementById(
+                                      "source-" + card[key].source,
+                                    )
+                                    ?.scrollIntoView({
+                                      behavior:
+                                        window.matchMedia(
+                                          "(prefers-reduced-motion: reduce)",
+                                        ).matches ||
+                                        document.documentElement.dataset
+                                          .reducedMotion === "true"
+                                          ? "auto"
+                                          : "smooth",
+                                      block: "center",
+                                    }),
+                                30,
+                              );
+                            }}
+                          >
+                            <BookOpen size={12} />
+                            {t("Источник", "Source")} ·{" "}
+                            {(card[key].source || 0) + 1}
+                          </button>
+                        ) : (
+                          <span className="subtle">
+                            {t("Ручное заполнение", "Manual input")}
+                          </span>
+                        )}
+                        <button
+                          className={
+                            "confirm-field " +
+                            (card[key].status === "confirmed" ? "checked" : "")
+                          }
+                          disabled={!card[key].value.trim()}
+                          onClick={() => confirmField(key)}
+                        >
+                          <Check size={13} />
+                          {card[key].status === "confirmed"
+                            ? t("Подтверждено", "Confirmed")
+                            : t("Подтвердить", "Confirm")}
+                        </button>
+                      </div>
+                    </details>
+                  ))}
+                </div>
+                <details className="notes-field">
+                  <summary>{t("Заметки врача", "Doctor’s notes")}</summary>
+                  <label className="field">
+                    {t("Заметки врача", "Doctor’s notes")}
+                    <textarea
+                      rows={3}
+                      maxLength={10000}
+                      value={notes}
+                      onChange={(ev) => {
+                        setNotes(ev.target.value);
+                        setCardDirty(true);
+                      }}
+                      placeholder={t(
+                        "Дополнительные сведения и уточнения",
+                        "Additional details and clarifications",
+                      )}
+                    />
+                  </label>
+                </details>
+                <div className="card-actions">
+                  <Button
+                    variant="ghost"
+                    onClick={() => {
+                      setCard(
+                        Object.fromEntries(
+                          Object.entries(card).map(([k, v]) => [
+                            k,
+                            v.value.trim() && v.status !== "conflict"
+                              ? { ...v, status: "confirmed" }
+                              : v,
+                          ]),
+                        ),
+                      );
+                      setCardDirty(true);
+                    }}
+                  >
+                    <CheckCheck size={15} />
+                    {t("Подтвердить без конфликтов", "Confirm non-conflicting")}
+                  </Button>
+                  <Button
+                    variant="primary"
+                    disabled={!cardDirty || !!busy}
+                    onClick={() =>
+                      action("saveCard", async () => {
+                        await saveCard();
+                        notify("Карточка сохранена");
+                      })
                     }
                   >
-                    {d.status === "reviewed"
-                      ? t("Проверен", "Reviewed")
-                      : t("Черновик", "Draft")}
-                  </span>
-                  <ChevronRight size={16} />
+                    {busy === "saveCard" ? (
+                      <Loader2 className="spin" size={16} />
+                    ) : (
+                      <Check size={16} />
+                    )}{" "}
+                    {t("Сохранить", "Save")}
+                  </Button>
+                </div>
+                <button
+                  className="create-sheet-document"
+                  disabled={!!busy}
+                  onClick={() =>
+                    action("proposals", async () => {
+                      if (textDirty) await saveText();
+                      if (cardDirty) await saveCard();
+                      setSuggestionsOpen(true);
+                    })
+                  }
+                >
+                  {t("Создать документ", "Create document")}
+                  <ArrowUpRight size={16} />
                 </button>
-              ))}
+              </section>
             </div>
-          ) : (
-            <Empty
-              icon={FileText}
-              title={t("Документов пока нет", "No documents yet")}
-              text={t(
-                "Документ сохранит снимок сведений. Изменения в карточке не меняют готовые версии.",
-                "Each document stores a snapshot. Later changes to the record do not change saved versions.",
+            {tab === "overview" && e.analysis && (
+              <details className="panel suggested-docs">
+                <summary>
+                  {t("Предложенные документы", "Suggested documents")}
+                </summary>
+                <div className="panel-heading">
+                  <h2>{t("Предложенные документы", "Suggested documents")}</h2>
+                  <span className="tiny-label">
+                    <FileText size={13} />
+                    {t("Из сведений приёма", "From visit details")}
+                  </span>
+                </div>
+                <div className="suggestion-grid">
+                  {e.analysis.suggestions.map((s: any) => (
+                    <button
+                      key={s.type}
+                      onClick={() => {
+                        setSuggestionsOpen(true);
+                      }}
+                    >
+                      <span className="document-icon">
+                        <FileText size={21} />
+                      </span>
+                      <div>
+                        <strong>{t(...TEMPLATES[s.type])}</strong>
+                        <p>{s.reason}</p>
+                      </div>
+                      <ArrowUpRight size={18} />
+                    </button>
+                  ))}
+                </div>
+              </details>
+            )}
+          </div>
+          {tab === "documents" && (
+            <details className="panel visit-detail-panel visit-materials">
+              <summary>{t("Материалы приёма", "Visit materials")}</summary>
+              <div className="panel-heading">
+                <h2>{t("Материалы от клиники", "Clinic attachments")}</h2>
+                <Button
+                  variant="primary"
+                  disabled={!!busy}
+                  onClick={() => uploadRef.current?.click()}
+                >
+                  <Plus size={16} />
+                  {t("Прикрепить справку", "Attach a document")}
+                </Button>
+                <input
+                  hidden
+                  ref={uploadRef}
+                  type="file"
+                  accept="application/pdf,image/png,image/jpeg"
+                  onChange={(ev) => {
+                    const file = ev.target.files?.[0];
+                    if (!file) return;
+                    ev.target.value = "";
+                    if (file.size > 20 * 1024 * 1024) {
+                      notify("Максимальный размер — 20 МБ", true);
+                      return;
+                    }
+                    action("upload", async () => {
+                      const data = new FormData();
+                      data.append("file", file);
+                      await api(
+                        "/encounters/" + e.id + "/attachments",
+                        "POST",
+                        data,
+                      );
+                      setEncounter(await api("/encounters/" + e.id));
+                      notify("Файл прикреплён от имени клиники");
+                    });
+                  }}
+                />
+              </div>
+              {e.attachments.length ? (
+                <div className="document-list">
+                  {e.attachments.map((a) => (
+                    <div className="attachment-row" key={a.id}>
+                      <span className="document-icon">
+                        <Paperclip size={20} />
+                      </span>
+                      <div>
+                        <strong>{a.name}</strong>
+                        <span>
+                          {a.source} · {(a.size / 1024).toFixed(1)}{" "}
+                          <L text=" КБ ·" /> {date(a.created)}
+                        </span>
+                      </div>
+                      <a
+                        className="button"
+                        href={"/workspace/api/attachments/" + a.id + "/file"}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        {t("Открыть", "Open")}
+                        <ArrowUpRight size={15} />
+                      </a>
+                      <button
+                        className="icon-button"
+                        aria-label={tr("Удалить вложение ") + a.name}
+                        onClick={() =>
+                          ask(tr("Удалить вложение?"), a.name, async () => {
+                            await api("/attachments/" + a.id, "DELETE");
+                            setEncounter(await api("/encounters/" + e.id));
+                            notify("Вложение удалено");
+                          })
+                        }
+                      >
+                        <Trash2 size={16} />
+                      </button>
+                    </div>
+                  ))}
+                </div>
+              ) : (
+                <Empty
+                  icon={Paperclip}
+                  title={t(
+                    "Добавьте справку или исследование",
+                    "Attach a document or test result",
+                  )}
+                  text={t(
+                    "PDF, JPEG или PNG до 20 МБ. Файл будет сохранён; распознавание содержимого пока не подключено.",
+                    "PDF, JPEG or PNG up to 20 MB. The file is saved; content recognition is not connected.",
+                  )}
+                >
+                  <Button onClick={() => uploadRef.current?.click()}>
+                    <Paperclip size={16} />
+                    {t("Выбрать файл", "Choose file")}
+                  </Button>
+                </Empty>
               )}
-            />
+              <div className="panel-foot">
+                <ShieldCheck size={15} />
+                {t(
+                  "Файлы доступны только после входа в рабочее место.",
+                  "Files are accessible only after signing in.",
+                )}
+              </div>
+            </details>
           )}
-        </section>
-      )}
+          {tab === "documents" && (
+            <section className="panel visit-detail-panel">
+              <div className="panel-heading">
+                <h2>{t("Документы приёма", "Visit documents")}</h2>
+              </div>
+              <details className="document-template-picker">
+                <summary>
+                  <Plus size={16} />
+                  {t("Создать документ", "Create document")}
+                </summary>
+                <div className="template-grid">
+                  {Object.entries(TEMPLATES).map(([type, labels]) => (
+                    <button
+                      key={type}
+                      onClick={() => {
+                        setDocType(type);
+                        setStudy("");
+                        setReason("");
+                        setDocNotes(notes);
+                        setDocLang(lang);
+                      }}
+                    >
+                      <FileText size={22} />
+                      <strong>{t(...labels)}</strong>
+                      <span>
+                        {t("Создать черновик", "Create draft")}
+                        <Plus size={15} />
+                      </span>
+                    </button>
+                  ))}
+                </div>
+              </details>
+              {e.documents.length ? (
+                <div className="document-list">
+                  {e.documents.map((d) => (
+                    <button
+                      className="document-row"
+                      key={d.id}
+                      onClick={() => action("doc", () => openDoc(d.id))}
+                    >
+                      <span className="document-icon">
+                        <FileText size={21} />
+                      </span>
+                      <div>
+                        <strong>{t(...TEMPLATES[d.type])}</strong>
+                        <span>
+                          v{d.version} · {date(d.created)}
+                        </span>
+                      </div>
+                      <span
+                        className={
+                          "badge " + (d.status === "reviewed" ? "green" : "")
+                        }
+                      >
+                        {d.status === "reviewed"
+                          ? t("Проверен", "Reviewed")
+                          : t("Черновик", "Draft")}
+                      </span>
+                      <ChevronRight size={16} />
+                    </button>
+                  ))}
+                </div>
+              ) : (
+                <Empty
+                  icon={FileText}
+                  title={t("Документов пока нет", "No documents yet")}
+                  text={t(
+                    "Документ сохранит снимок сведений. Изменения в карточке не меняют готовые версии.",
+                    "Each document stores a snapshot. Later changes to the record do not change saved versions.",
+                  )}
+                />
+              )}
+            </section>
+          )}
+          <div className="voice-controls-host" ref={setVoicePanelHost} />
+        </div>
+      </div>
       {docType && (
         <Modal title={t(...TEMPLATES[docType])} onClose={() => setDocType("")}>
           <form
