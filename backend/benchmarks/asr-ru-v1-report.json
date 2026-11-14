@@ -1,0 +1,6853 @@
+{
+  "evaluation_version": "asr-ru-v1",
+  "manifest_sha256": "35f7682cc1ef42017fdc3b90db47916768fa44e7c9db9d725d3dda6b4b6a2d33",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "python": "3.13.7",
+  "packages": {
+    "faster-whisper": "1.2.1",
+    "ctranslate2": "4.9.0",
+    "onnxruntime": "1.32.0"
+  },
+  "runs": [
+    {
+      "mode": "baseline",
+      "model_version": "sha256:3e305921506d8872816023e4c273e75d2419fb89b24da97b4fe7bce14170d671",
+      "whisper_model": "../artifacts/asr-models/whisper-small",
+      "beam_size": 8,
+      "legacy_hotwords": "анамнез аллергия парацетамол ибупрофен амоксициллин цетиризин лозартан миллиграмм",
+      "vocabulary_version": null,
+      "totals": {
+        "wer": {
+          "reference": 93,
+          "errors": 45,
+          "substitutions": 35,
+          "deletions": 6,
+          "insertions": 4,
+          "rate": 0.4838709677419355
+        },
+        "cer": {
+          "reference": 743,
+          "errors": 116,
+          "substitutions": 44,
+          "deletions": 68,
+          "insertions": 4,
+          "rate": 0.15612382234185734
+        },
+        "term": {
+          "tp": 1,
+          "fn": 7,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 0.125
+        },
+        "drug": {
+          "tp": 3,
+          "fn": 8,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 0.2727272727272727
+        },
+        "investigation": {
+          "tp": 1,
+          "fn": 5,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 0.16666666666666666
+        },
+        "dose": {
+          "tp": 13,
+          "fn": 0,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 1.0
+        },
+        "negation": {
+          "tp": 7,
+          "fn": 4,
+          "fp": 1,
+          "precision": 0.875,
+          "recall": 0.6363636363636364
+        }
+      },
+      "by_specialty": {
+        "cardiology": {
+          "wer": {
+            "reference": 30,
+            "errors": 14,
+            "substitutions": 11,
+            "deletions": 1,
+            "insertions": 2,
+            "rate": 0.4666666666666667
+          },
+          "cer": {
+            "reference": 221,
+            "errors": 43,
+            "substitutions": 15,
+            "deletions": 28,
+            "insertions": 0,
+            "rate": 0.19457013574660634
+          },
+          "term": {
+            "tp": 0,
+            "fn": 2,
+            "fp": 0,
+            "precision": null,
+            "recall": 0.0
+          },
+          "drug": {
+            "tp": 1,
+            "fn": 2,
+            "fp": 0,
+            "precision": 1.0,
+            "recall": 0.3333333333333333
+          },
+          "investigation": {
+            "tp": 0,
+            "fn": 1,
+            "fp": 0,
+            "precision": null,
+            "recall": 0.0
+          },
+          "dose": {
+            "tp": 9,
+            "fn": 0,
+            "fp": 0,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "negation": {
+            "tp": 2,
+            "fn": 0,
+            "fp": 0,
+            "precision": 1.0,
+            "recall": 1.0
+          }
+        },
+        "endocrinology": {
+          "wer": {
+            "reference": 24,
+            "errors": 10,
+            "substitutions": 9,
+            "deletions": 1,
+            "insertions": 0,
+            "rate": 0.4166666666666667
+          },
+          "cer": {
+            "reference": 211,
+            "errors": 26,
+            "substitutions": 11,
+            "deletions": 13,
+            "insertions": 2,
+            "rate": 0.12322274881516587
+          },
+          "term": {
+            "tp": 0,
+            "fn": 2,
+            "fp": 0,
+            "precision": null,
+            "recall": 0.0
+          },
+          "drug": {
+            "tp": 1,
+            "fn": 3,
+            "fp": 0,
+            "precision": 1.0,
+            "recall": 0.25
+          },
+          "investigation": {
+            "tp": 1,
+            "fn": 1,
+            "fp": 0,
+            "precision": 1.0,
+            "recall": 0.5
+          },
+          "dose": {
+            "tp": 1,
+            "fn": 0,
+            "fp": 0,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "negation": {
+            "tp": 2,
+            "fn": 2,
+            "fp": 1,
+            "precision": 0.6666666666666666,
+            "recall": 0.5
+          }
+        },
+        "general": {
+          "wer": {
+            "reference": 9,
+            "errors": 6,
+            "substitutions": 4,
+            "deletions": 1,
+            "insertions": 1,
+            "rate": 0.6666666666666666
+          },
+          "cer": {
+            "reference": 58,
+            "errors": 6,
+            "substitutions": 4,
+            "deletions": 2,
+            "insertions": 0,
+            "rate": 0.10344827586206896
+          },
+          "term": {
+            "tp": 0,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null
+          },
+          "drug": {
+            "tp": 0,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null
+          },
+          "investigation": {
+            "tp": 0,
+            "fn": 1,
+            "fp": 0,
+            "precision": null,
+            "recall": 0.0
+          },
+          "dose": {
+            "tp": 0,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null
+          },
+          "negation": {
+            "tp": 1,
+            "fn": 1,
+            "fp": 0,
+            "precision": 1.0,
+            "recall": 0.5
+          }
+        },
+        "pulmonology": {
+          "wer": {
+            "reference": 30,
+            "errors": 15,
+            "substitutions": 11,
+            "deletions": 3,
+            "insertions": 1,
+            "rate": 0.5
+          },
+          "cer": {
+            "reference": 253,
+            "errors": 41,
+            "substitutions": 14,
+            "deletions": 25,
+            "insertions": 2,
+            "rate": 0.16205533596837945
+          },
+          "term": {
+            "tp": 1,
+            "fn": 3,
+            "fp": 0,
+            "precision": 1.0,
+            "recall": 0.25
+          },
+          "drug": {
+            "tp": 1,
+            "fn": 3,
+            "fp": 0,
+            "precision": 1.0,
+            "recall": 0.25
+          },
+          "investigation": {
+            "tp": 0,
+            "fn": 2,
+            "fp": 0,
+            "precision": null,
+            "recall": 0.0
+          },
+          "dose": {
+            "tp": 3,
+            "fn": 0,
+            "fp": 0,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "negation": {
+            "tp": 2,
+            "fn": 1,
+            "fp": 0,
+            "precision": 1.0,
+            "recall": 0.6666666666666666
+          }
+        }
+      },
+      "by_condition": {
+        "clean": {
+          "wer": {
+            "reference": 38,
+            "errors": 22,
+            "substitutions": 17,
+            "deletions": 2,
+            "insertions": 3,
+            "rate": 0.5789473684210527
+          },
+          "cer": {
+            "reference": 305,
+            "errors": 30,
+            "substitutions": 21,
+            "deletions": 7,
+            "insertions": 2,
+            "rate": 0.09836065573770492
+          },
+          "term": {
+            "tp": 1,
+            "fn": 5,
+            "fp": 0,
+            "precision": 1.0,
+            "recall": 0.16666666666666666
+          },
+          "drug": {
+            "tp": 0,
+            "fn": 5,
+            "fp": 0,
+            "precision": null,
+            "recall": 0.0
+          },
+          "investigation": {
+            "tp": 0,
+            "fn": 2,
+            "fp": 0,
+            "precision": null,
+            "recall": 0.0
+          },
+          "dose": {
+            "tp": 0,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null
+          },
+          "negation": {
+            "tp": 3,
+            "fn": 4,
+            "fp": 1,
+            "precision": 0.75,
+            "recall": 0.42857142857142855
+          }
+        },
+        "dialogue": {
+          "wer": {
+            "reference": 20,
+            "errors": 10,
+            "substitutions": 7,
+            "deletions": 3,
+            "insertions": 0,
+            "rate": 0.5
+          },
+          "cer": {
+            "reference": 159,
+            "errors": 53,
+            "substitutions": 11,
+            "deletions": 42,
+            "insertions": 0,
+            "rate": 0.3333333333333333
+          },
+          "term": {
+            "tp": 0,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null
+          },
+          "drug": {
+            "tp": 1,
+            "fn": 1,
+            "fp": 0,
+            "precision": 1.0,
+            "recall": 0.5
+          },
+          "investigation": {
+            "tp": 0,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null
+          },
+          "dose": {
+            "tp": 9,
+            "fn": 0,
+            "fp": 0,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "negation": {
+            "tp": 2,
+            "fn": 0,
+            "fp": 0,
+            "precision": 1.0,
+            "recall": 1.0
+          }
+        },
+        "fast": {
+          "wer": {
+            "reference": 17,
+            "errors": 4,
+            "substitutions": 4,
+            "deletions": 0,
+            "insertions": 0,
+            "rate": 0.23529411764705882
+          },
+          "cer": {
+            "reference": 132,
+            "errors": 8,
+            "substitutions": 4,
+            "deletions": 4,
+            "insertions": 0,
+            "rate": 0.06060606060606061
+          },
+          "term": {
+            "tp": 0,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null
+          },
+          "drug": {
+            "tp": 1,
+            "fn": 1,
+            "fp": 0,
+            "precision": 1.0,
+            "recall": 0.5
+          },
+          "investigation": {
+            "tp": 1,
+            "fn": 1,
+            "fp": 0,
+            "precision": 1.0,
+            "recall": 0.5
+          },
+          "dose": {
+            "tp": 3,
+            "fn": 0,
+            "fp": 0,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "negation": {
+            "tp": 1,
+            "fn": 0,
+            "fp": 0,
+            "precision": 1.0,
+            "recall": 1.0
+          }
+        },
+        "noise": {
+          "wer": {
+            "reference": 18,
+            "errors": 9,
+            "substitutions": 7,
+            "deletions": 1,
+            "insertions": 1,
+            "rate": 0.5
+          },
+          "cer": {
+            "reference": 147,
+            "errors": 25,
+            "substitutions": 8,
+            "deletions": 15,
+            "insertions": 2,
+            "rate": 0.17006802721088435
+          },
+          "term": {
+            "tp": 0,
+            "fn": 2,
+            "fp": 0,
+            "precision": null,
+            "recall": 0.0
+          },
+          "drug": {
+            "tp": 1,
+            "fn": 1,
+            "fp": 0,
+            "precision": 1.0,
+            "recall": 0.5
+          },
+          "investigation": {
+            "tp": 0,
+            "fn": 2,
+            "fp": 0,
+            "precision": null,
+            "recall": 0.0
+          },
+          "dose": {
+            "tp": 1,
+            "fn": 0,
+            "fp": 0,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "negation": {
+            "tp": 1,
+            "fn": 0,
+            "fp": 0,
+            "precision": 1.0,
+            "recall": 1.0
+          }
+        },
+        "silence": {
+          "wer": {
+            "reference": 0,
+            "errors": 0,
+            "substitutions": 0,
+            "deletions": 0,
+            "insertions": 0,
+            "rate": null
+          },
+          "cer": {
+            "reference": 0,
+            "errors": 0,
+            "substitutions": 0,
+            "deletions": 0,
+            "insertions": 0,
+            "rate": null
+          },
+          "term": {
+            "tp": 0,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null
+          },
+          "drug": {
+            "tp": 0,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null
+          },
+          "investigation": {
+            "tp": 0,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null
+          },
+          "dose": {
+            "tp": 0,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null
+          },
+          "negation": {
+            "tp": 0,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null
+          }
+        }
+      },
+      "model_load_seconds": 2.3929622000141535,
+      "peak_python_bytes": 22433796,
+      "inference_seconds": 27.521325599984266,
+      "samples": [
+        {
+          "id": "c01",
+          "profile": "cardiology",
+          "condition": "clean",
+          "reference": "со слов пациента назначен апиксабан на эхокагэ выявлена митральная регургитация",
+          "hypothesis": "сослов пациента назначен опексабан на эхо кг выявлена метральная регургита с",
+          "wer": {
+            "reference": 10,
+            "errors": 8,
+            "substitutions": 5,
+            "deletions": 1,
+            "insertions": 2
+          },
+          "cer": {
+            "reference": 79,
+            "errors": 10,
+            "substitutions": 7,
+            "deletions": 3,
+            "insertions": 0
+          },
+          "terms": {
+            "term": {
+              "tp": 0,
+              "fn": 2,
+              "fp": 0,
+              "reference_targets": [
+                "со слов пациента",
+                "митральная регургитация"
+              ],
+              "missing": [
+                "митральная регургитация",
+                "со слов пациента"
+              ],
+              "unexpected": []
+            },
+            "drug": {
+              "tp": 0,
+              "fn": 1,
+              "fp": 0,
+              "reference_targets": [
+                "апиксабан"
+              ],
+              "missing": [
+                "апиксабан"
+              ],
+              "unexpected": []
+            },
+            "investigation": {
+              "tp": 0,
+              "fn": 1,
+              "fp": 0,
+              "reference_targets": [
+                "эхокагэ"
+              ],
+              "missing": [
+                "эхокагэ"
+              ],
+              "unexpected": []
+            },
+            "dose": {
+              "tp": 0,
+              "fn": 0,
+              "fp": 0,
+              "reference_targets": [],
+              "missing": [],
+              "unexpected": []
+            },
+            "negation": {
+              "tp": 0,
+              "fn": 0,
+              "fp": 0,
+              "reference_targets": [],
+              "missing": [],
+              "unexpected": []
+            }
+          },
+          "audio_sha256": "9e34a0aef3ca659d9ffd924878cd2e47819cb80736c89a8f075aed44b03aaa36",
+          "audio_seconds": 7.609433106575963,
+          "inference_seconds": 3.2733014000114053
+        },
+        {
+          "id": "c02",
+          "profile": "cardiology",
+          "condition": "fast",
+          "reference": "лозап не принимает бисопролол пять миллиграммов один раз в сутки",
+          "hypothesis": "лозап не принимает бесопролол 5 миллиграммов один раз в сутки",
+          "wer": {
+            "reference": 10,
+            "errors": 2,
+            "substitutions": 2,
+            "deletions": 0,
+            "insertions": 0
+          },
+          "cer": {
+            "reference": 64,
+            "errors": 5,
+            "substitutions": 2,
+            "deletions": 3,
+            "insertions": 0
+          },
+          "terms": {
+            "term": {
+              "tp": 0,
+              "fn": 0,
+              "fp": 0,
+              "reference_targets": [],
+              "missing": [],
+              "unexpected": []
+            },
+            "drug": {
+              "tp": 1,
+              "fn": 1,
+              "fp": 0,
+              "reference_targets": [
+                "лозап",
+                "бисопролол"
+              ],
+              "missing": [
+                "бисопролол"
+              ],
+              "unexpected": []
+            },
+            "investigation": {
+              "tp": 0,
+              "fn": 0,
+              "fp": 0,
+              "reference_targets": [],
+              "missing": [],
+              "unexpected": []
+            },
+            "dose": {
+              "tp": 3,
+              "fn": 0,
+              "fp": 0,
+              "reference_targets": [
+                "пять миллиграммов",
+                "один раз в сутки"
+              ],
+              "missing": [],
+              "unexpected": []
+            },
+            "negation": {
+              "tp": 1,
+              "fn": 0,
+              "fp": 0,
+              "reference_targets": [
+                "не принимает"
+              ],
+              "missing": [],
+              "unexpected": []
+            }
+          },
+          "audio_sha256": "04989223666ddd25fa7a7393c1aa8408a81005d2e5f331c6616a4ec73d2c8e76",
+          "audio_seconds": 4.718548752834467,
+          "inference_seconds": 2.4425150000024587
+        },
+        {
+          "id": "c03",
+          "profile": "cardiology",
+          "condition": "dialogue",
+          "reference": "вам назначили пять или пятнадцать миллиграммов пять миллиграммов не пятнадцать",
+          "hypothesis": "вам назначили 5 или 15 миллиграммов 5 миллиграммов не 15",
+          "wer": {
+            "reference": 10,
+            "errors": 4,
+            "substitutions": 4,
+            "deletions": 0,
+            "insertions": 0
+          },
+          "cer": {
+            "reference": 78,
+            "errors": 28,
+            "substitutions": 6,
+            "deletions": 22,
+            "insertions": 0
+          },
+          "terms": {
+            "term": {
+              "tp": 0,
+              "fn": 0,
+              "fp": 0,
+              "reference_targets": [],
+              "missing": [],
+              "unexpected": []
+            },
+            "drug": {
+              "tp": 0,
+              "fn": 0,
+              "fp": 0,
+              "reference_targets": [],
+              "missing": [],
+              "unexpected": []
+            },
+            "investigation": {
+              "tp": 0,
+              "fn": 0,
+              "fp": 0,
+              "reference_targets": [],
+              "missing": [],
+              "unexpected": []
+            },
+            "dose": {
+              "tp": 6,
+              "fn": 0,
+              "fp": 0,
+              "reference_targets": [
+                "пять",
+                "пятнадцать",
+                "пять миллиграммов",
+                "пятнадцать миллиграммов"
+              ],
+              "missing": [],
+              "unexpected": []
+            },
+            "negation": {
+              "tp": 1,
+              "fn": 0,
+              "fp": 0,
+              "reference_targets": [
+                "не пятнадцать"
+              ],
+              "missing": [],
+              "unexpected": []
+            }
+          },
+          "audio_sha256": "2c09b76e6ec0803003b56cfa344a522f98fff3eeef6b0964efd400ef5b167053",
+          "audio_seconds": 6.5495691609977325,
+          "inference_seconds": 2.4159863000095356
+        },
+        {
+          "id": "p01",
+          "profile": "pulmonology",
+          "condition": "noise",
+          "reference": "при аускультации слышны сухие хрипы провели спирометрию с бронходилатационной пробой",
+          "hypothesis": "при аускутации слышны сухие хрипры провели с перометрию с бронхадилатоценной пробы",
+          "wer": {
+            "reference": 10,
+            "errors": 6,
+            "substitutions": 5,
+            "deletions": 0,
+            "insertions": 1
+          },
+          "cer": {
+            "reference": 84,
+            "errors": 11,
+            "substitutions": 5,
+            "deletions": 4,
+            "insertions": 2
+          },
+          "terms": {
+            "term": {
+              "tp": 0,
+              "fn": 2,
+              "fp": 0,
+              "reference_targets": [
+                "при аускультации",
+                "сухие хрипы"
+              ],
+              "missing": [
+                "при аускультации",
+                "сухие хрипы"
+              ],
+              "unexpected": []
+            },
+            "drug": {
+              "tp": 0,
+              "fn": 0,
+              "fp": 0,
+              "reference_targets": [],
+              "missing": [],
+              "unexpected": []
+            },
+            "investigation": {
+              "tp": 0,
+              "fn": 2,
+              "fp": 0,
+              "reference_targets": [
+                "спирометрию",
+                "бронходилатационной пробой"
+              ],
+              "missing": [
+                "бронходилатационной пробой",
+                "спирометрию"
+              ],
+              "unexpected": []
+            },
+            "dose": {
+              "tp": 0,
+              "fn": 0,
+              "fp": 0,
+              "reference_targets": [],
+              "missing": [],
+              "unexpected": []
+            },
+            "negation": {
+              "tp": 0,
+              "fn": 0,
+              "fp": 0,
+              "reference_targets": [],
+              "missing": [],
+              "unexpected": []
+            }
+          },
+          "audio_sha256": "99af88de29f3704b8f15caf64ac2a6946ec48c54e745e93466479cb05aaec418",
+          "audio_seconds": 5.972426303854875,
+          "inference_seconds": 3.0369524999987334
+        },
+        {
+          "id": "p02",
+          "profile": "pulmonology",
+          "condition": "clean",
+          "reference": "в анамнезе заболевания указана экспираторная одышка будесонида нет использует формотерол",
+          "hypothesis": "в анамнезе заболевания указана экспиратурная одышка будисанида нет использует форматерл",
+          "wer": {
+            "reference": 10,
+            "errors": 3,
+            "substitutions": 3,
+            "deletions": 0,
+            "insertions": 0
+          },
+          "cer": {
+            "reference": 88,
+            "errors": 5,
+            "substitutions": 4,
+            "deletions": 1,
+            "insertions": 0
+          },
+          "terms": {
+            "term": {
+              "tp": 1,
+              "fn": 1,
+              "fp": 0,
+              "reference_targets": [
+                "анамнезе заболевания",
+                "экспираторная одышка"
+              ],
+              "missing": [
+                "экспираторная одышка"
+              ],
+              "unexpected": []
+            },
+            "drug": {
+              "tp": 0,
+              "fn": 2,
+              "fp": 0,
+              "reference_targets": [
+                "будесонида",
+                "формотерол"
+              ],
+              "missing": [
+                "будесонида",
+                "формотерол"
+              ],
+              "unexpected": []
+            },
+            "investigation": {
+              "tp": 0,
+              "fn": 0,
+              "fp": 0,
+              "reference_targets": [],
+              "missing": [],
+              "unexpected": []
+            },
+            "dose": {
+              "tp": 0,
+              "fn": 0,
+              "fp": 0,
+              "reference_targets": [],
+              "missing": [],
+              "unexpected": []
+            },
+            "negation": {
+              "tp": 1,
+              "fn": 1,
+              "fp": 0,
+              "reference_targets": [
+                "будесонида нет"
+              ],
+              "missing": [
+                "будесонида нет"
+              ],
+              "unexpected": []
+            }
+          },
+          "audio_sha256": "295fc0a438603c3f6e9f9bc509970c53ee016bbd88426db4ec42187501448739",
+          "audio_seconds": 7.36562358276644,
+          "inference_seconds": 3.019835699989926
+        },
+        {
+          "id": "p03",
+          "profile": "pulmonology",
+          "condition": "dialogue",
+          "reference": "вентолин используете нет использую пульмикорт ноль целых пять десятых миллиграмма",
+          "hypothesis": "вентолин используйте нет использую пульмекорт 0.5 миллиграмма",
+          "wer": {
+            "reference": 10,
+            "errors": 6,
+            "substitutions": 3,
+            "deletions": 3,
+            "insertions": 0
+          },
+          "cer": {
+            "reference": 81,
+            "errors": 25,
+            "substitutions": 5,
+            "deletions": 20,
+            "insertions": 0
+          },
+          "terms": {
+            "term": {
+              "tp": 0,
+              "fn": 0,
+              "fp": 0,
+              "reference_targets": [],
+              "missing": [],
+              "unexpected": []
+            },
+            "drug": {
+              "tp": 1,
+              "fn": 1,
+              "fp": 0,
+              "reference_targets": [
+                "вентолин",
+                "пульмикорт"
+              ],
+              "missing": [
+                "пульмикорт"
+              ],
+              "unexpected": []
+            },
+            "investigation": {
+              "tp": 0,
+              "fn": 0,
+              "fp": 0,
+              "reference_targets": [],
+              "missing": [],
+              "unexpected": []
+            },
+            "dose": {
+              "tp": 3,
+              "fn": 0,
+              "fp": 0,
+              "reference_targets": [
+                "ноль целых пять десятых миллиграмма"
+              ],
+              "missing": [],
+              "unexpected": []
+            },
+            "negation": {
+              "tp": 1,
+              "fn": 0,
+              "fp": 0,
+              "reference_targets": [
+                "нет"
+              ],
+              "missing": [],
+              "unexpected": []
+            }
+          },
+          "audio_sha256": "9ccfaa67ff90ae8614c976360751e52bfb541094f33b637068bc5db55ec48a9c",
+          "audio_seconds": 7.896326530612245,
+          "inference_seconds": 2.4412356999819167
+        },
+        {
+          "id": "e01",
+          "profile": "endocrinology",
+          "condition": "fast",
+          "reference": "проверили уровень гликированного гемоглобина и тиреотропного гормона",
+          "hypothesis": "поверили уровень гликированного гемоглобина и тереотрапного гормона",
+          "wer": {
+            "reference": 7,
+            "errors": 2,
+            "substitutions": 2,
+            "deletions": 0,
+            "insertions": 0
+          },
+          "cer": {
+            "reference": 68,
+            "errors": 3,
+            "substitutions": 2,
+            "deletions": 1,
+            "insertions": 0
+          },
+          "terms": {
+            "term": {
+              "tp": 0,
+              "fn": 0,
+              "fp": 0,
+              "reference_targets": [],
+              "missing": [],
+              "unexpected": []
+            },
+            "drug": {
+              "tp": 0,
+              "fn": 0,
+              "fp": 0,
+              "reference_targets": [],
+              "missing": [],
+              "unexpected": []
+            },
+            "investigation": {
+              "tp": 1,
+              "fn": 1,
+              "fp": 0,
+              "reference_targets": [
+                "гликированного гемоглобина",
+                "тиреотропного гормона"
+              ],
+              "missing": [
+                "тиреотропного гормона"
+              ],
+              "unexpected": []
+            },
+            "dose": {
+              "tp": 0,
+              "fn": 0,
+              "fp": 0,
+              "reference_targets": [],
+              "missing": [],
+              "unexpected": []
+            },
+            "negation": {
+              "tp": 0,
+              "fn": 0,
+              "fp": 0,
+              "reference_targets": [],
+              "missing": [],
+              "unexpected": []
+            }
+          },
+          "audio_sha256": "b32cb10aceb35f434464ffe9a3c25ec5b6f2b3e6094039e17d57906744a92ac0",
+          "audio_seconds": 4.648888888888889,
+          "inference_seconds": 2.60135340000852
+        },
+        {
+          "id": "e02",
+          "profile": "endocrinology",
+          "condition": "noise",
+          "reference": "эутирокс двадцать пять микрограммов утром лозартан не принимает",
+          "hypothesis": "эутирекс 25 микрограммов утром лозартан не принимает",
+          "wer": {
+            "reference": 8,
+            "errors": 3,
+            "substitutions": 2,
+            "deletions": 1,
+            "insertions": 0
+          },
+          "cer": {
+            "reference": 63,
+            "errors": 14,
+            "substitutions": 3,
+            "deletions": 11,
+            "insertions": 0
+          },
+          "terms": {
+            "term": {
+              "tp": 0,
+              "fn": 0,
+              "fp": 0,
+              "reference_targets": [],
+              "missing": [],
+              "unexpected": []
+            },
+            "drug": {
+              "tp": 1,
+              "fn": 1,
+              "fp": 0,
+              "reference_targets": [
+                "эутирокс",
+                "лозартан"
+              ],
+              "missing": [
+                "эутирокс"
+              ],
+              "unexpected": []
+            },
+            "investigation": {
+              "tp": 0,
+              "fn": 0,
+              "fp": 0,
+              "reference_targets": [],
+              "missing": [],
+              "unexpected": []
+            },
+            "dose": {
+              "tp": 1,
+              "fn": 0,
+              "fp": 0,
+              "reference_targets": [
+                "двадцать пять микрограммов"
+              ],
+              "missing": [],
+              "unexpected": []
+            },
+            "negation": {
+              "tp": 1,
+              "fn": 0,
+              "fp": 0,
+              "reference_targets": [
+                "не принимает"
+              ],
+              "missing": [],
+              "unexpected": []
+            }
+          },
+          "audio_sha256": "e8e1bc8c27f694d3bbca3481288582d612477959620a0508589b71d83ee76e35",
+          "audio_seconds": 5.600907029478458,
+          "inference_seconds": 2.400987700006226
+        },
+        {
+          "id": "e03",
+          "profile": "endocrinology",
+          "condition": "clean",
+          "reference": "в анамнезе гипогликемия гипергликемию отрицает назначен левотироксин не тиамазол",
+          "hypothesis": "в анамнезе гипогликимия гиперкликимию отрицает назначение леватироксин не тямазал",
+          "wer": {
+            "reference": 9,
+            "errors": 5,
+            "substitutions": 5,
+            "deletions": 0,
+            "insertions": 0
+          },
+          "cer": {
+            "reference": 80,
+            "errors": 9,
+            "substitutions": 6,
+            "deletions": 1,
+            "insertions": 2
+          },
+          "terms": {
+            "term": {
+              "tp": 0,
+              "fn": 2,
+              "fp": 0,
+              "reference_targets": [
+                "гипогликемия",
+                "гипергликемию"
+              ],
+              "missing": [
+                "гипергликемию",
+                "гипогликемия"
+              ],
+              "unexpected": []
+            },
+            "drug": {
+              "tp": 0,
+              "fn": 2,
+              "fp": 0,
+              "reference_targets": [
+                "левотироксин",
+                "тиамазол"
+              ],
+              "missing": [
+                "левотироксин",
+                "тиамазол"
+              ],
+              "unexpected": []
+            },
+            "investigation": {
+              "tp": 0,
+              "fn": 0,
+              "fp": 0,
+              "reference_targets": [],
+              "missing": [],
+              "unexpected": []
+            },
+            "dose": {
+              "tp": 0,
+              "fn": 0,
+              "fp": 0,
+              "reference_targets": [],
+              "missing": [],
+              "unexpected": []
+            },
+            "negation": {
+              "tp": 1,
+              "fn": 2,
+              "fp": 1,
+              "reference_targets": [
+                "гипергликемию отрицает",
+                "не тиамазол"
+              ],
+              "missing": [
+                "гипергликемию отрицает",
+                "не тиамазол"
+              ],
+              "unexpected": [
+                "не тямазал"
+              ]
+            }
+          },
+          "audio_sha256": "59557a74c89bba56a564182c17f5ff320e3261aea3d7f67fb211cf226dcb6a8b",
+          "audio_seconds": 6.924444444444444,
+          "inference_seconds": 3.286266399984015
+        },
+        {
+          "id": "g01",
+          "profile": "general",
+          "condition": "clean",
+          "reference": "на узи патологии нет из лексикона пациента слово турбовинт",
+          "hypothesis": "наузи патологи нет из лексикона пациента слова туба винт",
+          "wer": {
+            "reference": 9,
+            "errors": 6,
+            "substitutions": 4,
+            "deletions": 1,
+            "insertions": 1
+          },
+          "cer": {
+            "reference": 58,
+            "errors": 6,
+            "substitutions": 4,
+            "deletions": 2,
+            "insertions": 0
+          },
+          "terms": {
+            "term": {
+              "tp": 0,
+              "fn": 0,
+              "fp": 0,
+              "reference_targets": [],
+              "missing": [],
+              "unexpected": []
+            },
+            "drug": {
+              "tp": 0,
+              "fn": 0,
+              "fp": 0,
+              "reference_targets": [],
+              "missing": [],
+              "unexpected": []
+            },
+            "investigation": {
+              "tp": 0,
+              "fn": 1,
+              "fp": 0,
+              "reference_targets": [
+                "узи"
+              ],
+              "missing": [
+                "узи"
+              ],
+              "unexpected": []
+            },
+            "dose": {
+              "tp": 0,
+              "fn": 0,
+              "fp": 0,
+              "reference_targets": [],
+              "missing": [],
+              "unexpected": []
+            },
+            "negation": {
+              "tp": 1,
+              "fn": 1,
+              "fp": 0,
+              "reference_targets": [
+                "патологии нет"
+              ],
+              "missing": [
+                "патологии нет"
+              ],
+              "unexpected": []
+            }
+          },
+          "audio_sha256": "daa90e834ad3be3dc92f0a14eaa215f8954713fd747b75b387adf035f9239348",
+          "audio_seconds": 4.7765986394557824,
+          "inference_seconds": 2.573999799991725
+        },
+        {
+          "id": "g02",
+          "profile": "general",
+          "condition": "silence",
+          "reference": "",
+          "hypothesis": "",
+          "wer": {
+            "reference": 0,
+            "errors": 0,
+            "substitutions": 0,
+            "deletions": 0,
+            "insertions": 0
+          },
+          "cer": {
+            "reference": 0,
+            "errors": 0,
+            "substitutions": 0,
+            "deletions": 0,
+            "insertions": 0
+          },
+          "terms": {
+            "term": {
+              "tp": 0,
+              "fn": 0,
+              "fp": 0,
+              "reference_targets": [],
+              "missing": [],
+              "unexpected": []
+            },
+            "drug": {
+              "tp": 0,
+              "fn": 0,
+              "fp": 0,
+              "reference_targets": [],
+              "missing": [],
+              "unexpected": []
+            },
+            "investigation": {
+              "tp": 0,
+              "fn": 0,
+              "fp": 0,
+              "reference_targets": [],
+              "missing": [],
+              "unexpected": []
+            },
+            "dose": {
+              "tp": 0,
+              "fn": 0,
+              "fp": 0,
+              "reference_targets": [],
+              "missing": [],
+              "unexpected": []
+            },
+            "negation": {
+              "tp": 0,
+              "fn": 0,
+              "fp": 0,
+              "reference_targets": [],
+              "missing": [],
+              "unexpected": []
+            }
+          },
+          "audio_sha256": "5ba66f0b9a8dd400b3037d65e5febd0620a46b9f03b9f913e00e02fca7830685",
+          "audio_seconds": 2.0,
+          "inference_seconds": 0.028891699999803677
+        }
+      ]
+    },
+    {
+      "mode": "profile",
+      "model_version": "sha256:3e305921506d8872816023e4c273e75d2419fb89b24da97b4fe7bce14170d671",
+      "whisper_model": "../artifacts/asr-models/whisper-small",
+      "beam_size": 8,
+      "legacy_hotwords": "анамнез аллергия парацетамол ибупрофен амоксициллин цетиризин лозартан миллиграмм",
+      "vocabulary_version": "ru-med-1",
+      "totals": {
+        "wer": {
+          "reference": 93,
+          "errors": 21,
+          "substitutions": 17,
+          "deletions": 4,
+          "insertions": 0,
+          "rate": 0.22580645161290322
+        },
+        "cer": {
+          "reference": 743,
+          "errors": 83,
+          "substitutions": 19,
+          "deletions": 61,
+          "insertions": 3,
+          "rate": 0.1117092866756393
+        },
+        "term": {
+          "tp": 7,
+          "fn": 1,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 0.875
+        },
+        "drug": {
+          "tp": 9,
+          "fn": 2,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 0.8181818181818182
+        },
+        "investigation": {
+          "tp": 5,
+          "fn": 1,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 0.8333333333333334
+        },
+        "dose": {
+          "tp": 13,
+          "fn": 0,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 1.0
+        },
+        "negation": {
+          "tp": 9,
+          "fn": 2,
+          "fp": 1,
+          "precision": 0.9,
+          "recall": 0.8181818181818182
+        }
+      },
+      "by_specialty": {
+        "cardiology": {
+          "wer": {
+            "reference": 30,
+            "errors": 6,
+            "substitutions": 6,
+            "deletions": 0,
+            "insertions": 0,
+            "rate": 0.2
+          },
+          "cer": {
+            "reference": 221,
+            "errors": 33,
+            "substitutions": 7,
+            "deletions": 26,
+            "insertions": 0,
+            "rate": 0.1493212669683258
+          },
+          "term": {
+            "tp": 2,
+            "fn": 0,
+            "fp": 0,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "drug": {
+            "tp": 3,
+            "fn": 0,
+            "fp": 0,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "investigation": {
+            "tp": 0,
+            "fn": 1,
+            "fp": 0,
+            "precision": null,
+            "recall": 0.0
+          },
+          "dose": {
+            "tp": 9,
+            "fn": 0,
+            "fp": 0,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "negation": {
+            "tp": 2,
+            "fn": 0,
+            "fp": 0,
+            "precision": 1.0,
+            "recall": 1.0
+          }
+        },
+        "endocrinology": {
+          "wer": {
+            "reference": 24,
+            "errors": 6,
+            "substitutions": 5,
+            "deletions": 1,
+            "insertions": 0,
+            "rate": 0.25
+          },
+          "cer": {
+            "reference": 211,
+            "errors": 21,
+            "substitutions": 6,
+            "deletions": 13,
+            "insertions": 2,
+            "rate": 0.0995260663507109
+          },
+          "term": {
+            "tp": 2,
+            "fn": 0,
+            "fp": 0,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "drug": {
+            "tp": 2,
+            "fn": 2,
+            "fp": 0,
+            "precision": 1.0,
+            "recall": 0.5
+          },
+          "investigation": {
+            "tp": 2,
+            "fn": 0,
+            "fp": 0,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "dose": {
+            "tp": 1,
+            "fn": 0,
+            "fp": 0,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "negation": {
+            "tp": 3,
+            "fn": 1,
+            "fp": 1,
+            "precision": 0.75,
+            "recall": 0.75
+          }
+        },
+        "general": {
+          "wer": {
+            "reference": 9,
+            "errors": 3,
+            "substitutions": 3,
+            "deletions": 0,
+            "insertions": 0,
+            "rate": 0.3333333333333333
+          },
+          "cer": {
+            "reference": 58,
+            "errors": 4,
+            "substitutions": 2,
+            "deletions": 2,
+            "insertions": 0,
+            "rate": 0.06896551724137931
+          },
+          "term": {
+            "tp": 0,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null
+          },
+          "drug": {
+            "tp": 0,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null
+          },
+          "investigation": {
+            "tp": 1,
+            "fn": 0,
+            "fp": 0,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "dose": {
+            "tp": 0,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null
+          },
+          "negation": {
+            "tp": 1,
+            "fn": 1,
+            "fp": 0,
+            "precision": 1.0,
+            "recall": 0.5
+          }
+        },
+        "pulmonology": {
+          "wer": {
+            "reference": 30,
+            "errors": 6,
+            "substitutions": 3,
+            "deletions": 3,
+            "insertions": 0,
+            "rate": 0.2
+          },
+          "cer": {
+            "reference": 253,
+            "errors": 25,
+            "substitutions": 4,
+            "deletions": 20,
+            "insertions": 1,
+            "rate": 0.09881422924901186
+          },
+          "term": {
+            "tp": 3,
+            "fn": 1,
+            "fp": 0,
+            "precision": 1.0,
+            "recall": 0.75
+          },
+          "drug": {
+            "tp": 4,
+            "fn": 0,
+            "fp": 0,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "investigation": {
+            "tp": 2,
+            "fn": 0,
+            "fp": 0,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "dose": {
+            "tp": 3,
+            "fn": 0,
+            "fp": 0,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "negation": {
+            "tp": 3,
+            "fn": 0,
+            "fp": 0,
+            "precision": 1.0,
+            "recall": 1.0
+          }
+        }
+      },
+      "by_condition": {
+        "clean": {
+          "wer": {
+            "reference": 38,
+            "errors": 6,
+            "substitutions": 6,
+            "deletions": 0,
+            "insertions": 0,
+            "rate": 0.15789473684210525
+          },
+          "cer": {
+            "reference": 305,
+            "errors": 10,
+            "substitutions": 4,
+            "deletions": 4,
+            "insertions": 2,
+            "rate": 0.03278688524590164
+          },
+          "term": {
+            "tp": 6,
+            "fn": 0,
+            "fp": 0,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "drug": {
+            "tp": 4,
+            "fn": 1,
+            "fp": 0,
+            "precision": 1.0,
+            "recall": 0.8
+          },
+          "investigation": {
+            "tp": 1,
+            "fn": 1,
+            "fp": 0,
+            "precision": 1.0,
+            "recall": 0.5
+          },
+          "dose": {
+            "tp": 0,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null
+          },
+          "negation": {
+            "tp": 5,
+            "fn": 2,
+            "fp": 1,
+            "precision": 0.8333333333333334,
+            "recall": 0.7142857142857143
+          }
+        },
+        "dialogue": {
+          "wer": {
+            "reference": 20,
+            "errors": 9,
+            "substitutions": 6,
+            "deletions": 3,
+            "insertions": 0,
+            "rate": 0.45
+          },
+          "cer": {
+            "reference": 159,
+            "errors": 52,
+            "substitutions": 10,
+            "deletions": 42,
+            "insertions": 0,
+            "rate": 0.3270440251572327
+          },
+          "term": {
+            "tp": 0,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null
+          },
+          "drug": {
+            "tp": 2,
+            "fn": 0,
+            "fp": 0,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "investigation": {
+            "tp": 0,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null
+          },
+          "dose": {
+            "tp": 9,
+            "fn": 0,
+            "fp": 0,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "negation": {
+            "tp": 2,
+            "fn": 0,
+            "fp": 0,
+            "precision": 1.0,
+            "recall": 1.0
+          }
+        },
+        "fast": {
+          "wer": {
+            "reference": 17,
+            "errors": 2,
+            "substitutions": 2,
+            "deletions": 0,
+            "insertions": 0,
+            "rate": 0.11764705882352941
+          },
+          "cer": {
+            "reference": 132,
+            "errors": 5,
+            "substitutions": 1,
+            "deletions": 4,
+            "insertions": 0,
+            "rate": 0.03787878787878788
+          },
+          "term": {
+            "tp": 0,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null
+          },
+          "drug": {
+            "tp": 2,
+            "fn": 0,
+            "fp": 0,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "investigation": {
+            "tp": 2,
+            "fn": 0,
+            "fp": 0,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "dose": {
+            "tp": 3,
+            "fn": 0,
+            "fp": 0,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "negation": {
+            "tp": 1,
+            "fn": 0,
+            "fp": 0,
+            "precision": 1.0,
+            "recall": 1.0
+          }
+        },
+        "noise": {
+          "wer": {
+            "reference": 18,
+            "errors": 4,
+            "substitutions": 3,
+            "deletions": 1,
+            "insertions": 0,
+            "rate": 0.2222222222222222
+          },
+          "cer": {
+            "reference": 147,
+            "errors": 16,
+            "substitutions": 4,
+            "deletions": 11,
+            "insertions": 1,
+            "rate": 0.10884353741496598
+          },
+          "term": {
+            "tp": 1,
+            "fn": 1,
+            "fp": 0,
+            "precision": 1.0,
+            "recall": 0.5
+          },
+          "drug": {
+            "tp": 1,
+            "fn": 1,
+            "fp": 0,
+            "precision": 1.0,
+            "recall": 0.5
+          },
+          "investigation": {
+            "tp": 2,
+            "fn": 0,
+            "fp": 0,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "dose": {
+            "tp": 1,
+            "fn": 0,
+            "fp": 0,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "negation": {
+            "tp": 1,
+            "fn": 0,
+            "fp": 0,
+            "precision": 1.0,
+            "recall": 1.0
+          }
+        },
+        "silence": {
+          "wer": {
+            "reference": 0,
+            "errors": 0,
+            "substitutions": 0,
+            "deletions": 0,
+            "insertions": 0,
+            "rate": null
+          },
+          "cer": {
+            "reference": 0,
+            "errors": 0,
+            "substitutions": 0,
+            "deletions": 0,
+            "insertions": 0,
+            "rate": null
+          },
+          "term": {
+            "tp": 0,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null
+          },
+          "drug": {
+            "tp": 0,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null
+          },
+          "investigation": {
+            "tp": 0,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null
+          },
+          "dose": {
+            "tp": 0,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null
+          },
+          "negation": {
+            "tp": 0,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null
+          }
+        }
+      },
+      "model_load_seconds": 1.4691411000094377,
+      "peak_python_bytes": 10550838,
+      "inference_seconds": 48.77549040000304,
+      "samples": [
+        {
+          "id": "c01",
+          "profile": "cardiology",
+          "condition": "clean",
+          "reference": "со слов пациента назначен апиксабан на эхокагэ выявлена митральная регургитация",
+          "hypothesis": "со слов пациента назначен апиксабан на эхокаг выявлена митральная регургитация",
+          "wer": {
+            "reference": 10,
+            "errors": 1,
+            "substitutions": 1,
+            "deletions": 0,
+            "insertions": 0
+          },
+          "cer": {
+            "reference": 79,
+            "errors": 1,
+            "substitutions": 0,
+            "deletions": 1,
+            "insertions": 0
+          },
+          "terms": {
+            "term": {
+              "tp": 2,
+              "fn": 0,
+              "fp": 0,
+              "reference_targets": [
+                "со слов пациента",
+                "митральная регургитация"
+              ],
+              "missing": [],
+              "unexpected": []
+            },
+            "drug": {
+              "tp": 1,
+              "fn": 0,
+              "fp": 0,
+              "reference_targets": [
+                "апиксабан"
+              ],
+              "missing": [],
+              "unexpected": []
+            },
+            "investigation": {
+              "tp": 0,
+              "fn": 1,
+              "fp": 0,
+              "reference_targets": [
+                "эхокагэ"
+              ],
+              "missing": [
+                "эхокагэ"
+              ],
+              "unexpected": []
+            },
+            "dose": {
+              "tp": 0,
+              "fn": 0,
+              "fp": 0,
+              "reference_targets": [],
+              "missing": [],
+              "unexpected": []
+            },
+            "negation": {
+              "tp": 0,
+              "fn": 0,
+              "fp": 0,
+              "reference_targets": [],
+              "missing": [],
+              "unexpected": []
+            }
+          },
+          "audio_sha256": "9e34a0aef3ca659d9ffd924878cd2e47819cb80736c89a8f075aed44b03aaa36",
+          "audio_seconds": 7.609433106575963,
+          "inference_seconds": 4.401513900025748
+        },
+        {
+          "id": "c02",
+          "profile": "cardiology",
+          "condition": "fast",
+          "reference": "лозап не принимает бисопролол пять миллиграммов один раз в сутки",
+          "hypothesis": "лозап не принимает бисопролол 5 миллиграммов один раз в сутки",
+          "wer": {
+            "reference": 10,
+            "errors": 1,
+            "substitutions": 1,
+            "deletions": 0,
+            "insertions": 0
+          },
+          "cer": {
+            "reference": 64,
+            "errors": 4,
+            "substitutions": 1,
+            "deletions": 3,
+            "insertions": 0
+          },
+          "terms": {
+            "term": {
+              "tp": 0,
+              "fn": 0,
+              "fp": 0,
+              "reference_targets": [],
+              "missing": [],
+              "unexpected": []
+            },
+            "drug": {
+              "tp": 2,
+              "fn": 0,
+              "fp": 0,
+              "reference_targets": [
+                "лозап",
+                "бисопролол"
+              ],
+              "missing": [],
+              "unexpected": []
+            },
+            "investigation": {
+              "tp": 0,
+              "fn": 0,
+              "fp": 0,
+              "reference_targets": [],
+              "missing": [],
+              "unexpected": []
+            },
+            "dose": {
+              "tp": 3,
+              "fn": 0,
+              "fp": 0,
+              "reference_targets": [
+                "пять миллиграммов",
+                "один раз в сутки"
+              ],
+              "missing": [],
+              "unexpected": []
+            },
+            "negation": {
+              "tp": 1,
+              "fn": 0,
+              "fp": 0,
+              "reference_targets": [
+                "не принимает"
+              ],
+              "missing": [],
+              "unexpected": []
+            }
+          },
+          "audio_sha256": "04989223666ddd25fa7a7393c1aa8408a81005d2e5f331c6616a4ec73d2c8e76",
+          "audio_seconds": 4.718548752834467,
+          "inference_seconds": 3.746997400012333
+        },
+        {
+          "id": "c03",
+          "profile": "cardiology",
+          "condition": "dialogue",
+          "reference": "вам назначили пять или пятнадцать миллиграммов пять миллиграммов не пятнадцать",
+          "hypothesis": "вам назначили 5 или 15 миллиграммов 5 миллиграммов не 15",
+          "wer": {
+            "reference": 10,
+            "errors": 4,
+            "substitutions": 4,
+            "deletions": 0,
+            "insertions": 0
+          },
+          "cer": {
+            "reference": 78,
+            "errors": 28,
+            "substitutions": 6,
+            "deletions": 22,
+            "insertions": 0
+          },
+          "terms": {
+            "term": {
+              "tp": 0,
+              "fn": 0,
+              "fp": 0,
+              "reference_targets": [],
+              "missing": [],
+              "unexpected": []
+            },
+            "drug": {
+              "tp": 0,
+              "fn": 0,
+              "fp": 0,
+              "reference_targets": [],
+              "missing": [],
+              "unexpected": []
+            },
+            "investigation": {
+              "tp": 0,
+              "fn": 0,
+              "fp": 0,
+              "reference_targets": [],
+              "missing": [],
+              "unexpected": []
+            },
+            "dose": {
+              "tp": 6,
+              "fn": 0,
+              "fp": 0,
+              "reference_targets": [
+                "пять",
+                "пятнадцать",
+                "пять миллиграммов",
+                "пятнадцать миллиграммов"
+              ],
+              "missing": [],
+              "unexpected": []
+            },
+            "negation": {
+              "tp": 1,
+              "fn": 0,
+              "fp": 0,
+              "reference_targets": [
+                "не пятнадцать"
+              ],
+              "missing": [],
+              "unexpected": []
+            }
+          },
+          "audio_sha256": "2c09b76e6ec0803003b56cfa344a522f98fff3eeef6b0964efd400ef5b167053",
+          "audio_seconds": 6.5495691609977325,
+          "inference_seconds": 3.675398299994413
+        },
+        {
+          "id": "p01",
+          "profile": "pulmonology",
+          "condition": "noise",
+          "reference": "при аускультации слышны сухие хрипы провели спирометрию с бронходилатационной пробой",
+          "hypothesis": "при аускультации слышны сухие хрипры провели спирометрию с бронходилатационной пробой",
+          "wer": {
+            "reference": 10,
+            "errors": 1,
+            "substitutions": 1,
+            "deletions": 0,
+            "insertions": 0
+          },
+          "cer": {
+            "reference": 84,
+            "errors": 1,
+            "substitutions": 0,
+            "deletions": 0,
+            "insertions": 1
+          },
+          "terms": {
+            "term": {
+              "tp": 1,
+              "fn": 1,
+              "fp": 0,
+              "reference_targets": [
+                "при аускультации",
+                "сухие хрипы"
+              ],
+              "missing": [
+                "сухие хрипы"
+              ],
+              "unexpected": []
+            },
+            "drug": {
+              "tp": 0,
+              "fn": 0,
+              "fp": 0,
+              "reference_targets": [],
+              "missing": [],
+              "unexpected": []
+            },
+            "investigation": {
+              "tp": 2,
+              "fn": 0,
+              "fp": 0,
+              "reference_targets": [
+                "спирометрию",
+                "бронходилатационной пробой"
+              ],
+              "missing": [],
+              "unexpected": []
+            },
+            "dose": {
+              "tp": 0,
+              "fn": 0,
+              "fp": 0,
+              "reference_targets": [],
+              "missing": [],
+              "unexpected": []
+            },
+            "negation": {
+              "tp": 0,
+              "fn": 0,
+              "fp": 0,
+              "reference_targets": [],
+              "missing": [],
+              "unexpected": []
+            }
+          },
+          "audio_sha256": "99af88de29f3704b8f15caf64ac2a6946ec48c54e745e93466479cb05aaec418",
+          "audio_seconds": 5.972426303854875,
+          "inference_seconds": 4.445292799995514
+        },
+        {
+          "id": "p02",
+          "profile": "pulmonology",
+          "condition": "clean",
+          "reference": "в анамнезе заболевания указана экспираторная одышка будесонида нет использует формотерол",
+          "hypothesis": "в анамнезе заболевания указана экспираторная одышка будесонида нет использует формотерол",
+          "wer": {
+            "reference": 10,
+            "errors": 0,
+            "substitutions": 0,
+            "deletions": 0,
+            "insertions": 0
+          },
+          "cer": {
+            "reference": 88,
+            "errors": 0,
+            "substitutions": 0,
+            "deletions": 0,
+            "insertions": 0
+          },
+          "terms": {
+            "term": {
+              "tp": 2,
+              "fn": 0,
+              "fp": 0,
+              "reference_targets": [
+                "анамнезе заболевания",
+                "экспираторная одышка"
+              ],
+              "missing": [],
+              "unexpected": []
+            },
+            "drug": {
+              "tp": 2,
+              "fn": 0,
+              "fp": 0,
+              "reference_targets": [
+                "будесонида",
+                "формотерол"
+              ],
+              "missing": [],
+              "unexpected": []
+            },
+            "investigation": {
+              "tp": 0,
+              "fn": 0,
+              "fp": 0,
+              "reference_targets": [],
+              "missing": [],
+              "unexpected": []
+            },
+            "dose": {
+              "tp": 0,
+              "fn": 0,
+              "fp": 0,
+              "reference_targets": [],
+              "missing": [],
+              "unexpected": []
+            },
+            "negation": {
+              "tp": 2,
+              "fn": 0,
+              "fp": 0,
+              "reference_targets": [
+                "будесонида нет"
+              ],
+              "missing": [],
+              "unexpected": []
+            }
+          },
+          "audio_sha256": "295fc0a438603c3f6e9f9bc509970c53ee016bbd88426db4ec42187501448739",
+          "audio_seconds": 7.36562358276644,
+          "inference_seconds": 6.106971000001067
+        },
+        {
+          "id": "p03",
+          "profile": "pulmonology",
+          "condition": "dialogue",
+          "reference": "вентолин используете нет использую пульмикорт ноль целых пять десятых миллиграмма",
+          "hypothesis": "вентолин используйте нет использую пульмикорт 0,5 миллиграмма",
+          "wer": {
+            "reference": 10,
+            "errors": 5,
+            "substitutions": 2,
+            "deletions": 3,
+            "insertions": 0
+          },
+          "cer": {
+            "reference": 81,
+            "errors": 24,
+            "substitutions": 4,
+            "deletions": 20,
+            "insertions": 0
+          },
+          "terms": {
+            "term": {
+              "tp": 0,
+              "fn": 0,
+              "fp": 0,
+              "reference_targets": [],
+              "missing": [],
+              "unexpected": []
+            },
+            "drug": {
+              "tp": 2,
+              "fn": 0,
+              "fp": 0,
+              "reference_targets": [
+                "вентолин",
+                "пульмикорт"
+              ],
+              "missing": [],
+              "unexpected": []
+            },
+            "investigation": {
+              "tp": 0,
+              "fn": 0,
+              "fp": 0,
+              "reference_targets": [],
+              "missing": [],
+              "unexpected": []
+            },
+            "dose": {
+              "tp": 3,
+              "fn": 0,
+              "fp": 0,
+              "reference_targets": [
+                "ноль целых пять десятых миллиграмма"
+              ],
+              "missing": [],
+              "unexpected": []
+            },
+            "negation": {
+              "tp": 1,
+              "fn": 0,
+              "fp": 0,
+              "reference_targets": [
+                "нет"
+              ],
+              "missing": [],
+              "unexpected": []
+            }
+          },
+          "audio_sha256": "9ccfaa67ff90ae8614c976360751e52bfb541094f33b637068bc5db55ec48a9c",
+          "audio_seconds": 7.896326530612245,
+          "inference_seconds": 5.116294500010554
+        },
+        {
+          "id": "e01",
+          "profile": "endocrinology",
+          "condition": "fast",
+          "reference": "проверили уровень гликированного гемоглобина и тиреотропного гормона",
+          "hypothesis": "поверили уровень гликированного гемоглобина и тиреотропного гормона",
+          "wer": {
+            "reference": 7,
+            "errors": 1,
+            "substitutions": 1,
+            "deletions": 0,
+            "insertions": 0
+          },
+          "cer": {
+            "reference": 68,
+            "errors": 1,
+            "substitutions": 0,
+            "deletions": 1,
+            "insertions": 0
+          },
+          "terms": {
+            "term": {
+              "tp": 0,
+              "fn": 0,
+              "fp": 0,
+              "reference_targets": [],
+              "missing": [],
+              "unexpected": []
+            },
+            "drug": {
+              "tp": 0,
+              "fn": 0,
+              "fp": 0,
+              "reference_targets": [],
+              "missing": [],
+              "unexpected": []
+            },
+            "investigation": {
+              "tp": 2,
+              "fn": 0,
+              "fp": 0,
+              "reference_targets": [
+                "гликированного гемоглобина",
+                "тиреотропного гормона"
+              ],
+              "missing": [],
+              "unexpected": []
+            },
+            "dose": {
+              "tp": 0,
+              "fn": 0,
+              "fp": 0,
+              "reference_targets": [],
+              "missing": [],
+              "unexpected": []
+            },
+            "negation": {
+              "tp": 0,
+              "fn": 0,
+              "fp": 0,
+              "reference_targets": [],
+              "missing": [],
+              "unexpected": []
+            }
+          },
+          "audio_sha256": "b32cb10aceb35f434464ffe9a3c25ec5b6f2b3e6094039e17d57906744a92ac0",
+          "audio_seconds": 4.648888888888889,
+          "inference_seconds": 5.418122300005052
+        },
+        {
+          "id": "e02",
+          "profile": "endocrinology",
+          "condition": "noise",
+          "reference": "эутирокс двадцать пять микрограммов утром лозартан не принимает",
+          "hypothesis": "эутирокс 25 микрограммов утром лазартон не принимает",
+          "wer": {
+            "reference": 8,
+            "errors": 3,
+            "substitutions": 2,
+            "deletions": 1,
+            "insertions": 0
+          },
+          "cer": {
+            "reference": 63,
+            "errors": 15,
+            "substitutions": 4,
+            "deletions": 11,
+            "insertions": 0
+          },
+          "terms": {
+            "term": {
+              "tp": 0,
+              "fn": 0,
+              "fp": 0,
+              "reference_targets": [],
+              "missing": [],
+              "unexpected": []
+            },
+            "drug": {
+              "tp": 1,
+              "fn": 1,
+              "fp": 0,
+              "reference_targets": [
+                "эутирокс",
+                "лозартан"
+              ],
+              "missing": [
+                "лозартан"
+              ],
+              "unexpected": []
+            },
+            "investigation": {
+              "tp": 0,
+              "fn": 0,
+              "fp": 0,
+              "reference_targets": [],
+              "missing": [],
+              "unexpected": []
+            },
+            "dose": {
+              "tp": 1,
+              "fn": 0,
+              "fp": 0,
+              "reference_targets": [
+                "двадцать пять микрограммов"
+              ],
+              "missing": [],
+              "unexpected": []
+            },
+            "negation": {
+              "tp": 1,
+              "fn": 0,
+              "fp": 0,
+              "reference_targets": [
+                "не принимает"
+              ],
+              "missing": [],
+              "unexpected": []
+            }
+          },
+          "audio_sha256": "e8e1bc8c27f694d3bbca3481288582d612477959620a0508589b71d83ee76e35",
+          "audio_seconds": 5.600907029478458,
+          "inference_seconds": 4.550216500007082
+        },
+        {
+          "id": "e03",
+          "profile": "endocrinology",
+          "condition": "clean",
+          "reference": "в анамнезе гипогликемия гипергликемию отрицает назначен левотироксин не тиамазол",
+          "hypothesis": "в анамнезе гипогликемия гипергликемию отрицает назначение левотироксин не тямазал",
+          "wer": {
+            "reference": 9,
+            "errors": 2,
+            "substitutions": 2,
+            "deletions": 0,
+            "insertions": 0
+          },
+          "cer": {
+            "reference": 80,
+            "errors": 5,
+            "substitutions": 2,
+            "deletions": 1,
+            "insertions": 2
+          },
+          "terms": {
+            "term": {
+              "tp": 2,
+              "fn": 0,
+              "fp": 0,
+              "reference_targets": [
+                "гипогликемия",
+                "гипергликемию"
+              ],
+              "missing": [],
+              "unexpected": []
+            },
+            "drug": {
+              "tp": 1,
+              "fn": 1,
+              "fp": 0,
+              "reference_targets": [
+                "левотироксин",
+                "тиамазол"
+              ],
+              "missing": [
+                "тиамазол"
+              ],
+              "unexpected": []
+            },
+            "investigation": {
+              "tp": 0,
+              "fn": 0,
+              "fp": 0,
+              "reference_targets": [],
+              "missing": [],
+              "unexpected": []
+            },
+            "dose": {
+              "tp": 0,
+              "fn": 0,
+              "fp": 0,
+              "reference_targets": [],
+              "missing": [],
+              "unexpected": []
+            },
+            "negation": {
+              "tp": 2,
+              "fn": 1,
+              "fp": 1,
+              "reference_targets": [
+                "гипергликемию отрицает",
+                "не тиамазол"
+              ],
+              "missing": [
+                "не тиамазол"
+              ],
+              "unexpected": [
+                "не тямазал"
+              ]
+            }
+          },
+          "audio_sha256": "59557a74c89bba56a564182c17f5ff320e3261aea3d7f67fb211cf226dcb6a8b",
+          "audio_seconds": 6.924444444444444,
+          "inference_seconds": 6.545810399984475
+        },
+        {
+          "id": "g01",
+          "profile": "general",
+          "condition": "clean",
+          "reference": "на узи патологии нет из лексикона пациента слово турбовинт",
+          "hypothesis": "на узи патологи нет из лексикона пациента слова тубавинт",
+          "wer": {
+            "reference": 9,
+            "errors": 3,
+            "substitutions": 3,
+            "deletions": 0,
+            "insertions": 0
+          },
+          "cer": {
+            "reference": 58,
+            "errors": 4,
+            "substitutions": 2,
+            "deletions": 2,
+            "insertions": 0
+          },
+          "terms": {
+            "term": {
+              "tp": 0,
+              "fn": 0,
+              "fp": 0,
+              "reference_targets": [],
+              "missing": [],
+              "unexpected": []
+            },
+            "drug": {
+              "tp": 0,
+              "fn": 0,
+              "fp": 0,
+              "reference_targets": [],
+              "missing": [],
+              "unexpected": []
+            },
+            "investigation": {
+              "tp": 1,
+              "fn": 0,
+              "fp": 0,
+              "reference_targets": [
+                "узи"
+              ],
+              "missing": [],
+              "unexpected": []
+            },
+            "dose": {
+              "tp": 0,
+              "fn": 0,
+              "fp": 0,
+              "reference_targets": [],
+              "missing": [],
+              "unexpected": []
+            },
+            "negation": {
+              "tp": 1,
+              "fn": 1,
+              "fp": 0,
+              "reference_targets": [
+                "патологии нет"
+              ],
+              "missing": [
+                "патологии нет"
+              ],
+              "unexpected": []
+            }
+          },
+          "audio_sha256": "daa90e834ad3be3dc92f0a14eaa215f8954713fd747b75b387adf035f9239348",
+          "audio_seconds": 4.7765986394557824,
+          "inference_seconds": 4.730522999976529
+        },
+        {
+          "id": "g02",
+          "profile": "general",
+          "condition": "silence",
+          "reference": "",
+          "hypothesis": "",
+          "wer": {
+            "reference": 0,
+            "errors": 0,
+            "substitutions": 0,
+            "deletions": 0,
+            "insertions": 0
+          },
+          "cer": {
+            "reference": 0,
+            "errors": 0,
+            "substitutions": 0,
+            "deletions": 0,
+            "insertions": 0
+          },
+          "terms": {
+            "term": {
+              "tp": 0,
+              "fn": 0,
+              "fp": 0,
+              "reference_targets": [],
+              "missing": [],
+              "unexpected": []
+            },
+            "drug": {
+              "tp": 0,
+              "fn": 0,
+              "fp": 0,
+              "reference_targets": [],
+              "missing": [],
+              "unexpected": []
+            },
+            "investigation": {
+              "tp": 0,
+              "fn": 0,
+              "fp": 0,
+              "reference_targets": [],
+              "missing": [],
+              "unexpected": []
+            },
+            "dose": {
+              "tp": 0,
+              "fn": 0,
+              "fp": 0,
+              "reference_targets": [],
+              "missing": [],
+              "unexpected": []
+            },
+            "negation": {
+              "tp": 0,
+              "fn": 0,
+              "fp": 0,
+              "reference_targets": [],
+              "missing": [],
+              "unexpected": []
+            }
+          },
+          "audio_sha256": "5ba66f0b9a8dd400b3037d65e5febd0620a46b9f03b9f913e00e02fca7830685",
+          "audio_seconds": 2.0,
+          "inference_seconds": 0.03835029999027029
+        }
+      ]
+    },
+    {
+      "mode": "profile",
+      "model_version": "sha256:3e305921506d8872816023e4c273e75d2419fb89b24da97b4fe7bce14170d671",
+      "whisper_model": "../artifacts/asr-models/whisper-small",
+      "beam_size": 4,
+      "legacy_hotwords": "анамнез аллергия парацетамол ибупрофен амоксициллин цетиризин лозартан миллиграмм",
+      "vocabulary_version": "ru-med-1",
+      "totals": {
+        "wer": {
+          "reference": 93,
+          "errors": 23,
+          "substitutions": 19,
+          "deletions": 4,
+          "insertions": 0,
+          "rate": 0.24731182795698925
+        },
+        "cer": {
+          "reference": 743,
+          "errors": 86,
+          "substitutions": 20,
+          "deletions": 61,
+          "insertions": 5,
+          "rate": 0.11574697173620457
+        },
+        "term": {
+          "tp": 7,
+          "fn": 1,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 0.875
+        },
+        "drug": {
+          "tp": 8,
+          "fn": 3,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 0.7272727272727273
+        },
+        "investigation": {
+          "tp": 5,
+          "fn": 1,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 0.8333333333333334
+        },
+        "dose": {
+          "tp": 13,
+          "fn": 0,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 1.0
+        },
+        "negation": {
+          "tp": 8,
+          "fn": 3,
+          "fp": 1,
+          "precision": 0.8888888888888888,
+          "recall": 0.7272727272727273
+        }
+      },
+      "by_specialty": {
+        "cardiology": {
+          "wer": {
+            "reference": 30,
+            "errors": 6,
+            "substitutions": 6,
+            "deletions": 0,
+            "insertions": 0,
+            "rate": 0.2
+          },
+          "cer": {
+            "reference": 221,
+            "errors": 33,
+            "substitutions": 7,
+            "deletions": 26,
+            "insertions": 0,
+            "rate": 0.1493212669683258
+          },
+          "term": {
+            "tp": 2,
+            "fn": 0,
+            "fp": 0,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "drug": {
+            "tp": 3,
+            "fn": 0,
+            "fp": 0,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "investigation": {
+            "tp": 0,
+            "fn": 1,
+            "fp": 0,
+            "precision": null,
+            "recall": 0.0
+          },
+          "dose": {
+            "tp": 9,
+            "fn": 0,
+            "fp": 0,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "negation": {
+            "tp": 2,
+            "fn": 0,
+            "fp": 0,
+            "precision": 1.0,
+            "recall": 1.0
+          }
+        },
+        "endocrinology": {
+          "wer": {
+            "reference": 24,
+            "errors": 6,
+            "substitutions": 5,
+            "deletions": 1,
+            "insertions": 0,
+            "rate": 0.25
+          },
+          "cer": {
+            "reference": 211,
+            "errors": 21,
+            "substitutions": 6,
+            "deletions": 13,
+            "insertions": 2,
+            "rate": 0.0995260663507109
+          },
+          "term": {
+            "tp": 2,
+            "fn": 0,
+            "fp": 0,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "drug": {
+            "tp": 2,
+            "fn": 2,
+            "fp": 0,
+            "precision": 1.0,
+            "recall": 0.5
+          },
+          "investigation": {
+            "tp": 2,
+            "fn": 0,
+            "fp": 0,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "dose": {
+            "tp": 1,
+            "fn": 0,
+            "fp": 0,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "negation": {
+            "tp": 3,
+            "fn": 1,
+            "fp": 1,
+            "precision": 0.75,
+            "recall": 0.75
+          }
+        },
+        "general": {
+          "wer": {
+            "reference": 9,
+            "errors": 3,
+            "substitutions": 3,
+            "deletions": 0,
+            "insertions": 0,
+            "rate": 0.3333333333333333
+          },
+          "cer": {
+            "reference": 58,
+            "errors": 4,
+            "substitutions": 2,
+            "deletions": 2,
+            "insertions": 0,
+            "rate": 0.06896551724137931
+          },
+          "term": {
+            "tp": 0,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null
+          },
+          "drug": {
+            "tp": 0,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null
+          },
+          "investigation": {
+            "tp": 1,
+            "fn": 0,
+            "fp": 0,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "dose": {
+            "tp": 0,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null
+          },
+          "negation": {
+            "tp": 1,
+            "fn": 1,
+            "fp": 0,
+            "precision": 1.0,
+            "recall": 0.5
+          }
+        },
+        "pulmonology": {
+          "wer": {
+            "reference": 30,
+            "errors": 8,
+            "substitutions": 5,
+            "deletions": 3,
+            "insertions": 0,
+            "rate": 0.26666666666666666
+          },
+          "cer": {
+            "reference": 253,
+            "errors": 28,
+            "substitutions": 5,
+            "deletions": 20,
+            "insertions": 3,
+            "rate": 0.11067193675889328
+          },
+          "term": {
+            "tp": 3,
+            "fn": 1,
+            "fp": 0,
+            "precision": 1.0,
+            "recall": 0.75
+          },
+          "drug": {
+            "tp": 3,
+            "fn": 1,
+            "fp": 0,
+            "precision": 1.0,
+            "recall": 0.75
+          },
+          "investigation": {
+            "tp": 2,
+            "fn": 0,
+            "fp": 0,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "dose": {
+            "tp": 3,
+            "fn": 0,
+            "fp": 0,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "negation": {
+            "tp": 2,
+            "fn": 1,
+            "fp": 0,
+            "precision": 1.0,
+            "recall": 0.6666666666666666
+          }
+        }
+      },
+      "by_condition": {
+        "clean": {
+          "wer": {
+            "reference": 38,
+            "errors": 8,
+            "substitutions": 8,
+            "deletions": 0,
+            "insertions": 0,
+            "rate": 0.21052631578947367
+          },
+          "cer": {
+            "reference": 305,
+            "errors": 13,
+            "substitutions": 5,
+            "deletions": 4,
+            "insertions": 4,
+            "rate": 0.04262295081967213
+          },
+          "term": {
+            "tp": 6,
+            "fn": 0,
+            "fp": 0,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "drug": {
+            "tp": 3,
+            "fn": 2,
+            "fp": 0,
+            "precision": 1.0,
+            "recall": 0.6
+          },
+          "investigation": {
+            "tp": 1,
+            "fn": 1,
+            "fp": 0,
+            "precision": 1.0,
+            "recall": 0.5
+          },
+          "dose": {
+            "tp": 0,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null
+          },
+          "negation": {
+            "tp": 4,
+            "fn": 3,
+            "fp": 1,
+            "precision": 0.8,
+            "recall": 0.5714285714285714
+          }
+        },
+        "dialogue": {
+          "wer": {
+            "reference": 20,
+            "errors": 9,
+            "substitutions": 6,
+            "deletions": 3,
+            "insertions": 0,
+            "rate": 0.45
+          },
+          "cer": {
+            "reference": 159,
+            "errors": 52,
+            "substitutions": 10,
+            "deletions": 42,
+            "insertions": 0,
+            "rate": 0.3270440251572327
+          },
+          "term": {
+            "tp": 0,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null
+          },
+          "drug": {
+            "tp": 2,
+            "fn": 0,
+            "fp": 0,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "investigation": {
+            "tp": 0,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null
+          },
+          "dose": {
+            "tp": 9,
+            "fn": 0,
+            "fp": 0,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "negation": {
+            "tp": 2,
+            "fn": 0,
+            "fp": 0,
+            "precision": 1.0,
+            "recall": 1.0
+          }
+        },
+        "fast": {
+          "wer": {
+            "reference": 17,
+            "errors": 2,
+            "substitutions": 2,
+            "deletions": 0,
+            "insertions": 0,
+            "rate": 0.11764705882352941
+          },
+          "cer": {
+            "reference": 132,
+            "errors": 5,
+            "substitutions": 1,
+            "deletions": 4,
+            "insertions": 0,
+            "rate": 0.03787878787878788
+          },
+          "term": {
+            "tp": 0,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null
+          },
+          "drug": {
+            "tp": 2,
+            "fn": 0,
+            "fp": 0,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "investigation": {
+            "tp": 2,
+            "fn": 0,
+            "fp": 0,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "dose": {
+            "tp": 3,
+            "fn": 0,
+            "fp": 0,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "negation": {
+            "tp": 1,
+            "fn": 0,
+            "fp": 0,
+            "precision": 1.0,
+            "recall": 1.0
+          }
+        },
+        "noise": {
+          "wer": {
+            "reference": 18,
+            "errors": 4,
+            "substitutions": 3,
+            "deletions": 1,
+            "insertions": 0,
+            "rate": 0.2222222222222222
+          },
+          "cer": {
+            "reference": 147,
+            "errors": 16,
+            "substitutions": 4,
+            "deletions": 11,
+            "insertions": 1,
+            "rate": 0.10884353741496598
+          },
+          "term": {
+            "tp": 1,
+            "fn": 1,
+            "fp": 0,
+            "precision": 1.0,
+            "recall": 0.5
+          },
+          "drug": {
+            "tp": 1,
+            "fn": 1,
+            "fp": 0,
+            "precision": 1.0,
+            "recall": 0.5
+          },
+          "investigation": {
+            "tp": 2,
+            "fn": 0,
+            "fp": 0,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "dose": {
+            "tp": 1,
+            "fn": 0,
+            "fp": 0,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "negation": {
+            "tp": 1,
+            "fn": 0,
+            "fp": 0,
+            "precision": 1.0,
+            "recall": 1.0
+          }
+        },
+        "silence": {
+          "wer": {
+            "reference": 0,
+            "errors": 0,
+            "substitutions": 0,
+            "deletions": 0,
+            "insertions": 0,
+            "rate": null
+          },
+          "cer": {
+            "reference": 0,
+            "errors": 0,
+            "substitutions": 0,
+            "deletions": 0,
+            "insertions": 0,
+            "rate": null
+          },
+          "term": {
+            "tp": 0,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null
+          },
+          "drug": {
+            "tp": 0,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null
+          },
+          "investigation": {
+            "tp": 0,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null
+          },
+          "dose": {
+            "tp": 0,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null
+          },
+          "negation": {
+            "tp": 0,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null
+          }
+        }
+      },
+      "model_load_seconds": 2.880912200023886,
+      "peak_python_bytes": 23393199,
+      "inference_seconds": 57.29057039995678,
+      "samples": [
+        {
+          "id": "c01",
+          "profile": "cardiology",
+          "condition": "clean",
+          "reference": "со слов пациента назначен апиксабан на эхокагэ выявлена митральная регургитация",
+          "hypothesis": "со слов пациента назначен апиксабан на эхокаг выявлена митральная регургитация",
+          "wer": {
+            "reference": 10,
+            "errors": 1,
+            "substitutions": 1,
+            "deletions": 0,
+            "insertions": 0
+          },
+          "cer": {
+            "reference": 79,
+            "errors": 1,
+            "substitutions": 0,
+            "deletions": 1,
+            "insertions": 0
+          },
+          "terms": {
+            "term": {
+              "tp": 2,
+              "fn": 0,
+              "fp": 0,
+              "reference_targets": [
+                "со слов пациента",
+                "митральная регургитация"
+              ],
+              "missing": [],
+              "unexpected": []
+            },
+            "drug": {
+              "tp": 1,
+              "fn": 0,
+              "fp": 0,
+              "reference_targets": [
+                "апиксабан"
+              ],
+              "missing": [],
+              "unexpected": []
+            },
+            "investigation": {
+              "tp": 0,
+              "fn": 1,
+              "fp": 0,
+              "reference_targets": [
+                "эхокагэ"
+              ],
+              "missing": [
+                "эхокагэ"
+              ],
+              "unexpected": []
+            },
+            "dose": {
+              "tp": 0,
+              "fn": 0,
+              "fp": 0,
+              "reference_targets": [],
+              "missing": [],
+              "unexpected": []
+            },
+            "negation": {
+              "tp": 0,
+              "fn": 0,
+              "fp": 0,
+              "reference_targets": [],
+              "missing": [],
+              "unexpected": []
+            }
+          },
+          "audio_sha256": "9e34a0aef3ca659d9ffd924878cd2e47819cb80736c89a8f075aed44b03aaa36",
+          "audio_seconds": 7.609433106575963,
+          "inference_seconds": 5.8428239000204485
+        },
+        {
+          "id": "c02",
+          "profile": "cardiology",
+          "condition": "fast",
+          "reference": "лозап не принимает бисопролол пять миллиграммов один раз в сутки",
+          "hypothesis": "лозап не принимает бисопролол 5 миллиграммов один раз в сутки",
+          "wer": {
+            "reference": 10,
+            "errors": 1,
+            "substitutions": 1,
+            "deletions": 0,
+            "insertions": 0
+          },
+          "cer": {
+            "reference": 64,
+            "errors": 4,
+            "substitutions": 1,
+            "deletions": 3,
+            "insertions": 0
+          },
+          "terms": {
+            "term": {
+              "tp": 0,
+              "fn": 0,
+              "fp": 0,
+              "reference_targets": [],
+              "missing": [],
+              "unexpected": []
+            },
+            "drug": {
+              "tp": 2,
+              "fn": 0,
+              "fp": 0,
+              "reference_targets": [
+                "лозап",
+                "бисопролол"
+              ],
+              "missing": [],
+              "unexpected": []
+            },
+            "investigation": {
+              "tp": 0,
+              "fn": 0,
+              "fp": 0,
+              "reference_targets": [],
+              "missing": [],
+              "unexpected": []
+            },
+            "dose": {
+              "tp": 3,
+              "fn": 0,
+              "fp": 0,
+              "reference_targets": [
+                "пять миллиграммов",
+                "один раз в сутки"
+              ],
+              "missing": [],
+              "unexpected": []
+            },
+            "negation": {
+              "tp": 1,
+              "fn": 0,
+              "fp": 0,
+              "reference_targets": [
+                "не принимает"
+              ],
+              "missing": [],
+              "unexpected": []
+            }
+          },
+          "audio_sha256": "04989223666ddd25fa7a7393c1aa8408a81005d2e5f331c6616a4ec73d2c8e76",
+          "audio_seconds": 4.718548752834467,
+          "inference_seconds": 5.183214799995767
+        },
+        {
+          "id": "c03",
+          "profile": "cardiology",
+          "condition": "dialogue",
+          "reference": "вам назначили пять или пятнадцать миллиграммов пять миллиграммов не пятнадцать",
+          "hypothesis": "вам назначили 5 или 15 миллиграммов 5 миллиграммов не 15",
+          "wer": {
+            "reference": 10,
+            "errors": 4,
+            "substitutions": 4,
+            "deletions": 0,
+            "insertions": 0
+          },
+          "cer": {
+            "reference": 78,
+            "errors": 28,
+            "substitutions": 6,
+            "deletions": 22,
+            "insertions": 0
+          },
+          "terms": {
+            "term": {
+              "tp": 0,
+              "fn": 0,
+              "fp": 0,
+              "reference_targets": [],
+              "missing": [],
+              "unexpected": []
+            },
+            "drug": {
+              "tp": 0,
+              "fn": 0,
+              "fp": 0,
+              "reference_targets": [],
+              "missing": [],
+              "unexpected": []
+            },
+            "investigation": {
+              "tp": 0,
+              "fn": 0,
+              "fp": 0,
+              "reference_targets": [],
+              "missing": [],
+              "unexpected": []
+            },
+            "dose": {
+              "tp": 6,
+              "fn": 0,
+              "fp": 0,
+              "reference_targets": [
+                "пять",
+                "пятнадцать",
+                "пять миллиграммов",
+                "пятнадцать миллиграммов"
+              ],
+              "missing": [],
+              "unexpected": []
+            },
+            "negation": {
+              "tp": 1,
+              "fn": 0,
+              "fp": 0,
+              "reference_targets": [
+                "не пятнадцать"
+              ],
+              "missing": [],
+              "unexpected": []
+            }
+          },
+          "audio_sha256": "2c09b76e6ec0803003b56cfa344a522f98fff3eeef6b0964efd400ef5b167053",
+          "audio_seconds": 6.5495691609977325,
+          "inference_seconds": 5.124352699989686
+        },
+        {
+          "id": "p01",
+          "profile": "pulmonology",
+          "condition": "noise",
+          "reference": "при аускультации слышны сухие хрипы провели спирометрию с бронходилатационной пробой",
+          "hypothesis": "при аускультации слышны сухие хрипры провели спирометрию с бронходилатационной пробой",
+          "wer": {
+            "reference": 10,
+            "errors": 1,
+            "substitutions": 1,
+            "deletions": 0,
+            "insertions": 0
+          },
+          "cer": {
+            "reference": 84,
+            "errors": 1,
+            "substitutions": 0,
+            "deletions": 0,
+            "insertions": 1
+          },
+          "terms": {
+            "term": {
+              "tp": 1,
+              "fn": 1,
+              "fp": 0,
+              "reference_targets": [
+                "при аускультации",
+                "сухие хрипы"
+              ],
+              "missing": [
+                "сухие хрипы"
+              ],
+              "unexpected": []
+            },
+            "drug": {
+              "tp": 0,
+              "fn": 0,
+              "fp": 0,
+              "reference_targets": [],
+              "missing": [],
+              "unexpected": []
+            },
+            "investigation": {
+              "tp": 2,
+              "fn": 0,
+              "fp": 0,
+              "reference_targets": [
+                "спирометрию",
+                "бронходилатационной пробой"
+              ],
+              "missing": [],
+              "unexpected": []
+            },
+            "dose": {
+              "tp": 0,
+              "fn": 0,
+              "fp": 0,
+              "reference_targets": [],
+              "missing": [],
+              "unexpected": []
+            },
+            "negation": {
+              "tp": 0,
+              "fn": 0,
+              "fp": 0,
+              "reference_targets": [],
+              "missing": [],
+              "unexpected": []
+            }
+          },
+          "audio_sha256": "99af88de29f3704b8f15caf64ac2a6946ec48c54e745e93466479cb05aaec418",
+          "audio_seconds": 5.972426303854875,
+          "inference_seconds": 5.718522000010125
+        },
+        {
+          "id": "p02",
+          "profile": "pulmonology",
+          "condition": "clean",
+          "reference": "в анамнезе заболевания указана экспираторная одышка будесонида нет использует формотерол",
+          "hypothesis": "в анамнезе заболевания указанная экспираторная одышка будесонидо нет использует формотерол",
+          "wer": {
+            "reference": 10,
+            "errors": 2,
+            "substitutions": 2,
+            "deletions": 0,
+            "insertions": 0
+          },
+          "cer": {
+            "reference": 88,
+            "errors": 3,
+            "substitutions": 1,
+            "deletions": 0,
+            "insertions": 2
+          },
+          "terms": {
+            "term": {
+              "tp": 2,
+              "fn": 0,
+              "fp": 0,
+              "reference_targets": [
+                "анамнезе заболевания",
+                "экспираторная одышка"
+              ],
+              "missing": [],
+              "unexpected": []
+            },
+            "drug": {
+              "tp": 1,
+              "fn": 1,
+              "fp": 0,
+              "reference_targets": [
+                "будесонида",
+                "формотерол"
+              ],
+              "missing": [
+                "будесонида"
+              ],
+              "unexpected": []
+            },
+            "investigation": {
+              "tp": 0,
+              "fn": 0,
+              "fp": 0,
+              "reference_targets": [],
+              "missing": [],
+              "unexpected": []
+            },
+            "dose": {
+              "tp": 0,
+              "fn": 0,
+              "fp": 0,
+              "reference_targets": [],
+              "missing": [],
+              "unexpected": []
+            },
+            "negation": {
+              "tp": 1,
+              "fn": 1,
+              "fp": 0,
+              "reference_targets": [
+                "будесонида нет"
+              ],
+              "missing": [
+                "будесонида нет"
+              ],
+              "unexpected": []
+            }
+          },
+          "audio_sha256": "295fc0a438603c3f6e9f9bc509970c53ee016bbd88426db4ec42187501448739",
+          "audio_seconds": 7.36562358276644,
+          "inference_seconds": 6.38574129997869
+        },
+        {
+          "id": "p03",
+          "profile": "pulmonology",
+          "condition": "dialogue",
+          "reference": "вентолин используете нет использую пульмикорт ноль целых пять десятых миллиграмма",
+          "hypothesis": "вентолин используйте нет использую пульмикорт 0,5 миллиграмма",
+          "wer": {
+            "reference": 10,
+            "errors": 5,
+            "substitutions": 2,
+            "deletions": 3,
+            "insertions": 0
+          },
+          "cer": {
+            "reference": 81,
+            "errors": 24,
+            "substitutions": 4,
+            "deletions": 20,
+            "insertions": 0
+          },
+          "terms": {
+            "term": {
+              "tp": 0,
+              "fn": 0,
+              "fp": 0,
+              "reference_targets": [],
+              "missing": [],
+              "unexpected": []
+            },
+            "drug": {
+              "tp": 2,
+              "fn": 0,
+              "fp": 0,
+              "reference_targets": [
+                "вентолин",
+                "пульмикорт"
+              ],
+              "missing": [],
+              "unexpected": []
+            },
+            "investigation": {
+              "tp": 0,
+              "fn": 0,
+              "fp": 0,
+              "reference_targets": [],
+              "missing": [],
+              "unexpected": []
+            },
+            "dose": {
+              "tp": 3,
+              "fn": 0,
+              "fp": 0,
+              "reference_targets": [
+                "ноль целых пять десятых миллиграмма"
+              ],
+              "missing": [],
+              "unexpected": []
+            },
+            "negation": {
+              "tp": 1,
+              "fn": 0,
+              "fp": 0,
+              "reference_targets": [
+                "нет"
+              ],
+              "missing": [],
+              "unexpected": []
+            }
+          },
+          "audio_sha256": "9ccfaa67ff90ae8614c976360751e52bfb541094f33b637068bc5db55ec48a9c",
+          "audio_seconds": 7.896326530612245,
+          "inference_seconds": 5.220512599975336
+        },
+        {
+          "id": "e01",
+          "profile": "endocrinology",
+          "condition": "fast",
+          "reference": "проверили уровень гликированного гемоглобина и тиреотропного гормона",
+          "hypothesis": "поверили уровень гликированного гемоглобина и тиреотропного гормона",
+          "wer": {
+            "reference": 7,
+            "errors": 1,
+            "substitutions": 1,
+            "deletions": 0,
+            "insertions": 0
+          },
+          "cer": {
+            "reference": 68,
+            "errors": 1,
+            "substitutions": 0,
+            "deletions": 1,
+            "insertions": 0
+          },
+          "terms": {
+            "term": {
+              "tp": 0,
+              "fn": 0,
+              "fp": 0,
+              "reference_targets": [],
+              "missing": [],
+              "unexpected": []
+            },
+            "drug": {
+              "tp": 0,
+              "fn": 0,
+              "fp": 0,
+              "reference_targets": [],
+              "missing": [],
+              "unexpected": []
+            },
+            "investigation": {
+              "tp": 2,
+              "fn": 0,
+              "fp": 0,
+              "reference_targets": [
+                "гликированного гемоглобина",
+                "тиреотропного гормона"
+              ],
+              "missing": [],
+              "unexpected": []
+            },
+            "dose": {
+              "tp": 0,
+              "fn": 0,
+              "fp": 0,
+              "reference_targets": [],
+              "missing": [],
+              "unexpected": []
+            },
+            "negation": {
+              "tp": 0,
+              "fn": 0,
+              "fp": 0,
+              "reference_targets": [],
+              "missing": [],
+              "unexpected": []
+            }
+          },
+          "audio_sha256": "b32cb10aceb35f434464ffe9a3c25ec5b6f2b3e6094039e17d57906744a92ac0",
+          "audio_seconds": 4.648888888888889,
+          "inference_seconds": 5.830513199995039
+        },
+        {
+          "id": "e02",
+          "profile": "endocrinology",
+          "condition": "noise",
+          "reference": "эутирокс двадцать пять микрограммов утром лозартан не принимает",
+          "hypothesis": "эутирокс 25 микрограммов утром лазартон не принимает",
+          "wer": {
+            "reference": 8,
+            "errors": 3,
+            "substitutions": 2,
+            "deletions": 1,
+            "insertions": 0
+          },
+          "cer": {
+            "reference": 63,
+            "errors": 15,
+            "substitutions": 4,
+            "deletions": 11,
+            "insertions": 0
+          },
+          "terms": {
+            "term": {
+              "tp": 0,
+              "fn": 0,
+              "fp": 0,
+              "reference_targets": [],
+              "missing": [],
+              "unexpected": []
+            },
+            "drug": {
+              "tp": 1,
+              "fn": 1,
+              "fp": 0,
+              "reference_targets": [
+                "эутирокс",
+                "лозартан"
+              ],
+              "missing": [
+                "лозартан"
+              ],
+              "unexpected": []
+            },
+            "investigation": {
+              "tp": 0,
+              "fn": 0,
+              "fp": 0,
+              "reference_targets": [],
+              "missing": [],
+              "unexpected": []
+            },
+            "dose": {
+              "tp": 1,
+              "fn": 0,
+              "fp": 0,
+              "reference_targets": [
+                "двадцать пять микрограммов"
+              ],
+              "missing": [],
+              "unexpected": []
+            },
+            "negation": {
+              "tp": 1,
+              "fn": 0,
+              "fp": 0,
+              "reference_targets": [
+                "не принимает"
+              ],
+              "missing": [],
+              "unexpected": []
+            }
+          },
+          "audio_sha256": "e8e1bc8c27f694d3bbca3481288582d612477959620a0508589b71d83ee76e35",
+          "audio_seconds": 5.600907029478458,
+          "inference_seconds": 5.906924599985359
+        },
+        {
+          "id": "e03",
+          "profile": "endocrinology",
+          "condition": "clean",
+          "reference": "в анамнезе гипогликемия гипергликемию отрицает назначен левотироксин не тиамазол",
+          "hypothesis": "в анамнезе гипогликемия гипергликемию отрицает назначение левотироксин не тямазал",
+          "wer": {
+            "reference": 9,
+            "errors": 2,
+            "substitutions": 2,
+            "deletions": 0,
+            "insertions": 0
+          },
+          "cer": {
+            "reference": 80,
+            "errors": 5,
+            "substitutions": 2,
+            "deletions": 1,
+            "insertions": 2
+          },
+          "terms": {
+            "term": {
+              "tp": 2,
+              "fn": 0,
+              "fp": 0,
+              "reference_targets": [
+                "гипогликемия",
+                "гипергликемию"
+              ],
+              "missing": [],
+              "unexpected": []
+            },
+            "drug": {
+              "tp": 1,
+              "fn": 1,
+              "fp": 0,
+              "reference_targets": [
+                "левотироксин",
+                "тиамазол"
+              ],
+              "missing": [
+                "тиамазол"
+              ],
+              "unexpected": []
+            },
+            "investigation": {
+              "tp": 0,
+              "fn": 0,
+              "fp": 0,
+              "reference_targets": [],
+              "missing": [],
+              "unexpected": []
+            },
+            "dose": {
+              "tp": 0,
+              "fn": 0,
+              "fp": 0,
+              "reference_targets": [],
+              "missing": [],
+              "unexpected": []
+            },
+            "negation": {
+              "tp": 2,
+              "fn": 1,
+              "fp": 1,
+              "reference_targets": [
+                "гипергликемию отрицает",
+                "не тиамазол"
+              ],
+              "missing": [
+                "не тиамазол"
+              ],
+              "unexpected": [
+                "не тямазал"
+              ]
+            }
+          },
+          "audio_sha256": "59557a74c89bba56a564182c17f5ff320e3261aea3d7f67fb211cf226dcb6a8b",
+          "audio_seconds": 6.924444444444444,
+          "inference_seconds": 6.82471029998851
+        },
+        {
+          "id": "g01",
+          "profile": "general",
+          "condition": "clean",
+          "reference": "на узи патологии нет из лексикона пациента слово турбовинт",
+          "hypothesis": "на узи патологи нет из лексикона пациента слова тубавинт",
+          "wer": {
+            "reference": 9,
+            "errors": 3,
+            "substitutions": 3,
+            "deletions": 0,
+            "insertions": 0
+          },
+          "cer": {
+            "reference": 58,
+            "errors": 4,
+            "substitutions": 2,
+            "deletions": 2,
+            "insertions": 0
+          },
+          "terms": {
+            "term": {
+              "tp": 0,
+              "fn": 0,
+              "fp": 0,
+              "reference_targets": [],
+              "missing": [],
+              "unexpected": []
+            },
+            "drug": {
+              "tp": 0,
+              "fn": 0,
+              "fp": 0,
+              "reference_targets": [],
+              "missing": [],
+              "unexpected": []
+            },
+            "investigation": {
+              "tp": 1,
+              "fn": 0,
+              "fp": 0,
+              "reference_targets": [
+                "узи"
+              ],
+              "missing": [],
+              "unexpected": []
+            },
+            "dose": {
+              "tp": 0,
+              "fn": 0,
+              "fp": 0,
+              "reference_targets": [],
+              "missing": [],
+              "unexpected": []
+            },
+            "negation": {
+              "tp": 1,
+              "fn": 1,
+              "fp": 0,
+              "reference_targets": [
+                "патологии нет"
+              ],
+              "missing": [
+                "патологии нет"
+              ],
+              "unexpected": []
+            }
+          },
+          "audio_sha256": "daa90e834ad3be3dc92f0a14eaa215f8954713fd747b75b387adf035f9239348",
+          "audio_seconds": 4.7765986394557824,
+          "inference_seconds": 5.181177699996624
+        },
+        {
+          "id": "g02",
+          "profile": "general",
+          "condition": "silence",
+          "reference": "",
+          "hypothesis": "",
+          "wer": {
+            "reference": 0,
+            "errors": 0,
+            "substitutions": 0,
+            "deletions": 0,
+            "insertions": 0
+          },
+          "cer": {
+            "reference": 0,
+            "errors": 0,
+            "substitutions": 0,
+            "deletions": 0,
+            "insertions": 0
+          },
+          "terms": {
+            "term": {
+              "tp": 0,
+              "fn": 0,
+              "fp": 0,
+              "reference_targets": [],
+              "missing": [],
+              "unexpected": []
+            },
+            "drug": {
+              "tp": 0,
+              "fn": 0,
+              "fp": 0,
+              "reference_targets": [],
+              "missing": [],
+              "unexpected": []
+            },
+            "investigation": {
+              "tp": 0,
+              "fn": 0,
+              "fp": 0,
+              "reference_targets": [],
+              "missing": [],
+              "unexpected": []
+            },
+            "dose": {
+              "tp": 0,
+              "fn": 0,
+              "fp": 0,
+              "reference_targets": [],
+              "missing": [],
+              "unexpected": []
+            },
+            "negation": {
+              "tp": 0,
+              "fn": 0,
+              "fp": 0,
+              "reference_targets": [],
+              "missing": [],
+              "unexpected": []
+            }
+          },
+          "audio_sha256": "5ba66f0b9a8dd400b3037d65e5febd0620a46b9f03b9f913e00e02fca7830685",
+          "audio_seconds": 2.0,
+          "inference_seconds": 0.07207730002119206
+        }
+      ]
+    },
+    {
+      "mode": "baseline",
+      "model_version": "sha256:d01c3014881c9c6f3133c182f3d2887eb6ca1c789a7538c5c007196857a0a6a9",
+      "whisper_model": "../artifacts/asr-models/whisper-base",
+      "beam_size": 8,
+      "legacy_hotwords": "анамнез аллергия парацетамол ибупрофен амоксициллин цетиризин лозартан миллиграмм",
+      "vocabulary_version": null,
+      "totals": {
+        "wer": {
+          "reference": 93,
+          "errors": 54,
+          "substitutions": 40,
+          "deletions": 5,
+          "insertions": 9,
+          "rate": 0.5806451612903226
+        },
+        "cer": {
+          "reference": 743,
+          "errors": 140,
+          "substitutions": 54,
+          "deletions": 77,
+          "insertions": 9,
+          "rate": 0.18842530282637954
+        },
+        "term": {
+          "tp": 2,
+          "fn": 6,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 0.25
+        },
+        "drug": {
+          "tp": 2,
+          "fn": 9,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 0.18181818181818182
+        },
+        "investigation": {
+          "tp": 0,
+          "fn": 6,
+          "fp": 0,
+          "precision": null,
+          "recall": 0.0
+        },
+        "dose": {
+          "tp": 13,
+          "fn": 0,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 1.0
+        },
+        "negation": {
+          "tp": 7,
+          "fn": 4,
+          "fp": 2,
+          "precision": 0.7777777777777778,
+          "recall": 0.6363636363636364
+        }
+      },
+      "by_specialty": {
+        "cardiology": {
+          "wer": {
+            "reference": 30,
+            "errors": 14,
+            "substitutions": 11,
+            "deletions": 0,
+            "insertions": 3,
+            "rate": 0.4666666666666667
+          },
+          "cer": {
+            "reference": 221,
+            "errors": 44,
+            "substitutions": 17,
+            "deletions": 26,
+            "insertions": 1,
+            "rate": 0.19909502262443438
+          },
+          "term": {
+            "tp": 1,
+            "fn": 1,
+            "fp": 0,
+            "precision": 1.0,
+            "recall": 0.5
+          },
+          "drug": {
+            "tp": 0,
+            "fn": 3,
+            "fp": 0,
+            "precision": null,
+            "recall": 0.0
+          },
+          "investigation": {
+            "tp": 0,
+            "fn": 1,
+            "fp": 0,
+            "precision": null,
+            "recall": 0.0
+          },
+          "dose": {
+            "tp": 9,
+            "fn": 0,
+            "fp": 0,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "negation": {
+            "tp": 2,
+            "fn": 0,
+            "fp": 0,
+            "precision": 1.0,
+            "recall": 1.0
+          }
+        },
+        "endocrinology": {
+          "wer": {
+            "reference": 24,
+            "errors": 14,
+            "substitutions": 10,
+            "deletions": 1,
+            "insertions": 3,
+            "rate": 0.5833333333333334
+          },
+          "cer": {
+            "reference": 211,
+            "errors": 31,
+            "substitutions": 12,
+            "deletions": 16,
+            "insertions": 3,
+            "rate": 0.14691943127962084
+          },
+          "term": {
+            "tp": 0,
+            "fn": 2,
+            "fp": 0,
+            "precision": null,
+            "recall": 0.0
+          },
+          "drug": {
+            "tp": 1,
+            "fn": 3,
+            "fp": 0,
+            "precision": 1.0,
+            "recall": 0.25
+          },
+          "investigation": {
+            "tp": 0,
+            "fn": 2,
+            "fp": 0,
+            "precision": null,
+            "recall": 0.0
+          },
+          "dose": {
+            "tp": 1,
+            "fn": 0,
+            "fp": 0,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "negation": {
+            "tp": 2,
+            "fn": 2,
+            "fp": 1,
+            "precision": 0.6666666666666666,
+            "recall": 0.5
+          }
+        },
+        "general": {
+          "wer": {
+            "reference": 9,
+            "errors": 6,
+            "substitutions": 5,
+            "deletions": 1,
+            "insertions": 0,
+            "rate": 0.6666666666666666
+          },
+          "cer": {
+            "reference": 58,
+            "errors": 6,
+            "substitutions": 3,
+            "deletions": 3,
+            "insertions": 0,
+            "rate": 0.10344827586206896
+          },
+          "term": {
+            "tp": 0,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null
+          },
+          "drug": {
+            "tp": 0,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null
+          },
+          "investigation": {
+            "tp": 0,
+            "fn": 1,
+            "fp": 0,
+            "precision": null,
+            "recall": 0.0
+          },
+          "dose": {
+            "tp": 0,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null
+          },
+          "negation": {
+            "tp": 1,
+            "fn": 1,
+            "fp": 0,
+            "precision": 1.0,
+            "recall": 0.5
+          }
+        },
+        "pulmonology": {
+          "wer": {
+            "reference": 30,
+            "errors": 20,
+            "substitutions": 14,
+            "deletions": 3,
+            "insertions": 3,
+            "rate": 0.6666666666666666
+          },
+          "cer": {
+            "reference": 253,
+            "errors": 59,
+            "substitutions": 22,
+            "deletions": 32,
+            "insertions": 5,
+            "rate": 0.233201581027668
+          },
+          "term": {
+            "tp": 1,
+            "fn": 3,
+            "fp": 0,
+            "precision": 1.0,
+            "recall": 0.25
+          },
+          "drug": {
+            "tp": 1,
+            "fn": 3,
+            "fp": 0,
+            "precision": 1.0,
+            "recall": 0.25
+          },
+          "investigation": {
+            "tp": 0,
+            "fn": 2,
+            "fp": 0,
+            "precision": null,
+            "recall": 0.0
+          },
+          "dose": {
+            "tp": 3,
+            "fn": 0,
+            "fp": 0,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "negation": {
+            "tp": 2,
+            "fn": 1,
+            "fp": 1,
+            "precision": 0.6666666666666666,
+            "recall": 0.6666666666666666
+          }
+        }
+      },
+      "by_condition": {
+        "clean": {
+          "wer": {
+            "reference": 38,
+            "errors": 26,
+            "substitutions": 18,
+            "deletions": 1,
+            "insertions": 7,
+            "rate": 0.6842105263157895
+          },
+          "cer": {
+            "reference": 305,
+            "errors": 35,
+            "substitutions": 22,
+            "deletions": 7,
+            "insertions": 6,
+            "rate": 0.11475409836065574
+          },
+          "term": {
+            "tp": 2,
+            "fn": 4,
+            "fp": 0,
+            "precision": 1.0,
+            "recall": 0.3333333333333333
+          },
+          "drug": {
+            "tp": 0,
+            "fn": 5,
+            "fp": 0,
+            "precision": null,
+            "recall": 0.0
+          },
+          "investigation": {
+            "tp": 0,
+            "fn": 2,
+            "fp": 0,
+            "precision": null,
+            "recall": 0.0
+          },
+          "dose": {
+            "tp": 0,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null
+          },
+          "negation": {
+            "tp": 3,
+            "fn": 4,
+            "fp": 2,
+            "precision": 0.6,
+            "recall": 0.42857142857142855
+          }
+        },
+        "dialogue": {
+          "wer": {
+            "reference": 20,
+            "errors": 11,
+            "substitutions": 8,
+            "deletions": 3,
+            "insertions": 0,
+            "rate": 0.55
+          },
+          "cer": {
+            "reference": 159,
+            "errors": 62,
+            "substitutions": 11,
+            "deletions": 51,
+            "insertions": 0,
+            "rate": 0.389937106918239
+          },
+          "term": {
+            "tp": 0,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null
+          },
+          "drug": {
+            "tp": 1,
+            "fn": 1,
+            "fp": 0,
+            "precision": 1.0,
+            "recall": 0.5
+          },
+          "investigation": {
+            "tp": 0,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null
+          },
+          "dose": {
+            "tp": 9,
+            "fn": 0,
+            "fp": 0,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "negation": {
+            "tp": 2,
+            "fn": 0,
+            "fp": 0,
+            "precision": 1.0,
+            "recall": 1.0
+          }
+        },
+        "fast": {
+          "wer": {
+            "reference": 17,
+            "errors": 7,
+            "substitutions": 6,
+            "deletions": 0,
+            "insertions": 1,
+            "rate": 0.4117647058823529
+          },
+          "cer": {
+            "reference": 132,
+            "errors": 12,
+            "substitutions": 5,
+            "deletions": 6,
+            "insertions": 1,
+            "rate": 0.09090909090909091
+          },
+          "term": {
+            "tp": 0,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null
+          },
+          "drug": {
+            "tp": 0,
+            "fn": 2,
+            "fp": 0,
+            "precision": null,
+            "recall": 0.0
+          },
+          "investigation": {
+            "tp": 0,
+            "fn": 2,
+            "fp": 0,
+            "precision": null,
+            "recall": 0.0
+          },
+          "dose": {
+            "tp": 3,
+            "fn": 0,
+            "fp": 0,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "negation": {
+            "tp": 1,
+            "fn": 0,
+            "fp": 0,
+            "precision": 1.0,
+            "recall": 1.0
+          }
+        },
+        "noise": {
+          "wer": {
+            "reference": 18,
+            "errors": 10,
+            "substitutions": 8,
+            "deletions": 1,
+            "insertions": 1,
+            "rate": 0.5555555555555556
+          },
+          "cer": {
+            "reference": 147,
+            "errors": 31,
+            "substitutions": 16,
+            "deletions": 13,
+            "insertions": 2,
+            "rate": 0.2108843537414966
+          },
+          "term": {
+            "tp": 0,
+            "fn": 2,
+            "fp": 0,
+            "precision": null,
+            "recall": 0.0
+          },
+          "drug": {
+            "tp": 1,
+            "fn": 1,
+            "fp": 0,
+            "precision": 1.0,
+            "recall": 0.5
+          },
+          "investigation": {
+            "tp": 0,
+            "fn": 2,
+            "fp": 0,
+            "precision": null,
+            "recall": 0.0
+          },
+          "dose": {
+            "tp": 1,
+            "fn": 0,
+            "fp": 0,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "negation": {
+            "tp": 1,
+            "fn": 0,
+            "fp": 0,
+            "precision": 1.0,
+            "recall": 1.0
+          }
+        },
+        "silence": {
+          "wer": {
+            "reference": 0,
+            "errors": 0,
+            "substitutions": 0,
+            "deletions": 0,
+            "insertions": 0,
+            "rate": null
+          },
+          "cer": {
+            "reference": 0,
+            "errors": 0,
+            "substitutions": 0,
+            "deletions": 0,
+            "insertions": 0,
+            "rate": null
+          },
+          "term": {
+            "tp": 0,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null
+          },
+          "drug": {
+            "tp": 0,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null
+          },
+          "investigation": {
+            "tp": 0,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null
+          },
+          "dose": {
+            "tp": 0,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null
+          },
+          "negation": {
+            "tp": 0,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null
+          }
+        }
+      },
+      "model_load_seconds": 1.4197151999978814,
+      "peak_python_bytes": 22433611,
+      "inference_seconds": 16.90044349996606,
+      "samples": [
+        {
+          "id": "c01",
+          "profile": "cardiology",
+          "condition": "clean",
+          "reference": "со слов пациента назначен апиксабан на эхокагэ выявлена митральная регургитация",
+          "hypothesis": "со слов пациента назначен опексабан на эхо кг выявлена метральная регургита ця",
+          "wer": {
+            "reference": 10,
+            "errors": 6,
+            "substitutions": 4,
+            "deletions": 0,
+            "insertions": 2
+          },
+          "cer": {
+            "reference": 79,
+            "errors": 8,
+            "substitutions": 7,
+            "deletions": 1,
+            "insertions": 0
+          },
+          "terms": {
+            "term": {
+              "tp": 1,
+              "fn": 1,
+              "fp": 0,
+              "reference_targets": [
+                "со слов пациента",
+                "митральная регургитация"
+              ],
+              "missing": [
+                "митральная регургитация"
+              ],
+              "unexpected": []
+            },
+            "drug": {
+              "tp": 0,
+              "fn": 1,
+              "fp": 0,
+              "reference_targets": [
+                "апиксабан"
+              ],
+              "missing": [
+                "апиксабан"
+              ],
+              "unexpected": []
+            },
+            "investigation": {
+              "tp": 0,
+              "fn": 1,
+              "fp": 0,
+              "reference_targets": [
+                "эхокагэ"
+              ],
+              "missing": [
+                "эхокагэ"
+              ],
+              "unexpected": []
+            },
+            "dose": {
+              "tp": 0,
+              "fn": 0,
+              "fp": 0,
+              "reference_targets": [],
+              "missing": [],
+              "unexpected": []
+            },
+            "negation": {
+              "tp": 0,
+              "fn": 0,
+              "fp": 0,
+              "reference_targets": [],
+              "missing": [],
+              "unexpected": []
+            }
+          },
+          "audio_sha256": "9e34a0aef3ca659d9ffd924878cd2e47819cb80736c89a8f075aed44b03aaa36",
+          "audio_seconds": 7.609433106575963,
+          "inference_seconds": 1.6453020999906585
+        },
+        {
+          "id": "c02",
+          "profile": "cardiology",
+          "condition": "fast",
+          "reference": "лозап не принимает бисопролол пять миллиграммов один раз в сутки",
+          "hypothesis": "лозаб не принимает без опролол 5 миллиграммов один раз в сутки",
+          "wer": {
+            "reference": 10,
+            "errors": 4,
+            "substitutions": 3,
+            "deletions": 0,
+            "insertions": 1
+          },
+          "cer": {
+            "reference": 64,
+            "errors": 8,
+            "substitutions": 4,
+            "deletions": 3,
+            "insertions": 1
+          },
+          "terms": {
+            "term": {
+              "tp": 0,
+              "fn": 0,
+              "fp": 0,
+              "reference_targets": [],
+              "missing": [],
+              "unexpected": []
+            },
+            "drug": {
+              "tp": 0,
+              "fn": 2,
+              "fp": 0,
+              "reference_targets": [
+                "лозап",
+                "бисопролол"
+              ],
+              "missing": [
+                "бисопролол",
+                "лозап"
+              ],
+              "unexpected": []
+            },
+            "investigation": {
+              "tp": 0,
+              "fn": 0,
+              "fp": 0,
+              "reference_targets": [],
+              "missing": [],
+              "unexpected": []
+            },
+            "dose": {
+              "tp": 3,
+              "fn": 0,
+              "fp": 0,
+              "reference_targets": [
+                "пять миллиграммов",
+                "один раз в сутки"
+              ],
+              "missing": [],
+              "unexpected": []
+            },
+            "negation": {
+              "tp": 1,
+              "fn": 0,
+              "fp": 0,
+              "reference_targets": [
+                "не принимает"
+              ],
+              "missing": [],
+              "unexpected": []
+            }
+          },
+          "audio_sha256": "04989223666ddd25fa7a7393c1aa8408a81005d2e5f331c6616a4ec73d2c8e76",
+          "audio_seconds": 4.718548752834467,
+          "inference_seconds": 1.481658900011098
+        },
+        {
+          "id": "c03",
+          "profile": "cardiology",
+          "condition": "dialogue",
+          "reference": "вам назначили пять или пятнадцать миллиграммов пять миллиграммов не пятнадцать",
+          "hypothesis": "вам назначили 5 или 15 миллиграммов 5 миллиграммов не 15",
+          "wer": {
+            "reference": 10,
+            "errors": 4,
+            "substitutions": 4,
+            "deletions": 0,
+            "insertions": 0
+          },
+          "cer": {
+            "reference": 78,
+            "errors": 28,
+            "substitutions": 6,
+            "deletions": 22,
+            "insertions": 0
+          },
+          "terms": {
+            "term": {
+              "tp": 0,
+              "fn": 0,
+              "fp": 0,
+              "reference_targets": [],
+              "missing": [],
+              "unexpected": []
+            },
+            "drug": {
+              "tp": 0,
+              "fn": 0,
+              "fp": 0,
+              "reference_targets": [],
+              "missing": [],
+              "unexpected": []
+            },
+            "investigation": {
+              "tp": 0,
+              "fn": 0,
+              "fp": 0,
+              "reference_targets": [],
+              "missing": [],
+              "unexpected": []
+            },
+            "dose": {
+              "tp": 6,
+              "fn": 0,
+              "fp": 0,
+              "reference_targets": [
+                "пять",
+                "пятнадцать",
+                "пять миллиграммов",
+                "пятнадцать миллиграммов"
+              ],
+              "missing": [],
+              "unexpected": []
+            },
+            "negation": {
+              "tp": 1,
+              "fn": 0,
+              "fp": 0,
+              "reference_targets": [
+                "не пятнадцать"
+              ],
+              "missing": [],
+              "unexpected": []
+            }
+          },
+          "audio_sha256": "2c09b76e6ec0803003b56cfa344a522f98fff3eeef6b0964efd400ef5b167053",
+          "audio_seconds": 6.5495691609977325,
+          "inference_seconds": 1.3780098999850452
+        },
+        {
+          "id": "p01",
+          "profile": "pulmonology",
+          "condition": "noise",
+          "reference": "при аускультации слышны сухие хрипы провели спирометрию с бронходилатационной пробой",
+          "hypothesis": "при аускуута цеслашной сухиях репы провели с перометрию с бромходилотационной пробой",
+          "wer": {
+            "reference": 10,
+            "errors": 7,
+            "substitutions": 6,
+            "deletions": 0,
+            "insertions": 1
+          },
+          "cer": {
+            "reference": 84,
+            "errors": 17,
+            "substitutions": 13,
+            "deletions": 2,
+            "insertions": 2
+          },
+          "terms": {
+            "term": {
+              "tp": 0,
+              "fn": 2,
+              "fp": 0,
+              "reference_targets": [
+                "при аускультации",
+                "сухие хрипы"
+              ],
+              "missing": [
+                "при аускультации",
+                "сухие хрипы"
+              ],
+              "unexpected": []
+            },
+            "drug": {
+              "tp": 0,
+              "fn": 0,
+              "fp": 0,
+              "reference_targets": [],
+              "missing": [],
+              "unexpected": []
+            },
+            "investigation": {
+              "tp": 0,
+              "fn": 2,
+              "fp": 0,
+              "reference_targets": [
+                "спирометрию",
+                "бронходилатационной пробой"
+              ],
+              "missing": [
+                "бронходилатационной пробой",
+                "спирометрию"
+              ],
+              "unexpected": []
+            },
+            "dose": {
+              "tp": 0,
+              "fn": 0,
+              "fp": 0,
+              "reference_targets": [],
+              "missing": [],
+              "unexpected": []
+            },
+            "negation": {
+              "tp": 0,
+              "fn": 0,
+              "fp": 0,
+              "reference_targets": [],
+              "missing": [],
+              "unexpected": []
+            }
+          },
+          "audio_sha256": "99af88de29f3704b8f15caf64ac2a6946ec48c54e745e93466479cb05aaec418",
+          "audio_seconds": 5.972426303854875,
+          "inference_seconds": 2.0378971000027377
+        },
+        {
+          "id": "p02",
+          "profile": "pulmonology",
+          "condition": "clean",
+          "reference": "в анамнезе заболевания указана экспираторная одышка будесонида нет использует формотерол",
+          "hypothesis": "в анамнезе заболевания указана экспиратурная отдышка будеса не да нет использует форматерл",
+          "wer": {
+            "reference": 10,
+            "errors": 6,
+            "substitutions": 4,
+            "deletions": 0,
+            "insertions": 2
+          },
+          "cer": {
+            "reference": 88,
+            "errors": 8,
+            "substitutions": 4,
+            "deletions": 1,
+            "insertions": 3
+          },
+          "terms": {
+            "term": {
+              "tp": 1,
+              "fn": 1,
+              "fp": 0,
+              "reference_targets": [
+                "анамнезе заболевания",
+                "экспираторная одышка"
+              ],
+              "missing": [
+                "экспираторная одышка"
+              ],
+              "unexpected": []
+            },
+            "drug": {
+              "tp": 0,
+              "fn": 2,
+              "fp": 0,
+              "reference_targets": [
+                "будесонида",
+                "формотерол"
+              ],
+              "missing": [
+                "будесонида",
+                "формотерол"
+              ],
+              "unexpected": []
+            },
+            "investigation": {
+              "tp": 0,
+              "fn": 0,
+              "fp": 0,
+              "reference_targets": [],
+              "missing": [],
+              "unexpected": []
+            },
+            "dose": {
+              "tp": 0,
+              "fn": 0,
+              "fp": 0,
+              "reference_targets": [],
+              "missing": [],
+              "unexpected": []
+            },
+            "negation": {
+              "tp": 1,
+              "fn": 1,
+              "fp": 1,
+              "reference_targets": [
+                "будесонида нет"
+              ],
+              "missing": [
+                "будесонида нет"
+              ],
+              "unexpected": [
+                "не да"
+              ]
+            }
+          },
+          "audio_sha256": "295fc0a438603c3f6e9f9bc509970c53ee016bbd88426db4ec42187501448739",
+          "audio_seconds": 7.36562358276644,
+          "inference_seconds": 1.82932410002104
+        },
+        {
+          "id": "p03",
+          "profile": "pulmonology",
+          "condition": "dialogue",
+          "reference": "вентолин используете нет использую пульмикорт ноль целых пять десятых миллиграмма",
+          "hypothesis": "вентолин используйте нет использую пульмикорд 0,5 мг",
+          "wer": {
+            "reference": 10,
+            "errors": 7,
+            "substitutions": 4,
+            "deletions": 3,
+            "insertions": 0
+          },
+          "cer": {
+            "reference": 81,
+            "errors": 34,
+            "substitutions": 5,
+            "deletions": 29,
+            "insertions": 0
+          },
+          "terms": {
+            "term": {
+              "tp": 0,
+              "fn": 0,
+              "fp": 0,
+              "reference_targets": [],
+              "missing": [],
+              "unexpected": []
+            },
+            "drug": {
+              "tp": 1,
+              "fn": 1,
+              "fp": 0,
+              "reference_targets": [
+                "вентолин",
+                "пульмикорт"
+              ],
+              "missing": [
+                "пульмикорт"
+              ],
+              "unexpected": []
+            },
+            "investigation": {
+              "tp": 0,
+              "fn": 0,
+              "fp": 0,
+              "reference_targets": [],
+              "missing": [],
+              "unexpected": []
+            },
+            "dose": {
+              "tp": 3,
+              "fn": 0,
+              "fp": 0,
+              "reference_targets": [
+                "ноль целых пять десятых миллиграмма"
+              ],
+              "missing": [],
+              "unexpected": []
+            },
+            "negation": {
+              "tp": 1,
+              "fn": 0,
+              "fp": 0,
+              "reference_targets": [
+                "нет"
+              ],
+              "missing": [],
+              "unexpected": []
+            }
+          },
+          "audio_sha256": "9ccfaa67ff90ae8614c976360751e52bfb541094f33b637068bc5db55ec48a9c",
+          "audio_seconds": 7.896326530612245,
+          "inference_seconds": 1.6678303999942727
+        },
+        {
+          "id": "e01",
+          "profile": "endocrinology",
+          "condition": "fast",
+          "reference": "проверили уровень гликированного гемоглобина и тиреотропного гормона",
+          "hypothesis": "поверили уровень гликированного гимоглобина и тиретопного гормона",
+          "wer": {
+            "reference": 7,
+            "errors": 3,
+            "substitutions": 3,
+            "deletions": 0,
+            "insertions": 0
+          },
+          "cer": {
+            "reference": 68,
+            "errors": 4,
+            "substitutions": 1,
+            "deletions": 3,
+            "insertions": 0
+          },
+          "terms": {
+            "term": {
+              "tp": 0,
+              "fn": 0,
+              "fp": 0,
+              "reference_targets": [],
+              "missing": [],
+              "unexpected": []
+            },
+            "drug": {
+              "tp": 0,
+              "fn": 0,
+              "fp": 0,
+              "reference_targets": [],
+              "missing": [],
+              "unexpected": []
+            },
+            "investigation": {
+              "tp": 0,
+              "fn": 2,
+              "fp": 0,
+              "reference_targets": [
+                "гликированного гемоглобина",
+                "тиреотропного гормона"
+              ],
+              "missing": [
+                "гликированного гемоглобина",
+                "тиреотропного гормона"
+              ],
+              "unexpected": []
+            },
+            "dose": {
+              "tp": 0,
+              "fn": 0,
+              "fp": 0,
+              "reference_targets": [],
+              "missing": [],
+              "unexpected": []
+            },
+            "negation": {
+              "tp": 0,
+              "fn": 0,
+              "fp": 0,
+              "reference_targets": [],
+              "missing": [],
+              "unexpected": []
+            }
+          },
+          "audio_sha256": "b32cb10aceb35f434464ffe9a3c25ec5b6f2b3e6094039e17d57906744a92ac0",
+          "audio_seconds": 4.648888888888889,
+          "inference_seconds": 1.6388003999891225
+        },
+        {
+          "id": "e02",
+          "profile": "endocrinology",
+          "condition": "noise",
+          "reference": "эутирокс двадцать пять микрограммов утром лозартан не принимает",
+          "hypothesis": "эутирекс 25 микрограммов утром лозартан не принимает",
+          "wer": {
+            "reference": 8,
+            "errors": 3,
+            "substitutions": 2,
+            "deletions": 1,
+            "insertions": 0
+          },
+          "cer": {
+            "reference": 63,
+            "errors": 14,
+            "substitutions": 3,
+            "deletions": 11,
+            "insertions": 0
+          },
+          "terms": {
+            "term": {
+              "tp": 0,
+              "fn": 0,
+              "fp": 0,
+              "reference_targets": [],
+              "missing": [],
+              "unexpected": []
+            },
+            "drug": {
+              "tp": 1,
+              "fn": 1,
+              "fp": 0,
+              "reference_targets": [
+                "эутирокс",
+                "лозартан"
+              ],
+              "missing": [
+                "эутирокс"
+              ],
+              "unexpected": []
+            },
+            "investigation": {
+              "tp": 0,
+              "fn": 0,
+              "fp": 0,
+              "reference_targets": [],
+              "missing": [],
+              "unexpected": []
+            },
+            "dose": {
+              "tp": 1,
+              "fn": 0,
+              "fp": 0,
+              "reference_targets": [
+                "двадцать пять микрограммов"
+              ],
+              "missing": [],
+              "unexpected": []
+            },
+            "negation": {
+              "tp": 1,
+              "fn": 0,
+              "fp": 0,
+              "reference_targets": [
+                "не принимает"
+              ],
+              "missing": [],
+              "unexpected": []
+            }
+          },
+          "audio_sha256": "e8e1bc8c27f694d3bbca3481288582d612477959620a0508589b71d83ee76e35",
+          "audio_seconds": 5.600907029478458,
+          "inference_seconds": 1.4938117999990936
+        },
+        {
+          "id": "e03",
+          "profile": "endocrinology",
+          "condition": "clean",
+          "reference": "в анамнезе гипогликемия гипергликемию отрицает назначен левотироксин не тиамазол",
+          "hypothesis": "в анамнезе гипоглики мия гиперклики мию отрицает назначенли в отирксин не тямазал",
+          "wer": {
+            "reference": 9,
+            "errors": 8,
+            "substitutions": 5,
+            "deletions": 0,
+            "insertions": 3
+          },
+          "cer": {
+            "reference": 80,
+            "errors": 13,
+            "substitutions": 8,
+            "deletions": 2,
+            "insertions": 3
+          },
+          "terms": {
+            "term": {
+              "tp": 0,
+              "fn": 2,
+              "fp": 0,
+              "reference_targets": [
+                "гипогликемия",
+                "гипергликемию"
+              ],
+              "missing": [
+                "гипергликемию",
+                "гипогликемия"
+              ],
+              "unexpected": []
+            },
+            "drug": {
+              "tp": 0,
+              "fn": 2,
+              "fp": 0,
+              "reference_targets": [
+                "левотироксин",
+                "тиамазол"
+              ],
+              "missing": [
+                "левотироксин",
+                "тиамазол"
+              ],
+              "unexpected": []
+            },
+            "investigation": {
+              "tp": 0,
+              "fn": 0,
+              "fp": 0,
+              "reference_targets": [],
+              "missing": [],
+              "unexpected": []
+            },
+            "dose": {
+              "tp": 0,
+              "fn": 0,
+              "fp": 0,
+              "reference_targets": [],
+              "missing": [],
+              "unexpected": []
+            },
+            "negation": {
+              "tp": 1,
+              "fn": 2,
+              "fp": 1,
+              "reference_targets": [
+                "гипергликемию отрицает",
+                "не тиамазол"
+              ],
+              "missing": [
+                "гипергликемию отрицает",
+                "не тиамазол"
+              ],
+              "unexpected": [
+                "не тямазал"
+              ]
+            }
+          },
+          "audio_sha256": "59557a74c89bba56a564182c17f5ff320e3261aea3d7f67fb211cf226dcb6a8b",
+          "audio_seconds": 6.924444444444444,
+          "inference_seconds": 2.026486099988688
+        },
+        {
+          "id": "g01",
+          "profile": "general",
+          "condition": "clean",
+          "reference": "на узи патологии нет из лексикона пациента слово турбовинт",
+          "hypothesis": "наузи потологи нет из ликсикона пациента слова тубовинт",
+          "wer": {
+            "reference": 9,
+            "errors": 6,
+            "substitutions": 5,
+            "deletions": 1,
+            "insertions": 0
+          },
+          "cer": {
+            "reference": 58,
+            "errors": 6,
+            "substitutions": 3,
+            "deletions": 3,
+            "insertions": 0
+          },
+          "terms": {
+            "term": {
+              "tp": 0,
+              "fn": 0,
+              "fp": 0,
+              "reference_targets": [],
+              "missing": [],
+              "unexpected": []
+            },
+            "drug": {
+              "tp": 0,
+              "fn": 0,
+              "fp": 0,
+              "reference_targets": [],
+              "missing": [],
+              "unexpected": []
+            },
+            "investigation": {
+              "tp": 0,
+              "fn": 1,
+              "fp": 0,
+              "reference_targets": [
+                "узи"
+              ],
+              "missing": [
+                "узи"
+              ],
+              "unexpected": []
+            },
+            "dose": {
+              "tp": 0,
+              "fn": 0,
+              "fp": 0,
+              "reference_targets": [],
+              "missing": [],
+              "unexpected": []
+            },
+            "negation": {
+              "tp": 1,
+              "fn": 1,
+              "fp": 0,
+              "reference_targets": [
+                "патологии нет"
+              ],
+              "missing": [
+                "патологии нет"
+              ],
+              "unexpected": []
+            }
+          },
+          "audio_sha256": "daa90e834ad3be3dc92f0a14eaa215f8954713fd747b75b387adf035f9239348",
+          "audio_seconds": 4.7765986394557824,
+          "inference_seconds": 1.6219030999927782
+        },
+        {
+          "id": "g02",
+          "profile": "general",
+          "condition": "silence",
+          "reference": "",
+          "hypothesis": "",
+          "wer": {
+            "reference": 0,
+            "errors": 0,
+            "substitutions": 0,
+            "deletions": 0,
+            "insertions": 0
+          },
+          "cer": {
+            "reference": 0,
+            "errors": 0,
+            "substitutions": 0,
+            "deletions": 0,
+            "insertions": 0
+          },
+          "terms": {
+            "term": {
+              "tp": 0,
+              "fn": 0,
+              "fp": 0,
+              "reference_targets": [],
+              "missing": [],
+              "unexpected": []
+            },
+            "drug": {
+              "tp": 0,
+              "fn": 0,
+              "fp": 0,
+              "reference_targets": [],
+              "missing": [],
+              "unexpected": []
+            },
+            "investigation": {
+              "tp": 0,
+              "fn": 0,
+              "fp": 0,
+              "reference_targets": [],
+              "missing": [],
+              "unexpected": []
+            },
+            "dose": {
+              "tp": 0,
+              "fn": 0,
+              "fp": 0,
+              "reference_targets": [],
+              "missing": [],
+              "unexpected": []
+            },
+            "negation": {
+              "tp": 0,
+              "fn": 0,
+              "fp": 0,
+              "reference_targets": [],
+              "missing": [],
+              "unexpected": []
+            }
+          },
+          "audio_sha256": "5ba66f0b9a8dd400b3037d65e5febd0620a46b9f03b9f913e00e02fca7830685",
+          "audio_seconds": 2.0,
+          "inference_seconds": 0.07941959999152459
+        }
+      ]
+    },
+    {
+      "mode": "profile",
+      "model_version": "sha256:d01c3014881c9c6f3133c182f3d2887eb6ca1c789a7538c5c007196857a0a6a9",
+      "whisper_model": "../artifacts/asr-models/whisper-base",
+      "beam_size": 8,
+      "legacy_hotwords": "анамнез аллергия парацетамол ибупрофен амоксициллин цетиризин лозартан миллиграмм",
+      "vocabulary_version": "ru-med-1",
+      "totals": {
+        "wer": {
+          "reference": 93,
+          "errors": 41,
+          "substitutions": 25,
+          "deletions": 4,
+          "insertions": 12,
+          "rate": 0.44086021505376344
+        },
+        "cer": {
+          "reference": 743,
+          "errors": 186,
+          "substitutions": 38,
+          "deletions": 85,
+          "insertions": 63,
+          "rate": 0.2503364737550471
+        },
+        "term": {
+          "tp": 6,
+          "fn": 2,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 0.75
+        },
+        "drug": {
+          "tp": 9,
+          "fn": 2,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 0.8181818181818182
+        },
+        "investigation": {
+          "tp": 5,
+          "fn": 1,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 0.8333333333333334
+        },
+        "dose": {
+          "tp": 13,
+          "fn": 0,
+          "fp": 0,
+          "precision": 1.0,
+          "recall": 1.0
+        },
+        "negation": {
+          "tp": 9,
+          "fn": 2,
+          "fp": 1,
+          "precision": 0.9,
+          "recall": 0.8181818181818182
+        }
+      },
+      "by_specialty": {
+        "cardiology": {
+          "wer": {
+            "reference": 30,
+            "errors": 10,
+            "substitutions": 8,
+            "deletions": 0,
+            "insertions": 2,
+            "rate": 0.3333333333333333
+          },
+          "cer": {
+            "reference": 221,
+            "errors": 72,
+            "substitutions": 15,
+            "deletions": 47,
+            "insertions": 10,
+            "rate": 0.3257918552036199
+          },
+          "term": {
+            "tp": 2,
+            "fn": 0,
+            "fp": 0,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "drug": {
+            "tp": 3,
+            "fn": 0,
+            "fp": 0,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "investigation": {
+            "tp": 1,
+            "fn": 0,
+            "fp": 0,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "dose": {
+            "tp": 9,
+            "fn": 0,
+            "fp": 0,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "negation": {
+            "tp": 2,
+            "fn": 0,
+            "fp": 0,
+            "precision": 1.0,
+            "recall": 1.0
+          }
+        },
+        "endocrinology": {
+          "wer": {
+            "reference": 24,
+            "errors": 11,
+            "substitutions": 4,
+            "deletions": 1,
+            "insertions": 6,
+            "rate": 0.4583333333333333
+          },
+          "cer": {
+            "reference": 211,
+            "errors": 41,
+            "substitutions": 5,
+            "deletions": 13,
+            "insertions": 23,
+            "rate": 0.1943127962085308
+          },
+          "term": {
+            "tp": 2,
+            "fn": 0,
+            "fp": 0,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "drug": {
+            "tp": 2,
+            "fn": 2,
+            "fp": 0,
+            "precision": 1.0,
+            "recall": 0.5
+          },
+          "investigation": {
+            "tp": 2,
+            "fn": 0,
+            "fp": 0,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "dose": {
+            "tp": 1,
+            "fn": 0,
+            "fp": 0,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "negation": {
+            "tp": 3,
+            "fn": 1,
+            "fp": 1,
+            "precision": 0.75,
+            "recall": 0.75
+          }
+        },
+        "general": {
+          "wer": {
+            "reference": 9,
+            "errors": 7,
+            "substitutions": 5,
+            "deletions": 1,
+            "insertions": 1,
+            "rate": 0.7777777777777778
+          },
+          "cer": {
+            "reference": 58,
+            "errors": 14,
+            "substitutions": 3,
+            "deletions": 3,
+            "insertions": 8,
+            "rate": 0.2413793103448276
+          },
+          "term": {
+            "tp": 0,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null
+          },
+          "drug": {
+            "tp": 0,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null
+          },
+          "investigation": {
+            "tp": 0,
+            "fn": 1,
+            "fp": 0,
+            "precision": null,
+            "recall": 0.0
+          },
+          "dose": {
+            "tp": 0,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null
+          },
+          "negation": {
+            "tp": 1,
+            "fn": 1,
+            "fp": 0,
+            "precision": 1.0,
+            "recall": 0.5
+          }
+        },
+        "pulmonology": {
+          "wer": {
+            "reference": 30,
+            "errors": 13,
+            "substitutions": 8,
+            "deletions": 2,
+            "insertions": 3,
+            "rate": 0.43333333333333335
+          },
+          "cer": {
+            "reference": 253,
+            "errors": 59,
+            "substitutions": 15,
+            "deletions": 22,
+            "insertions": 22,
+            "rate": 0.233201581027668
+          },
+          "term": {
+            "tp": 2,
+            "fn": 2,
+            "fp": 0,
+            "precision": 1.0,
+            "recall": 0.5
+          },
+          "drug": {
+            "tp": 4,
+            "fn": 0,
+            "fp": 0,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "investigation": {
+            "tp": 2,
+            "fn": 0,
+            "fp": 0,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "dose": {
+            "tp": 3,
+            "fn": 0,
+            "fp": 0,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "negation": {
+            "tp": 3,
+            "fn": 0,
+            "fp": 0,
+            "precision": 1.0,
+            "recall": 1.0
+          }
+        }
+      },
+      "by_condition": {
+        "clean": {
+          "wer": {
+            "reference": 38,
+            "errors": 12,
+            "substitutions": 7,
+            "deletions": 1,
+            "insertions": 4,
+            "rate": 0.3157894736842105
+          },
+          "cer": {
+            "reference": 305,
+            "errors": 38,
+            "substitutions": 5,
+            "deletions": 4,
+            "insertions": 29,
+            "rate": 0.12459016393442623
+          },
+          "term": {
+            "tp": 5,
+            "fn": 1,
+            "fp": 0,
+            "precision": 1.0,
+            "recall": 0.8333333333333334
+          },
+          "drug": {
+            "tp": 4,
+            "fn": 1,
+            "fp": 0,
+            "precision": 1.0,
+            "recall": 0.8
+          },
+          "investigation": {
+            "tp": 1,
+            "fn": 1,
+            "fp": 0,
+            "precision": 1.0,
+            "recall": 0.5
+          },
+          "dose": {
+            "tp": 0,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null
+          },
+          "negation": {
+            "tp": 5,
+            "fn": 2,
+            "fp": 1,
+            "precision": 0.8333333333333334,
+            "recall": 0.7142857142857143
+          }
+        },
+        "dialogue": {
+          "wer": {
+            "reference": 20,
+            "errors": 13,
+            "substitutions": 10,
+            "deletions": 2,
+            "insertions": 1,
+            "rate": 0.65
+          },
+          "cer": {
+            "reference": 159,
+            "errors": 81,
+            "substitutions": 24,
+            "deletions": 56,
+            "insertions": 1,
+            "rate": 0.5094339622641509
+          },
+          "term": {
+            "tp": 0,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null
+          },
+          "drug": {
+            "tp": 2,
+            "fn": 0,
+            "fp": 0,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "investigation": {
+            "tp": 0,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null
+          },
+          "dose": {
+            "tp": 9,
+            "fn": 0,
+            "fp": 0,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "negation": {
+            "tp": 2,
+            "fn": 0,
+            "fp": 0,
+            "precision": 1.0,
+            "recall": 1.0
+          }
+        },
+        "fast": {
+          "wer": {
+            "reference": 17,
+            "errors": 5,
+            "substitutions": 3,
+            "deletions": 0,
+            "insertions": 2,
+            "rate": 0.29411764705882354
+          },
+          "cer": {
+            "reference": 132,
+            "errors": 32,
+            "substitutions": 1,
+            "deletions": 14,
+            "insertions": 17,
+            "rate": 0.24242424242424243
+          },
+          "term": {
+            "tp": 0,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null
+          },
+          "drug": {
+            "tp": 2,
+            "fn": 0,
+            "fp": 0,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "investigation": {
+            "tp": 2,
+            "fn": 0,
+            "fp": 0,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "dose": {
+            "tp": 3,
+            "fn": 0,
+            "fp": 0,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "negation": {
+            "tp": 1,
+            "fn": 0,
+            "fp": 0,
+            "precision": 1.0,
+            "recall": 1.0
+          }
+        },
+        "noise": {
+          "wer": {
+            "reference": 18,
+            "errors": 11,
+            "substitutions": 5,
+            "deletions": 1,
+            "insertions": 5,
+            "rate": 0.6111111111111112
+          },
+          "cer": {
+            "reference": 147,
+            "errors": 35,
+            "substitutions": 8,
+            "deletions": 11,
+            "insertions": 16,
+            "rate": 0.23809523809523808
+          },
+          "term": {
+            "tp": 1,
+            "fn": 1,
+            "fp": 0,
+            "precision": 1.0,
+            "recall": 0.5
+          },
+          "drug": {
+            "tp": 1,
+            "fn": 1,
+            "fp": 0,
+            "precision": 1.0,
+            "recall": 0.5
+          },
+          "investigation": {
+            "tp": 2,
+            "fn": 0,
+            "fp": 0,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "dose": {
+            "tp": 1,
+            "fn": 0,
+            "fp": 0,
+            "precision": 1.0,
+            "recall": 1.0
+          },
+          "negation": {
+            "tp": 1,
+            "fn": 0,
+            "fp": 0,
+            "precision": 1.0,
+            "recall": 1.0
+          }
+        },
+        "silence": {
+          "wer": {
+            "reference": 0,
+            "errors": 0,
+            "substitutions": 0,
+            "deletions": 0,
+            "insertions": 0,
+            "rate": null
+          },
+          "cer": {
+            "reference": 0,
+            "errors": 0,
+            "substitutions": 0,
+            "deletions": 0,
+            "insertions": 0,
+            "rate": null
+          },
+          "term": {
+            "tp": 0,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null
+          },
+          "drug": {
+            "tp": 0,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null
+          },
+          "investigation": {
+            "tp": 0,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null
+          },
+          "dose": {
+            "tp": 0,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null
+          },
+          "negation": {
+            "tp": 0,
+            "fn": 0,
+            "fp": 0,
+            "precision": null,
+            "recall": null
+          }
+        }
+      },
+      "model_load_seconds": 0.8321665000112262,
+      "peak_python_bytes": 10553778,
+      "inference_seconds": 46.020547699939925,
+      "samples": [
+        {
+          "id": "c01",
+          "profile": "cardiology",
+          "condition": "clean",
+          "reference": "со слов пациента назначен апиксабан на эхокагэ выявлена митральная регургитация",
+          "hypothesis": "со слов пациента назначен апиксабан на эхокагэ выявлена митральная регургитация",
+          "wer": {
+            "reference": 10,
+            "errors": 0,
+            "substitutions": 0,
+            "deletions": 0,
+            "insertions": 0
+          },
+          "cer": {
+            "reference": 79,
+            "errors": 0,
+            "substitutions": 0,
+            "deletions": 0,
+            "insertions": 0
+          },
+          "terms": {
+            "term": {
+              "tp": 2,
+              "fn": 0,
+              "fp": 0,
+              "reference_targets": [
+                "со слов пациента",
+                "митральная регургитация"
+              ],
+              "missing": [],
+              "unexpected": []
+            },
+            "drug": {
+              "tp": 1,
+              "fn": 0,
+              "fp": 0,
+              "reference_targets": [
+                "апиксабан"
+              ],
+              "missing": [],
+              "unexpected": []
+            },
+            "investigation": {
+              "tp": 1,
+              "fn": 0,
+              "fp": 0,
+              "reference_targets": [
+                "эхокагэ"
+              ],
+              "missing": [],
+              "unexpected": []
+            },
+            "dose": {
+              "tp": 0,
+              "fn": 0,
+              "fp": 0,
+              "reference_targets": [],
+              "missing": [],
+              "unexpected": []
+            },
+            "negation": {
+              "tp": 0,
+              "fn": 0,
+              "fp": 0,
+              "reference_targets": [],
+              "missing": [],
+              "unexpected": []
+            }
+          },
+          "audio_sha256": "9e34a0aef3ca659d9ffd924878cd2e47819cb80736c89a8f075aed44b03aaa36",
+          "audio_seconds": 7.609433106575963,
+          "inference_seconds": 2.6901422000082675
+        },
+        {
+          "id": "c02",
+          "profile": "cardiology",
+          "condition": "fast",
+          "reference": "лозап не принимает бисопролол пять миллиграммов один раз в сутки",
+          "hypothesis": "лозап не принимает бисопролол 5 мг один раз в сутки бисопрол",
+          "wer": {
+            "reference": 10,
+            "errors": 3,
+            "substitutions": 2,
+            "deletions": 0,
+            "insertions": 1
+          },
+          "cer": {
+            "reference": 64,
+            "errors": 23,
+            "substitutions": 1,
+            "deletions": 13,
+            "insertions": 9
+          },
+          "terms": {
+            "term": {
+              "tp": 0,
+              "fn": 0,
+              "fp": 0,
+              "reference_targets": [],
+              "missing": [],
+              "unexpected": []
+            },
+            "drug": {
+              "tp": 2,
+              "fn": 0,
+              "fp": 0,
+              "reference_targets": [
+                "лозап",
+                "бисопролол"
+              ],
+              "missing": [],
+              "unexpected": []
+            },
+            "investigation": {
+              "tp": 0,
+              "fn": 0,
+              "fp": 0,
+              "reference_targets": [],
+              "missing": [],
+              "unexpected": []
+            },
+            "dose": {
+              "tp": 3,
+              "fn": 0,
+              "fp": 0,
+              "reference_targets": [
+                "пять миллиграммов",
+                "один раз в сутки"
+              ],
+              "missing": [],
+              "unexpected": []
+            },
+            "negation": {
+              "tp": 1,
+              "fn": 0,
+              "fp": 0,
+              "reference_targets": [
+                "не принимает"
+              ],
+              "missing": [],
+              "unexpected": []
+            }
+          },
+          "audio_sha256": "04989223666ddd25fa7a7393c1aa8408a81005d2e5f331c6616a4ec73d2c8e76",
+          "audio_seconds": 4.718548752834467,
+          "inference_seconds": 4.956572399998549
+        },
+        {
+          "id": "c03",
+          "profile": "cardiology",
+          "condition": "dialogue",
+          "reference": "вам назначили пять или пятнадцать миллиграммов пять миллиграммов не пятнадцать",
+          "hypothesis": "вам назначили 5 или 15 мг 5 мг не 15 бисопрол",
+          "wer": {
+            "reference": 10,
+            "errors": 7,
+            "substitutions": 6,
+            "deletions": 0,
+            "insertions": 1
+          },
+          "cer": {
+            "reference": 78,
+            "errors": 49,
+            "substitutions": 14,
+            "deletions": 34,
+            "insertions": 1
+          },
+          "terms": {
+            "term": {
+              "tp": 0,
+              "fn": 0,
+              "fp": 0,
+              "reference_targets": [],
+              "missing": [],
+              "unexpected": []
+            },
+            "drug": {
+              "tp": 0,
+              "fn": 0,
+              "fp": 0,
+              "reference_targets": [],
+              "missing": [],
+              "unexpected": []
+            },
+            "investigation": {
+              "tp": 0,
+              "fn": 0,
+              "fp": 0,
+              "reference_targets": [],
+              "missing": [],
+              "unexpected": []
+            },
+            "dose": {
+              "tp": 6,
+              "fn": 0,
+              "fp": 0,
+              "reference_targets": [
+                "пять",
+                "пятнадцать",
+                "пять миллиграммов",
+                "пятнадцать миллиграммов"
+              ],
+              "missing": [],
+              "unexpected": []
+            },
+            "negation": {
+              "tp": 1,
+              "fn": 0,
+              "fp": 0,
+              "reference_targets": [
+                "не пятнадцать"
+              ],
+              "missing": [],
+              "unexpected": []
+            }
+          },
+          "audio_sha256": "2c09b76e6ec0803003b56cfa344a522f98fff3eeef6b0964efd400ef5b167053",
+          "audio_seconds": 6.5495691609977325,
+          "inference_seconds": 4.996630499983439
+        },
+        {
+          "id": "p01",
+          "profile": "pulmonology",
+          "condition": "noise",
+          "reference": "при аускультации слышны сухие хрипы провели спирометрию с бронходилатационной пробой",
+          "hypothesis": "при аускультации слошной сухия хрепы провели спирометрию с бронходилатационной пробой",
+          "wer": {
+            "reference": 10,
+            "errors": 3,
+            "substitutions": 3,
+            "deletions": 0,
+            "insertions": 0
+          },
+          "cer": {
+            "reference": 84,
+            "errors": 5,
+            "substitutions": 4,
+            "deletions": 0,
+            "insertions": 1
+          },
+          "terms": {
+            "term": {
+              "tp": 1,
+              "fn": 1,
+              "fp": 0,
+              "reference_targets": [
+                "при аускультации",
+                "сухие хрипы"
+              ],
+              "missing": [
+                "сухие хрипы"
+              ],
+              "unexpected": []
+            },
+            "drug": {
+              "tp": 0,
+              "fn": 0,
+              "fp": 0,
+              "reference_targets": [],
+              "missing": [],
+              "unexpected": []
+            },
+            "investigation": {
+              "tp": 2,
+              "fn": 0,
+              "fp": 0,
+              "reference_targets": [
+                "спирометрию",
+                "бронходилатационной пробой"
+              ],
+              "missing": [],
+              "unexpected": []
+            },
+            "dose": {
+              "tp": 0,
+              "fn": 0,
+              "fp": 0,
+              "reference_targets": [],
+              "missing": [],
+              "unexpected": []
+            },
+            "negation": {
+              "tp": 0,
+              "fn": 0,
+              "fp": 0,
+              "reference_targets": [],
+              "missing": [],
+              "unexpected": []
+            }
+          },
+          "audio_sha256": "99af88de29f3704b8f15caf64ac2a6946ec48c54e745e93466479cb05aaec418",
+          "audio_seconds": 5.972426303854875,
+          "inference_seconds": 2.8431828999891877
+        },
+        {
+          "id": "p02",
+          "profile": "pulmonology",
+          "condition": "clean",
+          "reference": "в анамнезе заболевания указана экспираторная одышка будесонида нет использует формотерол",
+          "hypothesis": "в анамнезе заболевания указана экспиратурная одышка будесонида нет и использует формотерол амокси сальбутамол",
+          "wer": {
+            "reference": 10,
+            "errors": 4,
+            "substitutions": 1,
+            "deletions": 0,
+            "insertions": 3
+          },
+          "cer": {
+            "reference": 88,
+            "errors": 22,
+            "substitutions": 1,
+            "deletions": 0,
+            "insertions": 21
+          },
+          "terms": {
+            "term": {
+              "tp": 1,
+              "fn": 1,
+              "fp": 0,
+              "reference_targets": [
+                "анамнезе заболевания",
+                "экспираторная одышка"
+              ],
+              "missing": [
+                "экспираторная одышка"
+              ],
+              "unexpected": []
+            },
+            "drug": {
+              "tp": 2,
+              "fn": 0,
+              "fp": 0,
+              "reference_targets": [
+                "будесонида",
+                "формотерол"
+              ],
+              "missing": [],
+              "unexpected": []
+            },
+            "investigation": {
+              "tp": 0,
+              "fn": 0,
+              "fp": 0,
+              "reference_targets": [],
+              "missing": [],
+              "unexpected": []
+            },
+            "dose": {
+              "tp": 0,
+              "fn": 0,
+              "fp": 0,
+              "reference_targets": [],
+              "missing": [],
+              "unexpected": []
+            },
+            "negation": {
+              "tp": 2,
+              "fn": 0,
+              "fp": 0,
+              "reference_targets": [
+                "будесонида нет"
+              ],
+              "missing": [],
+              "unexpected": []
+            }
+          },
+          "audio_sha256": "295fc0a438603c3f6e9f9bc509970c53ee016bbd88426db4ec42187501448739",
+          "audio_seconds": 7.36562358276644,
+          "inference_seconds": 6.990631199994823
+        },
+        {
+          "id": "p03",
+          "profile": "pulmonology",
+          "condition": "dialogue",
+          "reference": "вентолин используете нет использую пульмикорт ноль целых пять десятых миллиграмма",
+          "hypothesis": "вентолин используйте нет использую пульмикорт 0,5 мг амокси",
+          "wer": {
+            "reference": 10,
+            "errors": 6,
+            "substitutions": 4,
+            "deletions": 2,
+            "insertions": 0
+          },
+          "cer": {
+            "reference": 81,
+            "errors": 32,
+            "substitutions": 10,
+            "deletions": 22,
+            "insertions": 0
+          },
+          "terms": {
+            "term": {
+              "tp": 0,
+              "fn": 0,
+              "fp": 0,
+              "reference_targets": [],
+              "missing": [],
+              "unexpected": []
+            },
+            "drug": {
+              "tp": 2,
+              "fn": 0,
+              "fp": 0,
+              "reference_targets": [
+                "вентолин",
+                "пульмикорт"
+              ],
+              "missing": [],
+              "unexpected": []
+            },
+            "investigation": {
+              "tp": 0,
+              "fn": 0,
+              "fp": 0,
+              "reference_targets": [],
+              "missing": [],
+              "unexpected": []
+            },
+            "dose": {
+              "tp": 3,
+              "fn": 0,
+              "fp": 0,
+              "reference_targets": [
+                "ноль целых пять десятых миллиграмма"
+              ],
+              "missing": [],
+              "unexpected": []
+            },
+            "negation": {
+              "tp": 1,
+              "fn": 0,
+              "fp": 0,
+              "reference_targets": [
+                "нет"
+              ],
+              "missing": [],
+              "unexpected": []
+            }
+          },
+          "audio_sha256": "9ccfaa67ff90ae8614c976360751e52bfb541094f33b637068bc5db55ec48a9c",
+          "audio_seconds": 7.896326530612245,
+          "inference_seconds": 5.889237199997297
+        },
+        {
+          "id": "e01",
+          "profile": "endocrinology",
+          "condition": "fast",
+          "reference": "проверили уровень гликированного гемоглобина и тиреотропного гормона",
+          "hypothesis": "поверили уровень гликированного гемоглобина и тиреотропного гормона ибупроф",
+          "wer": {
+            "reference": 7,
+            "errors": 2,
+            "substitutions": 1,
+            "deletions": 0,
+            "insertions": 1
+          },
+          "cer": {
+            "reference": 68,
+            "errors": 9,
+            "substitutions": 0,
+            "deletions": 1,
+            "insertions": 8
+          },
+          "terms": {
+            "term": {
+              "tp": 0,
+              "fn": 0,
+              "fp": 0,
+              "reference_targets": [],
+              "missing": [],
+              "unexpected": []
+            },
+            "drug": {
+              "tp": 0,
+              "fn": 0,
+              "fp": 0,
+              "reference_targets": [],
+              "missing": [],
+              "unexpected": []
+            },
+            "investigation": {
+              "tp": 2,
+              "fn": 0,
+              "fp": 0,
+              "reference_targets": [
+                "гликированного гемоглобина",
+                "тиреотропного гормона"
+              ],
+              "missing": [],
+              "unexpected": []
+            },
+            "dose": {
+              "tp": 0,
+              "fn": 0,
+              "fp": 0,
+              "reference_targets": [],
+              "missing": [],
+              "unexpected": []
+            },
+            "negation": {
+              "tp": 0,
+              "fn": 0,
+              "fp": 0,
+              "reference_targets": [],
+              "missing": [],
+              "unexpected": []
+            }
+          },
+          "audio_sha256": "b32cb10aceb35f434464ffe9a3c25ec5b6f2b3e6094039e17d57906744a92ac0",
+          "audio_seconds": 4.648888888888889,
+          "inference_seconds": 5.854336299991701
+        },
+        {
+          "id": "e02",
+          "profile": "endocrinology",
+          "condition": "noise",
+          "reference": "эутирокс двадцать пять микрограммов утром лозартан не принимает",
+          "hypothesis": "эутирокс 25 микрограммов утром лазартам не принимает тг тэ тэ тэ тэ",
+          "wer": {
+            "reference": 8,
+            "errors": 8,
+            "substitutions": 2,
+            "deletions": 1,
+            "insertions": 5
+          },
+          "cer": {
+            "reference": 63,
+            "errors": 30,
+            "substitutions": 4,
+            "deletions": 11,
+            "insertions": 15
+          },
+          "terms": {
+            "term": {
+              "tp": 0,
+              "fn": 0,
+              "fp": 0,
+              "reference_targets": [],
+              "missing": [],
+              "unexpected": []
+            },
+            "drug": {
+              "tp": 1,
+              "fn": 1,
+              "fp": 0,
+              "reference_targets": [
+                "эутирокс",
+                "лозартан"
+              ],
+              "missing": [
+                "лозартан"
+              ],
+              "unexpected": []
+            },
+            "investigation": {
+              "tp": 0,
+              "fn": 0,
+              "fp": 0,
+              "reference_targets": [],
+              "missing": [],
+              "unexpected": []
+            },
+            "dose": {
+              "tp": 1,
+              "fn": 0,
+              "fp": 0,
+              "reference_targets": [
+                "двадцать пять микрограммов"
+              ],
+              "missing": [],
+              "unexpected": []
+            },
+            "negation": {
+              "tp": 1,
+              "fn": 0,
+              "fp": 0,
+              "reference_targets": [
+                "не принимает"
+              ],
+              "missing": [],
+              "unexpected": []
+            }
+          },
+          "audio_sha256": "e8e1bc8c27f694d3bbca3481288582d612477959620a0508589b71d83ee76e35",
+          "audio_seconds": 5.600907029478458,
+          "inference_seconds": 5.53225879999809
+        },
+        {
+          "id": "e03",
+          "profile": "endocrinology",
+          "condition": "clean",
+          "reference": "в анамнезе гипогликемия гипергликемию отрицает назначен левотироксин не тиамазол",
+          "hypothesis": "в анамнезе гипогликемия гипергликемию отрицает назначен левотироксин не тямазол",
+          "wer": {
+            "reference": 9,
+            "errors": 1,
+            "substitutions": 1,
+            "deletions": 0,
+            "insertions": 0
+          },
+          "cer": {
+            "reference": 80,
+            "errors": 2,
+            "substitutions": 1,
+            "deletions": 1,
+            "insertions": 0
+          },
+          "terms": {
+            "term": {
+              "tp": 2,
+              "fn": 0,
+              "fp": 0,
+              "reference_targets": [
+                "гипогликемия",
+                "гипергликемию"
+              ],
+              "missing": [],
+              "unexpected": []
+            },
+            "drug": {
+              "tp": 1,
+              "fn": 1,
+              "fp": 0,
+              "reference_targets": [
+                "левотироксин",
+                "тиамазол"
+              ],
+              "missing": [
+                "тиамазол"
+              ],
+              "unexpected": []
+            },
+            "investigation": {
+              "tp": 0,
+              "fn": 0,
+              "fp": 0,
+              "reference_targets": [],
+              "missing": [],
+              "unexpected": []
+            },
+            "dose": {
+              "tp": 0,
+              "fn": 0,
+              "fp": 0,
+              "reference_targets": [],
+              "missing": [],
+              "unexpected": []
+            },
+            "negation": {
+              "tp": 2,
+              "fn": 1,
+              "fp": 1,
+              "reference_targets": [
+                "гипергликемию отрицает",
+                "не тиамазол"
+              ],
+              "missing": [
+                "не тиамазол"
+              ],
+              "unexpected": [
+                "не тямазол"
+              ]
+            }
+          },
+          "audio_sha256": "59557a74c89bba56a564182c17f5ff320e3261aea3d7f67fb211cf226dcb6a8b",
+          "audio_seconds": 6.924444444444444,
+          "inference_seconds": 2.7190717999765184
+        },
+        {
+          "id": "g01",
+          "profile": "general",
+          "condition": "clean",
+          "reference": "на узи патологии нет из лексикона пациента слово турбовинт",
+          "hypothesis": "наузи потологи нет из ликсикона пациента слова тубовинт анамнез",
+          "wer": {
+            "reference": 9,
+            "errors": 7,
+            "substitutions": 5,
+            "deletions": 1,
+            "insertions": 1
+          },
+          "cer": {
+            "reference": 58,
+            "errors": 14,
+            "substitutions": 3,
+            "deletions": 3,
+            "insertions": 8
+          },
+          "terms": {
+            "term": {
+              "tp": 0,
+              "fn": 0,
+              "fp": 0,
+              "reference_targets": [],
+              "missing": [],
+              "unexpected": []
+            },
+            "drug": {
+              "tp": 0,
+              "fn": 0,
+              "fp": 0,
+              "reference_targets": [],
+              "missing": [],
+              "unexpected": []
+            },
+            "investigation": {
+              "tp": 0,
+              "fn": 1,
+              "fp": 0,
+              "reference_targets": [
+                "узи"
+              ],
+              "missing": [
+                "узи"
+              ],
+              "unexpected": []
+            },
+            "dose": {
+              "tp": 0,
+              "fn": 0,
+              "fp": 0,
+              "reference_targets": [],
+              "missing": [],
+              "unexpected": []
+            },
+            "negation": {
+              "tp": 1,
+              "fn": 1,
+              "fp": 0,
+              "reference_targets": [
+                "патологии нет"
+              ],
+              "missing": [
+                "патологии нет"
+              ],
+              "unexpected": []
+            }
+          },
+          "audio_sha256": "daa90e834ad3be3dc92f0a14eaa215f8954713fd747b75b387adf035f9239348",
+          "audio_seconds": 4.7765986394557824,
+          "inference_seconds": 3.5098392000072636
+        },
+        {
+          "id": "g02",
+          "profile": "general",
+          "condition": "silence",
+          "reference": "",
+          "hypothesis": "",
+          "wer": {
+            "reference": 0,
+            "errors": 0,
+            "substitutions": 0,
+            "deletions": 0,
+            "insertions": 0
+          },
+          "cer": {
+            "reference": 0,
+            "errors": 0,
+            "substitutions": 0,
+            "deletions": 0,
+            "insertions": 0
+          },
+          "terms": {
+            "term": {
+              "tp": 0,
+              "fn": 0,
+              "fp": 0,
+              "reference_targets": [],
+              "missing": [],
+              "unexpected": []
+            },
+            "drug": {
+              "tp": 0,
+              "fn": 0,
+              "fp": 0,
+              "reference_targets": [],
+              "missing": [],
+              "unexpected": []
+            },
+            "investigation": {
+              "tp": 0,
+              "fn": 0,
+              "fp": 0,
+              "reference_targets": [],
+              "missing": [],
+              "unexpected": []
+            },
+            "dose": {
+              "tp": 0,
+              "fn": 0,
+              "fp": 0,
+              "reference_targets": [],
+              "missing": [],
+              "unexpected": []
+            },
+            "negation": {
+              "tp": 0,
+              "fn": 0,
+              "fp": 0,
+              "reference_targets": [],
+              "missing": [],
+              "unexpected": []
+            }
+          },
+          "audio_sha256": "5ba66f0b9a8dd400b3037d65e5febd0620a46b9f03b9f913e00e02fca7830685",
+          "audio_seconds": 2.0,
+          "inference_seconds": 0.038645199994789436
+        }
+      ]
+    }
+  ],
+  "synthetic_voice": {
+    "repo": "rhasspy/piper-voices",
+    "model": "ru_RU-irina-medium",
+    "revision": "6b9cfaacb4fb2e02a9621227e3c1a48bec9710c3",
+    "engine": "piper-tts 1.8.0",
+    "model_sha256": "8ff38212d23da300bbe3705c645e6e5b9475f0bfde01558eb17813e22acaaaaa",
+    "config_sha256": "c2ec28bb38e2b59e93b959b3e40348c1afebbd272f30fed5d41205d08e98a9d7"
+  }
+}

@@ -7,6 +7,7 @@ from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel, Field
 
 from . import main as engine
+from .asr import utf16_offset
 from .models import EncounterCreate
 from .workspace import main as workspace
 
@@ -32,10 +33,43 @@ def linked_record(visit_id):
 
 
 @router.get("/encounters/{visit_id}/medical")
-def medical_record(visit_id: str):
+def medical_record(visit_id: str, user: str = Depends(workspace.require_user)):
     visit, link = linked_record(visit_id)
     record = engine.read_encounter(link["record_id"]) if link else None
-    return {"record": record, "stale": bool(link and link["input_version"] != visit["input_version"]), "card_fingerprint": card_fingerprint(visit)}
+    stale = bool(link and link["input_version"] != visit["input_version"])
+    refs = []
+    if record and not stale:
+        with workspace.db() as db:
+            run = db.execute(
+                """SELECT result FROM asr_runs WHERE encounter_id=? AND user_id=? AND input_version=?
+                   AND review IS NOT NULL""",
+                (visit_id, user, visit["input_version"] - 1),
+            ).fetchone()
+        sources = {
+            source["segment_id"]: source for source in json.loads(run["result"])["segments"]
+        } if run else {}
+        for field, facts in (record.confirmed or record.draft):
+            for index, fact in enumerate(facts):
+                if fact.edited or fact.source == "Внесено врачом":
+                    continue
+                matches = [
+                    (segment, match.start(), match.end())
+                    for segment in visit["transcript"]
+                    for match in re.finditer(re.escape(fact.source), segment["text"])
+                ]
+                if len(matches) == 1 and (segment_id := matches[0][0].get("segment_id")):
+                    segment, start, end = matches[0]
+                    source = sources.get(segment_id)
+                    if not source or source["normalized_text"] != segment["text"]:
+                        continue
+                    offset = source["source"]["start"]
+                    refs.append({
+                        "field": field, "index": index, "segment_id": segment_id, "quote": fact.source,
+                        "start": offset + utf16_offset(segment["text"], start),
+                        "end": offset + utf16_offset(segment["text"], end),
+                        "input_version": visit["input_version"],
+                    })
+    return {"record": record, "stale": stale, "card_fingerprint": card_fingerprint(visit), "source_refs": refs}
 
 
 class Analyze(BaseModel):
@@ -43,12 +77,12 @@ class Analyze(BaseModel):
 
 
 @router.post("/encounters/{visit_id}/medical")
-async def analyze(visit_id: str, body: Analyze):
+async def analyze(visit_id: str, body: Analyze, user: str = Depends(workspace.require_user)):
     visit, link = linked_record(visit_id)
     if visit["input_version"] != body.expected_input_version:
         raise HTTPException(409, "Текст изменён. Обновите приём перед разбором.")
     if link and link["input_version"] == visit["input_version"]:
-        return medical_record(visit_id)
+        return medical_record(visit_id, user)
     transcript = "\n".join(f"{segment['speaker'] or 'Говорящий 1'}: {segment['text']}" for segment in visit["transcript"] if segment["text"].strip())
     if len(transcript.strip()) < 3 or len(transcript) > 30000:
         raise HTTPException(422, "Текст разбора должен содержать от 3 до 30000 символов")
@@ -62,7 +96,7 @@ async def analyze(visit_id: str, body: Analyze):
         db.execute("INSERT INTO medical_links VALUES(?,?,?) ON CONFLICT(workspace_id) DO UPDATE SET record_id=excluded.record_id,input_version=excluded.input_version", (visit_id, record.id, visit["input_version"]))
         db.execute("INSERT OR IGNORE INTO medical_history VALUES(?,?)", (visit_id, record.id))
         workspace.audit(db, "medical_analysis", visit_id)
-    return medical_record(visit_id)
+    return medical_record(visit_id, user)
 
 
 class Apply(BaseModel):

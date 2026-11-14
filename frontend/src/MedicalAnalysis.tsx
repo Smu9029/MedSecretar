@@ -11,7 +11,6 @@ import {
 } from "./speakers";
 import {
   medicalFields,
-  transcriptSegments,
   type Draft,
   type MedicalField,
   type MedicalRecord,
@@ -27,12 +26,14 @@ type Props = {
   workspaceDirty: boolean;
   onUpdate: (encounter: Encounter) => void;
   onDirty: (dirty: boolean) => void;
+  onApplyingAudio: (applying: boolean) => void;
 };
 export default function MedicalAnalysis({
   encounter,
   workspaceDirty,
   onUpdate,
   onDirty,
+  onApplyingAudio,
 }: Props) {
   const [link, setLink] = useState<MedicalLink | null>(null);
   const [draft, setDraft] = useState<Draft | null>(null);
@@ -133,22 +134,14 @@ export default function MedicalAnalysis({
       </div>
       <div className="medical-body">
         <AudioInput
+          key={encounter.id}
+          encounterId={encounter.id}
+          inputVersion={encounter.input_version}
           features={features}
           disabled={workspaceDirty || Boolean(busy)}
           onDirty={setAudioDirty}
-          onUse={async (text) => {
-            if (workspaceDirty)
-              throw new Error("Сначала сохраните правки текста и карточки.");
-            const updated = await api<Encounter>(
-              `/encounters/${encounter.id}/transcript`,
-              "PUT",
-              {
-                expected_version: encounter.input_version,
-                segments: transcriptSegments(text),
-              },
-            );
-            onUpdate(updated);
-          }}
+          onApplying={onApplyingAudio}
+          onUse={onUpdate}
         />
         <details className="medical-analysis-details">
           <summary>Разбор и роли участников</summary>
@@ -275,54 +268,85 @@ export default function MedicalAnalysis({
                       {!draft[field].length && (
                         <p className="hint">Сведений не найдено.</p>
                       )}
-                      {draft[field].map((fact, index) => (
-                        <div className="medical-fact" key={`${field}-${index}`}>
-                          <label>
-                            {title} · {index + 1}
-                            <AutoGrowTextarea
-                              rows={2}
-                              aria-label={`${title} · факт ${index + 1}`}
-                              maxLength={500}
-                              value={fact.value}
-                              disabled={locked || Boolean(busy) || conflict}
-                              onChange={(event) =>
-                                change(field, index, event.target.value)
-                              }
-                            />
-                          </label>
-                          <p className="hint">
-                            {fact.source === "Внесено врачом"
-                              ? "Внесено врачом"
-                              : `${fact.speaker_label || "Участник не определён"} · ${fact.speaker === "patient" ? "Пациент" : fact.speaker === "doctor" ? "Врач" : "Роль не определена"}`}
-                            {fact.edited ? " · Правка врача" : ""}
-                          </p>
-                          {fact.source !== "Внесено врачом" && (
-                            <blockquote>{fact.source}</blockquote>
-                          )}
-                          {!locked && (
-                            <button
-                              className="text-button"
-                              disabled={Boolean(busy) || conflict}
-                              aria-label={`Удалить ${title} · факт ${index + 1}`}
-                              onClick={() => {
-                                setDraft(
-                                  (current) =>
-                                    current && {
-                                      ...current,
-                                      [field]: current[field].filter(
-                                        (_, position) => index !== position,
-                                      ),
-                                    },
-                                );
-                                setDirty(true);
-                              }}
-                            >
-                              <Trash2 size={14} />
-                              Удалить факт
-                            </button>
-                          )}
-                        </div>
-                      ))}
+                      {draft[field].map((fact, index) => {
+                        const source = link?.source_refs?.find(
+                          (ref) =>
+                            !dirty &&
+                            !link.stale &&
+                            !fact.edited &&
+                            ref.field === field &&
+                            ref.index === index &&
+                            ref.quote === fact.source &&
+                            ref.input_version === encounter.input_version,
+                        );
+                        return (
+                          <div
+                            className="medical-fact"
+                            key={`${field}-${index}`}
+                          >
+                            <label>
+                              {title} · {index + 1}
+                              <AutoGrowTextarea
+                                rows={2}
+                                aria-label={`${title} · факт ${index + 1}`}
+                                maxLength={500}
+                                value={fact.value}
+                                disabled={locked || Boolean(busy) || conflict}
+                                onChange={(event) =>
+                                  change(field, index, event.target.value)
+                                }
+                              />
+                            </label>
+                            <p className="hint">
+                              {fact.source === "Внесено врачом"
+                                ? "Внесено врачом"
+                                : `${fact.speaker_label || "Участник не определён"} · ${fact.speaker === "patient" ? "Пациент" : fact.speaker === "doctor" ? "Врач" : "Роль не определена"}`}
+                              {fact.edited ? " · Правка врача" : ""}
+                            </p>
+                            {fact.source !== "Внесено врачом" && (
+                              <blockquote>{fact.source}</blockquote>
+                            )}
+                            {source && (
+                              <button
+                                type="button"
+                                className="text-button"
+                                onClick={() => {
+                                  const line = document.getElementById(
+                                    `asr-source-${source.segment_id}`,
+                                  );
+                                  const details = line?.closest("details");
+                                  if (details) details.open = true;
+                                  line?.scrollIntoView({ block: "nearest" });
+                                }}
+                              >
+                                Показать исходную реплику
+                              </button>
+                            )}
+                            {!locked && (
+                              <button
+                                className="text-button"
+                                disabled={Boolean(busy) || conflict}
+                                aria-label={`Удалить ${title} · факт ${index + 1}`}
+                                onClick={() => {
+                                  setDraft(
+                                    (current) =>
+                                      current && {
+                                        ...current,
+                                        [field]: current[field].filter(
+                                          (_, position) => index !== position,
+                                        ),
+                                      },
+                                  );
+                                  setDirty(true);
+                                }}
+                              >
+                                <Trash2 size={14} />
+                                Удалить факт
+                              </button>
+                            )}
+                          </div>
+                        );
+                      })}
                       {!locked && (
                         <button
                           className="text-button"

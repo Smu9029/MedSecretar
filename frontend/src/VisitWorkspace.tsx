@@ -90,6 +90,7 @@ export function VisitWorkspace({
     };
   }, []);
   const [medicalDirty, setMedicalDirty] = useState(false);
+  const [applyingAudio, setApplyingAudio] = useState(false);
   const uploadRef = useRef<HTMLInputElement>(null);
   useEffect(() => {
     setSegments(e.transcript);
@@ -445,6 +446,7 @@ export function VisitWorkspace({
                 <button
                   className="text-button transcript-edit"
                   aria-pressed={editingText}
+                  disabled={applyingAudio}
                   onClick={() => setEditingText(!editingText)}
                 >
                   <Pencil size={14} />
@@ -513,6 +515,7 @@ export function VisitWorkspace({
                           <span>{s.time || "—"}</span>
                           <button
                             hidden={!editingText}
+                            disabled={applyingAudio}
                             className="icon-button"
                             aria-label={"Удалить фрагмент " + (i + 1)}
                             onClick={() => {
@@ -530,6 +533,7 @@ export function VisitWorkspace({
                         ) : (
                           <textarea
                             aria-label={"Текст фрагмента " + (i + 1)}
+                            disabled={applyingAudio}
                             value={s.text}
                             rows={Math.max(2, Math.ceil(s.text.length / 65))}
                             maxLength={20000}
@@ -568,7 +572,7 @@ export function VisitWorkspace({
               >
                 <Button
                   variant="ghost"
-                  disabled={!!busy}
+                  disabled={!!busy || applyingAudio}
                   onClick={() => {
                     setEditingText(true);
                     setSegments([
@@ -586,7 +590,7 @@ export function VisitWorkspace({
                   {t("Добавить фрагмент", "Add segment")}
                 </Button>
                 <Button
-                  disabled={!textDirty || !!busy}
+                  disabled={!textDirty || !!busy || applyingAudio}
                   onClick={() =>
                     action("saveText", async () => {
                       await saveText();
@@ -607,6 +611,7 @@ export function VisitWorkspace({
                 workspaceDirty={textDirty || cardDirty}
                 onUpdate={setEncounter}
                 onDirty={setMedicalDirty}
+                onApplyingAudio={setApplyingAudio}
               />
 
             </section>

@@ -9,18 +9,21 @@ from fastapi.staticfiles import StaticFiles
 from . import main as engine
 from .workspace import main as workspace
 from . import bridge
+from . import asr_routes
 
 
 @asynccontextmanager
 async def lifespan(app):
     async with engine.lifespan(app):
         bridge.init_links()
+        asr_routes.init_asr()
         yield
 
 
 app = FastAPI(title="Приём · MedSecretar", lifespan=lifespan)
 app.include_router(engine.app.router)
 app.include_router(bridge.router)
+app.include_router(asr_routes.router)
 app.include_router(workspace.app.router, prefix="/workspace")
 
 

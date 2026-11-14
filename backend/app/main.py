@@ -179,8 +179,7 @@ def delete_encounter(encounter_id: int):
         session.commit()
 
 
-@app.post("/api/transcribe")
-async def transcribe_audio(file: UploadFile = File(...), num_speakers: int | None = Form(None, ge=1, le=16)):
+async def read_audio_upload(file: UploadFile) -> tuple[bytes, str]:
     suffix = Path(file.filename or "").suffix.lower()
     if suffix not in ALLOWED_AUDIO:
         raise HTTPException(415, "Поддерживаются webm, wav, mp3, m4a и ogg")
@@ -189,6 +188,12 @@ async def transcribe_audio(file: UploadFile = File(...), num_speakers: int | Non
         raise HTTPException(413, "Аудио должно быть не больше 25 МБ")
     if not data:
         raise HTTPException(400, "Пустой аудиофайл")
+    return data, suffix
+
+
+@app.post("/api/transcribe")
+async def transcribe_audio(file: UploadFile = File(...), num_speakers: int | None = Form(None, ge=1, le=16)):
+    data, suffix = await read_audio_upload(file)
     try:
         transcript, warning = await run_in_threadpool(transcribe, data, suffix, num_speakers=num_speakers)
     except RuntimeError as exc:
