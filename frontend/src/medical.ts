@@ -32,6 +32,15 @@ export type MedicalLink = {
   record: MedicalRecord | null;
   stale: boolean;
   card_fingerprint: string;
+  source_refs?: {
+    field: MedicalField;
+    index: number;
+    segment_id: string;
+    quote: string;
+    start: number;
+    end: number;
+    input_version: number;
+  }[];
 };
 export type Features = {
   audio: boolean;
@@ -40,21 +49,26 @@ export type Features = {
   llm: boolean;
   roles_model: boolean;
 };
-export function transcriptSegments(text: string) {
-  return text
-    .split(/\r?\n/)
-    .filter((line) => line.trim())
-    .map((line) => {
-      const match = line.match(
-        /^\s*(Говорящий\s+\d{1,4}|Speaker\s+\d{1,4}|Врач|Doctor|Пациент|Patient|Неизвестно|Unknown)\s*:\s*(.*)$/i,
-      );
-      return {
-        speaker:
-          match && !/^(Неизвестно|Unknown)$/i.test(match[1])
-            ? match[1]
-            : "Говорящий 1",
-        text: match?.[2] || line.trim(),
-        time: "",
-      };
-    });
-}
+export type AsrResult = {
+  request_id: string;
+  input_version: number;
+  warning: string | null;
+  segments: AsrSegment[];
+};
+
+export type AsrSegment = {
+  segment_id: string;
+  raw_text: string;
+  normalized_text: string;
+  speaker: string;
+  start_ms: number;
+  end_ms: number;
+  clarifications: {
+    start: number;
+    end: number;
+    quote: string;
+    reason: string;
+  }[];
+};
+
+export type AsrEdit = { segment_id: string; new: string; reason: string };

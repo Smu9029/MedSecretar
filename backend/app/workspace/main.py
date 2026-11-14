@@ -188,14 +188,23 @@ def create_encounter(body:EncounterBody,user=Depends(require_user)):
 @app.get('/api/encounters/{id}')
 def encounter(id:str,user=Depends(require_user)):
     with db() as c:return encounter_detail(c,id)
-class Segment(BaseModel):speaker:str=Field(max_length=100);text:str=Field(max_length=20000);time:str=Field(default='',max_length=20)
+class Segment(BaseModel):
+    speaker: str = Field(max_length=100)
+    text: str = Field(max_length=20000)
+    time: str = Field(default="", max_length=20)
+    segment_id: str | None = Field(default=None, pattern=r"^[a-f0-9]{24}-[0-9]+$")
+    start_ms: int | None = Field(default=None, ge=0)
+    end_ms: int | None = Field(default=None, ge=0)
+
+
 class TranscriptBody(BaseModel):segments:list[Segment]=Field(max_length=500);expected_version:int
 @app.put('/api/encounters/{id}/transcript')
 def transcript(id:str,body:TranscriptBody,user=Depends(require_user)):
     with db() as c:
+        c.execute('BEGIN IMMEDIATE')
         e=get_encounter(c,id)
         if body.expected_version!=e['input_version']:raise HTTPException(409,'Текст изменён в другом окне. Обновите приём.')
-        c.execute('UPDATE encounters SET transcript=?,input_version=input_version+1 WHERE id=?',(dump([s.model_dump() for s in body.segments]),id));audit(c,'transcript_updated',id);return encounter_detail(c,id)
+        c.execute('UPDATE encounters SET transcript=?,input_version=input_version+1 WHERE id=?',(dump([s.model_dump(exclude_none=True) for s in body.segments]),id));audit(c,'transcript_updated',id);return encounter_detail(c,id)
 class CardBody(BaseModel):card:dict;notes:str=Field(default='',max_length=10000)
 @app.put('/api/encounters/{id}/card')
 def card(id:str,body:CardBody,user=Depends(require_user)):

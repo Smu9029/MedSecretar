@@ -115,19 +115,23 @@ test("network and validation errors produce readable messages", async (context) 
   );
 });
 
-const { transcriptSegments } = await loadModule("medical");
-
-test("audio transcript preserves statements and maps unknown voices to a reviewable label", () => {
-  assert.deepEqual(
-    transcriptSegments(
-      "Неизвестно: болит горло\nВрач: Как давно?\n\nUnknown: Three days",
-    ),
-    [
-      { speaker: "Говорящий 1", text: "болит горло", time: "" },
-      { speaker: "Врач", text: "Как давно?", time: "" },
-      { speaker: "Говорящий 1", text: "Three days", time: "" },
-    ],
-  );
+test("ASR upload uses the workspace session and retains the idempotency fields", async (context) => {
+  const form = new FormData();
+  form.set("file", new Blob(["fictional recording"]), "fictional.wav");
+  form.set("request_id", "2c9bb3cd-d727-4964-8fd5-cc1522ea99aa");
+  form.set("input_version", "3");
+  form.set("profile_id", "cardiology");
+  context.mock.method(globalThis, "fetch", async (url, options) => {
+    assert.equal(url, "/workspace/api/encounters/visit/asr");
+    assert.equal(options.credentials, "same-origin");
+    assert.equal(options.headers["X-Requested-With"], "priem");
+    assert.equal(options.headers["Content-Type"], undefined);
+    assert.equal(options.body.get("request_id"), form.get("request_id"));
+    assert.equal(options.body.get("input_version"), "3");
+    assert.equal(options.body.get("profile_id"), "cardiology");
+    return Response.json({ input_version: 3, segments: [] });
+  });
+  assert.equal((await api("/encounters/visit/asr", "POST", form)).input_version, 3);
 });
 
 test("native medical API uses the same session and CSRF header", async (context) => {

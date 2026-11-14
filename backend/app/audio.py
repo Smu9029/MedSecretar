@@ -6,9 +6,13 @@ import tempfile
 import warnings
 from collections import defaultdict
 from functools import lru_cache
+from hashlib import sha256
+from importlib.metadata import version
 from itertools import groupby
 from pathlib import Path
 from threading import Lock
+
+from .asr import decoder_profile, segment_source
 
 diarization_lock = Lock()
 
@@ -45,8 +49,21 @@ def transcription_options() -> dict:
 @lru_cache(maxsize=1)
 def whisper_model():
     from faster_whisper import WhisperModel
+    from faster_whisper.utils import download_model
 
-    return WhisperModel(os.getenv("WHISPER_MODEL", "small"), device="auto", compute_type="int8")
+    name = os.getenv("WHISPER_MODEL", "small")
+    revision = os.getenv("WHISPER_MODEL_REVISION") or None
+    path = Path(name) if Path(name).is_dir() else Path(download_model(name, revision=revision))
+    model = WhisperModel(str(path), device="auto", compute_type="int8")
+    if path.parent.name == "snapshots":
+        model.model_version = f"{name}@{path.name}"
+    else:
+        digest = sha256()
+        with (path / "model.bin").open("rb") as weights:
+            for chunk in iter(lambda: weights.read(1024 * 1024), b""):
+                digest.update(chunk)
+        model.model_version = f"sha256:{digest.hexdigest()}"
+    return model
 
 
 @lru_cache(maxsize=1)
@@ -153,8 +170,12 @@ def speaker_transcript(items, turns=None, overlaps=()) -> str:
     return "\n".join(f"{label}: {text}" for label, text in lines)
 
 
-def transcribe(data: bytes, suffix: str, *, num_speakers: int | None = None) -> tuple[str, str | None]:
+def transcribe_details(data: bytes, suffix: str, *, num_speakers: int | None = None, profile_id: str | None = None) -> dict:
     options = transcription_options()
+    profile = None
+    if profile_id is not None:
+        profile = decoder_profile(profile_id, options["hotwords"] or "")
+        options.update(language=profile["language"], hotwords=profile["hotwords"], word_timestamps=True)
     count = num_speakers if num_speakers is not None else _integer_setting("DIARIZATION_NUM_SPEAKERS", None, 1, 16)
     if count is not None and (type(count) is not int or not 1 <= count <= 16):
         raise RuntimeError("Число говорящих должно быть целым числом от 1 до 16")
@@ -187,7 +208,42 @@ def transcribe(data: bytes, suffix: str, *, num_speakers: int | None = None) -> 
                 warning = None
             except Exception:
                 warning = "Не удалось разделить голоса: проверьте установку pyannote, HF_TOKEN и доступ к модели."
-        transcript = speaker_transcript(items, turns, overlaps)
-        if turns is not None and any(line.startswith("Неизвестно:") for line in transcript.splitlines()):
+        if profile is None:
+            result = {"transcript": speaker_transcript(items, turns, overlaps)}
+        else:
+            recording_digest = sha256(data).hexdigest()
+            sources = []
+            labels = {}
+            for index, segment in enumerate(items):
+                if not segment.text.strip():
+                    continue
+                speaker = overlapping_speaker(turns or [], segment.start, segment.end)
+                coverage = _speaker_coverage(turns or [], segment.start, segment.end)
+                if len(coverage) > 1 or _covered_duration(overlaps, segment.start, segment.end) > 0:
+                    speaker = None
+                label = "Неизвестно" if speaker is None else labels.setdefault(speaker, f"Говорящий {len(labels) + 1}")
+                source_key = f"{recording_digest}/{segment.start}/{segment.end}/{segment.text}"
+                segment_digest = sha256(source_key.encode()).hexdigest()[:24]
+                sources.append(segment_source(segment, f"{segment_digest}-{index}", label))
+            result = {
+                "transcript": "\n".join(f"{source['speaker']}: {source['normalized_text']}" for source in sources),
+                "segments": sources,
+                "configuration": {
+                    **profile,
+                    "model_version": model.model_version,
+                    "faster_whisper_version": version("faster-whisper"),
+                    "ctranslate2_version": version("ctranslate2"),
+                    "decoder_options": options,
+                    "num_speakers": count,
+                    "diarization_model": os.getenv("PYANNOTE_MODEL", "pyannote/speaker-diarization-community-1") if turns is not None else None,
+                },
+            }
+        if turns is not None and any(line.startswith("Неизвестно:") for line in result["transcript"].splitlines()):
             warning = "Часть речи не удалось уверенно отнести к одному голосу, в том числе при перебиваниях. Такие фрагменты помечены «Неизвестно»; проверьте роли вручную."
-        return transcript, warning
+        result["warning"] = warning
+        return result
+
+
+def transcribe(data: bytes, suffix: str, *, num_speakers: int | None = None) -> tuple[str, str | None]:
+    result = transcribe_details(data, suffix, num_speakers=num_speakers)
+    return result["transcript"], result["warning"]
