@@ -1,19 +1,31 @@
 import type { VoiceActivity } from "./VoiceSession";
 import { L, tr } from "./i18n";
-import { useEffect, useImperativeHandle, useRef, useState, type Ref } from "react";
-import { medicalApi } from "./api";
-import type { Features } from "./medical";
+import {
+  useEffect,
+  useImperativeHandle,
+  useRef,
+  useState,
+  type Ref,
+} from "react";
+import { api } from "./api";
+import type { AsrResult, Features } from "./medical";
 
 export type AudioControls = { toggle: () => void };
 type Props = {
   controlRef?: Ref<AudioControls>;
+  encounterId: string;
+  inputVersion: number;
+  profileId: string;
   features: Features | null;
   disabled: boolean;
-  onUse: (text: string) => Promise<void>;
+  onUse: (result: AsrResult) => Promise<void>;
   onDirty: (dirty: boolean) => void;
   onActivity?: (activity: VoiceActivity) => void;
 };
 export default function AudioInput({
+  encounterId,
+  inputVersion,
+  profileId,
   features,
   disabled,
   onUse,
@@ -21,7 +33,7 @@ export default function AudioInput({
   onActivity,
   controlRef,
 }: Props) {
-  const [result, setResult] = useState("");
+  const [result, setResult] = useState<AsrResult | null>(null);
   const [warning, setWarning] = useState("");
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
@@ -33,14 +45,15 @@ export default function AudioInput({
   const stream = useRef<MediaStream | null>(null);
   const active = useRef(true);
   const starting = useRef(false);
+  const retry = useRef<{ file: File; form: FormData } | null>(null);
   const latestOnUse = useRef(onUse);
   latestOnUse.current = onUse;
-  async function saveTranscript(text: string) {
+  async function saveTranscript(text: AsrResult) {
     setSaving(true);
     setError("");
     try {
       await latestOnUse.current(text);
-      if (active.current) setResult("");
+      if (active.current) setResult(null);
     } catch (error) {
       if (active.current) setError((error as Error).message);
     } finally {
@@ -65,13 +78,27 @@ export default function AudioInput({
         stopCapture();
         return;
       }
-      if (disabled || recording || busy || saving || requesting || starting.current) return;
+      if (
+        disabled ||
+        recording ||
+        busy ||
+        saving ||
+        requesting ||
+        starting.current
+      )
+        return;
       if (result) {
         void saveTranscript(result);
         return;
       }
+      if (retry.current) {
+        void transcribe(retry.current.file);
+        return;
+      }
       if (!features?.audio) {
-        setError("Распознавание аудио недоступно на сервере. Можно добавить текст вручную.");
+        setError(
+          "Распознавание аудио недоступно на сервере. Можно добавить текст вручную.",
+        );
         return;
       }
       void start();
@@ -147,16 +174,24 @@ export default function AudioInput({
     setError("");
     setWarning("");
     try {
-      const form = new FormData();
-      form.append("file", file);
-      const response = await medicalApi<{
-        transcript: string;
-        warning: string | null;
-      }>("/transcribe", "POST", form);
+      if (retry.current?.file !== file) {
+        const form = new FormData();
+        form.append("file", file);
+        form.append("input_version", String(inputVersion));
+        form.append("request_id", crypto.randomUUID());
+        form.append("profile_id", profileId);
+        retry.current = { file, form };
+      }
+      const response = await api<AsrResult>(
+        `/encounters/${encounterId}/asr`,
+        "POST",
+        retry.current.form,
+      );
       if (active.current) {
-        setResult(response.transcript);
+        retry.current = null;
+        setResult(response);
         setWarning(response.warning || "");
-        if (response.transcript.trim()) await saveTranscript(response.transcript);
+        await saveTranscript(response);
       }
     } catch (error) {
       if (active.current) setError((error as Error).message);
@@ -167,6 +202,8 @@ export default function AudioInput({
   async function start() {
     if (starting.current) return;
     starting.current = true;
+    // Prepare cached weights while recording, without delaying microphone access.
+    void api("/asr/prepare", "POST").catch(() => {});
     setRequesting(true);
     setError("");
     setBusy(true);
@@ -254,7 +291,11 @@ export default function AudioInput({
           <textarea
             aria-label={tr("Расшифровка аудио")}
             rows={6}
-            value={result}
+            value={result.segments
+              .map(
+                (segment) => `${segment.speaker}: ${segment.normalized_text}`,
+              )
+              .join("\n")}
             readOnly
           />
         </label>

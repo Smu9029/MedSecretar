@@ -179,7 +179,7 @@ def test_every_bundled_form_and_original_is_available():
         forms = client.get("/workspace/api/library").json()
         if isinstance(forms, dict):
             forms = forms["forms"]
-        assert len(forms) == 37
+        assert len(forms) == 56
         for form in forms:
             prefix = f"/workspace/api/library/{form['id']}"
             pdf = client.get(prefix + "/file")
@@ -187,3 +187,30 @@ def test_every_bundled_form_and_original_is_available():
             assert client.get(prefix + "/original").status_code == 200, form["id"]
             assert client.get(prefix + "/preview").status_code == 200, form["id"]
             assert client.get(prefix + "/template").status_code == 200, form["id"]
+
+
+def test_patient_archive_watchlist_preserve_history_and_restore():
+    with authenticated() as client:
+        login(client)
+        encounter = visit(client)
+        patient_id = encounter['patient_id']
+        base = f'/workspace/api/patients/{patient_id}'
+        tracked = client.patch(base + '/flags', json={'tracked': True})
+        assert tracked.status_code == 200
+        assert tracked.json()['tracked'] == 1
+        archived = client.patch(base + '/flags', json={'archived': True}).json()
+        assert archived['archived'] == 1 and archived['tracked'] == 1
+        detail = client.get(f"/workspace/api/encounters/{encounter['id']}")
+        assert detail.status_code == 200
+        assert detail.json()['patient']['archived'] == 1
+        assert detail.json()['transcript'] == encounter['transcript']
+        # Editing personal details must not reset either flag.
+        client.put(base, json={'name': 'Обновлённое имя', 'note': 'Сохранённая история'})
+        patient = next(p for p in client.get('/workspace/api/patients').json() if p['id'] == patient_id)
+        assert patient['archived'] == patient['tracked'] == 1
+        assert patient['encounters_count'] == 1
+        restored = client.patch(base + '/flags', json={'archived': False, 'tracked': False}).json()
+        assert restored['archived'] == restored['tracked'] == 0
+        assert client.delete(base).status_code == 200
+        assert client.get(f"/workspace/api/encounters/{encounter['id']}").status_code == 404
+        assert client.patch(base + '/flags', json={'tracked': True}).status_code == 404

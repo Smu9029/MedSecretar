@@ -59,6 +59,7 @@ def init():
         if not c.execute('SELECT 1 FROM users').fetchone():
             salt=secrets.token_hex(16);password=os.environ.get('PRIEM_PASSWORD','PriemDemo2026!')
             c.execute('INSERT INTO users VALUES(?,?,?,?)',(uid(),'doctor',salt,encode_password(password,salt)))
+        c.execute("CREATE TABLE IF NOT EXISTS patient_flags(patient_id TEXT PRIMARY KEY REFERENCES patients(id) ON DELETE CASCADE, archived INTEGER NOT NULL DEFAULT 0, tracked INTEGER NOT NULL DEFAULT 0)")
         account.migrate(c)
         # Normalize only the unchanged note supplied with older example records.
         c.execute("UPDATE patients SET note=? WHERE demo=1 AND note=?", ('Вымышленный пациент', 'Вымышленный пациент · демо'))
@@ -136,7 +137,7 @@ def password_change(body:PasswordChange,request:Request,response:Response,user=D
     return {'ok':True}
 
 def get_patient(c,id):
-    row=c.execute('SELECT * FROM patients WHERE id=?',(id,)).fetchone()
+    row=c.execute('SELECT p.*, coalesce(f.archived,0) AS archived, coalesce(f.tracked,0) AS tracked FROM patients p LEFT JOIN patient_flags f ON f.patient_id=p.id WHERE p.id=?',(id,)).fetchone()
     if not row:raise HTTPException(404,'Пациент не найден')
     return dict(row)
 def get_encounter(c,id):
@@ -158,7 +159,7 @@ def validate_patient(body):
         except ValueError:raise HTTPException(422,'Некорректная дата рождения')
 @app.get('/api/patients')
 def patients(user=Depends(require_user)):
-    with db() as c:return [dict(r) for r in c.execute('SELECT p.*, (SELECT count(*) FROM encounters e WHERE e.patient_id=p.id) as encounters_count FROM patients p ORDER BY created DESC')]
+    with db() as c:return [dict(r) for r in c.execute('SELECT p.*, coalesce(f.archived,0) AS archived, coalesce(f.tracked,0) AS tracked, (SELECT count(*) FROM encounters e WHERE e.patient_id=p.id) as encounters_count FROM patients p LEFT JOIN patient_flags f ON f.patient_id=p.id ORDER BY p.created DESC')]
 @app.post('/api/patients')
 def create_patient(body:PatientBody,user=Depends(require_user)):
     validate_patient(body);id=uid()
@@ -167,6 +168,18 @@ def create_patient(body:PatientBody,user=Depends(require_user)):
 def update_patient(id:str,body:PatientBody,user=Depends(require_user)):
     validate_patient(body)
     with db() as c:get_patient(c,id);c.execute('UPDATE patients SET name=?,birth_date=?,note=? WHERE id=?',(body.name.strip(),body.birth_date,body.note,id));audit(c,'patient_updated',id);return get_patient(c,id)
+class PatientFlags(BaseModel):
+    archived: bool | None = None
+    tracked: bool | None = None
+@app.patch('/api/patients/{id}/flags')
+def update_patient_flags(id:str,body:PatientFlags,user=Depends(require_user)):
+    with db() as c:
+        patient=get_patient(c,id)
+        archived=patient['archived'] if body.archived is None else int(body.archived)
+        tracked=patient['tracked'] if body.tracked is None else int(body.tracked)
+        c.execute('INSERT INTO patient_flags(patient_id,archived,tracked) VALUES(?,?,?) ON CONFLICT(patient_id) DO UPDATE SET archived=excluded.archived,tracked=excluded.tracked',(id,archived,tracked))
+        audit(c,'patient_flags_updated',id)
+        return get_patient(c,id)
 @app.delete('/api/patients/{id}')
 def delete_patient(id:str,user=Depends(require_user)):
     with db() as c:
@@ -188,14 +201,23 @@ def create_encounter(body:EncounterBody,user=Depends(require_user)):
 @app.get('/api/encounters/{id}')
 def encounter(id:str,user=Depends(require_user)):
     with db() as c:return encounter_detail(c,id)
-class Segment(BaseModel):speaker:str=Field(max_length=100);text:str=Field(max_length=20000);time:str=Field(default='',max_length=20)
+class Segment(BaseModel):
+    speaker: str = Field(max_length=100)
+    text: str = Field(max_length=20000)
+    time: str = Field(default="", max_length=20)
+    segment_id: str | None = Field(default=None, pattern=r"^[a-f0-9]{24}-[0-9]+$")
+    start_ms: int | None = Field(default=None, ge=0)
+    end_ms: int | None = Field(default=None, ge=0)
+
+
 class TranscriptBody(BaseModel):segments:list[Segment]=Field(max_length=500);expected_version:int
 @app.put('/api/encounters/{id}/transcript')
 def transcript(id:str,body:TranscriptBody,user=Depends(require_user)):
     with db() as c:
+        c.execute('BEGIN IMMEDIATE')
         e=get_encounter(c,id)
         if body.expected_version!=e['input_version']:raise HTTPException(409,'Текст изменён в другом окне. Обновите приём.')
-        c.execute('UPDATE encounters SET transcript=?,input_version=input_version+1 WHERE id=?',(dump([s.model_dump() for s in body.segments]),id));audit(c,'transcript_updated',id);return encounter_detail(c,id)
+        c.execute('UPDATE encounters SET transcript=?,input_version=input_version+1 WHERE id=?',(dump([s.model_dump(exclude_none=True) for s in body.segments]),id));audit(c,'transcript_updated',id);return encounter_detail(c,id)
 class CardBody(BaseModel):card:dict;notes:str=Field(default='',max_length=10000)
 @app.put('/api/encounters/{id}/card')
 def card(id:str,body:CardBody,user=Depends(require_user)):

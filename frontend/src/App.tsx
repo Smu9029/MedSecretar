@@ -1,3 +1,5 @@
+import { PatientActions } from "./PatientActions";
+import { Count } from "./Count";
 import { visitRoute } from "./domain";
 import { useLanguage } from "./i18n";
 import { L, tr } from "./i18n";
@@ -16,7 +18,6 @@ import {
   Loader2,
   LogOut,
   Menu,
-  Pencil,
   Plus,
   ShieldCheck,
   Trash2,
@@ -34,7 +35,11 @@ import { AppearanceControl } from "./AppearanceControl";
 import { DocumentModal } from "./DocumentModal";
 import type { Doc, Encounter, Page, Patient, Visit } from "./domain";
 import { date, initials, TEMPLATES, pageForHash, pathForPage } from "./domain";
-import { NewVisitModal, PatientModal } from "./PatientForms";
+import {
+  NewVisitModal,
+  PatientModal,
+  type PatientDestination,
+} from "./PatientForms";
 import {
   Button,
   Empty,
@@ -71,6 +76,11 @@ export default function App() {
     [docs, setDocs] = useState<Doc[]>([]),
     [profile, setProfile] = useState({ doctor_name: "", clinic_name: "" }),
     [scenarios, setScenarios] = useState<any[]>([]);
+  const [patientList, setPatientList] = useState<PatientDestination>("active");
+  const [patientTarget, setPatientTarget] = useState<PatientDestination | null>(
+    null,
+  );
+  const [patientPage, setPatientPage] = useState(0);
   const [visit, setVisit] = useState<Encounter | null>(null),
     [modal, setModal] = useState<"patient" | "newVisit" | "demo" | null>(null),
     [patientEdit, setPatientEdit] = useState<Patient | null>(null),
@@ -88,6 +98,7 @@ export default function App() {
     [filter, setFilter] = useState("all"),
     [dirty, setDirty] = useState(false),
     [deferredInstall, setDeferredInstall] = useState<any>(null);
+  useEffect(() => setPatientPage(0), [search, patientList]);
   const [smallScreen, setSmallScreen] = useState(
     () => window.matchMedia("(max-width: 1023px)").matches,
   );
@@ -247,12 +258,21 @@ export default function App() {
             setPage("visit");
           }
         })
-        .catch((error) => { if (active) { notify(error.message, true); setPage("encounters"); } });
+        .catch((error) => {
+          if (active) {
+            notify(error.message, true);
+            setPage("encounters");
+          }
+        });
     };
     restoreVisit();
     window.addEventListener("hashchange", restoreVisit);
     window.addEventListener("popstate", restoreVisit);
-    return () => { active = false; window.removeEventListener("hashchange", restoreVisit); window.removeEventListener("popstate", restoreVisit); };
+    return () => {
+      active = false;
+      window.removeEventListener("hashchange", restoreVisit);
+      window.removeEventListener("popstate", restoreVisit);
+    };
   }, [user, visit?.id]);
   useLayoutEffect(() => {
     document.documentElement.dataset.appOpen = "true";
@@ -298,9 +318,21 @@ export default function App() {
   }
   const ask = (title: string, text: string, run: () => Promise<void>) =>
     setConfirm({ title, text, run });
-  const filteredPatients = patients.filter((p) =>
-    p.name.toLowerCase().includes(search.toLowerCase()),
+  const patientSearch = search.trim().toLocaleLowerCase();
+  const filteredPatients = patients.filter(
+    (p) =>
+      p.name.toLocaleLowerCase().includes(patientSearch) &&
+      (patientList === "archive"
+        ? !!p.archived
+        : patientList === "tracked"
+          ? !!p.tracked
+          : !p.archived),
   );
+  useEffect(() => {
+    setPatientPage((p) =>
+      Math.min(p, Math.max(0, Math.ceil(filteredPatients.length / 50) - 1)),
+    );
+  }, [filteredPatients.length]);
   const filteredVisits = visits.filter(
     (v) =>
       (v.patient_name + " " + v.title)
@@ -397,7 +429,10 @@ export default function App() {
                   <Icon size={19} />
                   <span>{t(ru, en)}</span>
                   {p === "patients" && patients.length > 0 && (
-                    <span className="nav-count">{patients.length}</span>
+                    <Count
+                      value={patients.filter((p) => !p.archived).length}
+                      className="nav-count"
+                    />
                   )}
                 </button>
               ))}
@@ -423,7 +458,10 @@ export default function App() {
                     <Icon size={19} />
                     <span>{t(ru, en)}</span>
                     {p === "patients" && patients.length > 0 && (
-                      <span className="nav-count">{patients.length}</span>
+                      <Count
+                        value={patients.filter((p) => !p.archived).length}
+                        className="nav-count"
+                      />
                     )}
                   </button>
                 ))}
@@ -508,7 +546,9 @@ export default function App() {
           <div
             className={
               "page-content" +
-              (page !== "settings" && page !== "visit" ? " has-new-visit-button" : "")
+              (page !== "settings" && page !== "visit"
+                ? " has-new-visit-button"
+                : "")
             }
           >
             <Suspense fallback={<LoadingScreen inline />}>
@@ -525,6 +565,7 @@ export default function App() {
                         variant="primary"
                         onClick={() => {
                           setPatientEdit(null);
+                          setPatientTarget(patientList);
                           setModal("patient");
                         }}
                       >
@@ -534,6 +575,42 @@ export default function App() {
                     </div>
                   </PageHeading>
 
+                  <div className="patient-list-toolbar">
+                    <div
+                      className="patient-list-tabs"
+                      aria-label={t("Списки пациентов", "Patient lists")}
+                    >
+                      {(
+                        [
+                          [
+                            "active",
+                            t("Активные", "Active"),
+                            patients.filter((p) => !p.archived).length,
+                          ],
+                          [
+                            "tracked",
+                            t("Отслеживание", "Watchlist"),
+                            patients.filter((p) => p.tracked).length,
+                          ],
+                          [
+                            "archive",
+                            t("Архив", "Archive"),
+                            patients.filter((p) => p.archived).length,
+                          ],
+                        ] as const
+                      ).map(([key, label, count]) => (
+                        <button
+                          key={key}
+                          type="button"
+                          aria-pressed={patientList === key}
+                          onClick={() => setPatientList(key)}
+                        >
+                          {label}
+                          <Count value={count} />
+                        </button>
+                      ))}
+                    </div>
+                  </div>
                   <section className="panel">
                     {filteredPatients.length ? (
                       <div className="table-scroll">
@@ -552,113 +629,173 @@ export default function App() {
                             </tr>
                           </thead>
                           <tbody>
-                            {filteredPatients.map((p) => (
-                              <tr key={p.id}>
-                                <td>
-                                  <div className="person-cell">
-                                    <span className="avatar">
-                                      {initials(p.name)}
-                                    </span>
-                                    <div>
-                                      <strong>{p.name}</strong>
+                            {filteredPatients
+                              .slice(
+                                Math.min(
+                                  patientPage,
+                                  Math.max(
+                                    0,
+                                    Math.ceil(filteredPatients.length / 50) - 1,
+                                  ),
+                                ) * 50,
+                                (Math.min(
+                                  patientPage,
+                                  Math.max(
+                                    0,
+                                    Math.ceil(filteredPatients.length / 50) - 1,
+                                  ),
+                                ) +
+                                  1) *
+                                  50,
+                              )
+                              .map((p) => (
+                                <tr key={p.id}>
+                                  <td>
+                                    <div className="person-cell">
+                                      <span className="avatar">
+                                        {initials(p.name)}
+                                      </span>
+                                      <div>
+                                        <strong>{p.name}</strong>
+                                        {!!p.archived && (
+                                          <small className="patient-state">
+                                            {t("В архиве", "Archived")}
+                                          </small>
+                                        )}
+                                        {!!p.tracked && (
+                                          <small className="patient-state">
+                                            {t("Отслеживается", "On watchlist")}
+                                          </small>
+                                        )}
+                                      </div>
                                     </div>
-                                  </div>
-                                </td>
-                                <td
-                                  data-label={t(
-                                    "Дата рождения",
-                                    "Date of birth",
-                                  )}
-                                >
-                                  {p.birth_date ? date(p.birth_date) : "—"}
-                                </td>
-                                <td data-label={t("Приёмы", "Visits")}>
-                                  {p.encounters_count}
-                                </td>
-                                <td
-                                  className="note-cell"
-                                  data-label={t("Примечание", "Note")}
-                                >
-                                  {p.note || "—"}
-                                </td>
-                                <td>
-                                  <div className="row-actions">
-                                    <button
-                                      className="icon-button"
-                                      aria-label={tr("Редактировать ") + p.name}
-                                      onClick={() => {
-                                        setPatientEdit(p);
-                                        setModal("patient");
-                                      }}
-                                    >
-                                      <Pencil size={16} />
-                                    </button>
-                                    <button
-                                      className="icon-button"
-                                      aria-label={tr("Удалить ") + p.name}
-                                      onClick={() =>
-                                        ask(
-                                          tr("Удалить пациента?"),
-                                          tr(
-                                            "Будут удалены его приёмы, вложения и документы. Это действие нельзя отменить.",
-                                          ),
-                                          async () => {
-                                            await api(
-                                              "/patients/" + p.id,
-                                              "DELETE",
+                                  </td>
+                                  <td
+                                    data-label={t(
+                                      "Дата рождения",
+                                      "Date of birth",
+                                    )}
+                                  >
+                                    {p.birth_date ? date(p.birth_date) : "—"}
+                                  </td>
+                                  <td data-label={t("Приёмы", "Visits")}>
+                                    <Count value={p.encounters_count} />
+                                  </td>
+                                  <td
+                                    className="note-cell"
+                                    data-label={t("Примечание", "Note")}
+                                  >
+                                    {p.note || "—"}
+                                  </td>
+                                  <td>
+                                    <div className="row-actions patient-split-actions">
+                                      <Button
+                                        onClick={() =>
+                                          action("new", async () => {
+                                            const e = await api<Encounter>(
+                                              "/encounters",
+                                              "POST",
+                                              { patient_id: p.id },
                                             );
+                                            setVisit(e);
+                                            setPage("visit");
                                             await refresh();
-                                            notify("Пациент удалён");
-                                          },
-                                        )
-                                      }
-                                    >
-                                      <Trash2 size={16} />
-                                    </button>
-                                    <Button
-                                      onClick={() =>
-                                        action("new", async () => {
-                                          const e = await api<Encounter>(
-                                            "/encounters",
-                                            "POST",
-                                            { patient_id: p.id },
-                                          );
-                                          setVisit(e);
-                                          setPage("visit");
-                                          await refresh();
-                                        })
-                                      }
-                                    >
-                                      <Plus size={15} />
-                                      {t("Приём", "Visit")}
-                                    </Button>
-                                  </div>
-                                </td>
-                              </tr>
-                            ))}
+                                          })
+                                        }
+                                      >
+                                        <Plus size={15} />
+                                        {t("Приём", "Visit")}
+                                      </Button>
+                                      <PatientActions
+                                        patient={p}
+                                        onEdit={() => {
+                                          setPatientEdit(p);
+                                          setPatientTarget(null);
+                                          setModal("patient");
+                                        }}
+                                        lang={lang}
+                                        ask={ask}
+                                        onChanged={refresh}
+                                        notify={notify}
+                                        compact
+                                      />
+                                    </div>
+                                  </td>
+                                </tr>
+                              ))}
                           </tbody>
                         </table>
+                        {filteredPatients.length > 50 && (
+                          <div className="patient-pagination">
+                            <Button
+                              disabled={patientPage === 0}
+                              onClick={() =>
+                                setPatientPage((p) => Math.max(0, p - 1))
+                              }
+                            >
+                              {t("Назад", "Previous")}
+                            </Button>
+                            <span>
+                              {t("Страница", "Page")}{" "}
+                              {Math.min(
+                                patientPage + 1,
+                                Math.ceil(filteredPatients.length / 50),
+                              )}{" "}
+                              /{" "}
+                              {Math.ceil(
+                                filteredPatients.length / 50,
+                              ).toLocaleString(lang)}
+                            </span>
+                            <Button
+                              disabled={
+                                (patientPage + 1) * 50 >=
+                                filteredPatients.length
+                              }
+                              onClick={() => setPatientPage((p) => p + 1)}
+                            >
+                              {t("Далее", "Next")}
+                            </Button>
+                          </div>
+                        )}
                       </div>
                     ) : (
                       <Empty
                         icon={Users}
                         title={
-                          search
+                          patientSearch
                             ? t("Ничего не найдено", "No matches")
-                            : t("В картотеке пока пусто", "No patients yet")
+                            : patientList === "archive"
+                              ? t("Архив пуст", "Archive is empty")
+                              : patientList === "tracked"
+                                ? t(
+                                    "Нет отслеживаемых пациентов",
+                                    "Watchlist is empty",
+                                  )
+                                : t("В картотеке пока пусто", "No patients yet")
                         }
                         text={
-                          search
+                          patientSearch
                             ? t("Попробуйте другое имя.", "Try another name.")
-                            : t(
-                                "Добавьте первого пациента.",
-                                "Add your first patient.",
-                              )
+                            : patientList === "archive"
+                              ? t(
+                                  "Здесь появятся пациенты, отправленные в архив. Их можно восстановить.",
+                                  "Archived patients appear here and can be restored.",
+                                )
+                              : patientList === "tracked"
+                                ? t(
+                                    "Добавьте нового пациента или выберите существующего.",
+                                    "Add a new patient or choose an existing one.",
+                                  )
+                                : t(
+                                    "Добавьте первого пациента.",
+                                    "Add your first patient.",
+                                  )
                         }
                       >
                         <Button
                           onClick={() => {
                             setPatientEdit(null);
+                            setPatientTarget(patientList);
                             setModal("patient");
                           }}
                         >
@@ -745,9 +882,9 @@ export default function App() {
                       ]}
                     />
                   </div>
-                  <section className="panel">
+                  <section className="panel documents-panel">
                     {filteredDocs.length ? (
-                      <div className="document-list">
+                      <div className="document-list protocol-list">
                         {filteredDocs.map((d) => (
                           <button
                             className="document-row"
@@ -818,6 +955,12 @@ export default function App() {
                   }
                   lang={lang}
                   back={() => go("encounters")}
+                  patientDeleted={() => {
+                    setDirty(false);
+                    setVisit(null);
+                    setPage("patients");
+                    history.replaceState(null, "", "/app#patients");
+                  }}
                   ask={ask}
                 />
               )}
@@ -876,14 +1019,61 @@ export default function App() {
         {modal === "patient" && (
           <PatientModal
             patient={patientEdit}
-            close={() => setModal(null)}
+            destination={patientEdit ? undefined : patientTarget || "active"}
+            onDestination={setPatientTarget}
+            patients={patients}
+            select={
+              patientEdit
+                ? undefined
+                : async (id) => {
+                    await action("patient-list", async () => {
+                      const target = patientTarget || "active";
+                      await api(
+                        `/patients/${id}/flags`,
+                        "PATCH",
+                        target === "archive"
+                          ? { archived: true }
+                          : target === "tracked"
+                            ? { tracked: true }
+                            : { archived: false },
+                      );
+                      setPatientList(target);
+                      await refresh();
+                      setModal(null);
+                      setPatientTarget(null);
+                      notify(
+                        t("Пациент добавлен в список", "Patient added to list"),
+                      );
+                    });
+                  }
+            }
+            close={() => {
+              setModal(null);
+              setPatientTarget(null);
+            }}
             save={async (body) => {
               await action("patient", async () => {
-                await api(
+                const saved = await api<Patient>(
                   patientEdit ? "/patients/" + patientEdit.id : "/patients",
                   patientEdit ? "PUT" : "POST",
                   body,
                 );
+                if (
+                  !patientEdit &&
+                  patientTarget &&
+                  patientTarget !== "active"
+                ) {
+                  await api(
+                    `/patients/${saved.id}/flags`,
+                    "PATCH",
+                    patientTarget === "archive"
+                      ? { archived: true }
+                      : { tracked: true },
+                  );
+                }
+                if (!patientEdit && patientTarget)
+                  setPatientList(patientTarget);
+                setPatientTarget(null);
                 await refresh();
                 setModal(null);
                 notify(
@@ -898,10 +1088,11 @@ export default function App() {
         )}
         {modal === "newVisit" && (
           <NewVisitModal
-            patients={patients}
+            patients={patients.filter((p) => !p.archived)}
             close={() => setModal(null)}
             addPatient={() => {
               setPatientEdit(null);
+              setPatientTarget(null);
               setModal("patient");
             }}
             busy={busy !== ""}
@@ -912,7 +1103,11 @@ export default function App() {
                   title,
                 });
                 setVisit(e);
-                history.pushState(null, "", "/app#visit/" + encodeURIComponent(e.id));
+                history.pushState(
+                  null,
+                  "",
+                  "/app#visit/" + encodeURIComponent(e.id),
+                );
                 setDirty(false);
                 setPage("visit");
                 setModal(null);

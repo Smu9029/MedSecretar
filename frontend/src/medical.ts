@@ -32,6 +32,15 @@ export type MedicalLink = {
   record: MedicalRecord | null;
   stale: boolean;
   card_fingerprint: string;
+  source_refs?: {
+    field: MedicalField;
+    index: number;
+    segment_id: string;
+    quote: string;
+    start: number;
+    end: number;
+    input_version: number;
+  }[];
 };
 export type Features = {
   audio: boolean;
@@ -40,6 +49,30 @@ export type Features = {
   llm: boolean;
   roles_model: boolean;
 };
+export type AsrResult = {
+  request_id: string;
+  input_version: number;
+  warning: string | null;
+  segments: AsrSegment[];
+};
+
+export type AsrSegment = {
+  segment_id: string;
+  raw_text: string;
+  normalized_text: string;
+  speaker: string;
+  start_ms: number;
+  end_ms: number;
+  clarifications: {
+    start: number;
+    end: number;
+    quote: string;
+    reason: string;
+  }[];
+};
+
+export type AsrEdit = { segment_id: string; new: string; reason: string };
+
 export function transcriptSegments(text: string) {
   return text
     .split(/\r?\n/)
@@ -58,3 +91,10 @@ export function transcriptSegments(text: string) {
       };
     });
 }
+
+export type SavedAsrResult = AsrResult & {
+  stale: boolean;
+  status: "confirmed" | "unreviewed";
+  corrections: AsrEdit[];
+  applied_input_version: number;
+};

@@ -1,3 +1,4 @@
+import { DateField, localDate } from "./DateField";
 import { L, tr } from "./i18n";
 import { useEffect, useRef, useState } from "react";
 import {
@@ -58,18 +59,29 @@ export function ContentFields({
           ["date", tr("Дата приёма"), "date"],
           ["doctor_name", tr("Врач"), "text"],
           ["clinic_name", tr("Клиника"), "text"],
-        ].map(([key, label, inputType]) => (
-          <label className="field" key={key}>
-            {tr(label)}
-            <input
-              type={inputType}
-              value={value[key]}
+        ].map(([key, label, inputType]) =>
+          inputType === "date" ? (
+            <DateField
+              key={key}
+              label={label}
+              value={value[key] || ""}
+              onChange={(v) => set(key, v)}
               required={key !== "birth_date"}
-              maxLength={key === "patient_name" ? 150 : 200}
-              onChange={(e) => set(key, e.target.value)}
+              max={key === "birth_date" ? localDate() : undefined}
             />
-          </label>
-        ))}
+          ) : (
+            <label className="field" key={key}>
+              {tr(label)}
+              <input
+                type={inputType}
+                value={value[key]}
+                required={key !== "birth_date"}
+                maxLength={key === "patient_name" ? 150 : 200}
+                onChange={(e) => set(key, e.target.value)}
+              />
+            </label>
+          ),
+        )}
       </div>
       {type === "attendance" && (
         <label className="field">

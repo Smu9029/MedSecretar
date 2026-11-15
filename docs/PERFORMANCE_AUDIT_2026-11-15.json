@@ -1,0 +1,68 @@
+{
+  "synthetic_data": {
+    "patients": 1200,
+    "encounters": 6000,
+    "documents": 12000
+  },
+  "before": {
+    "patients": {
+      "median_ms": 417.09,
+      "plan": [
+        "SCAN p",
+        "SEARCH f USING INDEX sqlite_autoindex_patient_flags_1 (patient_id=?) LEFT-JOIN",
+        "CORRELATED SCALAR SUBQUERY 1",
+        "SCAN e",
+        "USE TEMP B-TREE FOR ORDER BY"
+      ]
+    },
+    "encounters": {
+      "median_ms": 4193.89,
+      "plan": [
+        "SCAN e",
+        "SEARCH p USING INDEX sqlite_autoindex_patients_1 (id=?)",
+        "CORRELATED SCALAR SUBQUERY 1",
+        "SCAN d",
+        "USE TEMP B-TREE FOR ORDER BY"
+      ]
+    }
+  },
+  "with_indexes": {
+    "patients": {
+      "median_ms": 2.69,
+      "plan": [
+        "SCAN p",
+        "SEARCH f USING INDEX sqlite_autoindex_patient_flags_1 (patient_id=?) LEFT-JOIN",
+        "CORRELATED SCALAR SUBQUERY 1",
+        "SEARCH e USING COVERING INDEX bench_encounters_patient (patient_id=?)",
+        "USE TEMP B-TREE FOR ORDER BY"
+      ]
+    },
+    "encounters": {
+      "median_ms": 15.42,
+      "plan": [
+        "SCAN e",
+        "SEARCH p USING INDEX sqlite_autoindex_patients_1 (id=?)",
+        "CORRELATED SCALAR SUBQUERY 1",
+        "SEARCH d USING COVERING INDEX bench_documents_encounter (encounter_id=?)",
+        "USE TEMP B-TREE FOR ORDER BY"
+      ]
+    }
+  },
+  "assets": [
+    {
+      "file": "index-BpaVVA5m.js",
+      "bytes": 468240,
+      "gzip_bytes": 143366
+    },
+    {
+      "file": "Account-C6HKmjOW.js",
+      "bytes": 37111,
+      "gzip_bytes": 9859
+    },
+    {
+      "file": "pdf-BtCWNl9F.js",
+      "bytes": 483739,
+      "gzip_bytes": 143993
+    }
+  ]
+}

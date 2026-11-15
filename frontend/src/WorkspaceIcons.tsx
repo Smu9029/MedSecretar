@@ -87,7 +87,10 @@ export const Plus = icon("Add", <path d="M12 5v14M5 12h14" />);
 export const X = icon("Close", <path d="m6 6 12 12M6 18 18 6" />);
 export const ArrowRight = icon("Next", <path d="M4 12h16m-6-6 6 6-6 6" />);
 export const ArrowUpRight = icon("Open", <path d="M6 18 18 6M7 6h11v11" />);
-export const Minimize2 = icon("Collapse", <path d="m4 4 6 6m0-6v6H4m16 10-6-6m0 6v-6h6" />);
+export const Minimize2 = icon(
+  "Collapse",
+  <path d="m4 4 6 6m0-6v6H4m16 10-6-6m0 6v-6h6" />,
+);
 export const ChevronRight = icon("Chevron", <path d="m9 5 7 7-7 7" />);
 export const Check = icon("Check", <path d="m5 12 5 5L20 7" />);
 export const CheckCheck = icon(
@@ -294,5 +297,22 @@ export const Printer = icon(
     <path d="M7 8V3h10v5M6 17H3V9h18v8h-3" />
     <rect x="7" y="14" width="10" height="7" rx="1.5" />
     <path d="M17 11h.01" />
+  </>,
+);
+
+export const Archive = icon(
+  "Archive",
+  <>
+    <rect x="3" y="3" width="18" height="5" rx="1.5" />
+    <path d="M5 8v11a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8M10 12h4" />
+  </>,
+);
+
+export const MoreHorizontal = icon(
+  "MoreHorizontal",
+  <>
+    <circle cx="5" cy="12" r="1" />
+    <circle cx="12" cy="12" r="1" />
+    <circle cx="19" cy="12" r="1" />
   </>,
 );

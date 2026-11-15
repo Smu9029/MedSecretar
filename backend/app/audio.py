@@ -1,16 +1,25 @@
 """Optional local transcription. Audio is held in a temporary file only."""
 
 import os
+import logging
+import re
+import time
 import math
 import tempfile
 import warnings
 from collections import defaultdict
 from functools import lru_cache
+from hashlib import sha256
+from importlib.metadata import version
 from itertools import groupby
 from pathlib import Path
 from threading import Lock
 
+from .asr import decoder_profile, segment_source
+
 diarization_lock = Lock()
+model_load_lock = Lock()
+logger = logging.getLogger(__name__)
 
 
 def _integer_setting(name: str, default: int | None, low: int, high: int) -> int | None:
@@ -42,11 +51,38 @@ def transcription_options() -> dict:
     }
 
 
-@lru_cache(maxsize=1)
 def whisper_model():
-    from faster_whisper import WhisperModel
+    # functools' cache alone permits concurrent cold misses and duplicate models.
+    with model_load_lock:
+        return _whisper_model()
 
-    return WhisperModel(os.getenv("WHISPER_MODEL", "small"), device="auto", compute_type="int8")
+
+@lru_cache(maxsize=1)
+def _whisper_model():
+    from faster_whisper import WhisperModel
+    from faster_whisper.utils import download_model
+    from huggingface_hub.errors import LocalEntryNotFoundError
+
+    name = os.getenv("WHISPER_MODEL", "small")
+    revision = os.getenv("WHISPER_MODEL_REVISION") or None
+    if Path(name).is_dir():
+        path = Path(name)
+    else:
+        try:
+            # Reuse installed weights without a network freshness check.
+            path = Path(download_model(name, revision=revision, local_files_only=True))
+        except LocalEntryNotFoundError:
+            path = Path(download_model(name, revision=revision))
+    model = WhisperModel(str(path), device="auto", compute_type="int8")
+    if path.parent.name == "snapshots":
+        model.model_version = f"{name}@{path.name}"
+    else:
+        digest = sha256()
+        with (path / "model.bin").open("rb") as weights:
+            for chunk in iter(lambda: weights.read(1024 * 1024), b""):
+                digest.update(chunk)
+        model.model_version = f"sha256:{digest.hexdigest()}"
+    return model
 
 
 @lru_cache(maxsize=1)
@@ -153,8 +189,58 @@ def speaker_transcript(items, turns=None, overlaps=()) -> str:
     return "\n".join(f"{label}: {text}" for label, text in lines)
 
 
-def transcribe(data: bytes, suffix: str, *, num_speakers: int | None = None) -> tuple[str, str | None]:
+def recognition_audio(path):
+    from faster_whisper.audio import decode_audio
+    samples = decode_audio(str(path), sampling_rate=16000)
+    return samples, len(samples) / 16000
+
+
+def pathological_repetition(text: str) -> bool:
+    """Reject long decoder loops; never shorten or rewrite a patient's words."""
+    words = re.findall(r"[^\W_]+", text.casefold())
+    for size in range(1, 5):
+        streak = 0
+        for index in range(size, len(words)):
+            streak = streak + 1 if words[index] == words[index - size] else 0
+            if streak + size >= max(12, size * 6):
+                return True
+    return False
+
+
+class RepetitiveTranscription(RuntimeError):
+    pass
+
+
+def checked_decode(model, samples, options):
+    segments, _ = model.transcribe(samples, **options)
+    items = []
+    try:
+        for segment in segments:
+            if pathological_repetition(segment.text):
+                return None
+            items.append(segment)
+    finally:
+        close = getattr(segments, "close", None)
+        if close:
+            close()
+    if pathological_repetition(" ".join(segment.text for segment in items)):
+        return None
+    budget = options.get("max_new_tokens")
+    if budget and sum(len(getattr(segment, "tokens", ())) for segment in items) >= budget:
+        return None
+    return items
+
+
+def transcribe_details(data: bytes, suffix: str, *, num_speakers: int | None = None, profile_id: str | None = None) -> dict:
+    started = time.perf_counter()
     options = transcription_options()
+    profile = None
+    if profile_id is not None:
+        profile = decoder_profile(profile_id, options["hotwords"] or "")
+        if profile_id != "standard":
+            options.update(language=profile["language"], hotwords=profile["hotwords"], word_timestamps=True)
+        else:
+            profile["language"] = options["language"]
     count = num_speakers if num_speakers is not None else _integer_setting("DIARIZATION_NUM_SPEAKERS", None, 1, 16)
     if count is not None and (type(count) is not int or not 1 <= count <= 16):
         raise RuntimeError("Число говорящих должно быть целым числом от 1 до 16")
@@ -168,9 +254,25 @@ def transcribe(data: bytes, suffix: str, *, num_speakers: int | None = None) -> 
     with tempfile.TemporaryDirectory(prefix="medsecretar-") as directory:
         audio_path = Path(directory) / ("recording" + suffix)
         audio_path.write_bytes(data)
+        retry_used = False
         try:
-            segments, _ = model.transcribe(str(audio_path), **options)
-            items = list(segments)
+            samples, duration = recognition_audio(audio_path)
+            # A few seconds of speech must not generate the model's full 448-token
+            # window. Leave generous room for fast Russian speech and timestamps.
+            if duration is not None and duration <= 5 and not options["hotwords"]:
+                options["max_new_tokens"] = max(80, math.ceil(duration * 32))
+            items = checked_decode(model, samples, options)
+            if items is None:
+                retry_used = True
+                retry_options = {
+                    **options, "beam_size": 1, "best_of": 1, "hotwords": None,
+                    "repetition_penalty": 1.15, "no_repeat_ngram_size": 8,
+                }
+                items = checked_decode(model, samples, retry_options)
+            if items is None:
+                raise RepetitiveTranscription("Распознавание зациклилось на повторах. Текст не добавлен. Повторите запись или запрос.")
+        except RepetitiveTranscription:
+            raise
         except Exception as exc:
             raise RuntimeError("Не удалось распознать аудио") from exc
         turns = None
@@ -187,7 +289,48 @@ def transcribe(data: bytes, suffix: str, *, num_speakers: int | None = None) -> 
                 warning = None
             except Exception:
                 warning = "Не удалось разделить голоса: проверьте установку pyannote, HF_TOKEN и доступ к модели."
-        transcript = speaker_transcript(items, turns, overlaps)
-        if turns is not None and any(line.startswith("Неизвестно:") for line in transcript.splitlines()):
+        if profile is None:
+            result = {"transcript": speaker_transcript(items, turns, overlaps)}
+        else:
+            recording_digest = sha256(data).hexdigest()
+            sources = []
+            labels = {}
+            for index, segment in enumerate(items):
+                if not segment.text.strip():
+                    continue
+                speaker = overlapping_speaker(turns or [], segment.start, segment.end)
+                coverage = _speaker_coverage(turns or [], segment.start, segment.end)
+                if len(coverage) > 1 or _covered_duration(overlaps, segment.start, segment.end) > 0:
+                    speaker = None
+                label = "Неизвестно" if speaker is None else labels.setdefault(speaker, f"Говорящий {len(labels) + 1}")
+                source_key = f"{recording_digest}/{segment.start}/{segment.end}/{segment.text}"
+                segment_digest = sha256(source_key.encode()).hexdigest()[:24]
+                sources.append(segment_source(segment, f"{segment_digest}-{index}", label))
+            result = {
+                "transcript": "\n".join(f"{source['speaker']}: {source['normalized_text']}" for source in sources),
+                "segments": sources,
+                "configuration": {
+                    **profile,
+                    "decode_retry": retry_used,
+                    "audio_duration_seconds": duration,
+                    "model_version": model.model_version,
+                    "faster_whisper_version": version("faster-whisper"),
+                    "ctranslate2_version": version("ctranslate2"),
+                    "decoder_options": options,
+                    "num_speakers": count,
+                    "diarization_model": os.getenv("PYANNOTE_MODEL", "pyannote/speaker-diarization-community-1") if turns is not None else None,
+                },
+            }
+        if turns is not None and any(line.startswith("Неизвестно:") for line in result["transcript"].splitlines()):
             warning = "Часть речи не удалось уверенно отнести к одному голосу, в том числе при перебиваниях. Такие фрагменты помечены «Неизвестно»; проверьте роли вручную."
-        return transcript, warning
+        if retry_used:
+            note = "Потребовалось повторное распознавание. Проверьте текст записи."
+            warning = f"{warning} {note}" if warning else note
+        result["warning"] = warning
+        logger.info("ASR finished: profile=%s audio_seconds=%s elapsed_seconds=%.2f retry=%s", profile_id or "legacy", duration, time.perf_counter() - started, retry_used)
+        return result
+
+
+def transcribe(data: bytes, suffix: str, *, num_speakers: int | None = None) -> tuple[str, str | None]:
+    result = transcribe_details(data, suffix, num_speakers=num_speakers)
+    return result["transcript"], result["warning"]

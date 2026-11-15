@@ -8,7 +8,6 @@ import {
   Download,
   Printer,
   Heart,
-  BookOpen,
   ShieldCheck,
 } from "./WorkspaceIcons";
 import { download } from "./api";
@@ -59,6 +58,23 @@ export default function Library({
     [loading, setLoading] = useState(() => !cachedForms()),
     [failed, setFailed] = useState(false);
   const [favoritesOnly, setFavoritesOnly] = useState(false);
+  const [tagFilters, setTagFilters] = useState<
+    Partial<Record<"region" | "scope", string>>
+  >({});
+  const scopeLabel = (scope: string) =>
+    scope === "clinic"
+      ? t("Бланк учреждения", "Institution form")
+      : scope === "federal"
+        ? t("Федеральная форма", "Federal form")
+        : t("Общая подборка", "General collection");
+  function toggleTag(field: "region" | "scope", value: string) {
+    setTagFilters((old) => ({
+      ...old,
+      [field]: old[field] === value ? undefined : value,
+    }));
+    setSearchOpen(false);
+    setActiveSuggestion(-1);
+  }
   const [query, setQuery] = useState(""),
     [selected, setSelected] = useState<Form | null>(null);
   const [searchOpen, setSearchOpen] = useState(false);
@@ -164,6 +180,8 @@ export default function Library({
   const filtered = forms.filter(
     (f) =>
       (!favoritesOnly || favorites.includes(f.id)) &&
+      (!tagFilters.region || f.region === tagFilters.region) &&
+      (!tagFilters.scope || f.scope === tagFilters.scope) &&
       tokens.every((v) =>
         normalize(
           [
@@ -361,6 +379,29 @@ export default function Library({
           </ul>
         )}
       </form>
+      {(tagFilters.region || tagFilters.scope) && (
+        <div
+          className="library-active-filters"
+          aria-label={t("Активные фильтры", "Active filters")}
+        >
+          {(["region", "scope"] as const).map((field) => {
+            const value = tagFilters[field];
+            if (!value) return null;
+            const label = field === "region" ? tr(value) : scopeLabel(value);
+            return (
+              <button
+                type="button"
+                key={field}
+                onClick={() => toggleTag(field, value)}
+                aria-label={t("Снять фильтр: ", "Remove filter: ") + label}
+              >
+                {label}
+                <X size={14} aria-hidden="true" />
+              </button>
+            );
+          })}
+        </div>
+      )}
       <div className="library-results">
         <span aria-live="polite">
           {loading
@@ -419,6 +460,7 @@ export default function Library({
             onClick={() => {
               setQuery("");
               setFavoritesOnly(false);
+              setTagFilters({});
             }}
           >
             {favoritesOnly
@@ -458,12 +500,11 @@ export default function Library({
                 aria-label={tr("Открыть ") + f.code + " " + tr(f.title)}
               >
                 <FormThumbnail form={f} eager={index < 3} />
-                <span className="form-preview-label">
-                  <BookOpen size={15} />
-                  {t("Посмотреть бланк", "Preview form")}
-                </span>
               </button>
               <span className="form-code">{f.code}</span>
+              <span className="form-pages">
+                {f.pages} {t("стр.", "pp.")}
+              </span>
               <button
                 className={
                   "form-heart " + (favorites.includes(f.id) ? "saved" : "")
@@ -483,34 +524,36 @@ export default function Library({
               </button>
             </div>
             <div className="form-info">
-              <div className="form-meta">
-                <span>{tr(f.category)}</span>
-                <span>
-                  {f.pages} {t("стр.", "pp.")}
-                </span>
-              </div>
               <button className="form-title" onClick={() => setSelected(f)}>
                 {tr(f.title)}
               </button>
               <div className="form-region">
-                {tr(f.region)} ·{" "}
-                {f.scope === "clinic"
-                  ? t("Бланк учреждения", "Institution form")
-                  : f.scope === "federal"
-                    ? t("Федеральная форма", "Federal form")
-                    : t("Общая подборка", "General collection")}
+                <button
+                  type="button"
+                  className="form-tag"
+                  aria-pressed={tagFilters.region === f.region}
+                  onClick={() => toggleTag("region", f.region)}
+                >
+                  {tr(f.region)}
+                </button>
+                <span aria-hidden="true">·</span>
+                <button
+                  type="button"
+                  className="form-tag"
+                  aria-pressed={tagFilters.scope === f.scope}
+                  onClick={() => toggleTag("scope", f.scope)}
+                >
+                  {scopeLabel(f.scope)}
+                </button>
               </div>
               <div className="form-bottom">
-                <span className={"form-status " + f.status}>
-                  <i />
-                  {tr(f.status_label)}
-                </span>
                 <button
-                  className="icon-button"
+                  className="form-download"
                   onClick={() => save(f)}
                   aria-label={tr("Скачать ") + f.code}
                 >
                   <Download size={18} />
+                  {t("Скачать", "Download")}
                 </button>
                 <button
                   className="form-print"
@@ -542,8 +585,8 @@ export default function Library({
           </p>
           <p>
             {t(
-              "«Проверенный источник» означает сверку с указанной публикацией, а не автоматическую юридическую экспертизу всех изменений. Для защищённых и электронных документов обычная распечатка не заменяет установленный порядок выдачи.",
-              "A checked source means comparison with the cited publication, not continuous legal monitoring. A printout does not replace prescribed issuance of protected or electronic documents.",
+              "Бланки сверяются с указанными публикациями; сведения о редакции и источнике доступны в просмотре. Для защищённых и электронных документов обычная распечатка не заменяет установленный порядок выдачи.",
+              "Forms are compared with the cited publications; version and source details are available in the preview. A printout does not replace prescribed issuance of protected or electronic documents.",
             )}
           </p>
         </details>
@@ -580,10 +623,12 @@ export default function Library({
           </header>
           {!editing && (
             <div className="document-toolbar form-preview-meta">
-              <span className={"form-status " + selected.status}>
-                <i />
-                {tr(selected.status_label)}
-              </span>
+              {selected.status !== "verified" && (
+                <span className={"form-status " + selected.status}>
+                  <i />
+                  {tr(selected.status_label)}
+                </span>
+              )}
               <div className="form-source">
                 <button
                   type="button"

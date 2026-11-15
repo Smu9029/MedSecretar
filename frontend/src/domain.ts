@@ -13,6 +13,8 @@ export type Patient = {
   note: string;
   demo: number;
   encounters_count: number;
+  archived?: number;
+  tracked?: number;
 };
 export type Visit = {
   id: string;
@@ -30,7 +32,14 @@ export type CardField = {
   status: string;
   source: number | null;
 };
-export type Segment = { speaker: string; text: string; time: string };
+export type Segment = {
+  speaker: string;
+  text: string;
+  time: string;
+  segment_id?: string;
+  start_ms?: number;
+  end_ms?: number;
+};
 export type Doc = {
   id: string;
   encounter_id: string;

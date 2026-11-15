@@ -324,26 +324,76 @@ test("every literal UI translation has an English catalog entry", async () => {
 const { transcriptMarks } = await loadModule("transcript-highlights");
 const { visitRoute } = await loadModule("domain");
 test("full transcript URLs restore the encounter and reject malformed routes", () => {
-  assert.deepEqual(visitRoute("#visit/visit-123/text"), { id: "visit-123", fullText: true });
-  assert.deepEqual(visitRoute("#visit/visit-123"), { id: "visit-123", fullText: false });
+  assert.deepEqual(visitRoute("#visit/visit-123/text"), {
+    id: "visit-123",
+    fullText: true,
+  });
+  assert.deepEqual(visitRoute("#visit/visit-123"), {
+    id: "visit-123",
+    fullText: false,
+  });
   assert.equal(pageForHash("#visit/visit-123/text"), "visit");
   assert.equal(visitRoute("#visit/%broken/text"), null);
   assert.equal(pageForHash("#visit/%broken/text"), "encounters");
 });
 
 test("transcript marks require unique, current, verbatim backend evidence", () => {
-  const segments = [{ speaker: "Пациент", text: "🙂 Принимаю парацетамол. Болит голова.", time: "00:12" }];
-  const link = { stale: false, record: { draft: {
-    medications: [{ source: "парацетамол", edited: false }],
-    complaints: [{ source: "Болит голова", edited: false }],
-  } } };
+  const segments = [
+    {
+      speaker: "Пациент",
+      text: "🙂 Принимаю парацетамол. Болит голова.",
+      time: "00:12",
+    },
+  ];
+  const link = {
+    stale: false,
+    record: {
+      draft: {
+        medications: [{ source: "парацетамол", edited: false }],
+        complaints: [{ source: "Болит голова", edited: false }],
+      },
+    },
+  };
   const marks = transcriptMarks(segments, link)[0];
   assert.equal(marks.length, 2);
-  assert.equal(segments[0].text.slice(marks[0].start, marks[0].end), "парацетамол");
+  assert.equal(
+    segments[0].text.slice(marks[0].start, marks[0].end),
+    "парацетамол",
+  );
   assert.equal(marks[0].start, segments[0].text.indexOf("парацетамол"));
   assert.equal(marks[1].category, "complaint");
   assert.deepEqual(transcriptMarks(segments, { ...link, stale: true }), [[]]);
   assert.deepEqual(transcriptMarks([...segments, ...segments], link), [[], []]);
-  assert.deepEqual(transcriptMarks(segments, { stale: false, record: { draft: { medications: [{ source: "парацетамол", edited: true }] } } }), [[]]);
+  assert.deepEqual(
+    transcriptMarks(segments, {
+      stale: false,
+      record: {
+        draft: { medications: [{ source: "парацетамол", edited: true }] },
+      },
+    }),
+    [[]],
+  );
   assert.deepEqual(transcriptMarks(segments, null), [[]]);
+});
+
+test("ASR upload uses the workspace session and retains the idempotency fields", async (context) => {
+  const form = new FormData();
+  form.set("file", new Blob(["fictional recording"]), "fictional.wav");
+  form.set("request_id", "2c9bb3cd-d727-4964-8fd5-cc1522ea99aa");
+  form.set("input_version", "3");
+  form.set("profile_id", "cardiology");
+  context.mock.method(globalThis, "fetch", async (url, options) => {
+    assert.equal(url, "/workspace/api/encounters/visit/asr");
+    assert.equal(options.credentials, "same-origin");
+    assert.equal(options.headers["X-Requested-With"], "priem");
+    assert.equal(options.headers["Content-Type"], undefined);
+    assert.equal(options.body.get("request_id"), form.get("request_id"));
+    assert.equal(options.body.get("input_version"), "3");
+    assert.equal(options.body.get("profile_id"), "cardiology");
+    return Response.json({ input_version: 3, segments: [] });
+  });
+  assert.equal(
+    (await api("/encounters/visit/asr", "POST", form)).input_version,
+    3,
+  );
 });
