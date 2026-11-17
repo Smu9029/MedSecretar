@@ -11,7 +11,8 @@ import { L } from "./i18n";
 import { tr } from "./i18n";
 import MedicalAnalysis from "./MedicalAnalysis";
 import PhraseEditor from "./PhraseEditor";
-import { PatientModal } from "./PatientForms";
+import SpeechDictionary from "./SpeechDictionary";
+import VisitPatientDetails from "./VisitPatientDetails";
 import {
   ArrowUpRight,
   Minimize2,
@@ -34,7 +35,7 @@ import {
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { api } from "./api";
 import { transcriptMarks } from "./transcript-highlights";
-import type { MedicalLink } from "./medical";
+import type { MedicalField, MedicalLink } from "./medical";
 import DocumentSuggestions from "./DocumentSuggestions";
 
 import type { Encounter, Segment } from "./domain";
@@ -89,12 +90,27 @@ export function VisitWorkspace({
     null,
   );
   const [legendOpen, setLegendOpen] = useState(false);
+  const [compactVisit, setCompactVisit] = useState(
+    () => matchMedia("(max-width: 900px)").matches,
+  );
+  const [recordSettingsOpen, setRecordSettingsOpen] = useState(false);
+  useEffect(() => {
+    const query = matchMedia("(max-width: 900px)");
+    const change = () => {
+      setCompactVisit(query.matches);
+      setRecordSettingsOpen(false);
+      setLegendOpen(false);
+    };
+    query.addEventListener("change", change);
+    return () => query.removeEventListener("change", change);
+  }, []);
   const [voiceActivity, setVoiceActivity] = useState<VoiceActivity>({
     phase: "idle",
     level: 0,
   });
   const audioControlRef = useRef<AudioControls | null>(null);
-  const speechProfile = "standard";
+  const [speechProfile, setSpeechProfile] = useState("standard");
+  const [dictionaryReady, setDictionaryReady] = useState(false);
   const [editingPhrase, setEditingPhrase] = useState<number | null>(null);
   const [speechDirty, setSpeechDirty] = useState(false);
   const [applyingAudio, setApplyingAudio] = useState(false);
@@ -121,7 +137,11 @@ export function VisitWorkspace({
   }, [segments.length]);
   const marks = transcriptMarks(
     segments,
-    textDirty || e.analysis_stale ? null : medicalLink,
+    textDirty ||
+      (medicalLink?.input_version !== undefined &&
+        medicalLink.input_version !== e.input_version)
+      ? null
+      : medicalLink,
   );
   const readingPosition = useRef<{
     id: string;
@@ -185,6 +205,7 @@ export function VisitWorkspace({
   const [patientOpen, setPatientOpen] = useState(false);
   const [patientPinned, setPatientPinned] = useState(false);
   const [patientEditing, setPatientEditing] = useState(false);
+  const [patientDirty, setPatientDirty] = useState(false);
   const patientRef = useRef<HTMLDivElement>(null);
   const actionMenuRef = useRef<HTMLDetailsElement>(null);
   const patientTimer = useRef<ReturnType<typeof setTimeout> | undefined>(
@@ -219,8 +240,10 @@ export function VisitWorkspace({
     setCardDirty(false);
   }, [JSON.stringify(e.card), e.notes]);
   useEffect(() => {
-    setDirty(textDirty || cardDirty || medicalDirty || speechDirty);
-  }, [textDirty, cardDirty, medicalDirty, speechDirty]);
+    setDirty(
+      textDirty || cardDirty || medicalDirty || speechDirty || patientDirty,
+    );
+  }, [textDirty, cardDirty, medicalDirty, speechDirty, patientDirty]);
   function closePhrase(index: number) {
     setEditingPhrase(null);
     setSpeechDirty(false);
@@ -269,6 +292,45 @@ export function VisitWorkspace({
         status: card[key].status === "confirmed" ? "manual" : "confirmed",
       },
     });
+    setCardDirty(true);
+  }
+  const livePreview =
+    !textDirty && !speechDirty && medicalLink?.input_version === e.input_version
+      ? medicalLink?.preview
+      : undefined;
+  const previewKeys: Record<string, MedicalField> = {
+    complaints: "complaints",
+    duration: "duration",
+    medications: "medications",
+    history: "anamnesis",
+  };
+  const suggestionsFor = (key: string) => {
+    const existing = card[key].value
+      .split(/[;\n]/)
+      .map((value) => value.trim().toLocaleLowerCase());
+    return (livePreview?.[previewKeys[key]] || []).filter(
+      (fact, index, all) =>
+        fact.value.trim() &&
+        !existing.includes(fact.value.trim().toLocaleLowerCase()) &&
+        all.findIndex((item) => item.value === fact.value) === index,
+    );
+  };
+  const pendingSuggestions = Object.keys(FIELD_LABELS).reduce(
+    (count, key) => count + suggestionsFor(key).length,
+    0,
+  );
+  function acceptSuggestion(key: string, value: string) {
+    setCard((previous) => ({
+      ...previous,
+      [key]: {
+        value: [previous[key].value.trim(), value].filter(Boolean).join("; "),
+        status:
+          !previous[key].value.trim() || previous[key].status === "confirmed"
+            ? "confirmed"
+            : "manual",
+        source: null,
+      },
+    }));
     setCardDirty(true);
   }
   const confirmed = Object.values(card).filter(
@@ -336,8 +398,21 @@ export function VisitWorkspace({
         disabled={!!busy || applyingAudio || speechDirty}
         onClick={() =>
           action("status", async () => {
+            if (patientDirty)
+              throw new Error(
+                t(
+                  "Сохраните или отмените изменения сведений пациента.",
+                  "Save or discard the patient details first.",
+                ),
+              );
             if (textDirty) await saveText();
             if (cardDirty) await saveCard();
+            if (e.status !== "completed") {
+              await new Promise<void>((resolve) =>
+                requestAnimationFrame(() => resolve()),
+              );
+              await audioControlRef.current?.finish();
+            }
             setEncounter(
               await api("/encounters/" + e.id + "/status", "PUT", {
                 status: e.status === "completed" ? "draft" : "completed",
@@ -403,10 +478,13 @@ export function VisitWorkspace({
       <button
         className="text-button transcript-edit"
         aria-pressed={editingText || editingPhrase !== null}
-        disabled={applyingAudio || speechDirty}
-        onClick={() =>
-          segments.length ? setEditingPhrase(0) : setEditingText(!editingText)
-        }
+        disabled={applyingAudio || speechDirty || !!voiceActivity.pending}
+        onClick={() => {
+          if (segments.length) {
+            setSpeechDirty(true);
+            setEditingPhrase(0);
+          } else setEditingText(!editingText);
+        }}
       >
         <Pencil size={14} />
         {editingText ? t("Готово", "Done") : t("Изменить", "Edit")}
@@ -423,22 +501,6 @@ export function VisitWorkspace({
         (fullText ? " visit-full-text" : "")
       }
     >
-      {patientEditing && (
-        <PatientModal
-          patient={e.patient}
-          close={() => setPatientEditing(false)}
-          busy={!!busy}
-          save={async (body) => {
-            await action("savePatient", async () => {
-              await api("/patients/" + e.patient.id, "PUT", body);
-              setEncounter(await api("/encounters/" + e.id));
-              await refresh();
-              setPatientEditing(false);
-              notify(t("Сведения пациента сохранены", "Patient details saved"));
-            });
-          }}
-        />
-      )}
       {suggestionsOpen && (
         <DocumentSuggestions
           encounterId={e.id}
@@ -504,10 +566,26 @@ export function VisitWorkspace({
                   setPatientOpen(next);
                 }}
               >
-                {e.patient.name}
+                {e.patient.provisional
+                  ? t("Новый приём", "New visit")
+                  : e.patient.name}
                 <ChevronRight className="patient-name-chevron" size={16} />
               </button>
             </h1>
+            <button
+              className="text-button visit-edit-patient"
+              type="button"
+              onClick={() => {
+                setPatientOpen(false);
+                setPatientPinned(false);
+                setPatientEditing(true);
+              }}
+            >
+              <Pencil size={15} />{" "}
+              {e.patient.provisional
+                ? t("Добавить сведения пациента", "Add patient details")
+                : t("Сведения пациента", "Patient details")}
+            </button>
           </div>
           {patientOpen && (
             <section
@@ -565,6 +643,18 @@ export function VisitWorkspace({
           )}
         </div>
       </div>
+      {patientEditing && (
+        <VisitPatientDetails
+          key={e.patient.id}
+          encounter={e}
+          busy={!!busy}
+          action={action}
+          update={setEncounter}
+          refresh={refresh}
+          onDirty={setPatientDirty}
+          close={() => setPatientEditing(false)}
+        />
+      )}
       <div className="visit-focus-layout">
         <aside className="visit-focus-aside" hidden={fullText}>
           <div
@@ -637,22 +727,55 @@ export function VisitWorkspace({
               );
             })}
           </div>
-          <TranscriptLegend
-            english={lang !== "ru"}
-            selected={selectedCategory}
-            showDescription={!selectedAnnotation}
-            onOpenChange={setLegendOpen}
-            onSelect={(category) => {
-              setSelectedCategory(category);
-              setSelectedAnnotation(null);
+          <details
+            className="visit-record-settings"
+            open={!compactVisit || recordSettingsOpen}
+            onToggle={(event) => {
+              if (compactVisit) setRecordSettingsOpen(event.currentTarget.open);
             }}
-          />
+          >
+            <summary>{t("Словарь и цвета", "Dictionary & colours")}</summary>
+            <div className="visit-settings-content">
+              <TranscriptLegend
+                english={lang !== "ru"}
+                selected={selectedCategory}
+                showDescription={!selectedAnnotation}
+                onOpenChange={setLegendOpen}
+                onSelect={(category) => {
+                  setSelectedCategory(category);
+                  setSelectedAnnotation(null);
+                }}
+              />
+              <SpeechDictionary
+                lang={lang}
+                firstVisit
+                onProfile={setSpeechProfile}
+                onReady={setDictionaryReady}
+                disabled={
+                  [
+                    "requesting",
+                    "recording",
+                    "transcribing",
+                    "saving",
+                  ].includes(voiceActivity.phase) || applyingAudio
+                }
+              />
+            </div>
+          </details>
           <VoiceSession
             onToggle={() => audioControlRef.current?.toggle()}
             detachedTrigger={fullText}
-            disabled={textDirty || cardDirty || speechDirty || applyingAudio}
+            disabled={
+              !!busy ||
+              e.status === "completed" ||
+              !dictionaryReady ||
+              textDirty ||
+              cardDirty ||
+              speechDirty ||
+              applyingAudio
+            }
             panelHost={voicePanelHost}
-            hiddenTrigger={legendOpen}
+            hiddenTrigger={legendOpen && !compactVisit}
             activity={voiceActivity}
             analyzing={voiceAnalyzing}
             english={lang !== "ru"}
@@ -750,9 +873,11 @@ export function VisitWorkspace({
                                   !!busy ||
                                   applyingAudio ||
                                   speechDirty ||
+                                  !!voiceActivity.pending ||
                                   textDirty
                                 }
                                 onClick={() => {
+                                  setSpeechDirty(true);
                                   setEditingPhrase(i);
                                   setSelectedAnnotation(null);
                                 }}
@@ -763,7 +888,11 @@ export function VisitWorkspace({
                             )}
                             <button
                               hidden={!editingText}
-                              disabled={applyingAudio || speechDirty}
+                              disabled={
+                                applyingAudio ||
+                                speechDirty ||
+                                !!voiceActivity.pending
+                              }
                               className="icon-button"
                               aria-label={tr("Удалить фрагмент ") + (i + 1)}
                               onClick={() => {
@@ -777,18 +906,22 @@ export function VisitWorkspace({
                           {editingPhrase === i ? (
                             <PhraseEditor
                               segment={s}
+                              previous={i > 0 ? segments[i - 1] : undefined}
                               speakers={segments.map((item) => item.speaker)}
                               capacity={500 - segments.length + 1}
                               lang={lang}
                               onDirty={setSpeechDirty}
                               onCancel={() => closePhrase(i)}
-                              onSave={async (parts) => {
+                              onSave={async (parts, mergePrevious) => {
                                 setApplyingAudio(true);
                                 try {
-                                  const nextSegments = segments.flatMap(
-                                    (item, index) =>
-                                      index === i ? parts : [item],
-                                  );
+                                  const start =
+                                    mergePrevious && i > 0 ? i - 1 : i;
+                                  const nextSegments = [
+                                    ...segments.slice(0, start),
+                                    ...parts,
+                                    ...segments.slice(i + 1),
+                                  ];
                                   const next = await api<Encounter>(
                                     "/encounters/" + e.id + "/transcript",
                                     "PUT",
@@ -817,9 +950,11 @@ export function VisitWorkspace({
                                   !busy &&
                                   !applyingAudio &&
                                   !speechDirty &&
+                                  !voiceActivity.pending &&
                                   !textDirty &&
                                   !(event.target as Element).closest("button")
                                 ) {
+                                  setSpeechDirty(true);
                                   setEditingPhrase(i);
                                   setSelectedAnnotation(null);
                                 }
@@ -897,7 +1032,11 @@ export function VisitWorkspace({
                           ) : (
                             <textarea
                               aria-label={tr("Текст фрагмента ") + (i + 1)}
-                              disabled={applyingAudio || speechDirty}
+                              disabled={
+                                applyingAudio ||
+                                speechDirty ||
+                                !!voiceActivity.pending
+                              }
                               value={s.text}
                               rows={Math.max(2, Math.ceil(s.text.length / 65))}
                               maxLength={20000}
@@ -1046,9 +1185,80 @@ export function VisitWorkspace({
                 <div className="panel-heading">
                   <h2>{t("Краткий обзор", "Overview")}</h2>
                   <span className="badge green">
-                    {confirmed}/{filled} {t("проверено", "reviewed")}
+                    {filled
+                      ? `${confirmed}/${filled} ${t("проверено", "reviewed")}`
+                      : pendingSuggestions
+                        ? t("Есть предложения", "Suggestions available")
+                        : t(
+                            "Пока нет заполненных полей",
+                            "No fields filled yet",
+                          )}
                   </span>
                 </div>
+                {livePreview && (
+                  <p className="live-facts-intro">
+                    {t(
+                      "Найденное в речи показано рядом с полями. Примите нужное или отредактируйте вручную, затем сохраните карточку.",
+                      "Speech suggestions appear beside each field. Accept or edit them, then save the record.",
+                    )}
+                  </p>
+                )}
+                {!!livePreview?.temperature.length && (
+                  <section
+                    className="live-facts"
+                    aria-label={t(
+                      "Температура в разговоре",
+                      "Temperature in conversation",
+                    )}
+                  >
+                    <h3>
+                      {t("Температура", "Temperature")}
+                      <span>{t("Предварительно", "Preliminary")}</span>
+                    </h3>
+                    {livePreview.temperature
+                      .filter(
+                        (fact, index, all) =>
+                          all.findIndex((item) => item.value === fact.value) ===
+                          index,
+                      )
+                      .map((fact) => {
+                        const note =
+                          t(
+                            "Температура (проверено врачом): ",
+                            "Temperature (reviewed by physician): ",
+                          ) + fact.value;
+                        const added = notes.includes(note);
+                        return (
+                          <div className="clinical-suggestion" key={fact.value}>
+                            <div>
+                              <strong>{fact.value}</strong>
+                              <blockquote>{fact.source}</blockquote>
+                            </div>
+                            <button
+                              type="button"
+                              className="button"
+                              disabled={
+                                added || !!busy || applyingAudio || speechDirty
+                              }
+                              onClick={() => {
+                                setNotes((previous) =>
+                                  [previous.trim(), note]
+                                    .filter(Boolean)
+                                    .join("\n"),
+                                );
+                                setCardDirty(true);
+                              }}
+                            >
+                              <Check size={14} />
+                              {added
+                                ? t("Добавлено", "Added")
+                                : t("В заметки", "Add to notes")}
+                            </button>
+                          </div>
+                        );
+                      })}
+                  </section>
+                )}
                 {e.analysis && (
                   <details className="analysis-summary" open>
                     <summary>
@@ -1075,110 +1285,166 @@ export function VisitWorkspace({
                   </details>
                 )}
                 <div className="card-fields">
-                  {Object.entries(FIELD_LABELS).map(([key, labels]) => (
-                    <details
-                      open={
-                        key === "complaints" ||
-                        card[key].status === "conflict" ||
-                        undefined
-                      }
-                      className={
-                        "clinical-field " +
-                        (card[key].status === "conflict" ? "conflict" : "")
-                      }
-                      key={key}
-                    >
-                      <summary className="clinical-label">
-                        <span className="clinical-field-name">
-                          {t(...labels)}
-                          <span className="clinical-value-preview">
-                            {card[key].value ||
-                              t("Не указано", "Not specified")}
-                          </span>
-                        </span>
-                        <span className="field-toggle">
-                          <span className="when-closed">
-                            {t("Изменить", "Edit")}
-                          </span>
-                          <span className="when-open">
-                            {t("Свернуть", "Collapse")}
-                          </span>
-                          <ChevronRight size={14} />
-                        </span>
-                      </summary>
-                      <div className={"field-status " + card[key].status}>
-                        {tr(STATUS[card[key].status])}
-                      </div>
-                      <label className="sr-only" htmlFor={"field-" + key}>
-                        {t(...labels)}
-                      </label>
-                      <AutoGrowTextarea
-                        id={"field-" + key}
-                        value={card[key].value}
-                        rows={2}
-                        maxLength={10000}
-                        placeholder={t(
-                          "Не указано — заполните вручную",
-                          "Not specified — enter manually",
-                        )}
-                        onChange={(ev) => setField(key, ev.target.value)}
-                      />
-                      <div className="field-bottom">
-                        {card[key].source !== null &&
-                        e.analysis &&
-                        !e.analysis_stale ? (
-                          <button
-                            className="source-link"
-                            onClick={() => {
-                              setTab("record");
-                              setTranslation(false);
-                              setFocusSource(card[key].source);
-                              setTimeout(
-                                () =>
-                                  document
-                                    .getElementById(
-                                      "source-" + card[key].source,
+                  {Object.entries(FIELD_LABELS).map(([key, labels]) => {
+                    const suggestions = suggestionsFor(key);
+                    return (
+                      <details
+                        open={
+                          key === "complaints" ||
+                          card[key].status === "conflict" ||
+                          undefined
+                        }
+                        className={
+                          "clinical-field " +
+                          (card[key].status === "conflict" ? "conflict" : "")
+                        }
+                        key={key}
+                      >
+                        <summary className="clinical-label">
+                          <span className="clinical-field-name">
+                            {t(...labels)}
+                            <span className="clinical-value-preview">
+                              {card[key].value ||
+                                (suggestions.length
+                                  ? t(
+                                      "Найдено в разговоре",
+                                      "Found in conversation",
                                     )
-                                    ?.scrollIntoView({
-                                      behavior:
-                                        window.matchMedia(
-                                          "(prefers-reduced-motion: reduce)",
-                                        ).matches ||
-                                        document.documentElement.dataset
-                                          .reducedMotion === "true"
-                                          ? "auto"
-                                          : "smooth",
-                                      block: "center",
-                                    }),
-                                30,
-                              );
-                            }}
-                          >
-                            <BookOpen size={12} />
-                            {t("Источник", "Source")} ·{" "}
-                            {(card[key].source || 0) + 1}
-                          </button>
-                        ) : (
-                          <span className="subtle">
-                            {t("Ручное заполнение", "Manual input")}
+                                  : t("Не указано", "Not specified"))}
+                            </span>
                           </span>
+                          <span className="field-toggle">
+                            <span className="when-closed">
+                              {t("Изменить", "Edit")}
+                            </span>
+                            <span className="when-open">
+                              {t("Свернуть", "Collapse")}
+                            </span>
+                            <ChevronRight size={14} />
+                          </span>
+                        </summary>
+                        {suggestions.length > 0 && (
+                          <div
+                            className="clinical-suggestions"
+                            aria-label={
+                              t(
+                                "Найдено в разговоре: ",
+                                "Found in conversation: ",
+                              ) + t(...labels)
+                            }
+                          >
+                            {suggestions.map((fact) => (
+                              <div
+                                className="clinical-suggestion"
+                                key={fact.value}
+                              >
+                                <div>
+                                  <small>
+                                    {t(
+                                      "Из речи · проверьте",
+                                      "From speech · review",
+                                    )}
+                                  </small>
+                                  <strong>{fact.value}</strong>
+                                  <blockquote>{fact.source}</blockquote>
+                                </div>
+                                <button
+                                  type="button"
+                                  className="button"
+                                  onClick={() =>
+                                    acceptSuggestion(key, fact.value)
+                                  }
+                                  disabled={
+                                    !!busy || applyingAudio || speechDirty
+                                  }
+                                >
+                                  <Check size={14} />
+                                  {card[key].value.trim()
+                                    ? t("Добавить", "Add")
+                                    : t("Принять", "Accept")}
+                                </button>
+                              </div>
+                            ))}
+                          </div>
                         )}
-                        <button
-                          className={
-                            "confirm-field " +
-                            (card[key].status === "confirmed" ? "checked" : "")
-                          }
-                          disabled={!card[key].value.trim()}
-                          onClick={() => confirmField(key)}
-                        >
-                          <Check size={13} />
-                          {card[key].status === "confirmed"
-                            ? t("Подтверждено", "Confirmed")
-                            : t("Подтвердить", "Confirm")}
-                        </button>
-                      </div>
-                    </details>
-                  ))}
+                        {(card[key].value.trim() || !suggestions.length) && (
+                          <div className={"field-status " + card[key].status}>
+                            {tr(STATUS[card[key].status])}
+                          </div>
+                        )}
+                        <label className="sr-only" htmlFor={"field-" + key}>
+                          {t(...labels)}
+                        </label>
+                        <AutoGrowTextarea
+                          id={"field-" + key}
+                          value={card[key].value}
+                          rows={2}
+                          maxLength={10000}
+                          placeholder={t(
+                            "Не указано — заполните вручную",
+                            "Not specified — enter manually",
+                          )}
+                          onChange={(ev) => setField(key, ev.target.value)}
+                        />
+                        <div className="field-bottom">
+                          {card[key].source !== null &&
+                          e.analysis &&
+                          !e.analysis_stale ? (
+                            <button
+                              className="source-link"
+                              onClick={() => {
+                                setTab("record");
+                                setTranslation(false);
+                                setFocusSource(card[key].source);
+                                setTimeout(
+                                  () =>
+                                    document
+                                      .getElementById(
+                                        "source-" + card[key].source,
+                                      )
+                                      ?.scrollIntoView({
+                                        behavior:
+                                          window.matchMedia(
+                                            "(prefers-reduced-motion: reduce)",
+                                          ).matches ||
+                                          document.documentElement.dataset
+                                            .reducedMotion === "true"
+                                            ? "auto"
+                                            : "smooth",
+                                        block: "center",
+                                      }),
+                                  30,
+                                );
+                              }}
+                            >
+                              <BookOpen size={12} />
+                              {t("Источник", "Source")} ·{" "}
+                              {(card[key].source || 0) + 1}
+                            </button>
+                          ) : (
+                            <span className="subtle">
+                              {t("Ручное заполнение", "Manual input")}
+                            </span>
+                          )}
+                          <button
+                            className={
+                              "confirm-field " +
+                              (card[key].status === "confirmed"
+                                ? "checked"
+                                : "")
+                            }
+                            disabled={!card[key].value.trim()}
+                            onClick={() => confirmField(key)}
+                          >
+                            <Check size={13} />
+                            {card[key].status === "confirmed"
+                              ? t("Подтверждено", "Confirmed")
+                              : t("Подтвердить", "Confirm")}
+                          </button>
+                        </div>
+                      </details>
+                    );
+                  })}
                 </div>
                 <details className="notes-field">
                   <summary>{t("Заметки врача", "Doctor’s notes")}</summary>

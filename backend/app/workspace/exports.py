@@ -1,3 +1,5 @@
+import re
+from datetime import date
 from io import BytesIO
 from pathlib import Path
 from xml.sax.saxutils import escape
@@ -15,10 +17,22 @@ FIELD_LABELS = {'complaints':'Жалобы','duration':'Длительность
 EN_LABELS = {'complaints':'Complaints','duration':'Symptom duration','history':'Medical history','allergies':'Allergies','medications':'Medication','research':'Test results'}
 EN_TITLES = {'protocol':'Consultation record','referral':'Test referral','attendance':'Attendance confirmation'}
 
+def display_date(value):
+    try:
+        return date.fromisoformat(value[:10]).strftime('%d.%m.%Y')
+    except (TypeError, ValueError):
+        return value or '—'
+
+
+def document_notes(value):
+    # Preserve the contents of legacy clinical blocks in immutable snapshots.
+    return re.sub(r'\n{3,}', '\n\n', re.sub(r'\[/?MedSecretar\]', '', value)).strip()
+
+
 def sections(snapshot):
     en = snapshot.get('language') == 'en'
     p = snapshot['patient']; profile = snapshot['profile']; fields = snapshot['fields']
-    rows = [('Patient' if en else 'Пациент',p['name']),('Date of birth' if en else 'Дата рождения',p.get('birth_date') or '—'),('Visit date' if en else 'Дата приёма',snapshot['date'][:10]),('Doctor' if en else 'Врач',profile.get('doctor_name') or '—'),('Clinic' if en else 'Клиника',profile.get('clinic_name') or '—')]
+    rows = [('Patient' if en else 'Пациент',p['name']),('Date of birth' if en else 'Дата рождения',display_date(p.get('birth_date'))),('Visit date' if en else 'Дата приёма',display_date(snapshot['date'])),('Doctor' if en else 'Врач',profile.get('doctor_name') or '—'),('Clinic' if en else 'Клиника',profile.get('clinic_name') or '—')]
     for key,ru,eng in [('specialty','Специальность','Specialty'),('position','Должность','Position'),('clinic_address','Адрес клиники','Clinic address')]:
         if profile.get(key):rows.append((eng if en else ru,profile[key]))
     if snapshot['type'] == 'protocol':
@@ -28,7 +42,7 @@ def sections(snapshot):
     else:
         rows += [('Statement' if en else 'Содержание',snapshot.get('statement') or ('The patient attended the consultation on the date above.' if en else 'Пациент посетил приём в указанную дату.'))]
     if profile.get('signature_text'):rows.append(('Signature line' if en else 'Строка подписи',profile['signature_text']))
-    if snapshot.get('notes'): rows.append(('Doctor’s notes' if en else 'Заметки врача',snapshot['notes']))
+    if snapshot.get('notes'): rows.append(('Doctor’s notes' if en else 'Заметки врача',document_notes(snapshot['notes'])))
     return rows
 
 def render_docx(snapshot):

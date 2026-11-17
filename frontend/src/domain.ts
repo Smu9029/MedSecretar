@@ -13,6 +13,7 @@ export type Patient = {
   note: string;
   demo: number;
   encounters_count: number;
+  provisional?: boolean;
   archived?: number;
   tracked?: number;
 };

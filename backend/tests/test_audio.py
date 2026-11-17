@@ -218,3 +218,32 @@ def test_parallel_preparation_and_recognition_load_only_one_model(monkeypatch):
         results = list(pool.map(lambda _: run(), range(4)))
     assert len(loads) == 1
     assert all(result is results[0] for result in results)
+
+
+def test_structured_sources_split_speakers_without_losing_text_or_offsets():
+    words = [SimpleNamespace(start=i, end=i + 1, word=word, probability=.95)
+             for i, word in enumerate([" Что", " беспокоит?", " Болит", " горло."])]
+    segment = SimpleNamespace(start=0, end=4, text=" Что беспокоит? Болит горло.", words=words)
+    parts = list(audio.attributed_segments([segment], [(0, 2, "A"), (2, 4, "B")]))
+    assert [speaker for _, speaker in parts] == ["A", "B"]
+    assert "".join(part.text for part, _ in parts) == segment.text
+    assert [(part.start, part.end) for part, _ in parts] == [(0, 2), (2, 4)]
+    assert parts[1][0].words == words[2:]
+    sources = [audio.segment_source(part, str(i), speaker) for i, (part, speaker) in enumerate(parts)]
+    assert [s["normalized_text"] for s in sources] == ["Что беспокоит?", "Болит горло."]
+
+
+def test_structured_splitting_abstains_on_overlapping_voice_and_preserves_words():
+    words = [SimpleNamespace(start=i, end=i+1, word=w) for i, w in enumerate([" Да,", " болит", " горло."])]
+    segment = SimpleNamespace(start=0, end=3, text=" Да, болит горло.", words=words)
+    parts = list(audio.attributed_segments([segment], [(0, 3, "A")], [(1, 2)]))
+    assert [speaker for _, speaker in parts] == ["A", None, "A"]
+    assert "".join(part.text for part, _ in parts) == segment.text
+
+
+def test_structured_bad_word_alignment_never_reconstructs_or_drops_text():
+    segment = SimpleNamespace(start=0, end=2, text="Аспирин не принимал.", words=[
+        SimpleNamespace(start=0, end=1, word=" Аспирин"),
+        SimpleNamespace(start=1, end=2, word=" принимал.")])
+    parts = list(audio.attributed_segments([segment], [(0, 1, "A"), (1, 2, "B")]))
+    assert parts == [(segment, None)]

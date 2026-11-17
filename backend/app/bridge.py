@@ -76,6 +76,32 @@ class Analyze(BaseModel):
     expected_input_version: int = Field(ge=1)
 
 
+@router.post("/encounters/{visit_id}/medical/preview")
+def preview(visit_id: str, body: Analyze):
+    """Read-only live draft: no LLM round-trip, history growth or card overwrite."""
+    from .extraction import rule_extract
+    with workspace.db() as db:
+        visit = workspace.encounter_detail(db, visit_id)
+    if visit["input_version"] != body.expected_input_version:
+        raise HTTPException(409, "Текст изменён. Обновите предварительный разбор.")
+    # Limit work to bounded, complete recent turns. Never truncate a sentence,
+    # because its missing end could contain a negation or a question mark.
+    recent, length = [], 0
+    for segment in reversed(visit["transcript"]):
+        line = f"{segment['speaker'] or 'Неизвестно'}: {segment['text']}"
+        if length + len(line) > 30000:
+            break
+        recent.append(line)
+        length += len(line) + 1
+    draft = rule_extract("\n".join(reversed(recent)))
+    return {
+        "record": None, "preview": draft.model_dump(), "mode": "rules",
+        "input_version": visit["input_version"], "stale": False,
+        "card_fingerprint": card_fingerprint(visit), "source_refs": [],
+        "warning": "Предварительный разбор по явным фразам. Сложные формулировки могут быть пропущены; карточка не изменена.",
+    }
+
+
 @router.post("/encounters/{visit_id}/medical")
 async def analyze(visit_id: str, body: Analyze, user: str = Depends(workspace.require_user)):
     visit, link = linked_record(visit_id)

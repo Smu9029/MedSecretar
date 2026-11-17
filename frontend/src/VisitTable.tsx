@@ -1,5 +1,6 @@
+import { VisitActions } from "./VisitActions";
 import { tr } from "./i18n";
-import { ChevronRight, FileText } from "./WorkspaceIcons";
+import { FileText } from "./WorkspaceIcons";
 import type { Visit } from "./domain";
 import { date, initials } from "./domain";
 
@@ -7,10 +8,12 @@ export function VisitTable({
   rows,
   open,
   lang,
+  remove,
 }: {
   rows: Visit[];
   open: (id: string) => void;
   lang: string;
+  remove: (visit: Visit) => void;
 }) {
   return (
     <ul
@@ -59,8 +62,13 @@ export function VisitTable({
               <FileText size={15} />
               {visit.documents_count}
             </span>
-            <ChevronRight size={16} />
           </button>
+          <VisitActions
+            visit={visit}
+            lang={lang}
+            openVisit={() => open(visit.id)}
+            remove={() => remove(visit)}
+          />
         </li>
       ))}
     </ul>

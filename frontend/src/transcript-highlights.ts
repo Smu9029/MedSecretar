@@ -15,8 +15,9 @@ export function transcriptMarks(
   link: MedicalLink | null,
 ): TranscriptMark[][] {
   const result: TranscriptMark[][] = segments.map(() => []);
-  if (!link?.record || link.stale) return result;
-  const draft = link.record.confirmed ?? link.record.draft;
+  if (!link || link.stale) return result;
+  const draft = link.preview ?? link.record?.confirmed ?? link.record?.draft;
+  if (!draft) return result;
   for (const [field, category] of [
     ["medications", "medication"],
     ["complaints", "complaint"],

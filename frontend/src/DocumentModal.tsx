@@ -1,3 +1,4 @@
+import { documentNotes } from "./document-notes";
 import { L, tr } from "./i18n";
 import {
   AlertCircle,
@@ -135,7 +136,12 @@ export function DocumentModal({
   const t = (ru: string, en: string) => (lang === "ru" ? ru : en);
   const rows: [string, string][] = [
     [en ? "Patient" : "Пациент", s.patient.name],
-    [en ? "Date of birth" : "Дата рождения", s.patient.birth_date || "—"],
+    [
+      en ? "Date of birth" : "Дата рождения",
+      s.patient.birth_date
+        ? s.patient.birth_date.split("-").reverse().join(".")
+        : "—",
+    ],
     [en ? "Visit date" : "Дата приёма", date(s.date, en ? "en-GB" : "ru-RU")],
     [en ? "Doctor" : "Врач", s.profile.doctor_name],
     [en ? "Clinic" : "Клиника", s.profile.clinic_name],
@@ -171,7 +177,11 @@ export function DocumentModal({
       en ? "Signature line" : "Строка подписи",
       s.profile.signature_text,
     ]);
-  if (s.notes) rows.push([en ? "Doctor’s notes" : "Заметки врача", s.notes]);
+  if (s.notes)
+    rows.push([
+      en ? "Doctor’s notes" : "Заметки врача",
+      documentNotes(s.notes),
+    ]);
   const unconfirmed =
     doc.type === "protocol" &&
     Object.values(s.fields).some(

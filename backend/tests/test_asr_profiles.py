@@ -10,7 +10,7 @@ from test_integrated import authenticated, login, visit
 
 def test_specialties_keep_shared_context_and_bounded_hints():
     profile = decoder_profile("endocrinology", "слово " * 180)
-    assert profile["vocabulary_version"] == "ru-med-1"
+    assert profile["vocabulary_version"] == "ru-med-2"
     assert len(profile["hotwords"]) <= 1000
     assert "при аускультации" in profile["hotwords"]
     assert "тиреотропный гормон" in profile["hotwords"]
@@ -56,7 +56,7 @@ def test_legacy_and_structured_transcription_share_decoder(monkeypatch):
     assert rich["transcript"] == legacy
     assert rich["segments"][0]["raw_text"] == example().text
     assert not calls[0]["word_timestamps"] and not calls[0]["hotwords"]
-    assert calls[1]["word_timestamps"] and "лозартан" in calls[1]["hotwords"]
+    assert not calls[1]["word_timestamps"] and "лозартан" in calls[1]["hotwords"]
     assert rich["configuration"]["model_version"] == "test@fixture"
 
 
@@ -238,3 +238,92 @@ def test_prepare_uses_session_and_returns_ready_without_touching_transcript(monk
         assert calls == [True]
         assert client.get(f"/workspace/api/encounters/{encounter['id']}").json() == encounter
         assert client.get("/workspace/api/asr/profiles").json()[0]["id"] == "standard"
+
+
+def test_dictionary_preference_is_authenticated_validated_and_persistent():
+    with authenticated() as client:
+        assert client.get("/workspace/api/asr/preference").status_code == 401
+        login(client)
+        assert client.get("/workspace/api/asr/preference").json() == {"profile_id": None}
+        assert client.put("/workspace/api/asr/preference", json={"profile_id": "unknown"}).status_code == 422
+        assert client.put("/workspace/api/asr/preference", json={"profile_id": "cardiology"}).status_code == 200
+        # Ordinary appearance preferences cannot overwrite this separate setting.
+        assert client.put("/workspace/api/preferences", json={"appearance": "night"}).status_code == 200
+        assert client.get("/workspace/api/asr/preference").json() == {"profile_id": "cardiology"}
+        assert client.put("/workspace/api/asr/preference", json={"profile_id": "standard"}).status_code == 200
+        assert client.get("/workspace/api/asr/preference").json() == {"profile_id": "standard"}
+
+
+def test_compact_dictionaries_have_no_case_duplicates_and_keep_specialty_priority():
+    from app.asr import vocabulary
+    config = vocabulary()
+    for key in config.specialties:
+        hint = decoder_profile(key, "")["hotwords"]
+        assert len(hint) <= 600
+        assert config.specialties[key].terms[0] in hint
+    for terms in [config.general, *(p.terms for p in config.specialties.values())]:
+        assert len(terms) == len({term.casefold() for term in terms})
+
+
+def test_structured_decode_uses_word_turns_for_separate_source_segments(monkeypatch):
+    monkeypatch.setenv("HF_TOKEN", "fixture")
+    words = [SimpleNamespace(start=i, end=i + 1, word=w, probability=.9)
+             for i, w in enumerate([" Что", " беспокоит?", " Болит", " горло."])]
+    segment = SimpleNamespace(start=0, end=4, text=" Что беспокоит? Болит горло.", words=words)
+    monkeypatch.setattr(audio, "whisper_model", lambda: SimpleNamespace(
+        transcribe=lambda *a, **kw: (iter([segment]), None), model_version="fixture"))
+    monkeypatch.setattr(audio, "recognition_audio", lambda path: ([], 4))
+    monkeypatch.setattr(audio, "version", lambda _: "fixture")
+    monkeypatch.setattr(audio, "diarization_audio", lambda path: {})
+    turns = [(SimpleNamespace(start=0, end=2), "A"), (SimpleNamespace(start=2, end=4), "B")]
+    monkeypatch.setattr(audio, "diarization_pipeline", lambda: lambda *a, **kw: SimpleNamespace(exclusive_speaker_diarization=turns))
+    result = audio.transcribe_details(b"fixture", ".wav", profile_id="general")
+    assert [s["speaker"] for s in result["segments"]] == ["Говорящий 1", "Говорящий 2"]
+    assert [s["normalized_text"] for s in result["segments"]] == ["Что беспокоит?", "Болит горло."]
+    assert len({s["segment_id"] for s in result["segments"]}) == 2
+    assert result["segments"][1]["start_ms"] == 2000
+
+
+def test_live_chunks_have_global_times_idempotent_append_and_empty_silence(monkeypatch):
+    def decode(data, suffix, *, profile_id, realtime):
+        assert realtime and profile_id == "standard"
+        sources = [] if data == b"silence" else [segment_source(example(), "c"*24+"-0", "Неизвестно")]
+        return {"transcript":"", "segments":sources, "warning":None}
+    monkeypatch.setattr(asr_routes,"transcribe_details",decode)
+    with authenticated() as client:
+        login(client)
+        encounter=visit(client)
+        base=f"/workspace/api/encounters/{encounter['id']}"
+        key=str(uuid4())
+        data={"input_version":encounter["input_version"],"request_id":key,"realtime":"true","offset_ms":"12000"}
+        response=client.post(base+"/asr",data=data,files={"file":("live.wav",b"speech","audio/wav")})
+        assert response.status_code==200,response.text
+        result=response.json()
+        assert result["segments"][0]["start_ms"]==12400
+        body={"input_version":result["input_version"],"mode":"append","confirmed":False,"edits":[]}
+        first=client.put(base+f"/asr/{key}/review",json=body).json()
+        assert len(first["transcript"])==2 and first["transcript"][-1]["time"]=="00:12"
+        # Lost acknowledgement: original upload and append can both be retried.
+        assert client.post(base+"/asr",data=data,files={"file":("live.wav",b"speech","audio/wav")}).json()==result
+        assert client.put(base+f"/asr/{key}/review",json=body).json()["input_version"]==first["input_version"]
+        changed={**data,"offset_ms":"13000"}
+        assert client.post(base+"/asr",data=changed,files={"file":("live.wav",b"speech","audio/wav")}).status_code==409
+        silence=client.post(base+"/asr",data={**data,"input_version":first["input_version"],"request_id":str(uuid4())},files={"file":("live.wav",b"silence","audio/wav")})
+        assert silence.status_code==200 and silence.json()["segments"]==[]
+        assert client.get(base).json()["input_version"]==first["input_version"]
+
+
+def test_realtime_decode_skips_unstable_chunk_diarization(monkeypatch):
+    monkeypatch.setenv("HF_TOKEN","fixture")
+    calls=[]
+    def decode(*args,**options):
+        calls.append(options)
+        return iter([example()]),None
+    monkeypatch.setattr(audio,"whisper_model",lambda:SimpleNamespace(transcribe=decode,model_version="fixture"))
+    monkeypatch.setattr(audio,"recognition_audio",lambda path:([],5))
+    monkeypatch.setattr(audio,"version",lambda _:"fixture")
+    monkeypatch.setattr(audio,"diarization_pipeline",lambda:pytest.fail("Live chunks cannot share local speaker identities"))
+    result=audio.transcribe_details(b"fixture",".wav",profile_id="general",realtime=True)
+    assert not calls[0]["word_timestamps"]
+    assert result["segments"][0]["speaker"]=="Неизвестно"
+    assert result["configuration"]["speaker_mode"]=="unassigned_live"

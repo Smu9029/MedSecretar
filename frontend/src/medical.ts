@@ -29,6 +29,10 @@ export type MedicalRecord = {
   created_at: string;
 };
 export type MedicalLink = {
+  preview?: Draft;
+  input_version?: number;
+  warning?: string;
+  mode?: string;
   record: MedicalRecord | null;
   stale: boolean;
   card_fingerprint: string;

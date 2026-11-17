@@ -1,3 +1,4 @@
+import { phraseBoundary } from "./phrase-boundary";
 import { useEffect, useId, useRef, useState } from "react";
 import type { Segment } from "./domain";
 import { Check, Loader2, Plus, X } from "./WorkspaceIcons";
@@ -5,6 +6,7 @@ import { Check, Loader2, Plus, X } from "./WorkspaceIcons";
 /** Local drafts keep cancellation and failed saves from changing the conversation. */
 export default function PhraseEditor({
   segment,
+  previous,
   speakers,
   capacity,
   lang,
@@ -13,15 +15,17 @@ export default function PhraseEditor({
   onDirty,
 }: {
   segment: Segment;
+  previous?: Segment;
   speakers: string[];
   capacity: number;
   lang: string;
-  onSave: (parts: Segment[]) => Promise<void>;
+  onSave: (parts: Segment[], mergePrevious?: boolean) => Promise<void>;
   onCancel: () => void;
   onDirty: (dirty: boolean) => void;
 }) {
   const t = (ru: string, en: string) => (lang === "ru" ? ru : en);
   const [parts, setParts] = useState([segment]);
+  const [mergedPrevious, setMergedPrevious] = useState(false);
   const [cursor, setCursor] = useState({ index: 0, offset: 0 });
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
@@ -39,22 +43,28 @@ export default function PhraseEditor({
     field?.setSelectionRange(0, 0);
     focus.current = null;
   }, [parts.length]);
+  const boundary = phraseBoundary(
+    parts[cursor.index]?.text || "",
+    cursor.offset,
+  );
   const canSplit =
-    parts.length < capacity &&
+    boundary !== null &&
+    parts.length < capacity + (mergedPrevious ? 1 : 0) &&
     Boolean(parts[cursor.index]?.text.slice(0, cursor.offset).trim()) &&
     Boolean(parts[cursor.index]?.text.slice(cursor.offset).trim());
   function split() {
     if (!canSplit || busy) return;
     const part = parts[cursor.index];
+    const cut = boundary!;
     // No synthetic timing or duplicated source IDs for manually separated text.
     const left: Segment = {
       speaker: part.speaker,
-      text: part.text.slice(0, cursor.offset).trimEnd(),
+      text: part.text.slice(0, cut).trimEnd(),
       time: part.time,
     };
     const right: Segment = {
       speaker: part.speaker,
-      text: part.text.slice(cursor.offset).trimStart(),
+      text: part.text.slice(cut).trimStart(),
       time: "",
     };
     focus.current = cursor.index + 1;
@@ -62,6 +72,23 @@ export default function PhraseEditor({
       parts.flatMap((item, i) => (i === cursor.index ? [left, right] : [item])),
     );
     setCursor({ index: cursor.index + 1, offset: 0 });
+  }
+  function merge(index: number) {
+    if (busy || index === 0) return;
+    const before = parts[index - 1],
+      after = parts[index];
+    const merged: Segment = {
+      speaker: before.speaker,
+      time: before.time,
+      text: before.text.trimEnd() + " " + after.text.trimStart(),
+    };
+    focus.current = index - 1;
+    setParts(
+      parts.flatMap((part, i) =>
+        i === index - 1 ? [merged] : i === index ? [] : [part],
+      ),
+    );
+    setCursor({ index: index - 1, offset: before.text.length });
   }
   async function save() {
     if (busy || parts.some((part) => !part.text.trim() || !part.speaker.trim()))
@@ -71,6 +98,7 @@ export default function PhraseEditor({
     try {
       await onSave(
         parts.map((part) => ({ ...part, speaker: part.speaker.trim() })),
+        mergedPrevious,
       );
     } catch (err) {
       setError(err instanceof Error ? err.message : String(err));
@@ -101,8 +129,52 @@ export default function PhraseEditor({
           ),
         )}
       </datalist>
+      {previous && !mergedPrevious && (
+        <button
+          type="button"
+          className="button ghost phrase-merge"
+          disabled={busy}
+          onClick={() => {
+            const first = parts[0];
+            setParts([
+              {
+                speaker: previous.speaker,
+                time: previous.time,
+                text: previous.text.trimEnd() + " " + first.text.trimStart(),
+              },
+              ...parts.slice(1),
+            ]);
+            setMergedPrevious(true);
+            focus.current = 0;
+            requestAnimationFrame(() => fields.current[0]?.focus());
+          }}
+        >
+          {t(
+            "Объединить с предыдущей репликой",
+            "Merge with previous utterance",
+          )}
+        </button>
+      )}
+      {mergedPrevious && (
+        <p className="phrase-editor-hint">
+          {t(
+            "Реплики объединены. Проверьте говорящего перед сохранением.",
+            "Utterances merged. Check the speaker before saving.",
+          )}
+        </p>
+      )}
       {parts.map((part, index) => (
         <div className="phrase-editor-part" key={index}>
+          {index > 0 && (
+            <button
+              type="button"
+              className="button ghost phrase-merge"
+              disabled={busy}
+              onClick={() => merge(index)}
+            >
+              {t("Объединить с предыдущей", "Merge with previous")}
+            </button>
+          )}
           <label className="phrase-speaker">
             <span>
               {t("Говорящий", "Speaker")}
@@ -155,6 +227,19 @@ export default function PhraseEditor({
           "Place the cursor between phrases and choose Split. Each part can have its own speaker.",
         )}
       </p>
+      {canSplit && boundary !== null && (
+        <div className="phrase-split-preview" aria-live="polite">
+          <span>{t("Граница разделения", "Split boundary")}</span>
+          <p>
+            {parts[cursor.index].text.slice(
+              Math.max(0, boundary - 45),
+              boundary,
+            )}
+            <strong aria-label={t("Здесь", "Here")}> | </strong>
+            {parts[cursor.index].text.slice(boundary, boundary + 45)}
+          </p>
+        </div>
+      )}
       {error && <p role="alert">{error}</p>}
       <div className="phrase-editor-actions">
         <button

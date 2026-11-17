@@ -23,6 +23,7 @@ MAX_SEGMENTS = 500
 
 def init_asr():
     with workspace.db() as db:
+        db.execute("CREATE TABLE IF NOT EXISTS asr_preferences (user_id TEXT PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE, profile_id TEXT NOT NULL)")
         db.execute("""
             CREATE TABLE IF NOT EXISTS asr_runs (
                 encounter_id TEXT NOT NULL REFERENCES encounters(id) ON DELETE CASCADE,
@@ -47,6 +48,32 @@ def purge_pending(db):
 @router.get("/asr/profiles")
 def profiles(user: User):
     return profile_catalog()
+
+
+class SpeechPreference(BaseModel):
+    profile_id: str
+
+    @field_validator("profile_id")
+    @classmethod
+    def known_profile(cls, value):
+        if value not in {item["id"] for item in profile_catalog()}:
+            raise ValueError("Неизвестный словарь")
+        return value
+
+
+@router.get("/asr/preference")
+def speech_preference(user: User):
+    with workspace.db() as db:
+        row = db.execute("SELECT profile_id FROM asr_preferences WHERE user_id=?", (user,)).fetchone()
+    return {"profile_id": row["profile_id"] if row else None}
+
+
+@router.put("/asr/preference")
+def save_speech_preference(body: SpeechPreference, user: User):
+    with workspace.db() as db:
+        db.execute("INSERT OR REPLACE INTO asr_preferences(user_id,profile_id) VALUES(?,?)", (user, body.profile_id))
+        workspace.audit(db, "speech_dictionary_updated", user)
+    return body.model_dump()
 
 
 @router.post("/asr/prepare")
@@ -78,11 +105,13 @@ async def recognize(
     request_id: Annotated[UUID, Form()],
     input_version: Annotated[int, Form(ge=1)],
     profile_id: Annotated[str, Form(pattern=r"^[a-z][a-z0-9-]{0,31}$")] = "standard",
+    realtime: Annotated[bool, Form()] = False,
+    offset_ms: Annotated[int, Form(ge=0, le=86400000)] = 0,
 ):
     if profile_id not in {entry["id"] for entry in profile_catalog()}:
         raise HTTPException(422, "Неизвестный профиль распознавания")
     data, suffix = await read_audio_upload(file)
-    fingerprint = hashlib.sha256(data + f"/{suffix}/{input_version}/{profile_id}".encode()).hexdigest()
+    fingerprint = hashlib.sha256(data + f"/{suffix}/{input_version}/{profile_id}/{realtime}/{offset_ms}".encode()).hexdigest()
     key = (visit_id, user, str(request_id))
     started = time.time()
     with workspace.db() as db:
@@ -101,14 +130,19 @@ async def recognize(
             (*key, input_version, fingerprint, started),
         )
     try:
-        result = await run_in_threadpool(transcribe_details, data, suffix, profile_id=profile_id)
+        options = {"profile_id": profile_id}
+        if realtime:
+            options["realtime"] = True
+        result = await run_in_threadpool(transcribe_details, data, suffix, **options)
         segments = result["segments"]
         for index, segment in enumerate(segments):
+            segment["start_ms"] += offset_ms
+            segment["end_ms"] += offset_ms
             segment_id = hashlib.sha256(f"{request_id}/{segment['segment_id']}".encode()).hexdigest()[:24] + f"-{index}"
             segment["segment_id"] = segment_id
             for clarification in segment.get("clarifications", []):
                 clarification["segment_id"] = segment_id
-        if not segments:
+        if not segments and not realtime:
             raise HTTPException(422, "В записи не удалось распознать речь")
         if len(segments) > MAX_SEGMENTS or any(len(segment["raw_text"]) > 20000 for segment in segments):
             raise HTTPException(422, "Расшифровка слишком длинная. Загрузите более короткую запись.")

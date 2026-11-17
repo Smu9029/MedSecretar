@@ -11,6 +11,7 @@ export async function api<T = any>(
   path: string,
   method = "GET",
   body?: unknown,
+  options?: { signal?: AbortSignal },
 ): Promise<T> {
   const headers: Record<string, string> = { "X-Requested-With": "priem" };
   if (body !== undefined && !(body instanceof FormData))
@@ -27,6 +28,7 @@ export async function api<T = any>(
             ? undefined
             : JSON.stringify(body),
       credentials: "same-origin",
+      signal: options?.signal,
     });
   } catch {
     throw new ApiError(
@@ -75,6 +77,7 @@ export async function medicalApi<T>(
   path: string,
   method = "GET",
   body?: unknown,
+  options?: { signal?: AbortSignal },
 ): Promise<T> {
   const headers: Record<string, string> = { "X-Requested-With": "priem" };
   if (body !== undefined && !(body instanceof FormData))
@@ -85,6 +88,7 @@ export async function medicalApi<T>(
       method,
       headers,
       credentials: "same-origin",
+      signal: options?.signal,
       body:
         body instanceof FormData
           ? body

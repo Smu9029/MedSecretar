@@ -20,6 +20,7 @@ import {
   setVisitButtonMode,
 } from "./visit-button-preferences";
 import LegalNotice from "./LegalNotice";
+import SpeechDictionary from "./SpeechDictionary";
 import {
   PasswordInput,
   PasswordStrength,
@@ -321,6 +322,14 @@ export default function Account({
                     <Check size={16} />
                   </button>
                 </form>
+                <div className="speech-dictionary-settings">
+                  <h3>
+                    {lang === "ru"
+                      ? "Распознавание речи"
+                      : "Speech recognition"}
+                  </h3>
+                  <SpeechDictionary lang={lang} />
+                </div>
               </section>
             </div>
           )}

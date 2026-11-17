@@ -397,3 +397,84 @@ test("ASR upload uses the workspace session and retains the idempotency fields",
     3,
   );
 });
+
+const { SpeechChunker, wavBuffer, OrderedAudioQueue } = await loadModule("live-audio");
+
+test("live capture partitions continuous audio without losing or repeating samples", () => {
+  const chunks=[];
+  const chunker=new SpeechChunker(16000,chunk=>chunks.push(chunk));
+  for(let i=0;i<31;i++) chunker.push(new Float32Array(8000).fill(.02+i*.001));
+  chunker.flush();
+  assert.equal(chunks.length,2);
+  assert.equal(chunks.reduce((n,c)=>n+c.samples.length,0),31*8000);
+  assert.deepEqual(chunks.map(c=>c.startMs),[0,12000]);
+  assert.equal(chunks[1].samples[0],new Float32Array([.044])[0]);
+});
+
+test("speech pauses flush a chunk early and digital silence retains its clock offset", () => {
+  const chunks=[];
+  const chunker=new SpeechChunker(16000,chunk=>chunks.push(chunk));
+  for(let i=0;i<12;i++) chunker.push(new Float32Array(4000).fill(.03));
+  for(let i=0;i<3;i++) chunker.push(new Float32Array(4000));
+  assert.equal(chunks.length,1);
+  assert.equal(chunks[0].samples.length,60000);
+  // Even very quiet speech is not discarded by a client-side VAD threshold.
+  chunker.push(new Float32Array(4000).fill(.000001)); chunker.flush();
+  assert.equal(chunks[1].startMs,3750);
+  assert.equal(chunks[1].samples.length,4000);
+});
+
+test("each WAV is independently decodable and declares the actual browser sample rate", () => {
+  const buffer=wavBuffer({samples:new Float32Array([-1,0,1,2]),sampleRate:48000,startMs:0});
+  const view=new DataView(buffer);
+  assert.equal(new TextDecoder().decode(buffer.slice(0,4)),"RIFF");
+  assert.equal(view.getUint32(4,true),buffer.byteLength-8);
+  assert.equal(view.getUint32(24,true),48000);
+  assert.equal(view.getUint32(40,true),8);
+  assert.deepEqual([44,46,48,50].map(offset=>view.getInt16(offset,true)),[-32768,0,32767,32767]);
+});
+
+test("an audio queue stops at a failure and retries in order without acknowledging later items", async () => {
+  let fail=true;
+  const saved=[];
+  const queue=new OrderedAudioQueue(async n=>{if(fail)throw Error("offline");saved.push(n);},()=>true,()=>{});
+  queue.add(1);queue.add(2);
+  await assert.rejects(queue.drain(),/offline/);
+  assert.deepEqual(queue.items,[1,2]);
+  fail=false;
+  await Promise.all([queue.drain(),queue.drain()]);
+  assert.deepEqual(saved,[1,2]);
+  assert.equal(queue.items.length,0);
+});
+
+test("a pending manual edit pauses appends without discarding captured chunks", async () => {
+  let ready=false;
+  const saved=[];
+  const queue=new OrderedAudioQueue(async n=>saved.push(n),()=>ready,()=>{});
+  queue.add(1);await queue.drain();
+  assert.deepEqual(queue.items,[1]);
+  ready=true;await queue.drain();
+  assert.deepEqual(saved,[1]);
+});
+
+const { matchesPatient } = await loadModule("patient-search");
+test("patient search accepts local, ISO, compact and written dates without matching a wrong day", () => {
+  const patient = { name: "Анна Смирнова", birth_date: "1995-03-12" };
+  for (const query of ["", "СМИР", "12.03.1995", "12/3/1995", "12-03-1995", "1995-03-12", "12031995", "12 марта 1995", "12 мар 1995", "Анна 12.03", "1995"]) assert.equal(matchesPatient(patient, query), true, query);
+  for (const query of ["13.03.1995", "12.04.1995", "03.12.1995", "1995-12-03", "12.03.1996", "Иван", "1 марта 1995"]) assert.equal(matchesPatient(patient, query), false, query);
+  assert.equal(matchesPatient({ name: "Анна" }, "1995"), false);
+});
+const { phraseBoundary } = await loadModule("phrase-boundary");
+test("phrase splitting snaps to a word boundary and refuses unsplittable text", () => {
+  const text = "как вы себя чувствуете сегодня";
+  const cut = phraseBoundary(text, text.indexOf("чувствуете") + 2);
+  assert.equal(text.slice(0, cut).trim(), "как вы себя");
+  assert.equal(text.slice(cut).trim(), "чувствуете сегодня");
+  for (const text of ["", "слово", "  слово  "]) assert.equal(phraseBoundary(text, 3), null);
+  assert.equal(phraseBoundary("да, да, да", 5), 3);
+});
+const { documentNotes } = await loadModule("document-notes");
+test("legacy note markers disappear without losing medical content", () => {
+  assert.equal(documentNotes("Заметка\n[MedSecretar]\nТемпература: 38 °C\n[/MedSecretar]"), "Заметка\n\nТемпература: 38 °C");
+  assert.equal(documentNotes("обычный текст"), "обычный текст");
+});

@@ -18,21 +18,30 @@ export function DateField({
   onChange,
   max,
   required = false,
+  inputText,
+  onInputText,
 }: {
   label: string;
   value: string;
   onChange: (v: string) => void;
   max?: string;
   required?: boolean;
+  inputText?: string;
+  onInputText?: (text: string) => void;
 }) {
   const id = useId(),
     { lang } = useLanguage(),
     locale = lang === "en" ? "en-GB" : "ru-RU",
     today = localDate();
-  const [text, setText] = useState(display(value)),
+  const [localText, setLocalText] = useState(display(value)),
     [blurred, setBlurred] = useState(false),
     [open, setOpen] = useState(false),
     [cursor, setCursor] = useState(value || (max && max < today ? max : today));
+  const text = inputText ?? localText;
+  const setText = (next: string) => {
+    setLocalText(next);
+    onInputText?.(next);
+  };
   const root = useRef<HTMLDivElement>(null),
     input = useRef<HTMLInputElement>(null),
     toggle = useRef<HTMLButtonElement>(null);
@@ -40,7 +49,7 @@ export function DateField({
     lastYear = Number((max || "2100-12-31").slice(0, 4));
   const valid = !text || (!!parse(text) && (!max || parse(text) <= max));
   useEffect(() => {
-    setText(display(value));
+    setLocalText(display(value));
   }, [value]);
   useEffect(() => {
     input.current?.setCustomValidity(

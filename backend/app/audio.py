@@ -14,6 +14,7 @@ from importlib.metadata import version
 from itertools import groupby
 from pathlib import Path
 from threading import Lock
+from types import SimpleNamespace
 
 from .asr import decoder_profile, segment_source
 
@@ -189,6 +190,54 @@ def speaker_transcript(items, turns=None, overlaps=()) -> str:
     return "\n".join(f"{label}: {text}" for label, text in lines)
 
 
+def attributed_segments(items, turns, overlaps=()):
+    """Split only at aligned word boundaries; preserve every original character.
+
+    Exclusive pyannote turns determine identity; simultaneous voices abstain.
+    Never infer clinical roles from the words a person said.
+    """
+    for segment in items:
+        if turns is None:
+            yield segment, None
+            continue
+        words = getattr(segment, "words", None) or []
+        aligned = []
+        cursor = 0
+        for word in words:
+            token = word.word.strip()
+            if not token:
+                continue
+            offset = cursor
+            while offset < len(segment.text) and segment.text[offset].isspace():
+                offset += 1
+            if not segment.text.startswith(token, offset):
+                aligned = []
+                break
+            end = offset + len(token)
+            speaker = overlapping_speaker(turns or [], word.start, word.end)
+            if _covered_duration(overlaps, word.start, word.end) > 0:
+                speaker = None
+            aligned.append((cursor, end, speaker, word))
+            cursor = end
+        if not aligned or segment.text[cursor:].strip():
+            speaker = overlapping_speaker(turns or [], segment.start, segment.end)
+            if len(_speaker_coverage(turns or [], segment.start, segment.end)) > 1 or _covered_duration(overlaps, segment.start, segment.end) > 0:
+                speaker = None
+            yield segment, speaker
+            continue
+        groups = []
+        for left, right, speaker, word in aligned:
+            if groups and groups[-1][2] == speaker:
+                groups[-1][1] = right
+                groups[-1][3].append(word)
+            else:
+                groups.append([left, right, speaker, [word]])
+        groups[-1][1] = len(segment.text)
+        for left, right, speaker, group_words in groups:
+            yield SimpleNamespace(text=segment.text[left:right], start=group_words[0].start,
+                                  end=group_words[-1].end, words=group_words), speaker
+
+
 def recognition_audio(path):
     from faster_whisper.audio import decode_audio
     samples = decode_audio(str(path), sampling_rate=16000)
@@ -231,16 +280,19 @@ def checked_decode(model, samples, options):
     return items
 
 
-def transcribe_details(data: bytes, suffix: str, *, num_speakers: int | None = None, profile_id: str | None = None) -> dict:
+def transcribe_details(data: bytes, suffix: str, *, num_speakers: int | None = None, profile_id: str | None = None, realtime: bool = False) -> dict:
     started = time.perf_counter()
     options = transcription_options()
     profile = None
     if profile_id is not None:
         profile = decoder_profile(profile_id, options["hotwords"] or "")
         if profile_id != "standard":
-            options.update(language=profile["language"], hotwords=profile["hotwords"], word_timestamps=True)
+            options.update(language=profile["language"], hotwords=profile["hotwords"])
         else:
             profile["language"] = options["language"]
+    if realtime:
+        # Short live chunks cannot establish stable identities across a visit.
+        options["word_timestamps"] = False
     count = num_speakers if num_speakers is not None else _integer_setting("DIARIZATION_NUM_SPEAKERS", None, 1, 16)
     if count is not None and (type(count) is not int or not 1 <= count <= 16):
         raise RuntimeError("Число говорящих должно быть целым числом от 1 до 16")
@@ -277,9 +329,9 @@ def transcribe_details(data: bytes, suffix: str, *, num_speakers: int | None = N
             raise RuntimeError("Не удалось распознать аудио") from exc
         turns = None
         overlaps = []
-        warning = "Разделение голосов недоступно: настройте HF_TOKEN и доступ к модели pyannote."
+        warning = None if realtime else "Разделение голосов недоступно: настройте HF_TOKEN и доступ к модели pyannote."
         token = os.getenv("HF_TOKEN")
-        if token:
+        if token and not realtime:
             try:
                 with diarization_lock:
                     diarization = diarization_pipeline()(diarization_audio(audio_path), **({"num_speakers": count} if count is not None else {}))
@@ -295,13 +347,9 @@ def transcribe_details(data: bytes, suffix: str, *, num_speakers: int | None = N
             recording_digest = sha256(data).hexdigest()
             sources = []
             labels = {}
-            for index, segment in enumerate(items):
+            for index, (segment, speaker) in enumerate(attributed_segments(items, turns, overlaps)):
                 if not segment.text.strip():
                     continue
-                speaker = overlapping_speaker(turns or [], segment.start, segment.end)
-                coverage = _speaker_coverage(turns or [], segment.start, segment.end)
-                if len(coverage) > 1 or _covered_duration(overlaps, segment.start, segment.end) > 0:
-                    speaker = None
                 label = "Неизвестно" if speaker is None else labels.setdefault(speaker, f"Говорящий {len(labels) + 1}")
                 source_key = f"{recording_digest}/{segment.start}/{segment.end}/{segment.text}"
                 segment_digest = sha256(source_key.encode()).hexdigest()[:24]
@@ -311,6 +359,8 @@ def transcribe_details(data: bytes, suffix: str, *, num_speakers: int | None = N
                 "segments": sources,
                 "configuration": {
                     **profile,
+                    "realtime": realtime,
+                    "speaker_mode": "unassigned_live" if realtime else "acoustic",
                     "decode_retry": retry_used,
                     "audio_duration_seconds": duration,
                     "model_version": model.model_version,

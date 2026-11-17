@@ -1,3 +1,4 @@
+import { matchesPatient } from "./patient-search";
 import { PatientActions } from "./PatientActions";
 import { Count } from "./Count";
 import { visitRoute } from "./domain";
@@ -35,11 +36,7 @@ import { AppearanceControl } from "./AppearanceControl";
 import { DocumentModal } from "./DocumentModal";
 import type { Doc, Encounter, Page, Patient, Visit } from "./domain";
 import { date, initials, TEMPLATES, pageForHash, pathForPage } from "./domain";
-import {
-  NewVisitModal,
-  PatientModal,
-  type PatientDestination,
-} from "./PatientForms";
+import { PatientModal, type PatientDestination } from "./PatientForms";
 import {
   Button,
   Empty,
@@ -82,7 +79,7 @@ export default function App() {
   );
   const [patientPage, setPatientPage] = useState(0);
   const [visit, setVisit] = useState<Encounter | null>(null),
-    [modal, setModal] = useState<"patient" | "newVisit" | "demo" | null>(null),
+    [modal, setModal] = useState<"patient" | "demo" | null>(null),
     [patientEdit, setPatientEdit] = useState<Patient | null>(null),
     [docOpen, setDocOpen] = useState<Doc | null>(null);
   const [toast, setToast] = useState<{ text: string; error: boolean } | null>(
@@ -295,11 +292,26 @@ export default function App() {
     )
       return;
     setDirty(false);
+    setModal(null);
     setPage(p === "dashboard" ? "encounters" : p);
     history.replaceState(null, "", pathForPage(p));
     setSearch("");
     setFilter("all");
     setMenu(false);
+  }
+  async function startNewVisit() {
+    await action("newVisit", async () => {
+      const e = await api<Encounter>("/encounters", "POST", {
+        new_patient: true,
+      });
+      setVisit(e);
+      setDirty(false);
+      setModal(null);
+      setMenu(false);
+      history.pushState(null, "", "/app#visit/" + encodeURIComponent(e.id));
+      setPage("visit");
+      await refresh();
+    });
   }
   async function openVisit(id: string) {
     if (
@@ -321,7 +333,7 @@ export default function App() {
   const patientSearch = search.trim().toLocaleLowerCase();
   const filteredPatients = patients.filter(
     (p) =>
-      p.name.toLocaleLowerCase().includes(patientSearch) &&
+      matchesPatient(p, patientSearch) &&
       (patientList === "archive"
         ? !!p.archived
         : patientList === "tracked"
@@ -559,7 +571,10 @@ export default function App() {
                       <CompactSearch
                         value={search}
                         set={setSearch}
-                        placeholder={t("Найти пациента", "Find a patient")}
+                        placeholder={t(
+                          "Имя или дата рождения",
+                          "Name or date of birth",
+                        )}
                       />
                       <Button
                         variant="primary"
@@ -812,7 +827,7 @@ export default function App() {
                   <PageHeading title={t("Главная", "Home")}>
                     <Button
                       variant="primary"
-                      onClick={() => setModal("newVisit")}
+                      onClick={() => void startNewVisit()}
                     >
                       <Plus size={18} />
                       {t("Новый приём", "New visit")}
@@ -841,6 +856,17 @@ export default function App() {
                     {filteredVisits.length ? (
                       <VisitTable
                         rows={filteredVisits}
+                        remove={(item) =>
+                          ask(
+                            t("Удалить приём?", "Delete visit?"),
+                            `${item.patient_name}. ${t("Будут удалены текст, карточка, вложения и документы этого приёма.", "The transcript, clinical card, attachments and documents of this visit will be deleted.")}`,
+                            async () => {
+                              await api("/encounters/" + item.id, "DELETE");
+                              await refresh();
+                              notify(t("Приём удалён", "Visit deleted"));
+                            },
+                          )
+                        }
                         open={openVisit}
                         lang={lang}
                       />
@@ -850,7 +876,7 @@ export default function App() {
                         title={t("Приёмов пока нет", "No visits found")}
                         text={t("Создайте новый приём.", "Create a new visit.")}
                       >
-                        <Button onClick={() => setModal("newVisit")}>
+                        <Button onClick={() => void startNewVisit()}>
                           <Plus size={16} />
                           {t("Новый приём", "New visit")}
                         </Button>
@@ -1013,7 +1039,7 @@ export default function App() {
               collapseLabel={t("Скрыть кнопку приёма", "Hide new visit button")}
               expandLabel={t("Показать кнопку приёма", "Show new visit button")}
               label={t("Новый приём", "New visit")}
-              onClick={() => setModal("newVisit")}
+              onClick={() => void startNewVisit()}
             />
           )}
         {modal === "patient" && (
@@ -1084,36 +1110,6 @@ export default function App() {
               });
             }}
             busy={busy !== ""}
-          />
-        )}
-        {modal === "newVisit" && (
-          <NewVisitModal
-            patients={patients.filter((p) => !p.archived)}
-            close={() => setModal(null)}
-            addPatient={() => {
-              setPatientEdit(null);
-              setPatientTarget(null);
-              setModal("patient");
-            }}
-            busy={busy !== ""}
-            create={async (patient_id, title) =>
-              action("newVisit", async () => {
-                const e = await api<Encounter>("/encounters", "POST", {
-                  patient_id,
-                  title,
-                });
-                setVisit(e);
-                history.pushState(
-                  null,
-                  "",
-                  "/app#visit/" + encodeURIComponent(e.id),
-                );
-                setDirty(false);
-                setPage("visit");
-                setModal(null);
-                await refresh();
-              })
-            }
           />
         )}
         {modal === "demo" && (

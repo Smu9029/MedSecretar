@@ -1,10 +1,11 @@
 import { DateField, localDate } from "./DateField";
 import { L, tr } from "./i18n";
-import { Plus, Users } from "./WorkspaceIcons";
-import { useId, useState } from "react";
+import { Users } from "./WorkspaceIcons";
+import { matchesPatient } from "./patient-search";
+import { useEffect, useId, useRef, useState } from "react";
 
 import type { Patient } from "./domain";
-import { Button, Empty, Modal } from "./ui";
+import { Button, Modal } from "./ui";
 export type PatientDestination = "active" | "tracked" | "archive";
 
 export function PatientModal({
@@ -29,6 +30,9 @@ export function PatientModal({
   const [name, setName] = useState(patient?.name || ""),
     [birth, setBirth] = useState(patient?.birth_date || ""),
     [note, setNote] = useState(patient?.note || "");
+  const [birthText, setBirthText] = useState(
+    (patient?.birth_date || "").split("-").reverse().join("."),
+  );
   const existingId = useId();
   const [existingOpen, setExistingOpen] = useState(false);
   const [query, setQuery] = useState("");
@@ -40,16 +44,66 @@ export function PatientModal({
         ? !p.archived
         : destination === "tracked"
           ? !p.tracked
-          : !!p.archived) &&
-      p.name.toLocaleLowerCase().includes(normalizedQuery),
+          : !!p.archived) && matchesPatient(p, normalizedQuery),
   );
+  const [confirmClose, setConfirmClose] = useState(false);
+  const keepEditing = useRef<HTMLButtonElement>(null);
+  const dirty =
+    name !== (patient?.name || "") ||
+    birth !== (patient?.birth_date || "") ||
+    birthText !== (patient?.birth_date || "").split("-").reverse().join(".") ||
+    note !== (patient?.note || "") ||
+    !!selected;
+  function requestClose() {
+    if (busy) return;
+    if (confirmClose) setConfirmClose(false);
+    else if (dirty) setConfirmClose(true);
+    else close();
+  }
+  useEffect(() => {
+    if (confirmClose) keepEditing.current?.focus();
+  }, [confirmClose]);
+  useEffect(() => {
+    if (!dirty) return;
+    const warn = (event: BeforeUnloadEvent) => {
+      event.preventDefault();
+      event.returnValue = "";
+    };
+    window.addEventListener("beforeunload", warn);
+    return () => window.removeEventListener("beforeunload", warn);
+  }, [dirty]);
   return (
     <Modal
       title={patient ? tr("Редактировать пациента") : tr("Добавить пациента")}
-      onClose={close}
+      onClose={requestClose}
       className="patient-modal"
     >
+      {confirmClose && (
+        <section
+          key="patient-unsaved"
+          className="patient-unsaved"
+          role="alert"
+          aria-label={tr("Несохранённые изменения")}
+        >
+          <h3>{tr("Закрыть без сохранения?")}</h3>
+          <p>{tr("Введённые данные пациента будут потеряны.")}</p>
+          <div className="modal-actions">
+            <button
+              ref={keepEditing}
+              type="button"
+              className="button primary"
+              onClick={() => setConfirmClose(false)}
+            >
+              {tr("Продолжить заполнение")}
+            </button>
+            <Button onClick={close}>{tr("Не сохранять")}</Button>
+          </div>
+        </section>
+      )}
       <form
+        key="patient-form"
+        hidden={confirmClose}
+        inert={confirmClose}
         onSubmit={(e) => {
           e.preventDefault();
           if (existingOpen && select) {
@@ -127,7 +181,7 @@ export function PatientModal({
                         setQuery(e.target.value);
                         setSelected("");
                       }}
-                      placeholder={tr("Фамилия или имя")}
+                      placeholder={tr("Имя или дата рождения: 12.03.1995")}
                     />
                   </label>
                   <div
@@ -218,6 +272,8 @@ export function PatientModal({
                 label={tr("Дата рождения")}
                 value={birth}
                 onChange={setBirth}
+                inputText={birthText}
+                onInputText={setBirthText}
                 max={localDate()}
               />
               <label className="field">
@@ -234,7 +290,7 @@ export function PatientModal({
           </div>
         </div>
         <div className="modal-actions">
-          <Button onClick={close} disabled={busy}>
+          <Button onClick={requestClose} disabled={busy}>
             <L text="Отмена" />
           </Button>
           <Button
@@ -250,92 +306,6 @@ export function PatientModal({
           </Button>
         </div>
       </form>
-    </Modal>
-  );
-}
-export function NewVisitModal({
-  patients,
-  close,
-  addPatient,
-  create,
-  busy,
-}: {
-  patients: Patient[];
-  close: () => void;
-  addPatient: () => void;
-  create: (p: string, t: string) => void;
-  busy: boolean;
-}) {
-  const [pid, setPid] = useState(patients[0]?.id || ""),
-    [title, setTitle] = useState("Очный приём");
-  return (
-    <Modal title={tr("Новый приём")} onClose={close}>
-      {patients.length ? (
-        <form
-          className="new-visit-form"
-          onSubmit={(e) => {
-            e.preventDefault();
-            create(pid, title);
-          }}
-        >
-          <label className="field">
-            <L text="Пациент" />
-            <span className="new-visit-patient-select">
-              <select value={pid} onChange={(e) => setPid(e.target.value)}>
-                {patients.map((p) => (
-                  <option key={p.id} value={p.id}>
-                    {p.name}
-                  </option>
-                ))}
-              </select>
-              <svg
-                width="18"
-                height="18"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.7"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                aria-hidden="true"
-              >
-                <path d="m6 9 6 6 6-6" />
-              </svg>
-            </span>
-          </label>
-          <label className="field">
-            <L text="Название приёма" />
-            <input
-              maxLength={200}
-              required
-              value={title}
-              onChange={(e) => setTitle(e.target.value)}
-            />
-          </label>
-          <button type="button" className="text-button" onClick={addPatient}>
-            <Plus size={16} />
-            <L text="Добавить нового пациента" />
-          </button>
-
-          <div className="modal-actions">
-            <Button onClick={close}>
-              <L text="Отмена" />
-            </Button>
-            <Button variant="primary" type="submit" disabled={busy}>
-              <L text="Создать приём" />
-            </Button>
-          </div>
-        </form>
-      ) : (
-        <Empty icon={Users} title={tr("Сначала добавьте пациента")} text="">
-          <div className="button-row">
-            <Button variant="primary" onClick={addPatient}>
-              <Plus size={16} />
-              <L text="Добавить пациента" />
-            </Button>
-          </div>
-        </Empty>
-      )}
     </Modal>
   );
 }

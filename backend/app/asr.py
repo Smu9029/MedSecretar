@@ -7,8 +7,8 @@ from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
-MAX_HOTWORDS = 1000
-SPECIALTY_BUDGET = 450
+MAX_HOTWORDS = 600
+SPECIALTY_BUDGET = 320
 REVIEW_SCORE = 0.55
 
 
@@ -70,14 +70,14 @@ def decoder_profile(profile_id: str, operator_hints: str) -> dict:
         return {
             "profile_id": "standard", "language": config.language,
             "vocabulary_version": None, "hotwords": operator_hints,
-            "max_hotwords_chars": MAX_HOTWORDS,
+            "max_hotwords_chars": 1000,
         }
     specialty = config.specialties.get(profile_id)
     if specialty is None and profile_id != "general":
         raise ValueError("Неизвестный профиль распознавания")
     specific = _bounded_terms(specialty.terms, SPECIALTY_BUDGET) if specialty else []
-    # Keep the general list even when the caller selects a specialty.
-    terms = _bounded_terms([*config.general, *specific, *([operator_hints] if operator_hints else [])], MAX_HOTWORDS)
+    # Prioritize specialty terms; shared context fills the remaining budget.
+    terms = _bounded_terms([*specific, *config.general, *([operator_hints] if operator_hints else [])], MAX_HOTWORDS)
     return {
         "profile_id": profile_id,
         "language": config.language,
