@@ -134,3 +134,116 @@ def test_audio_api_validates_optional_participant_count(monkeypatch, count, stat
         assert calls == [{"num_speakers": int(count) if count else None}]
     else:
         assert calls == []
+
+
+@pytest.fixture(autouse=True)
+def fictional_audio_samples(monkeypatch):
+    monkeypatch.setattr(audio, "recognition_audio", lambda path: (str(path), None))
+
+
+def test_short_real_repetitions_are_not_classified_as_decoder_loop():
+    assert not audio.pathological_repetition("Да, да, да. Я пришёл за результатами.")
+    assert not audio.pathological_repetition("Нет, нет. Это не мой препарат.")
+    assert audio.pathological_repetition(", ".join(["Да"] * 30))
+    assert audio.pathological_repetition("да нет " * 10)
+
+
+def test_decoder_loop_is_retried_once_and_cannot_be_saved(monkeypatch):
+    from app import main
+    calls = []
+    def decode(*args, **options):
+        calls.append(options)
+        return iter([SimpleNamespace(start=0, end=2, text="Да, " * 100)]), None
+    monkeypatch.setattr(audio, "whisper_model", lambda: SimpleNamespace(transcribe=decode))
+    monkeypatch.setattr(audio, "recognition_audio", lambda path: ("samples", 2.0))
+    response = TestClient(main.app).post("/api/transcribe", files={"file": ("fixture.wav", b"fictional")})
+    assert response.status_code == 503
+    assert "зациклилось" in response.json()["detail"]
+    assert len(calls) == 2
+    assert calls[0]["max_new_tokens"] == 80
+    assert calls[1]["beam_size"] == 1
+    assert calls[1]["repetition_penalty"] > 1
+
+
+def test_retry_can_recover_real_three_yes_words_without_deduplication(monkeypatch):
+    calls = []
+    def decode(*args, **options):
+        calls.append(options)
+        text = "Да, " * 30 if len(calls) == 1 else "Да, да, да. Я пришёл за результатами."
+        return iter([SimpleNamespace(start=0, end=2, text=text)]), None
+    monkeypatch.setattr(audio, "whisper_model", lambda: SimpleNamespace(transcribe=decode))
+    text, warning = audio.transcribe(b"fictional", ".wav")
+    assert text == "Неизвестно: Да, да, да. Я пришёл за результатами."
+    assert len(calls) == 2
+    assert "повторное распознавание" in warning
+
+
+def test_clean_decoding_does_not_retry_or_apply_repetition_penalty(monkeypatch):
+    calls = []
+    def decode(*args, **options):
+        calls.append(options)
+        return iter([SimpleNamespace(start=0, end=2, text="Да, да, да. Всё верно.")]), None
+    monkeypatch.setattr(audio, "whisper_model", lambda: SimpleNamespace(transcribe=decode))
+    text, _ = audio.transcribe(b"fictional", ".wav")
+    assert text.endswith("Да, да, да. Всё верно.")
+    assert len(calls) == 1
+    assert "repetition_penalty" not in calls[0]
+    assert "no_repeat_ngram_size" not in calls[0]
+
+
+def test_short_decode_hitting_token_budget_is_not_silently_truncated(monkeypatch):
+    monkeypatch.setattr(audio, "recognition_audio", lambda path: ("samples", 1.0))
+    segment = SimpleNamespace(start=0, end=1, text="Оборванная реплика", tokens=list(range(80)))
+    monkeypatch.setattr(audio, "whisper_model", lambda: SimpleNamespace(transcribe=lambda *args, **kw: (iter([segment]), None)))
+    with pytest.raises(RuntimeError, match="Текст не добавлен"):
+        audio.transcribe(b"fictional", ".wav")
+
+
+def test_parallel_preparation_and_recognition_load_only_one_model(monkeypatch):
+    from concurrent.futures import ThreadPoolExecutor
+    from functools import lru_cache
+    from threading import Barrier, Event
+    barrier = Barrier(4)
+    loads = []
+    @lru_cache(maxsize=1)
+    def load():
+        loads.append(True)
+        Event().wait(0.05)
+        return object()
+    monkeypatch.setattr(audio, "_whisper_model", load)
+    def run():
+        barrier.wait()
+        return audio.whisper_model()
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        results = list(pool.map(lambda _: run(), range(4)))
+    assert len(loads) == 1
+    assert all(result is results[0] for result in results)
+
+
+def test_structured_sources_split_speakers_without_losing_text_or_offsets():
+    words = [SimpleNamespace(start=i, end=i + 1, word=word, probability=.95)
+             for i, word in enumerate([" Что", " беспокоит?", " Болит", " горло."])]
+    segment = SimpleNamespace(start=0, end=4, text=" Что беспокоит? Болит горло.", words=words)
+    parts = list(audio.attributed_segments([segment], [(0, 2, "A"), (2, 4, "B")]))
+    assert [speaker for _, speaker in parts] == ["A", "B"]
+    assert "".join(part.text for part, _ in parts) == segment.text
+    assert [(part.start, part.end) for part, _ in parts] == [(0, 2), (2, 4)]
+    assert parts[1][0].words == words[2:]
+    sources = [audio.segment_source(part, str(i), speaker) for i, (part, speaker) in enumerate(parts)]
+    assert [s["normalized_text"] for s in sources] == ["Что беспокоит?", "Болит горло."]
+
+
+def test_structured_splitting_abstains_on_overlapping_voice_and_preserves_words():
+    words = [SimpleNamespace(start=i, end=i+1, word=w) for i, w in enumerate([" Да,", " болит", " горло."])]
+    segment = SimpleNamespace(start=0, end=3, text=" Да, болит горло.", words=words)
+    parts = list(audio.attributed_segments([segment], [(0, 3, "A")], [(1, 2)]))
+    assert [speaker for _, speaker in parts] == ["A", None, "A"]
+    assert "".join(part.text for part, _ in parts) == segment.text
+
+
+def test_structured_bad_word_alignment_never_reconstructs_or_drops_text():
+    segment = SimpleNamespace(start=0, end=2, text="Аспирин не принимал.", words=[
+        SimpleNamespace(start=0, end=1, word=" Аспирин"),
+        SimpleNamespace(start=1, end=2, word=" принимал.")])
+    parts = list(audio.attributed_segments([segment], [(0, 1, "A"), (1, 2, "B")]))
+    assert parts == [(segment, None)]

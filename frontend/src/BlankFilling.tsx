@@ -1,3 +1,4 @@
+import { L, tr } from "./i18n";
 import { useEffect, useRef, useState } from "react";
 import { api, download } from "./api";
 import {
@@ -53,6 +54,9 @@ export default function BlankFilling({
     [preview, setPreview] = useState(false),
     [ready, setReady] = useState(false);
   const [pageScale, setPageScale] = useState(1);
+  const [entryMode, setEntryMode] = useState<"fields" | "layout">("fields");
+  const [entryPage, setEntryPage] = useState(0);
+  const entryFields = useRef<HTMLDivElement>(null);
   const [previewZoom, setPreviewZoom] = useState(false);
   const [fieldLimit, setFieldLimit] = useState(80);
   const [more, setMore] = useState(false),
@@ -93,6 +97,8 @@ export default function BlankFilling({
     setDirty(upgraded);
     setRevision(generation.current);
     setActive("");
+    setEntryPage(0);
+    setSearch("");
     setPreview(false);
     setError("");
     setMore(false);
@@ -214,10 +220,17 @@ export default function BlankFilling({
       if (missing) {
         setActive(missing.id);
         setPanel(true);
-        pdf.current?.focusField(missing.id);
+        if (entryMode === "fields") {
+          setEntryPage(missing.page);
+          setSearch("");
+          requestAnimationFrame(() =>
+            document.getElementById("entry-" + missing.id)?.focus(),
+          );
+        } else pdf.current?.focusField(missing.id);
         throw new Error("Заполните поле «" + missing.label + "»");
       }
       await persist(true);
+      setReady(false);
       setPreview(true);
       setAdding(false);
       setMoving(false);
@@ -250,15 +263,17 @@ export default function BlankFilling({
       <div className="form-studio-loading" role={error ? "alert" : "status"}>
         {error ? (
           <>
-            <p>{error}</p>
+            <p>{tr(error)}</p>
             <button className="button" onClick={() => location.reload()}>
-              Перезагрузить
+              <L text="Перезагрузить" />
             </button>
           </>
         ) : (
           <>
             <Loader2 className="spin" size={20} />
-            <span>Открываем бланк…</span>
+            <span>
+              <L text="Открываем бланк…" />
+            </span>
           </>
         )}
       </div>
@@ -269,26 +284,58 @@ export default function BlankFilling({
       className={
         "form-studio " +
         (preview ? "is-preview " : "") +
-        (panel ? "has-panel" : "")
+        (panel ? "has-panel " : "") +
+        (!preview && entryMode === "fields" ? "is-entry" : "")
       }
     >
       <div className="form-studio-tools">
-        {!preview ? (
+        {!preview && (
+          <div
+            className="studio-entry-tabs"
+            aria-label={tr("Режим заполнения")}
+          >
+            <button
+              type="button"
+              aria-pressed={entryMode === "fields"}
+              disabled={busy}
+              onClick={() => {
+                setEntryMode("fields");
+                setAdding(false);
+                setMoving(false);
+              }}
+            >
+              {tr("Заполнение")}
+            </button>
+            <button
+              type="button"
+              aria-pressed={entryMode === "layout"}
+              disabled={busy}
+              onClick={() => setEntryMode("layout")}
+            >
+              {tr("Лист и разметка")}
+            </button>
+          </div>
+        )}
+        {!preview && entryMode === "layout" ? (
           <>
             <button
               type="button"
               aria-pressed={panel}
+              aria-label={tr("Поля бланка")}
               className="studio-tool"
               onClick={() => setPanel(!panel)}
             >
               <Menu size={17} />
-              <span>Поля</span>
+              <span>
+                <L text="Поля" />
+              </span>
               <small>{fields.length}</small>
             </button>
             <button
               type="button"
               className={"studio-tool " + (adding ? "is-active" : "")}
               aria-pressed={adding}
+              aria-label={adding ? tr("Отменить") : tr("Добавить поле")}
               disabled={busy}
               onClick={() => {
                 setAdding(!adding);
@@ -296,7 +343,7 @@ export default function BlankFilling({
               }}
             >
               <Plus size={17} />
-              <span>{adding ? "Отменить" : "Добавить поле"}</span>
+              <span>{adding ? tr("Отменить") : tr("Добавить поле")}</span>
             </button>
             <button
               type="button"
@@ -304,6 +351,7 @@ export default function BlankFilling({
                 "studio-tool studio-layout " + (moving ? "is-active" : "")
               }
               aria-pressed={moving}
+              aria-label={tr("Разметка")}
               disabled={busy}
               onClick={() => {
                 setMoving(!moving);
@@ -311,10 +359,12 @@ export default function BlankFilling({
               }}
             >
               <Settings size={17} />
-              <span>Разметка</span>
+              <span>
+                <L text="Разметка" />
+              </span>
             </button>
           </>
-        ) : (
+        ) : preview ? (
           <button
             className="studio-tool"
             onClick={() => {
@@ -322,14 +372,16 @@ export default function BlankFilling({
               setReady(false);
             }}
           >
-            ← К заполнению
+            <L text="← К заполнению" />
           </button>
-        )}
-        {!preview && (
+        ) : null}
+        {!preview && entryMode === "layout" && (
           <button
             type="button"
             className="studio-tool studio-scale"
-            aria-label={"Масштаб бланка: " + Math.round(pageScale * 100) + "%"}
+            aria-label={
+              tr("Масштаб бланка: ") + Math.round(pageScale * 100) + "%"
+            }
             onClick={() =>
               setPageScale(
                 pageScale === 1
@@ -351,25 +403,25 @@ export default function BlankFilling({
             className="studio-tool"
             onClick={() => setPreviewZoom(!previewZoom)}
           >
-            {previewZoom ? "Уместить лист" : "Увеличить"}
+            {previewZoom ? tr("Уместить лист") : tr("Увеличить")}
           </button>
         )}
         <div className="studio-save-state" role="status">
           {saving ? (
-            "Сохраняем…"
+            tr("Сохраняем…")
           ) : dirty ? (
-            "Изменения"
+            tr("Изменения")
           ) : (
             <>
               <Check size={13} />
-              {draft.reviewed ? "Готово" : "Сохранено"}
+              {draft.reviewed ? tr("Готово") : tr("Сохранено")}
             </>
           )}
         </div>
         <div className="studio-more-wrap">
           <button
             className="studio-tool studio-more"
-            aria-label="Другие действия с бланком"
+            aria-label={tr("Другие действия с бланком")}
             aria-expanded={more}
             onClick={() => setMore(!more)}
           >
@@ -378,9 +430,9 @@ export default function BlankFilling({
           {more && (
             <div className="studio-more-panel">
               <label>
-                Сохранённые бланки
+                <L text="Сохранённые бланки" />
                 <select
-                  aria-label="Сохранённые бланки"
+                  aria-label={tr("Сохранённые бланки")}
                   value={draft.id}
                   disabled={dirty || saving || busy}
                   onChange={(e) =>
@@ -398,7 +450,7 @@ export default function BlankFilling({
                 disabled={dirty || saving || busy}
                 onClick={() => create().catch((e) => setError(e.message))}
               >
-                Новый бланк
+                <L text="Новый бланк" />
               </button>
               <button
                 disabled={dirty || saving || busy}
@@ -409,7 +461,7 @@ export default function BlankFilling({
                   ).catch((e) => setError(e.message))
                 }
               >
-                Скачать данные
+                <L text="Скачать данные" />
               </button>
             </div>
           )}
@@ -418,10 +470,10 @@ export default function BlankFilling({
       {(adding || moving) && (
         <div className="studio-mode" role="status">
           {adding
-            ? "Нажмите на нужное место в бланке"
-            : "Передвиньте поле или потяните его угол"}
+            ? tr("Нажмите на нужное место в бланке")
+            : tr("Передвиньте поле или потяните его угол")}
           <button
-            aria-label="Завершить разметку"
+            aria-label={tr("Завершить разметку")}
             onClick={() => {
               setMoving(false);
               setAdding(false);
@@ -432,24 +484,164 @@ export default function BlankFilling({
         </div>
       )}
       <div className="form-studio-body">
-        {!preview && panel && (
+        {!preview && entryMode === "fields" && (
+          <section
+            className="studio-entry"
+            aria-label={tr("Заполнение бланка")}
+          >
+            <div className="studio-entry-navigation">
+              <label className="field">
+                <span>{tr("Страница")}</span>
+                <select
+                  aria-label={tr("Страница")}
+                  value={entryPage}
+                  onChange={(event) => {
+                    setEntryPage(Number(event.target.value));
+                    setSearch("");
+                    entryFields.current?.scrollTo(0, 0);
+                  }}
+                >
+                  {draft.template.pages.map((page) => (
+                    <option key={page.page} value={page.page}>
+                      {page.page + 1} / {draft.template.pages.length}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <label className="field">
+                <span>{tr("Найти поле")}</span>
+                <input
+                  type="search"
+                  value={search}
+                  onChange={(event) => setSearch(event.target.value)}
+                  placeholder={tr("Название поля")}
+                />
+              </label>
+            </div>
+            <div className="studio-entry-fields" ref={entryFields}>
+              <p className="studio-entry-hint">
+                {tr(
+                  "Заполните поля. Изменения сохраняются автоматически. Перед завершением проверьте готовый лист.",
+                )}
+              </p>
+              {(search
+                ? searchedFields
+                : fields.filter((field) => field.page === entryPage)
+              ).map((field) => (
+                <label
+                  className={
+                    "field studio-entry-field " +
+                    (field.kind === "checkbox" ? "is-checkbox" : "")
+                  }
+                  key={field.id}
+                >
+                  <span>
+                    {field.label}
+                    {field.required ? " *" : ""}
+                    {search ? (
+                      <small>
+                        {tr("Страница")} {field.page + 1}
+                      </small>
+                    ) : null}
+                  </span>
+                  {field.kind === "checkbox" ? (
+                    <input
+                      id={"entry-" + field.id}
+                      type="checkbox"
+                      checked={draft.values[field.id] === true}
+                      disabled={busy}
+                      onChange={(event) =>
+                        edit(current.current!.template.fields, {
+                          ...current.current!.values,
+                          [field.id]: event.target.checked,
+                        })
+                      }
+                    />
+                  ) : field.kind === "date" ? (
+                    <input
+                      id={"entry-" + field.id}
+                      type="date"
+                      value={String(draft.values[field.id] ?? "")}
+                      disabled={busy}
+                      onChange={(event) =>
+                        edit(current.current!.template.fields, {
+                          ...current.current!.values,
+                          [field.id]: event.target.value,
+                        })
+                      }
+                    />
+                  ) : (
+                    <textarea
+                      id={"entry-" + field.id}
+                      rows={2}
+                      maxLength={field.max_length}
+                      value={String(draft.values[field.id] ?? "")}
+                      disabled={busy}
+                      onChange={(event) =>
+                        edit(current.current!.template.fields, {
+                          ...current.current!.values,
+                          [field.id]: event.target.value,
+                        })
+                      }
+                    />
+                  )}
+                </label>
+              ))}
+              {!(
+                search
+                  ? searchedFields
+                  : fields.filter((field) => field.page === entryPage)
+              ).length && <p role="status">{tr("Поля не найдены")}</p>}
+              {!search && (
+                <div className="studio-entry-paging">
+                  <button
+                    type="button"
+                    className="button"
+                    disabled={entryPage === 0}
+                    onClick={() => {
+                      setEntryPage(entryPage - 1);
+                      entryFields.current?.scrollTo(0, 0);
+                    }}
+                  >
+                    {tr("Назад")}
+                  </button>
+                  <button
+                    type="button"
+                    className="button"
+                    disabled={entryPage >= draft.template.pages.length - 1}
+                    onClick={() => {
+                      setEntryPage(entryPage + 1);
+                      entryFields.current?.scrollTo(0, 0);
+                    }}
+                  >
+                    {tr("Следующая страница")}
+                  </button>
+                </div>
+              )}
+            </div>
+          </section>
+        )}
+        {!preview && entryMode === "layout" && panel && (
           <aside
             className={
               "studio-fields " +
               (field ? "has-value " : "") +
               (search ? "is-searching" : "")
             }
-            aria-label="Поля бланка"
+            aria-label={tr("Поля бланка")}
           >
             <div className="studio-field-search">
               <Search size={15} />
               <input
-                aria-label="Найти поле"
-                placeholder="Найти поле"
+                aria-label={tr("Найти поле")}
+                placeholder={tr("Найти поле")}
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
               />
-              <button aria-label="Скрыть поля" onClick={() => setPanel(false)}>
+              <button
+                aria-label={tr("Скрыть поля")}
+                onClick={() => setPanel(false)}
+              >
                 <X size={16} />
               </button>
             </div>
@@ -463,7 +655,7 @@ export default function BlankFilling({
                     setSearch("");
                   }}
                 >
-                  Все поля
+                  <L text="Все поля" />
                 </button>
                 <label htmlFor="studio-field-value">{field.label}</label>
                 {field.kind === "checkbox" ? (
@@ -483,7 +675,7 @@ export default function BlankFilling({
                 ) : (
                   <textarea
                     id="studio-field-value"
-                    aria-label={"Значение: " + field.label}
+                    aria-label={tr("Значение: ") + field.label}
                     value={String(draft.values[field.id] ?? "")}
                     disabled={busy}
                     onChange={(e) =>
@@ -498,12 +690,14 @@ export default function BlankFilling({
                 )}
                 {(isManualField(field) || moving) && (
                   <details className="studio-field-options">
-                    <summary>Настроить поле</summary>
+                    <summary>
+                      <L text="Настроить поле" />
+                    </summary>
                     <label>
-                      Название
+                      <L text="Название" />
                       <input
                         value={field.label}
-                        aria-label="Название дополнительного поля"
+                        aria-label={tr("Название дополнительного поля")}
                         maxLength={200}
                         onChange={(e) =>
                           edit(
@@ -519,7 +713,7 @@ export default function BlankFilling({
                       />
                     </label>
                     <label>
-                      Размер текста
+                      <L text="Размер текста" />
                       <input
                         type="number"
                         min={6}
@@ -551,7 +745,7 @@ export default function BlankFilling({
                         setPanel(false);
                       }}
                     >
-                      Передвинуть / изменить размер
+                      <L text="Передвинуть / изменить размер" />
                     </button>
                     <button
                       onClick={() => {
@@ -568,7 +762,7 @@ export default function BlankFilling({
                       }}
                     >
                       <Trash2 size={14} />
-                      Удалить поле
+                      <L text="Удалить поле" />
                     </button>
                   </details>
                 )}
@@ -588,13 +782,16 @@ export default function BlankFilling({
               ))}
               {searchedFields.length > fieldLimit && (
                 <button onClick={() => setFieldLimit(fieldLimit + 80)}>
-                  Показать ещё
+                  <L text="Показать ещё" />
                 </button>
               )}
             </div>
             {proposals.length > 0 && (
               <details className="studio-proposals">
-                <summary>Предложения · {proposals.length}</summary>
+                <summary>
+                  <L text="Предложения · " />
+                  {proposals.length}
+                </summary>
                 {proposals.map((p) => (
                   <div key={p.field_id}>
                     <b>{fields.find((f) => f.id === p.field_id)?.label}</b>
@@ -619,7 +816,7 @@ export default function BlankFilling({
                           }
                         }}
                       >
-                        {action === "accept" ? "Принять" : "Отклонить"}
+                        {action === "accept" ? tr("Принять") : tr("Отклонить")}
                       </button>
                     ))}
                   </div>
@@ -628,104 +825,106 @@ export default function BlankFilling({
             )}
           </aside>
         )}
-        <PDFPreview
-          ref={pdf}
-          fitPages
-          zoomed={preview ? previewZoom : true}
-          onZoom={preview ? () => setPreviewZoom(!previewZoom) : undefined}
-          pageScale={pageScale}
-          onReady={setReady}
-          url={
-            preview
-              ? `/workspace/api/form-drafts/${draft.id}/pdf?preview=true&v=${draft.version}`
-              : `/workspace/api/library/${formId}/file`
-          }
-          documentLabel={preview ? "заполненный бланк" : "бланк"}
-          overlays={
-            preview
-              ? undefined
-              : draft.template.fields.map((f) => ({
-                  ...f,
-                  value: draft.values[f.id],
-                }))
-          }
-          selectedField={active}
-          onSelectField={(id) => {
-            setActive(id);
-            if (matchMedia("(max-width:600px)").matches) setPanel(true);
-          }}
-          editFields={!preview}
-          fieldsDisabled={busy}
-          layoutMode={moving}
-          onChangeFieldValue={(id, value) =>
-            edit(current.current!.template.fields, {
-              ...current.current!.values,
-              [id]: value,
-            })
-          }
-          onChangeFieldBox={(id, box) => {
-            const d = current.current!;
-            const f = d.template.fields.find((f) => f.id === id);
-            if (!f || (!isManualField(f) && !moving)) return;
-            if (
-              d.template.fields.some(
-                (p) =>
-                  p.kind === "protected" &&
-                  p.page === f.page &&
-                  boxesOverlap(p.box, box),
+        {(preview || entryMode === "layout") && (
+          <PDFPreview
+            ref={pdf}
+            fitPages
+            zoomed={preview ? previewZoom : true}
+            onZoom={preview ? () => setPreviewZoom(!previewZoom) : undefined}
+            pageScale={pageScale}
+            onReady={setReady}
+            url={
+              preview
+                ? `/workspace/api/form-drafts/${draft.id}/pdf?preview=true&v=${draft.version}`
+                : `/workspace/api/library/${formId}/file`
+            }
+            documentLabel={preview ? tr("заполненный бланк") : tr("бланк")}
+            overlays={
+              preview
+                ? undefined
+                : draft.template.fields.map((f) => ({
+                    ...f,
+                    value: draft.values[f.id],
+                  }))
+            }
+            selectedField={active}
+            onSelectField={(id) => {
+              setActive(id);
+              if (matchMedia("(max-width:600px)").matches) setPanel(true);
+            }}
+            editFields={!preview}
+            fieldsDisabled={busy}
+            layoutMode={moving}
+            onChangeFieldValue={(id, value) =>
+              edit(current.current!.template.fields, {
+                ...current.current!.values,
+                [id]: value,
+              })
+            }
+            onChangeFieldBox={(id, box) => {
+              const d = current.current!;
+              const f = d.template.fields.find((f) => f.id === id);
+              if (!f || (!isManualField(f) && !moving)) return;
+              if (
+                d.template.fields.some(
+                  (p) =>
+                    p.kind === "protected" &&
+                    p.page === f.page &&
+                    boxesOverlap(p.box, box),
+                )
               )
-            )
-              return;
-            edit(
-              d.template.fields.map((f) => (f.id === id ? { ...f, box } : f)),
-              d.values,
-              true,
-            );
-          }}
-          onAddField={
-            !preview && adding && !busy
-              ? (page, x, y) => {
-                  const f: FormField = {
-                    id: "f_" + crypto.randomUUID().replaceAll("-", ""),
-                    label: "Дополнительное поле",
-                    semantic_key: "",
-                    page,
-                    box: {
-                      x: Math.min(x, 0.75),
-                      y: Math.min(y, 0.97),
-                      width: 0.24,
-                      height: 0.025,
-                    },
-                    kind: "text",
-                    font_size: 9,
-                    max_length: 1000,
-                    required: false,
-                  };
-                  if (
-                    draft.template.fields.some(
-                      (p) =>
-                        p.kind === "protected" &&
-                        p.page === page &&
-                        boxesOverlap(p.box, f.box),
-                    )
-                  ) {
-                    notify("Выберите свободную строку", true);
-                    return;
+                return;
+              edit(
+                d.template.fields.map((f) => (f.id === id ? { ...f, box } : f)),
+                d.values,
+                true,
+              );
+            }}
+            onAddField={
+              !preview && adding && !busy
+                ? (page, x, y) => {
+                    const f: FormField = {
+                      id: "f_" + crypto.randomUUID().replaceAll("-", ""),
+                      label: tr("Дополнительное поле"),
+                      semantic_key: "",
+                      page,
+                      box: {
+                        x: Math.min(x, 0.75),
+                        y: Math.min(y, 0.97),
+                        width: 0.24,
+                        height: 0.025,
+                      },
+                      kind: "text",
+                      font_size: 9,
+                      max_length: 1000,
+                      required: false,
+                    };
+                    if (
+                      draft.template.fields.some(
+                        (p) =>
+                          p.kind === "protected" &&
+                          p.page === page &&
+                          boxesOverlap(p.box, f.box),
+                      )
+                    ) {
+                      notify("Выберите свободную строку", true);
+                      return;
+                    }
+                    edit([...draft.template.fields, f], undefined, true);
+                    setActive(f.id);
+                    setAdding(false);
+                    setPanel(true);
                   }
-                  edit([...draft.template.fields, f], undefined, true);
-                  setActive(f.id);
-                  setAdding(false);
-                  setPanel(true);
-                }
-              : undefined
-          }
-        />
+                : undefined
+            }
+          />
+        )}
       </div>
       {error && (
         <div className="studio-error" role="alert">
-          <span>{error}</span>
+          <span>{tr(error)}</span>
           <button onClick={() => persist().catch((e) => setError(e.message))}>
-            Повторить
+            <L text="Повторить" />
           </button>
         </div>
       )}
@@ -752,7 +951,7 @@ export default function BlankFilling({
                 onClick={() => pdf.current?.print()}
               >
                 <Printer size={16} />
-                Печать
+                <L text="Печать" />
               </button>
             </>
           ) : (
@@ -761,13 +960,13 @@ export default function BlankFilling({
               disabled={!dirty || saving || busy}
               onClick={() => persist().catch((e) => setError(e.message))}
             >
-              {saving ? "Сохраняем…" : "Сохранить"}
+              {saving ? tr("Сохраняем…") : tr("Сохранить")}
             </button>
           )}
         </div>
         <button
           className="button primary studio-complete"
-          disabled={busy || !ready}
+          disabled={busy || ((preview || entryMode === "layout") && !ready)}
           onClick={preview ? onFinish : finish}
         >
           {finishing ? (
@@ -775,7 +974,7 @@ export default function BlankFilling({
           ) : preview ? (
             <Check size={17} />
           ) : null}
-          {preview ? "Готово" : "Завершить"}
+          {preview ? tr("Готово") : tr("Проверить лист")}
           {!preview && !finishing && <ArrowRight size={17} />}
         </button>
       </footer>

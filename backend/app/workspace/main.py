@@ -59,6 +59,8 @@ def init():
         if not c.execute('SELECT 1 FROM users').fetchone():
             salt=secrets.token_hex(16);password=os.environ.get('PRIEM_PASSWORD','PriemDemo2026!')
             c.execute('INSERT INTO users VALUES(?,?,?,?)',(uid(),'doctor',salt,encode_password(password,salt)))
+        c.execute("CREATE TABLE IF NOT EXISTS patient_flags(patient_id TEXT PRIMARY KEY REFERENCES patients(id) ON DELETE CASCADE, archived INTEGER NOT NULL DEFAULT 0, tracked INTEGER NOT NULL DEFAULT 0)")
+        c.execute('CREATE TABLE IF NOT EXISTS encounter_patient_drafts(patient_id TEXT PRIMARY KEY REFERENCES patients(id) ON DELETE CASCADE)')
         account.migrate(c)
         # Normalize only the unchanged note supplied with older example records.
         c.execute("UPDATE patients SET note=? WHERE demo=1 AND note=?", ('Вымышленный пациент', 'Вымышленный пациент · демо'))
@@ -136,9 +138,11 @@ def password_change(body:PasswordChange,request:Request,response:Response,user=D
     return {'ok':True}
 
 def get_patient(c,id):
-    row=c.execute('SELECT * FROM patients WHERE id=?',(id,)).fetchone()
+    row=c.execute('SELECT p.*, coalesce(f.archived,0) AS archived, coalesce(f.tracked,0) AS tracked FROM patients p LEFT JOIN patient_flags f ON f.patient_id=p.id WHERE p.id=?',(id,)).fetchone()
     if not row:raise HTTPException(404,'Пациент не найден')
-    return dict(row)
+    patient = dict(row)
+    patient['provisional'] = bool(c.execute('SELECT 1 FROM encounter_patient_drafts WHERE patient_id=?', (id,)).fetchone())
+    return patient
 def get_encounter(c,id):
     row=c.execute('SELECT * FROM encounters WHERE id=?',(id,)).fetchone()
     if not row:raise HTTPException(404,'Приём не найден')
@@ -158,7 +162,7 @@ def validate_patient(body):
         except ValueError:raise HTTPException(422,'Некорректная дата рождения')
 @app.get('/api/patients')
 def patients(user=Depends(require_user)):
-    with db() as c:return [dict(r) for r in c.execute('SELECT p.*, (SELECT count(*) FROM encounters e WHERE e.patient_id=p.id) as encounters_count FROM patients p ORDER BY created DESC')]
+    with db() as c:return [dict(r) for r in c.execute('SELECT p.*, coalesce(f.archived,0) AS archived, coalesce(f.tracked,0) AS tracked, (SELECT count(*) FROM encounters e WHERE e.patient_id=p.id) as encounters_count FROM patients p LEFT JOIN patient_flags f ON f.patient_id=p.id WHERE NOT EXISTS (SELECT 1 FROM encounter_patient_drafts d WHERE d.patient_id=p.id) ORDER BY p.created DESC')]
 @app.post('/api/patients')
 def create_patient(body:PatientBody,user=Depends(require_user)):
     validate_patient(body);id=uid()
@@ -166,7 +170,19 @@ def create_patient(body:PatientBody,user=Depends(require_user)):
 @app.put('/api/patients/{id}')
 def update_patient(id:str,body:PatientBody,user=Depends(require_user)):
     validate_patient(body)
-    with db() as c:get_patient(c,id);c.execute('UPDATE patients SET name=?,birth_date=?,note=? WHERE id=?',(body.name.strip(),body.birth_date,body.note,id));audit(c,'patient_updated',id);return get_patient(c,id)
+    with db() as c:get_patient(c,id);c.execute('UPDATE patients SET name=?,birth_date=?,note=? WHERE id=?',(body.name.strip(),body.birth_date,body.note,id));c.execute('DELETE FROM encounter_patient_drafts WHERE patient_id=?',(id,));audit(c,'patient_updated',id);return get_patient(c,id)
+class PatientFlags(BaseModel):
+    archived: bool | None = None
+    tracked: bool | None = None
+@app.patch('/api/patients/{id}/flags')
+def update_patient_flags(id:str,body:PatientFlags,user=Depends(require_user)):
+    with db() as c:
+        patient=get_patient(c,id)
+        archived=patient['archived'] if body.archived is None else int(body.archived)
+        tracked=patient['tracked'] if body.tracked is None else int(body.tracked)
+        c.execute('INSERT INTO patient_flags(patient_id,archived,tracked) VALUES(?,?,?) ON CONFLICT(patient_id) DO UPDATE SET archived=excluded.archived,tracked=excluded.tracked',(id,archived,tracked))
+        audit(c,'patient_flags_updated',id)
+        return get_patient(c,id)
 @app.delete('/api/patients/{id}')
 def delete_patient(id:str,user=Depends(require_user)):
     with db() as c:
@@ -178,24 +194,78 @@ def delete_patient(id:str,user=Depends(require_user)):
 def encounters(user=Depends(require_user)):
     with db() as c:
         return [dict(r) for r in c.execute('SELECT e.id,e.patient_id,e.title,e.date,e.status,e.scenario_id,p.name as patient_name,p.demo,(SELECT count(*) FROM documents d WHERE d.encounter_id=e.id) as documents_count FROM encounters e JOIN patients p ON p.id=e.patient_id ORDER BY e.created DESC')]
-class EncounterBody(BaseModel):patient_id:str;title:str=Field(default='Очный приём',min_length=1,max_length=200)
+class EncounterBody(BaseModel):
+    new_patient: bool = False
+    patient_id: str | None = None
+    patient: PatientBody | None = None
+    title: str = Field(default='Очный приём', min_length=1, max_length=200)
 @app.post('/api/encounters')
 def create_encounter(body:EncounterBody,user=Depends(require_user)):
+    if body.new_patient:
+        if body.patient_id or body.patient is not None:
+            raise HTTPException(422, 'Выберите новый приём или существующего пациента')
+        body.patient = PatientBody(name='Новый пациент')
+    if not body.title.strip():
+        raise HTTPException(422, 'Укажите название приёма')
+    if body.patient is not None:
+        validate_patient(body.patient)
+    if not body.patient_id and body.patient is None:
+        raise HTTPException(422, 'Укажите пациента')
     id=uid()
     with db() as c:
-        get_patient(c,body.patient_id);c.execute('INSERT INTO encounters VALUES(?,?,?,?,?,?,?,?,?,?,?,?)',(id,body.patient_id,body.title,now(),'draft',None,'[]',1,dump(empty_card()),None,'',now()))
-        audit(c,'encounter_created',id);return encounter_detail(c,id)
+        patient_id = body.patient_id
+        if patient_id:
+            get_patient(c,patient_id)
+            if body.patient is not None:
+                p = body.patient
+                c.execute('UPDATE patients SET name=?,birth_date=?,note=? WHERE id=?', (p.name.strip(),p.birth_date,p.note,patient_id))
+                c.execute('DELETE FROM encounter_patient_drafts WHERE patient_id=?', (patient_id,))
+                audit(c,'patient_updated',patient_id)
+        else:
+            p = body.patient
+            patient_id = uid()
+            c.execute('INSERT INTO patients VALUES(?,?,?,?,?,?)',(patient_id,p.name.strip(),p.birth_date,p.note,0,now()))
+            if body.new_patient:
+                c.execute('INSERT INTO encounter_patient_drafts VALUES(?)', (patient_id,))
+            audit(c,'patient_created',patient_id)
+        c.execute('INSERT INTO encounters VALUES(?,?,?,?,?,?,?,?,?,?,?,?)',(id,patient_id,body.title.strip(),now(),'draft',None,'[]',1,dump(empty_card()),None,'',now()))
+        audit(c,'encounter_created',id)
+        return encounter_detail(c,id)
+class EncounterPatientBody(BaseModel):
+    patient_id: str
+@app.put('/api/encounters/{id}/patient')
+def set_encounter_patient(id:str,body:EncounterPatientBody,user=Depends(require_user)):
+    with db() as c:
+        e = get_encounter(c,id)
+        old = get_patient(c,e['patient_id'])
+        target = get_patient(c,body.patient_id)
+        if target['provisional']:
+            raise HTTPException(422, 'Сначала заполните сведения пациента')
+        c.execute('UPDATE encounters SET patient_id=? WHERE id=?', (body.patient_id,id))
+        if old['provisional'] and not c.execute('SELECT 1 FROM encounters WHERE patient_id=?', (old['id'],)).fetchone():
+            c.execute('DELETE FROM patients WHERE id=?', (old['id'],))
+        audit(c,'encounter_patient_changed',id)
+        return encounter_detail(c,id)
 @app.get('/api/encounters/{id}')
 def encounter(id:str,user=Depends(require_user)):
     with db() as c:return encounter_detail(c,id)
-class Segment(BaseModel):speaker:str=Field(max_length=100);text:str=Field(max_length=20000);time:str=Field(default='',max_length=20)
+class Segment(BaseModel):
+    speaker: str = Field(max_length=100)
+    text: str = Field(max_length=20000)
+    time: str = Field(default="", max_length=20)
+    segment_id: str | None = Field(default=None, pattern=r"^[a-f0-9]{24}-[0-9]+$")
+    start_ms: int | None = Field(default=None, ge=0)
+    end_ms: int | None = Field(default=None, ge=0)
+
+
 class TranscriptBody(BaseModel):segments:list[Segment]=Field(max_length=500);expected_version:int
 @app.put('/api/encounters/{id}/transcript')
 def transcript(id:str,body:TranscriptBody,user=Depends(require_user)):
     with db() as c:
+        c.execute('BEGIN IMMEDIATE')
         e=get_encounter(c,id)
         if body.expected_version!=e['input_version']:raise HTTPException(409,'Текст изменён в другом окне. Обновите приём.')
-        c.execute('UPDATE encounters SET transcript=?,input_version=input_version+1 WHERE id=?',(dump([s.model_dump() for s in body.segments]),id));audit(c,'transcript_updated',id);return encounter_detail(c,id)
+        c.execute('UPDATE encounters SET transcript=?,input_version=input_version+1 WHERE id=?',(dump([s.model_dump(exclude_none=True) for s in body.segments]),id));audit(c,'transcript_updated',id);return encounter_detail(c,id)
 class CardBody(BaseModel):card:dict;notes:str=Field(default='',max_length=10000)
 @app.put('/api/encounters/{id}/card')
 def card(id:str,body:CardBody,user=Depends(require_user)):
@@ -215,7 +285,9 @@ def encounter_status(id:str,body:StatusBody,user=Depends(require_user)):
 @app.delete('/api/encounters/{id}')
 def delete_encounter(id:str,user=Depends(require_user)):
     with db() as c:
-        get_encounter(c,id);files=[r['id'] for r in c.execute('SELECT id FROM attachments WHERE encounter_id=?',(id,))];c.execute('DELETE FROM encounters WHERE id=?',(id,));audit(c,'encounter_deleted',id)
+        e=get_encounter(c,id);provisional=get_patient(c,e['patient_id'])['provisional'];files=[r['id'] for r in c.execute('SELECT id FROM attachments WHERE encounter_id=?',(id,))];c.execute('DELETE FROM encounters WHERE id=?',(id,));audit(c,'encounter_deleted',id)
+        if provisional and not c.execute('SELECT 1 FROM encounters WHERE patient_id=?',(e['patient_id'],)).fetchone():
+            c.execute('DELETE FROM patients WHERE id=?',(e['patient_id'],))
     for file in files:(FILES/file).unlink(missing_ok=True)
     return {'ok':True}
 

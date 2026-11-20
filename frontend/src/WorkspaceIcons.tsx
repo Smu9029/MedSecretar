@@ -87,6 +87,10 @@ export const Plus = icon("Add", <path d="M12 5v14M5 12h14" />);
 export const X = icon("Close", <path d="m6 6 12 12M6 18 18 6" />);
 export const ArrowRight = icon("Next", <path d="M4 12h16m-6-6 6 6-6 6" />);
 export const ArrowUpRight = icon("Open", <path d="M6 18 18 6M7 6h11v11" />);
+export const Minimize2 = icon(
+  "Collapse",
+  <path d="m4 4 6 6m0-6v6H4m16 10-6-6m0 6v-6h6" />,
+);
 export const ChevronRight = icon("Chevron", <path d="m9 5 7 7-7 7" />);
 export const Check = icon("Check", <path d="m5 12 5 5L20 7" />);
 export const CheckCheck = icon(
@@ -163,6 +167,10 @@ export const Sun = icon(
 export const Moon = icon(
   "DarkTheme",
   <path d="M20 14A8.5 8.5 0 0 1 10 4a8.5 8.5 0 1 0 10 10Z" />,
+);
+export const AudioWave = icon(
+  "VoiceInput",
+  <path d="M4 10v4m4-7v10m4-14v18m4-14v10m4-7v4" />,
 );
 export const Mic = icon(
   "Microphone",
@@ -276,8 +284,11 @@ export const LockKeyhole = icon(
 export const Palette = icon(
   "Appearance",
   <>
-    <path d="M21 12a9 9 0 1 0-9 9c2 0 1-3 3-4s6 0 6-5Z" />
-    <path d="M7 8h.01M12 6h.01m5 3h.01M6 13h.01" />
+    <path d="M12 3a9 9 0 1 0 0 18h1.2a2.3 2.3 0 0 0 1.7-3.8 1.3 1.3 0 0 1 1-2.2H18a3 3 0 0 0 3-3 9 9 0 0 0-9-9Z" />
+    <circle cx="7.2" cy="10" r="1" fill="currentColor" stroke="none" />
+    <circle cx="10.5" cy="6.9" r="1" fill="currentColor" stroke="none" />
+    <circle cx="15" cy="7.4" r="1" fill="currentColor" stroke="none" />
+    <circle cx="17.5" cy="11" r="1" fill="currentColor" stroke="none" />
   </>,
 );
 export const Printer = icon(
@@ -286,5 +297,22 @@ export const Printer = icon(
     <path d="M7 8V3h10v5M6 17H3V9h18v8h-3" />
     <rect x="7" y="14" width="10" height="7" rx="1.5" />
     <path d="M17 11h.01" />
+  </>,
+);
+
+export const Archive = icon(
+  "Archive",
+  <>
+    <rect x="3" y="3" width="18" height="5" rx="1.5" />
+    <path d="M5 8v11a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8M10 12h4" />
+  </>,
+);
+
+export const MoreHorizontal = icon(
+  "MoreHorizontal",
+  <>
+    <circle cx="5" cy="12" r="1" />
+    <circle cx="12" cy="12" r="1" />
+    <circle cx="19" cy="12" r="1" />
   </>,
 );

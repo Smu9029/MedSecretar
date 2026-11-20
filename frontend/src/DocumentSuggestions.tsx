@@ -1,4 +1,6 @@
-import React, { useEffect, useRef, useState } from "react";
+import { DateField, localDate } from "./DateField";
+import { L, tr } from "./i18n";
+import { useEffect, useRef, useState } from "react";
 import {
   FileText,
   ArrowRight,
@@ -52,29 +54,40 @@ export function ContentFields({
     <div className="document-content-fields">
       <div className="account-fields">
         {[
-          ["patient_name", "Пациент", "text"],
-          ["birth_date", "Дата рождения", "date"],
-          ["date", "Дата приёма", "date"],
-          ["doctor_name", "Врач", "text"],
-          ["clinic_name", "Клиника", "text"],
-        ].map(([key, label, inputType]) => (
-          <label className="field" key={key}>
-            {label}
-            <input
-              type={inputType}
-              value={value[key]}
+          ["patient_name", tr("Пациент"), "text"],
+          ["birth_date", tr("Дата рождения"), "date"],
+          ["date", tr("Дата приёма"), "date"],
+          ["doctor_name", tr("Врач"), "text"],
+          ["clinic_name", tr("Клиника"), "text"],
+        ].map(([key, label, inputType]) =>
+          inputType === "date" ? (
+            <DateField
+              key={key}
+              label={label}
+              value={value[key] || ""}
+              onChange={(v) => set(key, v)}
               required={key !== "birth_date"}
-              maxLength={key === "patient_name" ? 150 : 200}
-              onChange={(e) => set(key, e.target.value)}
+              max={key === "birth_date" ? localDate() : undefined}
             />
-          </label>
-        ))}
+          ) : (
+            <label className="field" key={key}>
+              {tr(label)}
+              <input
+                type={inputType}
+                value={value[key]}
+                required={key !== "birth_date"}
+                maxLength={key === "patient_name" ? 150 : 200}
+                onChange={(e) => set(key, e.target.value)}
+              />
+            </label>
+          ),
+        )}
       </div>
       {type === "attendance" && (
         <label className="field">
-          Содержание справки
+          <L text="Содержание справки" />
           <textarea
-            aria-label="Содержание справки"
+            aria-label={tr("Содержание справки")}
             value={value.statement}
             onChange={(e) => set("statement", e.target.value)}
             rows={3}
@@ -85,20 +98,20 @@ export function ContentFields({
       {type === "referral" && (
         <>
           <label className="field">
-            Исследование
+            <L text="Исследование" />
             <textarea
-              aria-label="Исследование"
+              aria-label={tr("Исследование")}
               value={value.study}
               onChange={(e) => set("study", e.target.value)}
               rows={2}
               maxLength={2000}
-              placeholder="Укажите назначенное вами исследование"
+              placeholder={tr("Укажите назначенное вами исследование")}
             />
           </label>
           <label className="field">
-            Основание направления
+            <L text="Основание направления" />
             <textarea
-              aria-label="Основание направления"
+              aria-label={tr("Основание направления")}
               value={value.reason}
               onChange={(e) => set("reason", e.target.value)}
               rows={3}
@@ -110,9 +123,9 @@ export function ContentFields({
       {type === "protocol" &&
         Object.entries(labels).map(([key, label]) => (
           <label className="field" key={key}>
-            {label}
+            {tr(label)}
             <textarea
-              aria-label={label}
+              aria-label={tr(label)}
               value={value.fields[key] || ""}
               onChange={(e) =>
                 onChange({
@@ -122,14 +135,14 @@ export function ContentFields({
               }
               rows={2}
               maxLength={10000}
-              placeholder="Не указано — заполните при необходимости"
+              placeholder={tr("Не указано — заполните при необходимости")}
             />
           </label>
         ))}
       <label className="field">
-        Примечания врача
+        <L text="Примечания врача" />
         <textarea
-          aria-label="Примечания врача"
+          aria-label={tr("Примечания врача")}
           value={value.notes}
           onChange={(e) => set("notes", e.target.value)}
           rows={2}
@@ -229,12 +242,14 @@ export default function DocumentSuggestions({
       <header>
         <div>
           <h2>
-            {printed ? "Документ готов к печати" : "Подготовка документов"}
+            {printed
+              ? tr("Документ готов к печати")
+              : tr("Подготовка документов")}
           </h2>
         </div>
         <button
           className="icon-button"
-          aria-label="Закрыть предложения"
+          aria-label={tr("Закрыть предложения")}
           onClick={close}
         >
           <X size={21} />
@@ -245,7 +260,7 @@ export default function DocumentSuggestions({
           <div className="proposal-print-actions">
             <span>
               <Check size={16} />
-              Проверено врачом · сохранённая версия
+              <L text="Проверено врачом · сохранённая версия" />
             </span>
             <button
               className="button"
@@ -259,7 +274,7 @@ export default function DocumentSuggestions({
               }
             >
               <Download size={16} />
-              Скачать PDF
+              <L text="Скачать PDF" />
             </button>
             <button
               className="button primary"
@@ -267,7 +282,7 @@ export default function DocumentSuggestions({
               onClick={() => pdf.current?.print()}
             >
               <Printer size={16} />
-              Распечатать
+              <L text="Распечатать" />
             </button>
           </div>
           <PDFPreview
@@ -283,17 +298,19 @@ export default function DocumentSuggestions({
                 load().catch((e: any) => notify(e.message, true));
               }}
             >
-              К другим вариантам
+              <L text="К другим вариантам" />
             </button>
             <button className="button" onClick={close}>
-              Готово
+              <L text="Готово" />
             </button>
           </footer>
         </>
       ) : (
         <div className="proposal-layout">
           <aside className="proposal-options">
-            <p>Выберите вариант</p>
+            <p>
+              <L text="Выберите вариант" />
+            </p>
             {rows.map((r) => (
               <div key={r.id}>
                 <button
@@ -306,9 +323,9 @@ export default function DocumentSuggestions({
                     <strong>{r.title}</strong>
                     <small>
                       {r.status === "rejected"
-                        ? "Отклонён"
+                        ? tr("Отклонён")
                         : r.status === "accepted"
-                          ? "Сохранён"
+                          ? tr("Сохранён")
                           : r.reason}
                     </small>
                   </span>
@@ -332,7 +349,7 @@ export default function DocumentSuggestions({
                     }
                   >
                     <RotateCcw size={12} />
-                    Вернуть вариант
+                    <L text="Вернуть вариант" />
                   </button>
                 )}
                 {r.status === "accepted" && r.document_id && (
@@ -345,14 +362,13 @@ export default function DocumentSuggestions({
                       })
                     }
                   >
-                    Открыть документ
+                    <L text="Открыть документ" />
                   </button>
                 )}
               </div>
             ))}
             <div className="proposal-note">
-              Учебные шаблоны. Подбор по правилам использует сведения приёма;
-              диагнозы и назначения не добавляются автоматически.
+              <L text="Учебные шаблоны. Подбор по правилам использует сведения приёма; диагнозы и назначения не добавляются автоматически." />
             </div>
           </aside>
           <section className="proposal-editor">
@@ -366,14 +382,12 @@ export default function DocumentSuggestions({
                 <div className="proposal-editor-heading">
                   <h3>{proposal.title}</h3>
                   <p>
-                    Поля уже заполнены доступными сведениями. Правки относятся к
-                    этому документу и не изменяют карточку пациента.
+                    <L text="Поля уже заполнены доступными сведениями. Правки относятся к этому документу и не изменяют карточку пациента." />
                   </p>
                 </div>
                 {proposal.stale && (
                   <div className="notice warn">
-                    Текст приёма изменён после разбора. Сначала обновите
-                    сведения.
+                    <L text="Текст приёма изменён после разбора. Сначала обновите сведения." />
                   </div>
                 )}
                 <ContentFields
@@ -387,7 +401,9 @@ export default function DocumentSuggestions({
                     checked={reviewed}
                     onChange={(e) => setReviewed(e.target.checked)}
                   />
-                  <span>Я проверил сведения и содержание документа.</span>
+                  <span>
+                    <L text="Я проверил сведения и содержание документа." />
+                  </span>
                 </label>
                 <footer className="proposal-editor-actions">
                   <button
@@ -409,10 +425,10 @@ export default function DocumentSuggestions({
                       })
                     }
                   >
-                    Отклонить
+                    <L text="Отклонить" />
                   </button>
                   <button className="button" disabled={busy || proposal.stale}>
-                    Сохранить черновик
+                    <L text="Сохранить черновик" />
                   </button>
                   <button
                     type="button"
@@ -424,7 +440,7 @@ export default function DocumentSuggestions({
                     }}
                   >
                     <Printer size={16} />
-                    Подтвердить и печатать
+                    <L text="Подтвердить и печатать" />
                   </button>
                 </footer>
               </form>
@@ -433,17 +449,16 @@ export default function DocumentSuggestions({
                 <FileText size={34} />
                 <h3>
                   {failed
-                    ? "Не удалось загрузить варианты"
+                    ? tr("Не удалось загрузить варианты")
                     : rows.length
-                      ? "Все варианты рассмотрены"
-                      : "Готовим варианты…"}
+                      ? tr("Все варианты рассмотрены")
+                      : tr("Готовим варианты…")}
                 </h3>
                 <p>
-                  Сохранённые документы доступны в истории приёма. Отклонённый
-                  вариант можно вернуть.
+                  <L text="Сохранённые документы доступны в истории приёма. Отклонённый вариант можно вернуть." />
                 </p>
                 <button className="button" onClick={close}>
-                  Закрыть
+                  <L text="Закрыть" />
                 </button>
               </div>
             )}

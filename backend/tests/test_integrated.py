@@ -1,6 +1,3 @@
-import os
-import tempfile
-os.environ.setdefault("PRIEM_DATA_DIR", tempfile.mkdtemp(prefix="priem-integration-test-"))
 from fastapi.testclient import TestClient
 from app.integrated import app
 
@@ -61,7 +58,16 @@ def test_main_record_to_card_and_pdf(monkeypatch):
             if extension == "pdf":
                 import pymupdf
                 with pymupdf.open(stream=response.content, filetype="pdf") as pdf:
-                    assert "38" in "".join(page.get_text() for page in pdf)
+                    text = "".join(page.get_text() for page in pdf)
+                    assert "38" in text
+                    assert "MedSecretar" not in text
+                    assert "12.03.1995" in text
+            else:
+                from io import BytesIO
+                from docx import Document
+                text = "\n".join(p.text for p in Document(BytesIO(response.content)).paragraphs)
+                assert "38" in text and "MedSecretar" not in text
+                assert "12.03.1995" in text
         assert client.post(base + "/medical/apply", json=apply).status_code == 409
 
 
@@ -182,7 +188,7 @@ def test_every_bundled_form_and_original_is_available():
         forms = client.get("/workspace/api/library").json()
         if isinstance(forms, dict):
             forms = forms["forms"]
-        assert len(forms) == 37
+        assert len(forms) == 56
         for form in forms:
             prefix = f"/workspace/api/library/{form['id']}"
             pdf = client.get(prefix + "/file")
@@ -190,3 +196,155 @@ def test_every_bundled_form_and_original_is_available():
             assert client.get(prefix + "/original").status_code == 200, form["id"]
             assert client.get(prefix + "/preview").status_code == 200, form["id"]
             assert client.get(prefix + "/template").status_code == 200, form["id"]
+
+
+def test_patient_archive_watchlist_preserve_history_and_restore():
+    with authenticated() as client:
+        login(client)
+        encounter = visit(client)
+        patient_id = encounter['patient_id']
+        base = f'/workspace/api/patients/{patient_id}'
+        tracked = client.patch(base + '/flags', json={'tracked': True})
+        assert tracked.status_code == 200
+        assert tracked.json()['tracked'] == 1
+        archived = client.patch(base + '/flags', json={'archived': True}).json()
+        assert archived['archived'] == 1 and archived['tracked'] == 1
+        detail = client.get(f"/workspace/api/encounters/{encounter['id']}")
+        assert detail.status_code == 200
+        assert detail.json()['patient']['archived'] == 1
+        assert detail.json()['transcript'] == encounter['transcript']
+        # Editing personal details must not reset either flag.
+        client.put(base, json={'name': 'Обновлённое имя', 'note': 'Сохранённая история'})
+        patient = next(p for p in client.get('/workspace/api/patients').json() if p['id'] == patient_id)
+        assert patient['archived'] == patient['tracked'] == 1
+        assert patient['encounters_count'] == 1
+        restored = client.patch(base + '/flags', json={'archived': False, 'tracked': False}).json()
+        assert restored['archived'] == restored['tracked'] == 0
+        assert client.delete(base).status_code == 200
+        assert client.get(f"/workspace/api/encounters/{encounter['id']}").status_code == 404
+        assert client.patch(base + '/flags', json={'tracked': True}).status_code == 404
+
+
+def test_live_preview_is_versioned_read_only_and_abstains_on_negations(monkeypatch):
+    # Live preview must never call an optional slow language model.
+    monkeypatch.setenv("OLLAMA_MODEL","must-not-be-called")
+    with authenticated() as client:
+        login(client)
+        encounter=visit(client,speaker="Неизвестно")
+        base=f"/workspace/api/encounters/{encounter['id']}"
+        original=client.get(base).json()
+        preview=client.post(base+"/medical/preview",json={"expected_input_version":encounter["input_version"]})
+        assert preview.status_code==200,preview.text
+        result=preview.json()
+        assert result["mode"]=="rules" and result["record"] is None
+        assert result["preview"]["complaints"] and result["preview"]["medications"]
+        assert result["preview"]["medications"][0]["speaker"]=="unknown"
+        assert client.get(base).json()==original
+        assert client.get(base+"/medical").json()["record"] is None
+        updated=client.put(base+"/transcript",json={"expected_version":encounter["input_version"],"segments":[{"speaker":"Пациент","text":"Не принимаю парацетамол. Кашля нет. Есть ли температура?"}]}).json()
+        assert client.post(base+"/medical/preview",json={"expected_input_version":encounter["input_version"]}).status_code==409
+        result=client.post(base+"/medical/preview",json={"expected_input_version":updated["input_version"]}).json()
+        assert not any(result["preview"].values())
+
+
+def test_new_visit_creates_patient_and_visit_together():
+    with authenticated() as client:
+        login(client)
+        payload = {"title": " Первичный приём ", "patient": {"name": " Новый пациент ", "birth_date": "1987-04-23", "note": "Важные сведения"}}
+        result = client.post("/workspace/api/encounters", json=payload)
+        assert result.status_code == 200, result.text
+        encounter = result.json()
+        assert encounter["title"] == "Первичный приём"
+        assert encounter["patient"]["name"] == "Новый пациент"
+        assert encounter["patient"]["birth_date"] == "1987-04-23"
+        assert encounter["patient"]["note"] == "Важные сведения"
+        assert encounter["transcript"] == []
+        assert client.delete(f"/workspace/api/patients/{encounter['patient_id']}").status_code == 200
+
+
+def test_new_visit_updates_existing_patient_without_duplicate():
+    with authenticated() as client:
+        login(client)
+        patient = client.post("/workspace/api/patients", json={"name": "Старое имя"}).json()
+        before = len(client.get("/workspace/api/patients").json())
+        result = client.post("/workspace/api/encounters", json={"patient_id": patient["id"], "patient": {"name": "Исправленное имя", "birth_date": "1990-12-03", "note": "Обновлено"}})
+        assert result.status_code == 200, result.text
+        assert result.json()["patient_id"] == patient["id"]
+        assert result.json()["patient"]["name"] == "Исправленное имя"
+        assert len(client.get("/workspace/api/patients").json()) == before
+        assert client.delete(f"/workspace/api/patients/{patient['id']}").status_code == 200
+
+
+def test_invalid_new_visit_does_not_create_or_modify_patient():
+    with authenticated() as client:
+        login(client)
+        patient = client.post("/workspace/api/patients", json={"name": "Без изменений"}).json()
+        before = client.get("/workspace/api/patients").json()
+        for body in [
+            {},
+            {"patient": {"name": " "}},
+            {"patient": {"name": "Ошибка", "birth_date": "1995-02-30"}},
+            {"title": " ", "patient_id": patient["id"], "patient": {"name": "Не сохранять"}},
+            {"patient_id": "missing-id", "patient": {"name": "Не создавать"}},
+        ]:
+            assert client.post("/workspace/api/encounters", json=body).status_code in (404, 422)
+        assert client.get("/workspace/api/patients").json() == before
+        assert client.delete(f"/workspace/api/patients/{patient['id']}").status_code == 200
+
+
+def test_direct_visit_opens_without_patient_and_can_be_named_later():
+    with authenticated() as client:
+        login(client)
+        patients_before = client.get('/workspace/api/patients').json()
+        result = client.post('/workspace/api/encounters', json={'new_patient': True})
+        assert result.status_code == 200, result.text
+        encounter = result.json()
+        assert encounter['patient']['provisional'] is True
+        assert encounter['status'] == 'draft' and encounter['transcript'] == []
+        assert client.get('/workspace/api/patients').json() == patients_before
+        base = f"/workspace/api/encounters/{encounter['id']}"
+        spoken = [{'speaker': 'Пациент', 'text': 'Болит голова'}]
+        assert client.put(base + '/transcript', json={'expected_version': 1, 'segments': spoken}).status_code == 200
+        saved = client.put('/workspace/api/patients/' + encounter['patient_id'], json={'name': 'Имя после записи', 'birth_date': '1987-04-23', 'note': 'Важное'}).json()
+        assert saved['provisional'] is False
+        detail = client.get(base).json()
+        assert detail['patient']['name'] == 'Имя после записи'
+        assert detail['transcript'][0]['text'] == 'Болит голова'
+        assert any(p['id'] == saved['id'] for p in client.get('/workspace/api/patients').json())
+        assert client.delete('/workspace/api/patients/' + saved['id']).status_code == 200
+
+
+def test_direct_visit_existing_patient_keeps_transcript_and_removes_placeholder():
+    with authenticated() as client:
+        login(client)
+        patient = client.post('/workspace/api/patients', json={'name': 'Из картотеки'}).json()
+        encounter = client.post('/workspace/api/encounters', json={'new_patient': True}).json()
+        base = f"/workspace/api/encounters/{encounter['id']}"
+        assert client.put(base + '/transcript', json={'expected_version': 1, 'segments': [{'speaker': 'Врач', 'text': 'Что вас беспокоит?'}]}).status_code == 200
+        assert client.put(base + '/patient', json={'patient_id': 'missing'}).status_code == 404
+        assert client.get(base).json()['patient_id'] == encounter['patient_id']
+        assigned = client.put(base + '/patient', json={'patient_id': patient['id']})
+        assert assigned.status_code == 200, assigned.text
+        detail = assigned.json()
+        assert detail['patient_id'] == patient['id']
+        assert detail['transcript'][0]['text'] == 'Что вас беспокоит?'
+        assert detail['input_version'] == 2
+        from app.workspace import main as workspace
+        with workspace.db() as c:
+            assert c.execute('SELECT 1 FROM patients WHERE id=?', (encounter['patient_id'],)).fetchone() is None
+        assert client.delete('/workspace/api/patients/' + patient['id']).status_code == 200
+
+
+def test_deleting_direct_visit_cleans_only_its_provisional_patient():
+    with authenticated() as client:
+        login(client)
+        encounter = client.post('/workspace/api/encounters', json={'new_patient': True}).json()
+        assert client.delete('/workspace/api/encounters/' + encounter['id']).status_code == 200
+        from app.workspace import main as workspace
+        with workspace.db() as c:
+            assert c.execute('SELECT 1 FROM patients WHERE id=?', (encounter['patient_id'],)).fetchone() is None
+        patient = client.post('/workspace/api/patients', json={'name': 'Постоянный пациент'}).json()
+        encounter = client.post('/workspace/api/encounters', json={'patient_id': patient['id']}).json()
+        assert client.delete('/workspace/api/encounters/' + encounter['id']).status_code == 200
+        assert any(p['id'] == patient['id'] for p in client.get('/workspace/api/patients').json())
+        client.delete('/workspace/api/patients/' + patient['id'])

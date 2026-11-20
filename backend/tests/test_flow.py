@@ -1,8 +1,3 @@
-import os
-import tempfile
-
-os.environ["DATABASE_URL"] = "sqlite:///" + tempfile.mktemp(suffix=".db")
-
 from fastapi.testclient import TestClient
 
 from app.extraction import rule_extract, verified

@@ -1,38 +1,19 @@
-import React, { useEffect, useRef, useState } from "react";
+import { L } from "./i18n";
+import { tr } from "./i18n";
+import { useCallback, useEffect, useRef, useState } from "react";
 import {
   Search,
   X,
   ArrowUpRight,
-  FileText,
   Download,
   Printer,
   Heart,
-  BookOpen,
   ShieldCheck,
 } from "./WorkspaceIcons";
-import { api, download } from "./api";
+import { download } from "./api";
 import PDFPreview, { type PDFPreviewHandle } from "./PDFPreview";
 import BlankFilling from "./BlankFilling";
-type Form = {
-  id: string;
-  code: string;
-  title: string;
-  category: string;
-  description: string;
-  aliases: string[];
-  status: string;
-  status_label: string;
-  order: string;
-  source_url: string;
-  source_name: string;
-  pages: number;
-  note: string;
-  checked_at: string;
-  source_pages: number[];
-  region: string;
-  scope: string;
-  publisher_region?: string;
-};
+import { cachedForms, loadForms, type Form } from "./library-data";
 const normalize = (s: string) =>
   s
     .toLowerCase()
@@ -40,6 +21,30 @@ const normalize = (s: string) =>
     .replace(/[\s/\\–—-]+/g, "")
     .replaceAll("y", "у")
     .replaceAll("u", "у");
+function FormThumbnail({ form, eager }: { form: Form; eager: boolean }) {
+  const [ready, setReady] = useState(false);
+  const [failed, setFailed] = useState(false);
+  const imageRef = useCallback((image: HTMLImageElement | null) => {
+    if (image?.complete && image.naturalWidth) setReady(true);
+  }, []);
+  return (
+    <>
+      {!ready && !failed && (
+        <span className="form-preview-placeholder" aria-hidden="true" />
+      )}
+      <img
+        src={"/workspace/api/library/" + form.id + "/preview"}
+        alt={tr("Пустой бланк ") + form.code}
+        loading={eager ? "eager" : "lazy"}
+        decoding="async"
+        className={ready ? "is-ready" : ""}
+        ref={imageRef}
+        onLoad={() => setReady(true)}
+        onError={() => setFailed(true)}
+      />
+    </>
+  );
+}
 export default function Library({
   lang,
   notify,
@@ -49,11 +54,28 @@ export default function Library({
 }) {
   const en = lang === "en";
   const t = (ru: string, eng: string) => (en ? eng : ru);
-  const [forms, setForms] = useState<Form[]>([]),
-    [loading, setLoading] = useState(true),
+  const [forms, setForms] = useState<Form[]>(() => cachedForms() ?? []),
+    [loading, setLoading] = useState(() => !cachedForms()),
     [failed, setFailed] = useState(false);
+  const [favoritesOnly, setFavoritesOnly] = useState(false);
+  const [tagFilters, setTagFilters] = useState<
+    Partial<Record<"region" | "scope", string>>
+  >({});
+  const scopeLabel = (scope: string) =>
+    scope === "clinic"
+      ? t("Бланк учреждения", "Institution form")
+      : scope === "federal"
+        ? t("Федеральная форма", "Federal form")
+        : t("Общая подборка", "General collection");
+  function toggleTag(field: "region" | "scope", value: string) {
+    setTagFilters((old) => ({
+      ...old,
+      [field]: old[field] === value ? undefined : value,
+    }));
+    setSearchOpen(false);
+    setActiveSuggestion(-1);
+  }
   const [query, setQuery] = useState(""),
-    [favoritesOnly, setFavoritesOnly] = useState(false),
     [selected, setSelected] = useState<Form | null>(null);
   const [searchOpen, setSearchOpen] = useState(false);
   const [activeSuggestion, setActiveSuggestion] = useState(-1);
@@ -98,7 +120,7 @@ export default function Library({
     return (
       !fillingDirty ||
       window.confirm(
-        "В бланке есть несохранённые изменения. Закрыть без сохранения?",
+        tr("В бланке есть несохранённые изменения. Закрыть без сохранения?"),
       )
     );
   }
@@ -107,7 +129,7 @@ export default function Library({
     input = useRef<HTMLInputElement>(null);
   useEffect(() => {
     let live = true;
-    api<Form[]>("/library")
+    loadForms()
       .then((v) => {
         if (live) {
           setForms(v);
@@ -158,11 +180,16 @@ export default function Library({
   const filtered = forms.filter(
     (f) =>
       (!favoritesOnly || favorites.includes(f.id)) &&
+      (!tagFilters.region || f.region === tagFilters.region) &&
+      (!tagFilters.scope || f.scope === tagFilters.scope) &&
       tokens.every((v) =>
         normalize(
           [
             f.code,
             f.title,
+            tr(f.title),
+            tr(f.category),
+            tr(f.region),
             f.description,
             f.category,
             f.region,
@@ -217,6 +244,27 @@ export default function Library({
     <section className="form-library">
       <div className="library-heading">
         <h1>{t("Бланки", "Form library")}</h1>
+        <div
+          className="library-collection-switch"
+          role="group"
+          aria-label={t("Подборка бланков", "Form collection")}
+        >
+          <button
+            type="button"
+            aria-pressed={!favoritesOnly}
+            onClick={() => setFavoritesOnly(false)}
+          >
+            {t("Все бланки", "All forms")}
+          </button>
+          <button
+            type="button"
+            aria-pressed={favoritesOnly}
+            onClick={() => setFavoritesOnly(true)}
+          >
+            <Heart size={16} aria-hidden="true" />
+            {t("Избранное", "Favorites")}
+          </button>
+        </div>
       </div>
       <form
         className="library-search"
@@ -288,7 +336,7 @@ export default function Library({
               <button
                 type="button"
                 className="icon-button"
-                aria-label="Очистить поиск"
+                aria-label={tr("Очистить поиск")}
                 onClick={() => {
                   setQuery("");
                   setSearchOpen(true);
@@ -319,7 +367,7 @@ export default function Library({
                 onClick={() => openSuggestion(form)}
               >
                 <Search size={16} aria-hidden="true" />
-                <span>{highlight(form.title)}</span>
+                <span>{highlight(tr(form.title))}</span>
                 <small>{highlight(form.code)}</small>
               </li>
             ))}
@@ -331,16 +379,29 @@ export default function Library({
           </ul>
         )}
       </form>
-      <div className="library-filterbar library-filterbar-minimal">
-        <button
-          className={"library-favorites " + (favoritesOnly ? "active" : "")}
-          aria-pressed={favoritesOnly}
-          onClick={() => setFavoritesOnly(!favoritesOnly)}
+      {(tagFilters.region || tagFilters.scope) && (
+        <div
+          className="library-active-filters"
+          aria-label={t("Активные фильтры", "Active filters")}
         >
-          <Heart size={17} fill={favoritesOnly ? "currentColor" : "none"} />
-          {t("Избранное", "Favorites")}
-        </button>
-      </div>
+          {(["region", "scope"] as const).map((field) => {
+            const value = tagFilters[field];
+            if (!value) return null;
+            const label = field === "region" ? tr(value) : scopeLabel(value);
+            return (
+              <button
+                type="button"
+                key={field}
+                onClick={() => toggleTag(field, value)}
+                aria-label={t("Снять фильтр: ", "Remove filter: ") + label}
+              >
+                {label}
+                <X size={14} aria-hidden="true" />
+              </button>
+            );
+          })}
+        </div>
+      )}
       <div className="library-results">
         <span aria-live="polite">
           {loading
@@ -378,44 +439,72 @@ export default function Library({
       {!loading && !failed && !filtered.length && (
         <div className="library-empty">
           <Search size={30} />
-          <h2>{t("Попробуйте другое название", "Try another title")}</h2>
+          <h2>
+            {favoritesOnly
+              ? t("Нет избранных бланков", "No favorite forms")
+              : t("Попробуйте другое название", "Try another title")}
+          </h2>
           <p>
-            {t(
-              "Попробуйте номер формы или другое название.",
-              "Try a form number or another title.",
-            )}
+            {favoritesOnly
+              ? t(
+                  "Отметьте бланк сердечком в общей подборке или измените поиск.",
+                  "Save a form using its heart in All forms, or change your search.",
+                )
+              : t(
+                  "Попробуйте номер формы или другое название.",
+                  "Try a form number or another title.",
+                )}
           </p>
           <button
             className="button"
             onClick={() => {
               setQuery("");
               setFavoritesOnly(false);
+              setTagFilters({});
             }}
           >
-            {t("Очистить поиск", "Clear search")}
+            {favoritesOnly
+              ? t("Все бланки", "All forms")
+              : t("Очистить поиск", "Clear search")}
           </button>
         </div>
       )}
-      <div className="form-grid">
-        {filtered.map((f) => (
-          <article className="form-card" key={f.id}>
+      <div className="form-grid" aria-busy={loading}>
+        {loading &&
+          Array.from({ length: 6 }, (_, index) => (
+            <div
+              className="form-card form-card-skeleton"
+              key={index}
+              aria-hidden="true"
+            >
+              <div className="form-cover">
+                <span className="form-preview-placeholder" />
+              </div>
+              <div className="form-info">
+                <span />
+                <span />
+                <span />
+              </div>
+            </div>
+          ))}
+        {filtered.map((f, index) => (
+          <article
+            className="form-card form-card-arriving"
+            key={f.id}
+            style={{ animationDelay: `${Math.min(index, 5) * 35}ms` }}
+          >
             <div className="form-cover">
               <button
                 className="form-open"
                 onClick={() => setSelected(f)}
-                aria-label={"Открыть " + f.code + " " + f.title}
+                aria-label={tr("Открыть ") + f.code + " " + tr(f.title)}
               >
-                <img
-                  src={"/workspace/api/library/" + f.id + "/preview"}
-                  alt={"Пустой бланк " + f.code}
-                  loading="lazy"
-                />
-                <span className="form-preview-label">
-                  <BookOpen size={15} />
-                  {t("Посмотреть бланк", "Preview form")}
-                </span>
+                <FormThumbnail form={f} eager={index < 3} />
               </button>
               <span className="form-code">{f.code}</span>
+              <span className="form-pages">
+                {f.pages} {t("стр.", "pp.")}
+              </span>
               <button
                 className={
                   "form-heart " + (favorites.includes(f.id) ? "saved" : "")
@@ -423,8 +512,8 @@ export default function Library({
                 onClick={() => favorite(f.id)}
                 aria-label={
                   (favorites.includes(f.id)
-                    ? "Убрать из избранного "
-                    : "В избранное ") + f.code
+                    ? tr("Убрать из избранного ")
+                    : tr("В избранное ")) + f.code
                 }
                 aria-pressed={favorites.includes(f.id)}
               >
@@ -435,39 +524,41 @@ export default function Library({
               </button>
             </div>
             <div className="form-info">
-              <div className="form-meta">
-                <span>{f.category}</span>
-                <span>
-                  {f.pages} {t("стр.", "pp.")}
-                </span>
-              </div>
               <button className="form-title" onClick={() => setSelected(f)}>
-                {f.title}
+                {tr(f.title)}
               </button>
               <div className="form-region">
-                {f.region} ·{" "}
-                {f.scope === "clinic"
-                  ? t("Бланк учреждения", "Institution form")
-                  : f.scope === "federal"
-                    ? t("Федеральная форма", "Federal form")
-                    : t("Общая подборка", "General collection")}
+                <button
+                  type="button"
+                  className="form-tag"
+                  aria-pressed={tagFilters.region === f.region}
+                  onClick={() => toggleTag("region", f.region)}
+                >
+                  {tr(f.region)}
+                </button>
+                <span aria-hidden="true">·</span>
+                <button
+                  type="button"
+                  className="form-tag"
+                  aria-pressed={tagFilters.scope === f.scope}
+                  onClick={() => toggleTag("scope", f.scope)}
+                >
+                  {scopeLabel(f.scope)}
+                </button>
               </div>
               <div className="form-bottom">
-                <span className={"form-status " + f.status}>
-                  <i />
-                  {f.status_label}
-                </span>
                 <button
-                  className="icon-button"
+                  className="form-download"
                   onClick={() => save(f)}
-                  aria-label={"Скачать " + f.code}
+                  aria-label={tr("Скачать ") + f.code}
                 >
                   <Download size={18} />
+                  {t("Скачать", "Download")}
                 </button>
                 <button
                   className="form-print"
                   onClick={() => setSelected(f)}
-                  aria-label={"Просмотр и печать " + f.code}
+                  aria-label={tr("Просмотр и печать ") + f.code}
                 >
                   <Printer size={16} />
                   {t("Печать", "Print")}
@@ -494,8 +585,8 @@ export default function Library({
           </p>
           <p>
             {t(
-              "«Проверенный источник» означает сверку с указанной публикацией, а не автоматическую юридическую экспертизу всех изменений. Для защищённых и электронных документов обычная распечатка не заменяет установленный порядок выдачи.",
-              "A checked source means comparison with the cited publication, not continuous legal monitoring. A printout does not replace prescribed issuance of protected or electronic documents.",
+              "Бланки сверяются с указанными публикациями; сведения о редакции и источнике доступны в просмотре. Для защищённых и электронных документов обычная распечатка не заменяет установленный порядок выдачи.",
+              "Forms are compared with the cited publications; version and source details are available in the preview. A printout does not replace prescribed issuance of protected or electronic documents.",
             )}
           </p>
         </details>
@@ -516,13 +607,13 @@ export default function Library({
           <header>
             <div>
               <span className="eyebrow">
-                {selected.code} · {selected.pages} стр.
+                {selected.code} · {selected.pages} <L text=" стр." />
               </span>
-              <h2>{selected.title}</h2>
+              <h2>{tr(selected.title)}</h2>
             </div>
             <button
               className="icon-button"
-              aria-label="Закрыть бланк"
+              aria-label={tr("Закрыть бланк")}
               onClick={() => {
                 closePreview();
               }}
@@ -532,10 +623,12 @@ export default function Library({
           </header>
           {!editing && (
             <div className="document-toolbar form-preview-meta">
-              <span className={"form-status " + selected.status}>
-                <i />
-                {selected.status_label}
-              </span>
+              {selected.status !== "verified" && (
+                <span className={"form-status " + selected.status}>
+                  <i />
+                  {tr(selected.status_label)}
+                </span>
+              )}
               <div className="form-source">
                 <button
                   type="button"
@@ -555,10 +648,10 @@ export default function Library({
                     aria-label={t("Источник бланка", "Form source")}
                   >
                     <p>
-                      {selected.region} · {selected.source_name}
+                      {tr(selected.region)} · {selected.source_name}
                       {selected.publisher_region &&
                       selected.publisher_region !== selected.region
-                        ? ` · Место публикации: ${selected.publisher_region}`
+                        ? ` · ${tr("Место публикации:")} ${tr(selected.publisher_region)}`
                         : ""}
                       . {t("Проверка источника", "Source reviewed")}:{" "}
                       {selected.checked_at.split("-").reverse().join(".")}.
@@ -568,7 +661,7 @@ export default function Library({
                       {t("Страницы оригинала", "Original pages")}:{" "}
                       {selected.source_pages.join(", ")}.
                     </p>
-                    <p>{selected.note}</p>
+                    <p>{tr(selected.note)}</p>
                     <a
                       href={
                         "/workspace/api/library/" + selected.id + "/original"

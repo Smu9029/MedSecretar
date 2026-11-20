@@ -10,12 +10,15 @@ export async function sourceFingerprint() {
   ];
   async function walk(dir) {
     for (const entry of await readdir(dir, { withFileTypes: true })) {
+      if (entry.name === ".DS_Store") continue;
       const path = dir + "/" + entry.name;
       if (entry.isDirectory()) await walk(path);
       else files.push(path);
     }
   }
   await walk("src");
+  await walk("assets");
+  await walk("scripts");
   await walk("public");
   files.push("index.html");
   const hash = createHash("sha256");

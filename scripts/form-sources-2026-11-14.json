@@ -1,0 +1,121 @@
+{
+  "driver": {
+    "filename": "blank-spravki-voditeley-2024-02.pdf",
+    "source": "ППТ.ру",
+    "page_url": "https://ppt.ru/amp/art/spravka/kak-vyglyadit-meditsinskaya-spravka-dlya-voditeley",
+    "file_url": "https://ppt.ru/fls/117789/blank-spravki-voditeley-2024-02.pdf",
+    "sha256": "e66c323fd3ca8b9ba2935dbc4cccc29ccab07ca10b45efbefe6b85ecc908ca79"
+  },
+  "weapon": {
+    "filename": "appendixes1104.doc",
+    "source": "Минздрав Кировской области",
+    "page_url": "https://www.medkirov.ru/docs/id/37519C-2022",
+    "file_url": "https://www.medkirov.ru/docs/id/37519C-2022/$File/appendixes1104.doc",
+    "sha256": "cd1ddba577bed0245fbd9b942bf96aead3f02c618d3b3fd7fa02ac48a28045fe"
+  },
+  "child-check": {
+    "filename": "karta-profosmotra-nesovershennoletnego.pdf",
+    "source": "СШОР «Невские звёзды»",
+    "page_url": "https://starsspb.ru/medicina",
+    "file_url": "https://starsspb.ru/pdf/med/karta-profosmotra-nesovershennoletnego.pdf",
+    "sha256": "034e3fe1884c92b40f5c84f8f48efd09f78208ce3a555cfba1de872092878be0"
+  },
+  "physical-group": {
+    "filename": "forma-meditsinskogo-zaklyucheniya-dlya-zanyatii-fizkulturoi-2025.pdf",
+    "source": "СШОР «Невские звёзды»",
+    "page_url": "https://starsspb.ru/medicina",
+    "file_url": "https://starsspb.ru/pdf/med/forma-meditsinskogo-zaklyucheniya-dlya-zanyatii-fizkulturoi-2025.pdf",
+    "sha256": "e442b3a7c89a062a6f4523fe320885c044dc806e43ea425dcd44f376747f1eee"
+  },
+  "pool": {
+    "filename": "spravka-v-basseyn.doc",
+    "source": "Бланкер.ру",
+    "page_url": "https://blanker.ru/doc/spravka-v-basseyn",
+    "file_url": "https://blanker.ru/files/spravka-v-basseyn.doc",
+    "sha256": "02e0b152c5e72ca59b76081eb7585a68a62880e9ea6ed6f304a76b0478efcf9b"
+  },
+  "infection": {
+    "filename": "forma_058u-1copy.doc",
+    "source": "Бланкер.ру",
+    "page_url": "https://blanker.ru/doc/forma-058u",
+    "file_url": "https://blanker.ru/files/forma_058u-1copy.doc",
+    "sha256": "c428fd3d4a06c4f2e365715f504819e29924d7a594b1c3705d55c2380f3c70af"
+  },
+  "oncology": {
+    "filename": "onko_izveshenie.pdf",
+    "source": "4 Ортопеда",
+    "page_url": "https://www.4ortopeda.ru/blanki/",
+    "file_url": "https://www.4ortopeda.ru/blanki/onko_izveshenie.pdf",
+    "sha256": "99b5a9b735e355f28547c19abbb329435cd0a815843afc1be85b340a519c9731"
+  },
+  "injury": {
+    "filename": "10_Prikaz_Minzdrava_Rossii_ot_11-04-2025_N_196n_Ob_utverjdenii.pdf",
+    "source": "Социальный фонд России",
+    "page_url": "https://sfr.gov.ru/order/law_accidents/regulatory_acts/~12276",
+    "file_url": "https://sfr.gov.ru/files/branches/kirov/2025/3/10_Prikaz_Minzdrava_Rossii_ot_11-04-2025_N_196n_Ob_utverjdenii.pdf",
+    "sha256": "06e2926570041aeb06c920374633082a1c85871991f1221140be4fe29c70811c"
+  },
+  "bacteria": {
+    "filename": "bacteriological.pdf",
+    "source": "Областная детская больница Томска",
+    "page_url": "https://www.odbtomsk.ru/patients/laboratory-research",
+    "file_url": "https://www.odbtomsk.ru/images/documents/laboratory-directions/bacteriological.pdf",
+    "sha256": "63cfe0b2ffa2af4581e92a68810389812a8831d60686d45b593b91eacbba6642"
+  },
+  "biochemistry": {
+    "filename": "biochemical.pdf",
+    "source": "Областная детская больница Томска",
+    "page_url": "https://www.odbtomsk.ru/patients/laboratory-research",
+    "file_url": "https://www.odbtomsk.ru/images/documents/laboratory-directions/biochemical.pdf",
+    "sha256": "1aa4225f9416ccc6c71e3a0f9488334dabd747d7d40a35b46f87e206b395cd4c"
+  },
+  "hemostasis": {
+    "filename": "hemostasis.pdf",
+    "source": "Областная детская больница Томска",
+    "page_url": "https://www.odbtomsk.ru/patients/laboratory-research",
+    "file_url": "https://www.odbtomsk.ru/images/documents/laboratory-directions/hemostasis.pdf",
+    "sha256": "2fc76ccd1ca9be599313cd31aecb1a344fb041bf66cebd59f6f2e08e90c2752d"
+  },
+  "st1": {
+    "filename": "b_157_202108.pdf",
+    "source": "ДГКБ Краснодара",
+    "page_url": "https://dgkb-krd.ru/informatsiya-dlya-patsientov/sots-laboratoriya/24-obraztsy-blankov",
+    "file_url": "https://dgkb-krd.ru/informatsiya-dlya-patsientov/sots-laboratoriya/24-obraztsy-blankov?download=139:blank-napravleniya-oms-forma-st-1",
+    "sha256": "f5caa2a5bf2e4c4f3c6bbca5d0fc8fed068e578d38bfb34ce5208e65e2dbb40b"
+  },
+  "mb1": {
+    "filename": "b_156_202108.pdf",
+    "source": "ДГКБ Краснодара",
+    "page_url": "https://dgkb-krd.ru/informatsiya-dlya-patsientov/sots-laboratoriya/24-obraztsy-blankov",
+    "file_url": "https://dgkb-krd.ru/informatsiya-dlya-patsientov/sots-laboratoriya/24-obraztsy-blankov?download=141:blank-napravleniya-oms-forma-mb-1",
+    "sha256": "6b55e3c216db231e72fed8be01c48f477982d7fda3bdb7550de0a4af63a5c799"
+  },
+  "pcr": {
+    "filename": "b_172_202108.pdf",
+    "source": "ДГКБ Краснодара",
+    "page_url": "https://dgkb-krd.ru/informatsiya-dlya-patsientov/sots-laboratoriya/24-obraztsy-blankov",
+    "file_url": "https://dgkb-krd.ru/informatsiya-dlya-patsientov/sots-laboratoriya/24-obraztsy-blankov?download=145:blank-napravleniya-oms-forma-ptsr-oms",
+    "sha256": "47b33f04818075dea091d671b0a5b41fdbc82fcae0b972edff935077de24fdad"
+  },
+  "hematology": {
+    "filename": "Направление на исследование в молекулярную гематологию 2026.pdf",
+    "source": "НМИЦ гематологии Минздрава России",
+    "page_url": "https://blood.ru/patsientu/diagnosticheskie-issledovaniya/laboratornye-issledovaniya/pravila-napravleniya-i-priema-biomateriala-v-laboratoriyu-molekulyarnoy-gematologii/",
+    "file_url": "https://blood.ru/documents/2patient/Направление%20на%20исследование%20в%20молекулярную%20гематологию%202026.pdf",
+    "sha256": "e8d741b012940bc50b19fd4e6481084712bddf1253eec2e189c16b37c31f4cd4"
+  },
+  "prenatal": {
+    "filename": "dxa0yn2h3qlxpugclkiwuo4d3zdwyjrl.pdf",
+    "source": "Лаборатория ЕМЛ",
+    "page_url": "https://e-m-l.ru/information/blanks/",
+    "file_url": "https://e-m-l.ru/upload/iblock/a45/dxa0yn2h3qlxpugclkiwuo4d3zdwyjrl.pdf",
+    "sha256": "8be3af8e0eaed22bafc72a98f6f9ebe81cc2671e01dfb33ae36d075f0ed71bba"
+  },
+  "pathology": {
+    "filename": "81trrnzpbgkflq0f1ywketm2yuno9nl8.pdf",
+    "source": "Лаборатория ЕМЛ",
+    "page_url": "https://e-m-l.ru/information/blanks/",
+    "file_url": "https://e-m-l.ru/upload/iblock/4fb/81trrnzpbgkflq0f1ywketm2yuno9nl8.pdf",
+    "sha256": "ed779a1d5f739570bfd7503386e7b88b4745c49476f9ac3125c3db803fa6cec8"
+  }
+}

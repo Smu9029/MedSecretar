@@ -1,3 +1,4 @@
+import { L, tr } from "./i18n";
 import { useEffect, useState } from "react";
 import { loadingStage, shuffledLoadingCaptions } from "./loading-state";
 
@@ -72,7 +73,7 @@ export default function LoadingScreen({
         (inline ? "is-inline " : "") +
         (leaving ? "is-leaving" : "")
       }
-      aria-label="Загрузка"
+      aria-label={tr("Загрузка")}
       aria-busy={active && !stalled}
       data-stalled={stalled}
     >
@@ -98,11 +99,11 @@ export default function LoadingScreen({
         >
           {caption.previous && (
             <span className="rabbit-copy-out" aria-hidden="true">
-              {caption.previous}
+              <L text={caption.previous} />
             </span>
           )}
           <span key={caption.current} className="rabbit-copy-in">
-            {caption.current}
+            <L text={caption.current} />
           </span>
         </div>
         <div
@@ -114,11 +115,11 @@ export default function LoadingScreen({
             <p>
               {detail ||
                 (stalled
-                  ? "Попробуйте перезагрузить страницу."
-                  : "Можно начать заново, если ожидание затянулось.")}
+                  ? tr("Попробуйте перезагрузить страницу.")
+                  : tr("Можно начать заново, если ожидание затянулось."))}
             </p>
             <button type="button" onClick={() => location.reload()}>
-              Перезагрузить
+              <L text="Перезагрузить" />
             </button>
           </div>
         </div>

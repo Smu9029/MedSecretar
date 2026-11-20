@@ -13,6 +13,9 @@ export type Patient = {
   note: string;
   demo: number;
   encounters_count: number;
+  provisional?: boolean;
+  archived?: number;
+  tracked?: number;
 };
 export type Visit = {
   id: string;
@@ -30,7 +33,14 @@ export type CardField = {
   status: string;
   source: number | null;
 };
-export type Segment = { speaker: string; text: string; time: string };
+export type Segment = {
+  speaker: string;
+  text: string;
+  time: string;
+  segment_id?: string;
+  start_ms?: number;
+  end_ms?: number;
+};
 export type Doc = {
   id: string;
   encounter_id: string;
@@ -79,8 +89,11 @@ export const STATUS: Record<string, string> = {
   confirmed: "Подтверждено",
   conflict: "Противоречие",
 };
-export const date = (s: string) =>
-  new Date(s).toLocaleDateString("ru-RU", {
+export const date = (
+  s: string,
+  locale = document.documentElement.lang === "en" ? "en-GB" : "ru-RU",
+) =>
+  new Date(s).toLocaleDateString(locale, {
     day: "numeric",
     month: "short",
     year: "numeric",
@@ -95,6 +108,7 @@ export const initials = (s: string) =>
     .toUpperCase();
 
 export function pageForHash(hash: string): Page {
+  if (visitRoute(hash)) return "visit";
   if (hash === "#account") return "settings";
   switch (hash) {
     case "#patients":
@@ -106,12 +120,20 @@ export function pageForHash(hash: string): Page {
     case "#library":
       return "library";
     default:
-      return "dashboard";
+      return "encounters";
   }
 }
 
 export function pathForPage(page: Page): string {
   if (page === "settings") return "/app#account";
-  if (page === "dashboard" || page === "visit") return "/app";
+  if (page === "dashboard" || page === "encounters" || page === "visit")
+    return "/app";
   return `/app#${page}`;
+}
+
+export function visitRoute(hash: string): { id: string; fullText: boolean } | null {
+  const match = /^#visit\/([^/]+)(\/text)?$/.exec(hash);
+  if (!match) return null;
+  try { return { id: decodeURIComponent(match[1]), fullText: Boolean(match[2]) }; }
+  catch { return null; }
 }

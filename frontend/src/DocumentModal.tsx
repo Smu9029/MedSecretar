@@ -1,3 +1,5 @@
+import { documentNotes } from "./document-notes";
+import { L, tr } from "./i18n";
 import {
   AlertCircle,
   CheckCheck,
@@ -134,8 +136,13 @@ export function DocumentModal({
   const t = (ru: string, en: string) => (lang === "ru" ? ru : en);
   const rows: [string, string][] = [
     [en ? "Patient" : "Пациент", s.patient.name],
-    [en ? "Date of birth" : "Дата рождения", s.patient.birth_date || "—"],
-    [en ? "Visit date" : "Дата приёма", date(s.date)],
+    [
+      en ? "Date of birth" : "Дата рождения",
+      s.patient.birth_date
+        ? s.patient.birth_date.split("-").reverse().join(".")
+        : "—",
+    ],
+    [en ? "Visit date" : "Дата приёма", date(s.date, en ? "en-GB" : "ru-RU")],
     [en ? "Doctor" : "Врач", s.profile.doctor_name],
     [en ? "Clinic" : "Клиника", s.profile.clinic_name],
   ];
@@ -170,7 +177,11 @@ export function DocumentModal({
       en ? "Signature line" : "Строка подписи",
       s.profile.signature_text,
     ]);
-  if (s.notes) rows.push([en ? "Doctor’s notes" : "Заметки врача", s.notes]);
+  if (s.notes)
+    rows.push([
+      en ? "Doctor’s notes" : "Заметки врача",
+      documentNotes(s.notes),
+    ]);
   const unconfirmed =
     doc.type === "protocol" &&
     Object.values(s.fields).some(
@@ -193,7 +204,10 @@ export function DocumentModal({
       <div className="paper-sign">
         {en ? "Signature" : "Подпись"}: ____________________
       </div>
-      <footer>Приём · {s.version_label}</footer>
+      <footer>
+        {en ? "Priem · " : "Приём · "}
+        {s.version_label}
+      </footer>
     </>
   );
   return (
@@ -230,7 +244,7 @@ export function DocumentModal({
           </span>
           <button
             className="icon-button"
-            aria-label="Удалить документ"
+            aria-label={tr("Удалить документ")}
             onClick={remove}
           >
             <Trash2 size={17} />
@@ -244,7 +258,7 @@ export function DocumentModal({
               setEditing(!editing);
             }}
           >
-            {editing ? "Вернуться к просмотру" : "Редактировать поля"}
+            {editing ? tr("Вернуться к просмотру") : tr("Редактировать поля")}
           </button>
         )}
         {editing ? (
@@ -260,10 +274,10 @@ export function DocumentModal({
               onChange={setContents}
               type={doc.type}
             />
-            {editError && <p role="alert">{editError}</p>}
+            {editError && <p role="alert">{tr(editError)}</p>}
             <div className="button-row">
               <button className="button" disabled={editBusy}>
-                Сохранить черновик
+                <L text="Сохранить черновик" />
               </button>
               <button
                 className="button primary"
@@ -274,12 +288,11 @@ export function DocumentModal({
                     saveEdited(true);
                 }}
               >
-                Сохранить и подтвердить
+                <L text="Сохранить и подтвердить" />
               </button>
             </div>
             <p className="hint">
-              Подтверждая, вы принимаете все сведения документа. После
-              подтверждения версия неизменяема.
+              <L text="Подтверждая, вы принимаете все сведения документа. После подтверждения версия неизменяема." />
             </p>
           </form>
         ) : (
