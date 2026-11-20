@@ -64,6 +64,7 @@ export type AsrSegment = {
   segment_id: string;
   raw_text: string;
   normalized_text: string;
+  normalizations?: { old: string; new: string; source: string }[];
   speaker: string;
   start_ms: number;
   end_ms: number;
@@ -86,10 +87,11 @@ export function transcriptSegments(text: string) {
         /^\s*(Говорящий\s+\d{1,4}|Speaker\s+\d{1,4}|Врач|Doctor|Пациент|Patient|Неизвестно|Unknown)\s*:\s*(.*)$/i,
       );
       return {
-        speaker:
-          match && !/^(Неизвестно|Unknown)$/i.test(match[1])
-            ? match[1]
-            : "Говорящий 1",
+        speaker: match
+          ? /^(Неизвестно|Unknown)$/i.test(match[1])
+            ? "Неизвестно"
+            : match[1]
+          : "Неизвестно",
         text: match?.[2] || line.trim(),
         time: "",
       };

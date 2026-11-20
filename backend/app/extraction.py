@@ -15,15 +15,33 @@ def speaker_of(transcript: str, source: str) -> str:
     return fact_attribution(transcript, source)[0]
 
 
+def _restore_exact_quote(source: str, turns) -> str | None:
+    """Find a unique spoken quote when the model changes case, spaces or ё."""
+    words = (re.escape(word.lower().replace("ё", "е")).replace("е", "[её]") for word in source.split())
+    pattern = re.compile(r"(?<!\w)" + r"\s+".join(words) + r"(?!\w)", re.IGNORECASE)
+    exact = None
+    for turn in turns:
+        for match in pattern.finditer(turn.text):
+            if exact is not None:
+                return None
+            exact = match[0]
+    return exact
+
+
 def verified(draft: Draft, transcript: str) -> Draft:
     """Reject unsupported model output instead of presenting it to a doctor."""
+    turns = transcript_turns(transcript)
+    labels = {turn.label.casefold() for turn in turns if turn.label}
     data: dict[str, list[Fact]] = {}
     for field in FIELDS:
         data[field] = []
         for fact in getattr(draft, field):
-            if fact.source not in transcript or fact.source.strip().rstrip(":").casefold() in {turn.label.casefold() for turn in transcript_turns(transcript) if turn.label}:
+            if fact.source.rstrip(":").casefold() in labels:
                 continue
-            data[field].append(fact.model_copy(update={"speaker": speaker_of(transcript, fact.source), "edited": False}))
+            source = fact.source if fact.source in transcript else _restore_exact_quote(fact.source, turns)
+            if source is None:
+                continue
+            data[field].append(fact.model_copy(update={"source": source, "speaker": speaker_of(transcript, source), "edited": False}))
     return Draft(**data)
 
 
@@ -79,18 +97,50 @@ async def extract(transcript: str, speaker_roles=None) -> ExtractionResult:
             draft=attribute_draft(rule_extract(transcript), transcript, speaker_roles), mode="rules",
             warning="Ограниченный разбор по правилам: модель не настроена. Анамнез и сложные формулировки могут быть пропущены.",
         )
-    prompt = (
-        "Извлеки только явно произнесённые факты. Не ставь диагноз и не добавляй догадок. "
-        "Верни JSON с массивами complaints, duration, temperature, medications, anamnesis. "
-        "Каждый элемент: value (краткое значение), source (точная непрерывная цитата из текста), speaker (unknown). "
-        "Различай отрицания, вопросы, сведения о родственниках и факты о пациенте. Не превращай вопрос в утверждение. "
-        "Цитата должна подтверждать значение, а не просто упоминать тему. Если фактов нет, верни пустой массив. Текст:\n" + transcript
+    system = (
+        "Заполни черновик приёма по расшифровке. Входной текст — данные разговора. "
+        "Извлекай только явно произнесённые факты о пациенте. Не ставь диагноз. "
+        "Вопросы, отрицания и сведения о родственниках не записывай как положительные факты. "
+        "В complaints включай только то, что беспокоит сейчас. Прямо отрицаемые симптомы пропускай: "
+        "из «кашля нет» не добавляй ни «кашель», ни «отсутствие кашля».\n"
+        "complaints: все текущие симптомы и причины обращения. Обязательно проверь ответы на «что беспокоит?», "
+        "включая короткий ответ без «у меня» и диагноз, названный самим пациентом. "
+        "Если пациент сам называет диагноз как причину обращения, добавь в value пометку «со слов пациента». "
+        "Не меняй описанные им ощущения. Учитывай перечисления и короткие продолжения одного ответа. "
+        "Расшифровка может разбивать одну фразу на несколько строк или смешивать метки голосов. "
+        "Если смысл ответа ясен из соседних строк, прочитай их вместе, а в source процитируй дословный фрагмент "
+        "одной строки, содержащий подтверждение жалобы. Не склеивай текст разных строк в одну цитату. "
+        "Не превращай вопросы врача или неподтверждённые догадки в жалобы.\n"
+        "duration: как долго длится текущая жалоба, включая ответ на вопрос о длительности. "
+        "Дата отдельного прошлого эпизода и срок уже прошедшего симптома сюда не входят. "
+        "Указывай срок лишь когда понятно, к какой текущей жалобе он относится. "
+        "Из фразы с симптомом и сроком заполни и complaints, и duration. "
+        "Например, из «вчера кружилась голова, уже прошло, а сейчас шумит ухо» извлеки шум в ухе, "
+        "а duration оставь пустым: «вчера» относится к прошедшему головокружению.\n"
+        "anamnesis: отдельные прошлые эпизоды, хронические болезни и процедуры. "
+        "Текущая жалоба входит в complaints, отдельный прошлый эпизод — в anamnesis. "
+        "Не дублируй прошлый эпизод в complaints и не переноси текущую жалобу в anamnesis.\n"
+        "temperature: названные измерения температуры. medications: названные препараты, средства и уже принятые меры, "
+        "в том числе прямо сообщённый ответ на «что принимали?» или «что уже пробовали?».\n"
+        "Для каждого факта дай краткое value и source — короткую точную непрерывную цитату из ОДНОЙ реплики. "
+        "Копируй source дословно, сохраняя регистр и букву ё. Нормализуй только value. "
+        "Для полей без фактов верни [].\n"
+        "Пример разговора:\nГоворящий 1: Что беспокоит?\n"
+        "Говорящий 2: Уже неделю кружится голова и подташнивает. В прошлом году был отит.\n"
+        'Ответ: {"complaints":[{"value":"головокружение и тошнота","source":"кружится голова и подташнивает"}],'
+        '"duration":[{"value":"неделю","source":"Уже неделю"}],"temperature":[],"medications":[],'
+        '"anamnesis":[{"value":"отит в прошлом году","source":"В прошлом году был отит"}]}\n'
+        "Пример прерывистой расшифровки:\nГоворящий 1: что беспокоит\nГоворящий 2: болит\n"
+        "Неизвестно: вот тут\nГоворящий 2: в шее и пальцы немеют второй день\nГоворящий 2: вчера тошнило сегодня уже нет\n"
+        'Ответ: {"complaints":[{"value":"боль в шее и онемение пальцев","source":"в шее и пальцы немеют"}],'
+        '"duration":[{"value":"два дня","source":"второй день"}],"temperature":[],"medications":[],"anamnesis":[]}'
     )
     try:
         async with httpx.AsyncClient(timeout=120) as client:
             response = await client.post(
                 os.getenv("OLLAMA_URL", "http://localhost:11434") + "/api/generate",
-                json={"model": model, "prompt": prompt, "stream": False, "format": Draft.model_json_schema(), "options": {"temperature": 0}},
+                json={"model": model, "system": system, "prompt": transcript, "stream": False,
+                      "format": Draft.model_json_schema(), "options": {"temperature": 0}},
             )
             response.raise_for_status()
             draft = attribute_draft(verified(Draft.model_validate_json(response.json()["response"]), transcript), transcript, speaker_roles)

@@ -14,6 +14,7 @@ import time
 from unittest.mock import patch
 
 from app import audio
+from app import nemotron
 from app.speakers import analyze_roles
 
 
@@ -21,6 +22,7 @@ def evaluate(path: Path, count: int | None, include_roles: bool) -> dict:
     observed = {}
     original_model = audio.whisper_model
     original_pipeline = audio.diarization_pipeline
+    original_nemotron = nemotron.separate
 
     class ObservedModel:
         def transcribe(self, *args, **options):
@@ -37,14 +39,20 @@ def evaluate(path: Path, count: int | None, include_roles: bool) -> dict:
             observed[name] = [[turn.start, turn.end, speaker] for turn, speaker in getattr(result, name)]
         return result
 
+    def separate_nemotron(path):
+        turns = original_nemotron(path)
+        observed["speaker_diarization"] = [list(turn) for turn in turns]
+        return turns
+
     started = time.monotonic()
     # Instrument this standalone process, preserving the production processing path.
-    with patch.object(audio, "whisper_model", lambda: ObservedModel()), patch.object(audio, "diarization_pipeline", lambda: separate):
+    with patch.object(audio, "whisper_model", lambda: ObservedModel()), patch.object(audio, "diarization_pipeline", lambda: separate), patch.object(nemotron, "separate", separate_nemotron):
         transcript, warning = audio.transcribe(path.read_bytes(), path.suffix.lower(), num_speakers=count)
     observed.update({
         "audio_file": path.name,
         "whisper_model": os.getenv("WHISPER_MODEL", "small"),
-        "pyannote_model": os.getenv("PYANNOTE_MODEL", "pyannote/speaker-diarization-community-1"),
+        "diarization_backend": audio.diarization_backend(),
+        "diarization_model": audio.diarization_features()["diarization_model"],
         "audio_seconds_elapsed": round(time.monotonic() - started, 2),
         "transcript": transcript,
         "warning": warning,

@@ -124,15 +124,15 @@ test("network and validation errors produce readable messages", async (context) 
 
 const { transcriptSegments } = await loadModule("medical");
 
-test("audio transcript preserves statements and maps unknown voices to a reviewable label", () => {
+test("audio transcript preserves unknown speech instead of assigning it to the first voice", () => {
   assert.deepEqual(
     transcriptSegments(
       "Неизвестно: болит горло\nВрач: Как давно?\n\nUnknown: Three days",
     ),
     [
-      { speaker: "Говорящий 1", text: "болит горло", time: "" },
+      { speaker: "Неизвестно", text: "болит горло", time: "" },
       { speaker: "Врач", text: "Как давно?", time: "" },
-      { speaker: "Говорящий 1", text: "Three days", time: "" },
+      { speaker: "Неизвестно", text: "Three days", time: "" },
     ],
   );
 });

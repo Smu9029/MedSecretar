@@ -10,6 +10,7 @@ from sqlalchemy.pool import StaticPool
 from app import extraction, main
 from app.db import Base
 from app.extraction import rule_extract
+from app.models import Draft, Fact
 
 @pytest.fixture
 def client(monkeypatch):
@@ -37,6 +38,22 @@ def test_next_positive_sentence_is_kept():
     d = rule_extract("Пациент: Ибупрофен не принимал. Болит горло.")
     assert not d.medications
     assert d.complaints[0].value == "боль в горле"
+
+
+def test_model_quote_recovers_verbatim_source_from_unique_speech():
+    transcript = "Врач: Что беспокоит?\nПациент: Жжёт  в горле."
+    proposed = Draft(complaints=[Fact(value="жжение в горле", source="жжет в горле")])
+    assert extraction.verified(proposed, transcript).complaints[0].source == "Жжёт  в горле"
+
+
+@pytest.mark.parametrize("transcript,source", [
+    ("Говорящий 1: Болит\nГоворящий 2: в пояснице", "болит в пояснице"),
+    ("Врач: Болит горло?\nПациент: БОЛИТ  ГОРЛО", "болит горло"),
+    ("Пациент: Перенёс простуду", "нес простуду"),
+])
+def test_model_quote_recovery_rejects_ambiguous_or_spliced_evidence(transcript, source):
+    proposed = Draft(complaints=[Fact(value="жалоба", source=source)])
+    assert extraction.verified(proposed, transcript).complaints == []
 
 def test_stale_write_and_stale_confirmation(client):
     url, original = create(client)

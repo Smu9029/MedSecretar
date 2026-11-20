@@ -5,6 +5,45 @@ from fastapi.testclient import TestClient
 
 from app import audio
 from app.audio import overlapping_speaker
+from app.medical_spelling import correct_medical_spelling
+
+
+def test_medical_correction_keeps_speaker_labels_and_the_rest_of_the_sentence():
+    transcript = (
+        "Говорящий 1: ярослав здравствуйте\n"
+        "Говорящий 2: что\n"
+        "Говорящий 1: вас беспокоить ярослав\n"
+        "Говорящий 2: брач\n"
+        "Неизвестно: гей\n"
+        "Говорящий 1: почему вы гей\n"
+        "Говорящий 2: я брач какой что вас беспокоит"
+    )
+    expected = (
+        "Говорящий 1: ярослав здравствуйте\n"
+        "Говорящий 2: что\n"
+        "Говорящий 1: вас беспокоить ярослав\n"
+        "Говорящий 2: врач\n"
+        "Неизвестно: гей\n"
+        "Говорящий 1: почему вы гей\n"
+        "Говорящий 2: я врач какой что вас беспокоит"
+    )
+    assert correct_medical_spelling(transcript) == expected
+
+
+def test_medical_correction_handles_variants_and_preserves_valid_words():
+    transcript = "Брач, БРАЧЬ, Крач, крачь. Гимморой, геморой, гемморой, гемморрой. Брак, грач, врач, брачный."
+    assert correct_medical_spelling(transcript) == (
+        "Врач, ВРАЧ, Врач, врач. Геморрой, геморрой, геморрой, геморрой. Брак, грач, врач, брачный."
+    )
+
+
+def test_transcribe_applies_medical_spelling_even_without_speaker_separation(monkeypatch):
+    monkeypatch.setenv("DIARIZATION_BACKEND", "none")
+    words = "Три дня гимморой. Антибилатики и пироцитомол не принимал."
+    whisper = SimpleNamespace(transcribe=lambda *args, **kwargs: (iter([SimpleNamespace(text=words)]), None))
+    monkeypatch.setattr(audio, "whisper_model", lambda: whisper)
+    transcript, _ = audio.transcribe(b"placeholder", ".wav")
+    assert transcript == "Неизвестно: Три дня геморрой. Антибиотики и парацетамол не принимал."
 
 
 def test_speech_in_a_gap_is_not_assigned_to_an_unrelated_voice():
@@ -28,7 +67,43 @@ def test_voice_change_inside_one_whisper_segment_splits_the_text():
     assert transcript == "Говорящий 1: Что беспокоит?\nГоворящий 2: Болит горло."
 
 
+def test_short_lead_in_with_pause_joins_the_following_voice():
+    items = [
+        SimpleNamespace(words=[SimpleNamespace(start=0.1, end=0.2, word="И")]),
+        SimpleNamespace(words=[SimpleNamespace(start=0.65, end=1.0, word="что дальше?")]),
+        SimpleNamespace(words=[SimpleNamespace(start=1.2, end=1.6, word="Понятно.")]),
+    ]
+    assert audio.speaker_transcript(items, [(0.6, 1.05, "A"), (1.1, 1.7, "B")]) == (
+        "Говорящий 1: И что дальше?\nГоворящий 2: Понятно."
+    )
+
+
+@pytest.mark.parametrize("turns,overlaps", [
+    ([(0, .09, "B"), (.5, 1, "A")], []),
+    ([(.5, 1, "A")], [(0.1, .18)]),
+    ([(.5, 1, "A")], [(0.25, .3)]),
+])
+def test_short_lead_in_with_evidence_of_another_voice_stays_unknown(turns, overlaps):
+    items = [SimpleNamespace(words=[
+        SimpleNamespace(start=0, end=.2, word="Да"),
+        SimpleNamespace(start=.5, end=1, word="продолжим"),
+    ])]
+    assert audio.speaker_transcript(items, turns, overlaps).startswith("Неизвестно: Да\n")
+
+
+def test_gap_between_different_voices_is_not_attached_to_the_next_one():
+    items = [SimpleNamespace(words=[
+        SimpleNamespace(start=0, end=.3, word="Понятно"),
+        SimpleNamespace(start=.35, end=.45, word="Да"),
+        SimpleNamespace(start=.6, end=1, word="продолжим"),
+    ])]
+    assert audio.speaker_transcript(items, [(0, .3, "A"), (.6, 1, "B")]) == (
+        "Говорящий 1: Понятно\nНеизвестно: Да\nГоворящий 2: продолжим"
+    )
+
+
 def test_transcription_preserves_voice_labels_and_unmatched_speech(monkeypatch):
+    monkeypatch.setenv("DIARIZATION_BACKEND", "pyannote")
     monkeypatch.setenv("HF_TOKEN", "test-token")
     segments = [
         SimpleNamespace(start=0, end=1, text="Что беспокоит?"),
@@ -94,6 +169,7 @@ def test_bad_audio_settings_fail_before_loading_large_models(monkeypatch, key, v
 
 
 def test_speaker_count_and_vocabulary_reach_models_without_forcing_default_count(monkeypatch):
+    monkeypatch.setenv("DIARIZATION_BACKEND", "pyannote")
     monkeypatch.setenv("HF_TOKEN", "test-token")
     monkeypatch.setenv("WHISPER_HOTWORDS", "лозартан миллиграмм")
     monkeypatch.setenv("DIARIZATION_NUM_SPEAKERS", "3")
@@ -138,6 +214,7 @@ def test_audio_api_validates_optional_participant_count(monkeypatch, count, stat
 
 @pytest.fixture(autouse=True)
 def fictional_audio_samples(monkeypatch):
+    monkeypatch.setenv("DIARIZATION_BACKEND", "pyannote")
     monkeypatch.setattr(audio, "recognition_audio", lambda path: (str(path), None))
 
 

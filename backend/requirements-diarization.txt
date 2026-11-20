@@ -1,4 +1,6 @@
 -r requirements-audio.txt
+transformers==5.22.2
+librosa==1.0.0
 pyannote.audio>=4,<5
 torch==2.11.0
 torchaudio==2.11.0

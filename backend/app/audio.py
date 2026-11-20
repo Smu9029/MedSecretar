@@ -15,12 +15,38 @@ from itertools import groupby
 from pathlib import Path
 from threading import Lock
 from types import SimpleNamespace
+from importlib.util import find_spec
+from typing import NamedTuple
 
 from .asr import decoder_profile, segment_source
+from .medical_spelling import correct_medical_spelling
 
 diarization_lock = Lock()
 model_load_lock = Lock()
 logger = logging.getLogger(__name__)
+
+
+def diarization_backend() -> str:
+    backend = os.getenv("DIARIZATION_BACKEND", "nemotron").strip().lower()
+    if backend not in {"nemotron", "pyannote", "none"}:
+        raise RuntimeError("DIARIZATION_BACKEND должен быть nemotron, pyannote или none")
+    return backend
+
+
+def diarization_features() -> dict:
+    from .nemotron import MODEL
+    backend = diarization_backend()
+    if backend == "nemotron":
+        installed = all(find_spec(name) is not None for name in ("transformers", "torch", "librosa"))
+        model = os.getenv("NEMOTRON_MODEL", MODEL)
+    elif backend == "pyannote":
+        installed = find_spec("pyannote") is not None
+        model = os.getenv("PYANNOTE_MODEL", "pyannote/speaker-diarization-community-1")
+    else:
+        installed, model = False, None
+    status = "disabled" if backend == "none" else "not_installed" if not installed else "requires_token" if backend == "pyannote" and not os.getenv("HF_TOKEN") else "configured"
+    return {"diarization": status == "configured", "diarization_status": status,
+            "diarization_backend": backend, "diarization_model": model}
 
 
 def _integer_setting(name: str, default: int | None, low: int, high: int) -> int | None:
@@ -44,7 +70,7 @@ def transcription_options() -> dict:
         "language": os.getenv("WHISPER_LANGUAGE", "ru"),
         "vad_filter": True,
         "vad_parameters": {"min_silence_duration_ms": 500},
-        "word_timestamps": bool(os.getenv("HF_TOKEN")),
+        "word_timestamps": True,
         "beam_size": _integer_setting("WHISPER_BEAM_SIZE", 8, 1, 10),
         "temperature": 0,
         "condition_on_previous_text": False,
@@ -161,11 +187,47 @@ def overlapping_regions(turns) -> list[tuple[float, float]]:
     return result
 
 
+class SpeechUnit(NamedTuple):
+    text: str
+    start: float
+    end: float
+    speaker: str | None
+    is_word: bool
+
+
+def _attach_short_gaps(units: list[SpeechUnit], turns, overlaps) -> None:
+    # Whisper can place a short lead-in just outside the speaker's interval.
+    # Use the following voice only when the entire gap has no competing voice.
+    max_gap = .8
+    for speaker, group in groupby(range(len(units)), key=lambda index: units[index].speaker):
+        if speaker is not None:
+            continue
+        indices = list(group)
+        end = indices[-1] + 1
+        if len(indices) > 2 or end == len(units):
+            continue
+        first = units[indices[0]]
+        following = units[end]
+        if not following.is_word or following.speaker is None or following.start - first.start > max_gap:
+            continue
+        if any(not unit.is_word or not first.start <= unit.start <= unit.end <= following.start
+               for unit in units[indices[0]:end]):
+            continue
+        if indices[0]:
+            previous = units[indices[0] - 1]
+            if previous.speaker != following.speaker and first.start - previous.end < max_gap:
+                continue
+        coverage = _speaker_coverage(turns, first.start, following.start)
+        if coverage.keys() - {following.speaker} or _covered_duration(overlaps, first.start, following.start):
+            continue
+        for index in indices:
+            units[index] = units[index]._replace(speaker=following.speaker)
+
+
 def speaker_transcript(items, turns=None, overlaps=()) -> str:
     if turns is None:
         return "\n".join(f"Неизвестно: {segment.text.strip()}" for segment in items if segment.text.strip())
-    speakers: dict[str, str] = {}
-    lines: list[tuple[str, str]] = []
+    units: list[SpeechUnit] = []
     for segment in items:
         words = getattr(segment, "words", None)
         for unit in words or [segment]:
@@ -178,28 +240,25 @@ def speaker_transcript(items, turns=None, overlaps=()) -> str:
                 speaker = None
             if unit.end > unit.start and _covered_duration(overlaps, unit.start, unit.end) >= .25 * (unit.end - unit.start):
                 speaker = None
-            label = "Неизвестно"
-            if speaker is not None:
-                if speaker not in speakers:
-                    speakers[speaker] = f"Говорящий {len(speakers) + 1}"
-                label = speakers[speaker]
-            if lines and lines[-1][0] == label:
-                lines[-1] = (label, lines[-1][1] + " " + text)
-            else:
-                lines.append((label, text))
-    return "\n".join(f"{label}: {text}" for label, text in lines)
+            units.append(SpeechUnit(text, unit.start, unit.end, speaker, bool(words)))
+    _attach_short_gaps(units, turns, overlaps)
+    speakers: dict[str, str] = {}
+    lines = []
+    for speaker, group in groupby(units, key=lambda unit: unit.speaker):
+        label = "Неизвестно" if speaker is None else speakers.setdefault(speaker, f"Говорящий {len(speakers) + 1}")
+        lines.append(f"{label}: " + " ".join(unit.text for unit in group))
+    return "\n".join(lines)
 
 
 def attributed_segments(items, turns, overlaps=()):
-    """Split only at aligned word boundaries; preserve every original character.
-
-    Exclusive pyannote turns determine identity; simultaneous voices abstain.
-    Never infer clinical roles from the words a person said.
-    """
-    for segment in items:
-        if turns is None:
+    """Keep raw characters and word times while joining cautious short lead-ins."""
+    if turns is None:
+        for segment in items:
             yield segment, None
-            continue
+        return
+    units = []
+    prepared = []
+    for segment in items:
         words = getattr(segment, "words", None) or []
         aligned = []
         cursor = 0
@@ -214,19 +273,31 @@ def attributed_segments(items, turns, overlaps=()):
                 aligned = []
                 break
             end = offset + len(token)
-            speaker = overlapping_speaker(turns or [], word.start, word.end)
+            speaker = overlapping_speaker(turns, word.start, word.end)
             if _covered_duration(overlaps, word.start, word.end) > 0:
                 speaker = None
             aligned.append((cursor, end, speaker, word))
             cursor = end
         if not aligned or segment.text[cursor:].strip():
-            speaker = overlapping_speaker(turns or [], segment.start, segment.end)
-            if len(_speaker_coverage(turns or [], segment.start, segment.end)) > 1 or _covered_duration(overlaps, segment.start, segment.end) > 0:
+            speaker = overlapping_speaker(turns, segment.start, segment.end)
+            if len(_speaker_coverage(turns, segment.start, segment.end)) > 1 or _covered_duration(overlaps, segment.start, segment.end) > 0:
                 speaker = None
-            yield segment, speaker
+            index = len(units)
+            units.append(SpeechUnit(segment.text, segment.start, segment.end, speaker, False))
+            prepared.append((segment, index, None))
+            continue
+        start = len(units)
+        for left, right, speaker, word in aligned:
+            units.append(SpeechUnit(segment.text[left:right], word.start, word.end, speaker, True))
+        prepared.append((segment, start, aligned))
+    _attach_short_gaps(units, turns, overlaps)
+    for segment, start, aligned in prepared:
+        if aligned is None:
+            yield segment, units[start].speaker
             continue
         groups = []
-        for left, right, speaker, word in aligned:
+        for index, (left, right, _, word) in enumerate(aligned):
+            speaker = units[start + index].speaker
             if groups and groups[-1][2] == speaker:
                 groups[-1][1] = right
                 groups[-1][3].append(word)
@@ -283,6 +354,7 @@ def checked_decode(model, samples, options):
 def transcribe_details(data: bytes, suffix: str, *, num_speakers: int | None = None, profile_id: str | None = None, realtime: bool = False) -> dict:
     started = time.perf_counter()
     options = transcription_options()
+    backend = diarization_backend()
     profile = None
     if profile_id is not None:
         profile = decoder_profile(profile_id, options["hotwords"] or "")
@@ -329,9 +401,22 @@ def transcribe_details(data: bytes, suffix: str, *, num_speakers: int | None = N
             raise RuntimeError("Не удалось распознать аудио") from exc
         turns = None
         overlaps = []
-        warning = None if realtime else "Разделение голосов недоступно: настройте HF_TOKEN и доступ к модели pyannote."
+        warning = None if realtime else "Разделение голосов отключено." if backend == "none" else "Разделение голосов недоступно: настройте HF_TOKEN и доступ к модели pyannote."
         token = os.getenv("HF_TOKEN")
-        if token and not realtime:
+        if backend == "nemotron" and not realtime:
+            try:
+                from .nemotron import separate
+                with diarization_lock:
+                    turns = separate(audio_path)
+                overlaps = overlapping_regions(turns)
+                warning = None
+                if not turns:
+                    warning = "Nemotron не нашёл голоса. Проверьте запись и распределите реплики вручную."
+                if count is not None:
+                    warning = (warning + " " if warning else "") + "Nemotron определяет число голосов автоматически (до 8); заданное число участников не фиксируется."
+            except Exception:
+                warning = "Не удалось разделить голоса Nemotron: проверьте requirements-diarization.txt и доступность локальных весов. Текст сохранён без назначения голосов."
+        elif backend == "pyannote" and token and not realtime:
             try:
                 with diarization_lock:
                     diarization = diarization_pipeline()(diarization_audio(audio_path), **({"num_speakers": count} if count is not None else {}))
@@ -342,7 +427,7 @@ def transcribe_details(data: bytes, suffix: str, *, num_speakers: int | None = N
             except Exception:
                 warning = "Не удалось разделить голоса: проверьте установку pyannote, HF_TOKEN и доступ к модели."
         if profile is None:
-            result = {"transcript": speaker_transcript(items, turns, overlaps)}
+            result = {"transcript": correct_medical_spelling(speaker_transcript(items, turns, overlaps))}
         else:
             recording_digest = sha256(data).hexdigest()
             sources = []
@@ -368,11 +453,12 @@ def transcribe_details(data: bytes, suffix: str, *, num_speakers: int | None = N
                     "ctranslate2_version": version("ctranslate2"),
                     "decoder_options": options,
                     "num_speakers": count,
-                    "diarization_model": os.getenv("PYANNOTE_MODEL", "pyannote/speaker-diarization-community-1") if turns is not None else None,
+                    "diarization_backend": backend,
+                    "diarization_model": diarization_features()["diarization_model"] if turns is not None else None,
                 },
             }
         if turns is not None and any(line.startswith("Неизвестно:") for line in result["transcript"].splitlines()):
-            warning = "Часть речи не удалось уверенно отнести к одному голосу, в том числе при перебиваниях. Такие фрагменты помечены «Неизвестно»; проверьте роли вручную."
+            warning = (warning + " " if warning else "") + "Часть речи не удалось уверенно отнести к одному голосу, в том числе при перебиваниях. Такие фрагменты помечены «Неизвестно»; проверьте роли вручную."
         if retry_used:
             note = "Потребовалось повторное распознавание. Проверьте текст записи."
             warning = f"{warning} {note}" if warning else note

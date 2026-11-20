@@ -62,11 +62,17 @@ def medical_record(visit_id: str, user: str = Depends(workspace.require_user)):
                     source = sources.get(segment_id)
                     if not source or source["normalized_text"] != segment["text"]:
                         continue
-                    offset = source["source"]["start"]
+                    from .medical_spelling import original_quote_range
+                    quote_range = original_quote_range(source["raw_text"], source["normalized_text"], start, end)
+                    if quote_range is None:
+                        continue
+                    raw_start, raw_end = quote_range
                     refs.append({
-                        "field": field, "index": index, "segment_id": segment_id, "quote": fact.source,
-                        "start": offset + utf16_offset(segment["text"], start),
-                        "end": offset + utf16_offset(segment["text"], end),
+                        "field": field, "index": index, "segment_id": segment_id,
+                        "quote": source["raw_text"][raw_start:raw_end],
+                        "normalized_quote": fact.source,
+                        "start": utf16_offset(source["raw_text"], raw_start),
+                        "end": utf16_offset(source["raw_text"], raw_end),
                         "input_version": visit["input_version"],
                     })
     return {"record": record, "stale": stale, "card_fingerprint": card_fingerprint(visit), "source_refs": refs}

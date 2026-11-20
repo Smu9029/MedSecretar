@@ -289,6 +289,14 @@ export default function SpeechReview({
                         </time>
                       </div>
                       <p className="speech-source-raw">{segment.raw_text}</p>
+                      {!!segment.normalizations?.length && (
+                        <p className="speech-clarification">
+                          {t("Исправлено по словарю", "Dictionary corrections")}:{" "}
+                          {segment.normalizations
+                            .map((item) => `«${item.old}» → «${item.new}»`)
+                            .join(", ")}
+                        </p>
+                      )}
                       {segment.clarifications.length > 0 && (
                         <p className="speech-clarification">
                           {t("Уточнить по записи", "Check against recording")} ·{" "}

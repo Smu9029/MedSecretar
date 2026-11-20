@@ -204,7 +204,7 @@ def review(visit_id: str, request_id: UUID, body: Review, user: User):
         proposal = body.model_dump()
         proposal["edits"].sort(key=lambda edit: edit["segment_id"])
         if not body.confirmed and (body.mode != "append" or body.edits):
-            raise HTTPException(422, "Без проверки можно добавить только исходные реплики")
+            raise HTTPException(422, "Без проверки можно только добавить реплики без ручных правок")
         previous = json.loads(run["review"]) if run["review"] else None
         if previous and previous["request"] == proposal:
             return workspace.encounter_detail(db, visit_id)

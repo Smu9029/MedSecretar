@@ -55,8 +55,8 @@ def test_legacy_and_structured_transcription_share_decoder(monkeypatch):
     rich = audio.transcribe_details(b"synthetic fixture", ".wav", profile_id="cardiology")
     assert rich["transcript"] == legacy
     assert rich["segments"][0]["raw_text"] == example().text
-    assert not calls[0]["word_timestamps"] and not calls[0]["hotwords"]
-    assert not calls[1]["word_timestamps"] and "лозартан" in calls[1]["hotwords"]
+    assert calls[0]["word_timestamps"] and not calls[0]["hotwords"]
+    assert calls[1]["word_timestamps"] and "лозартан" in calls[1]["hotwords"]
     assert rich["configuration"]["model_version"] == "test@fixture"
 
 
@@ -205,6 +205,7 @@ def test_append_limit_does_not_overwrite_existing_transcript(monkeypatch):
 
 @pytest.fixture(autouse=True)
 def fictional_audio_samples(monkeypatch):
+    monkeypatch.setenv("DIARIZATION_BACKEND", "pyannote")
     monkeypatch.setattr(audio, "recognition_audio", lambda path: (str(path), None))
 
 
@@ -221,7 +222,7 @@ def test_standard_profile_keeps_previous_decoder_settings(monkeypatch):
     old, _ = audio.transcribe(b"fictional", ".wav")
     new = audio.transcribe_details(b"fictional", ".wav", profile_id="standard")
     assert calls[0] == calls[1]
-    assert not calls[1]["hotwords"] and not calls[1]["word_timestamps"]
+    assert not calls[1]["hotwords"] and calls[1]["word_timestamps"]
     assert old == new["transcript"]
     assert decoder_profile("standard", "подсказка оператора")["hotwords"] == "подсказка оператора"
     assert new["configuration"]["vocabulary_version"] is None

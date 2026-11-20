@@ -7,6 +7,8 @@ from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
+from .medical_spelling import correct_medical_spelling, spelling_corrections
+
 MAX_HOTWORDS = 600
 SPECIALTY_BUDGET = 320
 REVIEW_SCORE = 0.55
@@ -124,7 +126,12 @@ def segment_source(segment, segment_id: str, speaker: str) -> dict:
     return {
         "segment_id": segment_id,
         "raw_text": raw,
-        "normalized_text": raw[start:end],
+        "normalized_text": correct_medical_spelling(raw[start:end]),
+        "normalizations": [
+            {**edit, "start": utf16_offset(raw, edit["start"]),
+             "end": utf16_offset(raw, edit["end"]), "source": "medical_dictionary"}
+            for edit in spelling_corrections(raw)
+        ],
         "source": {"start": utf16_offset(raw, start), "end": utf16_offset(raw, end)},
         "speaker": speaker,
         "start_ms": round(segment.start * 1000),

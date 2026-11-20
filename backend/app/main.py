@@ -9,7 +9,7 @@ from fastapi.concurrency import run_in_threadpool
 from sqlalchemy import update
 from sqlalchemy.orm import Session
 
-from .audio import transcribe
+from .audio import transcribe, diarization_features
 from .db import Encounter, SessionLocal, init_db
 from .extraction import extract
 from .models import Draft, EncounterCreate, EncounterConfirm, EncounterUpdate, EncounterView, RoleAnalysis, RoleAnalysisRequest, utc_now
@@ -60,12 +60,9 @@ def health():
 
 @app.get("/api/features")
 def features():
-    diarization_installed = find_spec("pyannote") is not None
-    diarization_configured = diarization_installed and bool(os.getenv("HF_TOKEN"))
     return {
         "audio": find_spec("faster_whisper") is not None,
-        "diarization": diarization_configured,
-        "diarization_status": "configured" if diarization_configured else "requires_token" if diarization_installed else "not_installed",
+        **diarization_features(),
         "llm": bool(os.getenv("OLLAMA_MODEL")),
         "roles_model": bool(role_model()),
     }
