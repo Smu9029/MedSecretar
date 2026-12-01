@@ -300,6 +300,7 @@ def test_direct_visit_opens_without_patient_and_can_be_named_later():
         assert result.status_code == 200, result.text
         encounter = result.json()
         assert encounter['patient']['provisional'] is True
+        assert encounter['title'] == 'Новый приём'
         assert encounter['status'] == 'draft' and encounter['transcript'] == []
         assert client.get('/workspace/api/patients').json() == patients_before
         base = f"/workspace/api/encounters/{encounter['id']}"
@@ -312,6 +313,25 @@ def test_direct_visit_opens_without_patient_and_can_be_named_later():
         assert detail['transcript'][0]['text'] == 'Болит голова'
         assert any(p['id'] == saved['id'] for p in client.get('/workspace/api/patients').json())
         assert client.delete('/workspace/api/patients/' + saved['id']).status_code == 200
+
+
+def test_rename_visit_updates_only_its_title():
+    with authenticated() as client:
+        assert client.put('/workspace/api/encounters/missing/title', json={'title': 'Контроль'}).status_code == 401
+        login(client)
+        encounter = client.post('/workspace/api/encounters', json={'new_patient': True}).json()
+        base = f"/workspace/api/encounters/{encounter['id']}"
+        transcript = [{'speaker': 'Врач', 'text': 'Что вас беспокоит?'}]
+        saved = client.put(base + '/transcript', json={'expected_version': 1, 'segments': transcript}).json()
+
+        rename = client.put(base + '/title', json={'title': '  Контрольный приём  '})
+        assert rename.json() == {'title': 'Контрольный приём'}
+        assert client.put(base + '/title', json={'title': '  '}).status_code == 422
+        assert client.put('/workspace/api/encounters/missing/title', json={'title': 'Контроль'}).status_code == 404
+        assert client.get(base).json() == {**saved, 'title': 'Контрольный приём'}
+        visits = client.get('/workspace/api/encounters').json()
+        assert next(visit for visit in visits if visit['id'] == encounter['id'])['title'] == 'Контрольный приём'
+        assert client.delete(base).status_code == 200
 
 
 def test_direct_visit_existing_patient_keeps_transcript_and_removes_placeholder():

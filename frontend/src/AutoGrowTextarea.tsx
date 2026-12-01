@@ -2,9 +2,16 @@ import { useLayoutEffect, useRef, type ComponentPropsWithoutRef } from "react";
 
 export default function AutoGrowTextarea({
   value,
+  initialSelection,
   ...props
-}: ComponentPropsWithoutRef<"textarea">) {
+}: ComponentPropsWithoutRef<"textarea"> & { initialSelection?: number }) {
   const ref = useRef<HTMLTextAreaElement>(null);
+
+  useLayoutEffect(() => {
+    if (initialSelection === undefined) return;
+    ref.current?.focus({ preventScroll: true });
+    ref.current?.setSelectionRange(initialSelection, initialSelection);
+  }, [initialSelection]);
 
   useLayoutEffect(() => {
     const element = ref.current;

@@ -1,7 +1,7 @@
 import { phraseBoundary } from "./phrase-boundary";
 import { useEffect, useId, useRef, useState } from "react";
 import type { Segment } from "./domain";
-import { Check, Loader2, Plus, X } from "./WorkspaceIcons";
+import { Check, Loader2, Plus, Trash2, X } from "./WorkspaceIcons";
 
 /** Local drafts keep cancellation and failed saves from changing the conversation. */
 export default function PhraseEditor({
@@ -12,6 +12,7 @@ export default function PhraseEditor({
   lang,
   onSave,
   onCancel,
+  onRemove,
   onDirty,
 }: {
   segment: Segment;
@@ -21,6 +22,7 @@ export default function PhraseEditor({
   lang: string;
   onSave: (parts: Segment[], mergePrevious?: boolean) => Promise<void>;
   onCancel: () => void;
+  onRemove: () => void;
   onDirty: (dirty: boolean) => void;
 }) {
   const t = (ru: string, en: string) => (lang === "ru" ? ru : en);
@@ -242,6 +244,15 @@ export default function PhraseEditor({
       )}
       {error && <p role="alert">{error}</p>}
       <div className="phrase-editor-actions">
+        <button
+          type="button"
+          className="button ghost"
+          onClick={onRemove}
+          disabled={busy}
+        >
+          <Trash2 size={15} />
+          {t("Удалить реплику", "Remove utterance")}
+        </button>
         <button
           type="button"
           className="button ghost"

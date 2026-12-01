@@ -2046,77 +2046,129 @@ html[data-app-open] .app-shell .visit-sheet .visit-heading {
   gap: 20px;
   margin-bottom: 26px;
 }
-html[data-app-open] .app-shell .visit-sheet .visit-person {
+html[data-app-open] .app-shell .visit-sheet .visit-title {
   position: relative;
-  display: block;
-  min-width: 0;
-}
-html[data-app-open] .app-shell .visit-sheet .visit-person h1 {
   margin: 0;
+  min-width: 0;
   font-size: clamp(24px, 2.5vw, 34px);
-  line-height: 1.25;
-}
-html[data-app-open] .app-shell .visit-sheet .patient-name-trigger {
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
-  border: 0;
-  border-radius: 9px;
-  padding: 4px 0;
-  color: var(--ink);
-  background: transparent;
-  font: inherit;
   font-weight: 500;
-  text-align: left;
+  line-height: 1.25;
   overflow-wrap: anywhere;
-  max-width: 100%;
 }
-html[data-app-open] .app-shell .visit-sheet .patient-name-chevron {
-  flex-shrink: 0;
-  transform: rotate(90deg);
-  color: var(--muted);
+html[data-app-open] .app-shell .visit-sheet .visit-title-field {
+  border-radius: 6px;
+  white-space: pre-wrap;
+}
+html[data-app-open] .app-shell .visit-sheet .visit-title-field[contenteditable="plaintext-only"] {
+  cursor: text;
+}
+html[data-app-open] .app-shell .visit-sheet .visit-title-field:focus {
+  outline: 2px solid var(--line);
+  outline-offset: 4px;
+}
+.visit-title-hover-caret {
+  display: none;
+}
+@media (any-hover: hover) and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+  html[data-app-open]:not([data-reduced-motion="true"]) .app-shell .visit-sheet .visit-title-field[contenteditable="plaintext-only"]:focus:hover:has(+ .visit-title-hover-caret[data-phase]) {
+    cursor: none;
+  }
+  html[data-app-open]:not([data-reduced-motion="true"]) .app-shell .visit-sheet .visit-title-field[contenteditable="plaintext-only"]:focus:hover:has(+ .visit-title-hover-caret:is([data-phase="moving"], [data-phase="settling"])) {
+    caret-color: transparent;
+    caret-animation: manual;
+  }
+  html:not([data-reduced-motion="true"]) .visit-title-field[contenteditable="plaintext-only"]:focus:hover + .visit-title-hover-caret:is([data-phase="moving"], [data-phase="settling"]) {
+    --caret-steel-dark: light-dark(#292929, #656565);
+    --caret-steel-mid: light-dark(#555, #a3a3a3);
+    --caret-steel-light: light-dark(#8d8d8d, #d0d0d0);
+    --caret-focus-transition: var(--caret-focus-duration) cubic-bezier(0.29, 0.07, 0.3, 1);
+    display: block;
+    position: absolute;
+    top: 0;
+    left: -1.2px;
+    width: 2.4px;
+    pointer-events: none;
+    z-index: 1;
+  }
+  .visit-title-hover-caret > span {
+    position: absolute;
+    inset: 0;
+    transition:
+      opacity var(--caret-focus-transition),
+      filter var(--caret-focus-transition),
+      transform var(--caret-focus-transition);
+  }
+  .visit-title-hover-caret > .visit-title-caret-axis {
+    inset: calc(-1 * var(--caret-top-inset)) 0 calc(-1 * var(--caret-bottom-inset));
+    background: currentColor;
+    filter: blur(0);
+    opacity: 1;
+    transform: scaleX(0.42);
+    transition:
+      inset var(--caret-focus-transition),
+      opacity var(--caret-focus-transition),
+      filter var(--caret-focus-transition),
+      transform var(--caret-focus-transition);
+  }
+  .visit-title-hover-caret > .visit-title-caret-haze {
+    inset: 1% -4.25px 0;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      var(--caret-steel-dark) 37%,
+      var(--caret-steel-mid) 59%,
+      transparent
+    );
+    mask-image: linear-gradient(
+      180deg,
+      transparent,
+      #000 12%,
+      #000 92%,
+      transparent
+    );
+    filter: blur(0.35px);
+    opacity: 0;
+    transform: translateY(0) scaleX(0.24);
+  }
+  .visit-title-hover-caret > .visit-title-caret-edge {
+    inset: 2% -0.6px 0;
+    background: linear-gradient(
+      180deg,
+      transparent,
+      var(--caret-steel-light) 15%,
+      var(--caret-steel-dark) 43%,
+      var(--caret-steel-mid) 93%,
+      transparent
+    );
+    filter: blur(0);
+    opacity: 0.12;
+    transform: translateY(0) scaleX(0.66);
+  }
+  .visit-title-hover-caret[data-phase="moving"] > span {
+    transition-duration: 105ms;
+  }
+  .visit-title-hover-caret[data-phase="moving"] > .visit-title-caret-axis {
+    inset: 0;
+    filter: blur(0.75px);
+    opacity: 0.13;
+    transform: scaleX(1);
+  }
+  .visit-title-hover-caret[data-phase="moving"] > .visit-title-caret-haze {
+    filter: blur(1.5px);
+    opacity: 0.25;
+    transform: translateY(-1.5px) scaleX(1.16);
+  }
+  .visit-title-hover-caret[data-phase="moving"] > .visit-title-caret-edge {
+    filter: blur(0.88px);
+    opacity: 0.46;
+    transform: translateY(-1.5px) scaleX(1.1);
+  }
 }
 html[data-app-open] .app-shell .visit-sheet .visit-meta {
   display: block;
   margin: 6px 0 0;
   font-size: 14px;
   color: var(--muted);
-}
-html[data-app-open] .app-shell .visit-sheet .patient-details-popover {
-  position: absolute;
-  top: calc(100% - 12px);
-  left: 0;
-  z-index: 30;
-  width: 310px;
-  max-width: calc(100vw - 48px);
-  padding: 20px;
-  border: 0;
-  border-radius: 16px;
-  background: var(--ws-soft);
-  box-shadow: 0 12px 40px #0002;
-  animation: visit-reveal 0.16s ease-out;
-}
-html[data-app-open] .app-shell .visit-sheet .patient-details-popover dl {
-  display: grid;
-  gap: 15px;
-  margin: 0 0 12px;
-}
-html[data-app-open] .app-shell .visit-sheet .patient-details-popover dt {
-  color: var(--muted);
-  font-size: 12px;
-  margin-bottom: 3px;
-}
-html[data-app-open] .app-shell .visit-sheet .patient-details-popover dd {
-  margin: 0;
-  overflow-wrap: anywhere;
-  white-space: pre-wrap;
-}
-html[data-app-open] .app-shell .visit-sheet .patient-edit {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  min-height: 40px;
-  padding: 8px 0;
 }
 html[data-app-open] .app-shell .visit-sheet .visit-actions {
   display: flex;
@@ -2154,7 +2206,7 @@ html[data-app-open] .app-shell .visit-sheet .visit-action-options {
   position: absolute;
   top: 48px;
   right: 0;
-  min-width: 220px;
+  width: 280px;
   max-width: calc(100vw - 48px);
   display: flex;
   flex-direction: column;
@@ -2164,6 +2216,27 @@ html[data-app-open] .app-shell .visit-sheet .visit-action-options {
   background: var(--ws-soft);
   z-index: 25;
   box-shadow: 0 12px 40px #0002;
+}
+html[data-app-open] .app-shell .visit-sheet .visit-menu-patient {
+  padding: 8px 10px 12px;
+  border-bottom: 1px solid var(--line);
+}
+html[data-app-open] .app-shell .visit-sheet .visit-menu-patient dl {
+  display: grid;
+  gap: 10px;
+  max-height: min(36vh, 240px);
+  overflow: auto;
+  margin: 0 0 10px;
+}
+html[data-app-open] .app-shell .visit-sheet .visit-menu-patient dt {
+  color: var(--muted);
+  font-size: 12px;
+  margin-bottom: 2px;
+}
+html[data-app-open] .app-shell .visit-sheet .visit-menu-patient dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
 }
 html[data-app-open]
   .app-shell
@@ -2229,16 +2302,6 @@ html[data-app-open] .app-shell .visit-sheet .panel-heading h2 {
 }
 html[data-app-open] .app-shell .visit-sheet .panel-heading .subtle {
   display: none;
-}
-html[data-app-open] .app-shell .visit-sheet .transcript-edit {
-  margin-left: auto;
-  display: flex;
-  align-items: center;
-  gap: 7px;
-  padding: 7px 3px;
-  min-height: 36px;
-  font-size: 12px;
-  color: var(--muted);
 }
 html[data-app-open] .app-shell .visit-sheet .transcript-tools {
   margin-bottom: 16px;
@@ -2531,16 +2594,6 @@ html[data-app-open] .app-shell .visit-sheet .sheet-warning {
   font-size: 13px;
   color: var(--muted);
 }
-@keyframes visit-reveal {
-  from {
-    opacity: 0;
-    transform: translateY(-5px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
 @media (max-width: 1100px) {
   html[data-app-open] .app-shell .visit-sheet .clinical-grid {
     grid-template-columns: minmax(0, 1fr);
@@ -2567,13 +2620,10 @@ html[data-app-open] .app-shell .visit-sheet .sheet-warning {
     font-size: 13px;
     padding: 10px 12px;
   }
-  html[data-app-open] .app-shell .visit-sheet .patient-details-popover {
-    top: calc(100% + 6px);
-  }
   html[data-app-open]
     .app-shell
     .visit-sheet
-    :is(.transcript-edit, .patient-edit, .visit-actions > .button) {
+    .visit-actions > .button {
     min-height: 44px;
   }
   html[data-app-open] .app-shell .visit-sheet :is(textarea, input, select) {
@@ -2615,15 +2665,6 @@ html[data-app-open]
   .visit-sheet
   .transcript-tools:has(> span:only-child) {
   display: none;
-}
-html[data-app-open]
-  .app-shell
-  .visit-sheet
-  .clinical-grid
-  > section
-  > .panel-heading
-  .transcript-edit {
-  padding-right: 0;
 }
 html[data-app-open] .app-shell .visit-sheet .create-sheet-document {
   display: flex;
@@ -6217,10 +6258,6 @@ html[data-app-open] .app-shell .visit-focus .transcript-panel > .panel-heading {
   gap: 10px;
   margin-bottom: 18px;
 }
-html[data-app-open] .app-shell .visit-focus .transcript-edit {
-  margin: 0;
-  order: 0;
-}
 html[data-app-open] .app-shell .visit-focus .transcript-expand {
   order: 1;
 }
@@ -6700,66 +6737,6 @@ html[data-app-open][data-reduced-motion="true"]
 }
 
 /* Keep edit/done affordances rounded and stable as their labels change. */
-html[data-app-open]
-  .app-shell
-  .visit-focus
-  .clinical-grid
-  > section
-  > .panel-heading
-  .transcript-edit {
-  justify-content: center;
-  min-width: 102px;
-  min-height: 38px;
-  padding: 8px 13px;
-  border: 0;
-  border-radius: 12px;
-  background: transparent;
-  color: var(--muted);
-  transition:
-    background-color 220ms ease,
-    color 220ms ease;
-}
-html[data-app-open]
-  .app-shell
-  .visit-focus
-  .clinical-grid
-  > section
-  > .panel-heading
-  .transcript-edit:is(:hover, [aria-pressed="true"]) {
-  background: var(--ws-soft);
-  color: var(--ink);
-}
-@media (pointer: coarse) {
-  html[data-app-open]
-    .app-shell
-    .visit-focus
-    .clinical-grid
-    > section
-    > .panel-heading
-    .transcript-edit {
-    min-height: 44px;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  html[data-app-open]
-    .app-shell
-    .visit-focus
-    .clinical-grid
-    > section
-    > .panel-heading
-    .transcript-edit {
-    transition: none;
-  }
-}
-html[data-app-open][data-reduced-motion="true"]
-  .app-shell
-  .visit-focus
-  .clinical-grid
-  > section
-  > .panel-heading
-  .transcript-edit {
-  transition: none;
-}
 
 /* The reading view has one labelled collapse control in the text toolbar. */
 html[data-app-open] .app-shell .visit-focus .transcript-expand {
@@ -7282,35 +7259,6 @@ html[data-app-open]
   .app-shell
   .visit-timeline
   .visit-transcript-tools
-  .transcript-edit {
-  display: inline-flex;
-  justify-content: center;
-  gap: 7px;
-  min-width: 102px;
-  min-height: 40px;
-  margin: 0;
-  padding: 8px 13px;
-  border: 0;
-  border-radius: 12px;
-  background: transparent;
-  color: var(--muted);
-  font-size: 12px;
-  transition:
-    background-color 220ms ease,
-    color 220ms ease;
-}
-html[data-app-open]
-  .app-shell
-  .visit-timeline
-  .visit-transcript-tools
-  .transcript-edit:is(:hover, [aria-pressed="true"]) {
-  background: var(--ws-soft);
-  color: var(--ink);
-}
-html[data-app-open]
-  .app-shell
-  .visit-timeline
-  .visit-transcript-tools
   > .subtle {
   display: none;
 }
@@ -7368,6 +7316,9 @@ html[data-app-open] .app-shell .visit-timeline .segment-text {
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
+html[data-app-open] .app-shell .visit-timeline .segment-text[data-editable="true"] {
+  cursor: text;
+}
 html[data-app-open] .app-shell .visit-timeline .segment-meta {
   min-height: 22px;
 }
@@ -7394,37 +7345,18 @@ html[data-app-open]
     min-width: 0;
     white-space: normal;
   }
+  html[data-app-open] .app-shell .visit-sheet .visit-actions {
+    position: relative;
+  }
+  html[data-app-open] .app-shell .visit-sheet .visit-action-menu {
+    position: static;
+  }
   html[data-app-open]
     .app-shell
     .visit-timeline
     .transcript-content:has(.transcript-segment) {
     --timeline-gap: 20px;
   }
-}
-@media (pointer: coarse) {
-  html[data-app-open]
-    .app-shell
-    .visit-timeline
-    .visit-transcript-tools
-    .transcript-edit {
-    min-height: 44px;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  html[data-app-open]
-    .app-shell
-    .visit-timeline
-    .visit-transcript-tools
-    .transcript-edit {
-    transition: none;
-  }
-}
-html[data-app-open][data-reduced-motion="true"]
-  .app-shell
-  .visit-timeline
-  .visit-transcript-tools
-  .transcript-edit {
-  transition: none;
 }
 
 /* Expanded reading: one continuous conversation, with a separate speaker margin. */
@@ -7510,6 +7442,27 @@ html[data-app-open]
     > :not(.segment-meta) {
     grid-column: 2;
   }
+}
+
+html[data-app-open] .app-shell .visit-timeline .transcript-segment textarea.visit-inline-transcript {
+  max-width: 66ch;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  box-shadow: none;
+  font-family: inherit;
+  font-size: 17px;
+  line-height: 1.75;
+  color: var(--ink);
+  outline: 1px solid var(--line);
+  outline-offset: 4px;
+}
+html[data-app-open] .app-shell .visit-timeline.visit-full-text .transcript-segment textarea.visit-inline-transcript {
+  max-width: 78ch;
+  font-size: clamp(18px, 1.5vw, 21px);
+  line-height: 1.8;
 }
 
 /* Readable visit navigation; scoped away from the app menu and clinical panels. */
@@ -9107,8 +9060,7 @@ html[data-app-open] .app-shell .visit-menu-trigger > button[aria-expanded="true"
 
 
 /* Patient information stays beside the transcript, without an intermediate screen. */
-.visit-sheet { animation: visit-workspace-arrive 420ms cubic-bezier(.22, 1, .36, 1) both; }
-.visit-patient-editor { border: 1px solid var(--line); border-radius: 20px; padding: 22px; margin: 0 0 24px; min-width: 0; animation: visit-workspace-arrive 340ms cubic-bezier(.22, 1, .36, 1) both; }
+.visit-patient-editor { border: 1px solid var(--line); border-radius: 20px; padding: 22px; margin: 0 0 24px; min-width: 0; }
 .visit-patient-card-heading { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-bottom: 18px; }
 .visit-patient-card-heading h2 { font-size: 17px; margin: 0; }
 .visit-patient-card-heading .text-button { min-height: 44px; }
@@ -9120,11 +9072,7 @@ html[data-app-open] .app-shell .visit-menu-trigger > button[aria-expanded="true"
 .visit-patient-picker .patient-picker-results { max-height: 240px; overflow: auto; }
 .visit-patient-picker .patient-picker-results button { width: 100%; text-align: left; }
 .visit-patient-picker small { display: block; color: var(--muted); margin-top: 4px; }
-.visit-edit-patient { min-height: 40px; margin-top: 6px; font-size: 13px; color: var(--muted); }
-@keyframes visit-workspace-arrive { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
 @media (max-width: 560px) {
   .visit-patient-editor { padding: 16px; }
   .visit-patient-fields { grid-template-columns: minmax(0, 1fr); }
 }
-@media (prefers-reduced-motion: reduce) { .visit-sheet, .visit-patient-editor { animation: none; } }
-html[data-reduced-motion="true"] .visit-sheet, html[data-reduced-motion="true"] .visit-patient-editor { animation: none; }

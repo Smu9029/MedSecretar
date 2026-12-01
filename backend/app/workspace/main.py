@@ -205,7 +205,8 @@ def create_encounter(body:EncounterBody,user=Depends(require_user)):
         if body.patient_id or body.patient is not None:
             raise HTTPException(422, 'Выберите новый приём или существующего пациента')
         body.patient = PatientBody(name='Новый пациент')
-    if not body.title.strip():
+    title = 'Новый приём' if body.new_patient and 'title' not in body.model_fields_set else body.title
+    if not title.strip():
         raise HTTPException(422, 'Укажите название приёма')
     if body.patient is not None:
         validate_patient(body.patient)
@@ -228,7 +229,7 @@ def create_encounter(body:EncounterBody,user=Depends(require_user)):
             if body.new_patient:
                 c.execute('INSERT INTO encounter_patient_drafts VALUES(?)', (patient_id,))
             audit(c,'patient_created',patient_id)
-        c.execute('INSERT INTO encounters VALUES(?,?,?,?,?,?,?,?,?,?,?,?)',(id,patient_id,body.title.strip(),now(),'draft',None,'[]',1,dump(empty_card()),None,'',now()))
+        c.execute('INSERT INTO encounters VALUES(?,?,?,?,?,?,?,?,?,?,?,?)',(id,patient_id,title.strip(),now(),'draft',None,'[]',1,dump(empty_card()),None,'',now()))
         audit(c,'encounter_created',id)
         return encounter_detail(c,id)
 class EncounterPatientBody(BaseModel):
@@ -249,6 +250,23 @@ def set_encounter_patient(id:str,body:EncounterPatientBody,user=Depends(require_
 @app.get('/api/encounters/{id}')
 def encounter(id:str,user=Depends(require_user)):
     with db() as c:return encounter_detail(c,id)
+
+class EncounterTitle(BaseModel):
+    title: str = Field(min_length=1, max_length=200)
+
+@app.put('/api/encounters/{id}/title')
+def rename_encounter(id: str, body: EncounterTitle, user=Depends(require_user)):
+    title = body.title.strip()
+    if not title:
+        raise HTTPException(422, 'Укажите название приёма')
+    with db() as c:
+        c.execute('BEGIN IMMEDIATE')
+        previous = get_encounter(c, id)
+        if title != previous['title']:
+            c.execute('UPDATE encounters SET title=? WHERE id=?', (title, id))
+            audit(c, 'encounter_renamed', id)
+    return {'title': title}
+
 class Segment(BaseModel):
     speaker: str = Field(max_length=100)
     text: str = Field(max_length=20000)

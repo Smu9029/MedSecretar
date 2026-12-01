@@ -13,6 +13,7 @@ import MedicalAnalysis from "./MedicalAnalysis";
 import PhraseEditor from "./PhraseEditor";
 import SpeechDictionary from "./SpeechDictionary";
 import VisitPatientDetails from "./VisitPatientDetails";
+import VisitTitle from "./VisitTitle";
 import {
   ArrowUpRight,
   Minimize2,
@@ -24,16 +25,25 @@ import {
   FileText,
   Globe,
   Loader2,
+  MoreHorizontal,
   Paperclip,
   Plus,
   RotateCcw,
   ShieldCheck,
-  Pencil,
   Trash2,
   X,
 } from "./WorkspaceIcons";
-import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import {
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type Dispatch,
+  type SetStateAction,
+} from "react";
+import { flushSync } from "react-dom";
 import { api } from "./api";
+import { caretAtPoint, textEntryFocused, textOffset } from "./inline-caret";
 import { transcriptMarks } from "./transcript-highlights";
 import type { MedicalField, MedicalLink } from "./medical";
 import DocumentSuggestions from "./DocumentSuggestions";
@@ -56,7 +66,7 @@ export function VisitWorkspace({
   ask,
 }: {
   encounter: Encounter;
-  setEncounter: (e: Encounter) => void;
+  setEncounter: Dispatch<SetStateAction<Encounter | null>>;
   refresh: () => Promise<void>;
   action: (k: string, f: () => Promise<void>) => Promise<void>;
   busy: string;
@@ -201,33 +211,25 @@ export function VisitWorkspace({
     setFullText(expand);
     setTab("record");
   }
-  const [editingText, setEditingText] = useState(false);
-  const [patientOpen, setPatientOpen] = useState(false);
-  const [patientPinned, setPatientPinned] = useState(false);
+  const [inlineEdit, setInlineEdit] = useState<{
+    index: number;
+    offset: number;
+  } | null>(null);
+  const inlineTyped = useRef(false);
+  const [titleDirty, setTitleDirty] = useState(false);
   const [patientEditing, setPatientEditing] = useState(false);
   const [patientDirty, setPatientDirty] = useState(false);
-  const patientRef = useRef<HTMLDivElement>(null);
   const actionMenuRef = useRef<HTMLDetailsElement>(null);
-  const patientTimer = useRef<ReturnType<typeof setTimeout> | undefined>(
-    undefined,
-  );
   useEffect(() => {
     const close = (event: PointerEvent) => {
-      if (!actionMenuRef.current?.contains(event.target as Node))
-        actionMenuRef.current?.removeAttribute("open");
       if (
-        !patientRef.current?.contains(event.target as Node) &&
+        !actionMenuRef.current?.contains(event.target as Node) &&
         !(event.target as Element).closest(".patient-action-menu")
-      ) {
-        setPatientOpen(false);
-        setPatientPinned(false);
-      }
+      )
+        actionMenuRef.current?.removeAttribute("open");
     };
     document.addEventListener("pointerdown", close);
-    return () => {
-      document.removeEventListener("pointerdown", close);
-      clearTimeout(patientTimer.current);
-    };
+    return () => document.removeEventListener("pointerdown", close);
   }, []);
   const [medicalDirty, setMedicalDirty] = useState(false);
   const uploadRef = useRef<HTMLInputElement>(null);
@@ -241,9 +243,63 @@ export function VisitWorkspace({
   }, [JSON.stringify(e.card), e.notes]);
   useEffect(() => {
     setDirty(
-      textDirty || cardDirty || medicalDirty || speechDirty || patientDirty,
+      textDirty ||
+        cardDirty ||
+        medicalDirty ||
+        speechDirty ||
+        patientDirty ||
+        titleDirty,
     );
-  }, [textDirty, cardDirty, medicalDirty, speechDirty, patientDirty]);
+  }, [
+    textDirty,
+    cardDirty,
+    medicalDirty,
+    speechDirty,
+    patientDirty,
+    titleDirty,
+  ]);
+  const transcriptLocked =
+    !!busy || applyingAudio || speechDirty || !!voiceActivity.pending;
+
+  function openInlineText(index: number, offset: number) {
+    inlineTyped.current = false;
+    setInlineEdit({ index, offset });
+    setSelectedAnnotation(null);
+  }
+
+  function addSegment() {
+    if (transcriptLocked || segments.length >= 500) return;
+    setSegments([
+      ...segments,
+      {
+        speaker: segments.length % 2 ? "Врач" : "Пациент",
+        text: "",
+        time: "",
+      },
+    ]);
+    setTextDirty(true);
+    openInlineText(segments.length, 0);
+  }
+
+  function openPatientEditor() {
+    actionMenuRef.current?.removeAttribute("open");
+    setPatientEditing(true);
+  }
+
+  function saveTitle(title: string) {
+    void action("renameVisit", async () => {
+      const updated = await api<{ title: string }>(
+        "/encounters/" + e.id + "/title",
+        "PUT",
+        { title },
+      );
+      setEncounter((current) =>
+        current?.id === e.id ? { ...current, title: updated.title } : current,
+      );
+      setTitleDirty(false);
+      await refresh();
+    });
+  }
   function closePhrase(index: number) {
     setEditingPhrase(null);
     setSpeechDirty(false);
@@ -354,19 +410,71 @@ export function VisitWorkspace({
         >
           ···
         </summary>
-        <div
-          className="visit-action-options"
-          onClick={() => actionMenuRef.current?.removeAttribute("open")}
-        >
+        <div className="visit-action-options">
+          <section
+            className="visit-menu-patient"
+            aria-label={t("Сведения пациента", "Patient details")}
+          >
+            <dl>
+              {!e.patient.provisional && (
+                <div>
+                  <dt>{t("Пациент", "Patient")}</dt>
+                  <dd>{e.patient.name}</dd>
+                </div>
+              )}
+              <div>
+                <dt>{t("Дата рождения", "Date of birth")}</dt>
+                <dd>
+                  {e.patient.birth_date
+                    ? date(e.patient.birth_date)
+                    : t("Не указана", "Not specified")}
+                </dd>
+              </div>
+              <div>
+                <dt>{t("Дата приёма", "Visit date")}</dt>
+                <dd>{date(e.date)}</dd>
+              </div>
+              {e.patient.note && (
+                <div>
+                  <dt>{t("Примечание", "Note")}</dt>
+                  <dd>{e.patient.note}</dd>
+                </div>
+              )}
+            </dl>
+            <PatientActions
+              patient={e.patient}
+              onEdit={openPatientEditor}
+              lang={lang}
+              ask={(title, message, run) => {
+                actionMenuRef.current?.removeAttribute("open");
+                ask(title, message, run);
+              }}
+              notify={notify}
+              onChanged={async (patient) => {
+                if (!patient) patientDeleted();
+                else
+                  setEncounter((current) =>
+                    current?.id === e.id
+                      ? {
+                          ...current,
+                          patient: { ...current.patient, ...patient },
+                        }
+                      : current,
+                  );
+                await refresh();
+              }}
+            />
+          </section>
           <Button
             disabled={!!busy || applyingAudio || speechDirty}
-            onClick={() =>
-              action("proposals", async () => {
+            onClick={() => {
+              actionMenuRef.current?.removeAttribute("open");
+              void action("proposals", async () => {
                 if (textDirty) await saveText();
                 if (cardDirty) await saveCard();
                 setSuggestionsOpen(true);
-              })
-            }
+              });
+            }}
           >
             <FileText size={16} />
             {t("Подготовить документы", "Prepare documents")}
@@ -374,7 +482,8 @@ export function VisitWorkspace({
           <button
             className="icon-button"
             aria-label={tr("Удалить приём")}
-            onClick={() =>
+            onClick={() => {
+              actionMenuRef.current?.removeAttribute("open");
               ask(
                 tr("Удалить приём?"),
                 tr(
@@ -386,8 +495,8 @@ export function VisitWorkspace({
                   await refresh();
                   back();
                 },
-              )
-            }
+              );
+            }}
           >
             <Trash2 size={18} />
             <span>{t("Удалить приём", "Delete visit")}</span>
@@ -475,20 +584,6 @@ export function VisitWorkspace({
           <ArrowUpRight size={19} />
         )}
       </button>
-      <button
-        className="text-button transcript-edit"
-        aria-pressed={editingText || editingPhrase !== null}
-        disabled={applyingAudio || speechDirty || !!voiceActivity.pending}
-        onClick={() => {
-          if (segments.length) {
-            setSpeechDirty(true);
-            setEditingPhrase(0);
-          } else setEditingText(!editingText);
-        }}
-      >
-        <Pencil size={14} />
-        {editingText ? t("Готово", "Done") : t("Изменить", "Edit")}
-      </button>
       <span className="subtle">
         v{e.input_version} · {segments.length} {t("фрагментов", "segments")}
       </span>
@@ -519,129 +614,13 @@ export function VisitWorkspace({
         </button>
       </div>
       <div className="page-heading visit-heading">
-        <div
-          className="visit-person"
-          ref={patientRef}
-          onPointerEnter={(event) => {
-            if (event.pointerType === "mouse") {
-              clearTimeout(patientTimer.current);
-              setPatientOpen(true);
-            }
-          }}
-          onPointerLeave={() => {
-            if (!patientPinned)
-              patientTimer.current = setTimeout(
-                () => setPatientOpen(false),
-                180,
-              );
-          }}
-          onBlur={(event) => {
-            if (
-              event.relatedTarget &&
-              !event.currentTarget.contains(event.relatedTarget as Node) &&
-              !(event.relatedTarget as Element).closest(".patient-action-menu")
-            ) {
-              setPatientOpen(false);
-              setPatientPinned(false);
-            }
-          }}
-          onKeyDown={(event) => {
-            if (event.key === "Escape") {
-              setPatientOpen(false);
-              setPatientPinned(false);
-            }
-          }}
-        >
-          <div>
-            <h1>
-              <button
-                className="patient-name-trigger"
-                type="button"
-                aria-expanded={patientOpen}
-                aria-controls="visit-patient-details"
-                onFocus={() => setPatientOpen(true)}
-                onClick={() => {
-                  const next = !patientPinned;
-                  setPatientPinned(next);
-                  setPatientOpen(next);
-                }}
-              >
-                {e.patient.provisional
-                  ? t("Новый приём", "New visit")
-                  : e.patient.name}
-                <ChevronRight className="patient-name-chevron" size={16} />
-              </button>
-            </h1>
-            <button
-              className="text-button visit-edit-patient"
-              type="button"
-              onClick={() => {
-                setPatientOpen(false);
-                setPatientPinned(false);
-                setPatientEditing(true);
-              }}
-            >
-              <Pencil size={15} />{" "}
-              {e.patient.provisional
-                ? t("Добавить сведения пациента", "Add patient details")
-                : t("Сведения пациента", "Patient details")}
-            </button>
-          </div>
-          {patientOpen && (
-            <section
-              id="visit-patient-details"
-              className="patient-details-popover"
-              aria-label={t("Сведения пациента", "Patient details")}
-            >
-              <dl>
-                <div>
-                  <dt>{t("Дата рождения", "Date of birth")}</dt>
-                  <dd>
-                    {e.patient.birth_date
-                      ? date(e.patient.birth_date)
-                      : t("Не указана", "Not specified")}
-                  </dd>
-                </div>
-                <div>
-                  <dt>{t("Дата приёма", "Visit date")}</dt>
-                  <dd>{date(e.date)}</dd>
-                </div>
-                {e.patient.note && (
-                  <div>
-                    <dt>{t("Примечание", "Note")}</dt>
-                    <dd>{e.patient.note}</dd>
-                  </div>
-                )}
-              </dl>
-              <PatientActions
-                patient={e.patient}
-                onOpen={() => {
-                  clearTimeout(patientTimer.current);
-                  setPatientPinned(true);
-                }}
-                onEdit={() => {
-                  setPatientOpen(false);
-                  setPatientPinned(false);
-                  setPatientEditing(true);
-                }}
-                lang={lang}
-                ask={ask}
-                notify={notify}
-                onChanged={async (patient) => {
-                  if (!patient) {
-                    patientDeleted();
-                  } else {
-                    setEncounter({
-                      ...e,
-                      patient: { ...e.patient, ...patient },
-                    });
-                  }
-                  await refresh();
-                }}
-              />
-            </section>
-          )}
-        </div>
+        <VisitTitle
+          title={e.title}
+          label={t("Название приёма", "Visit title")}
+          disabled={busy === "renameVisit"}
+          onSave={saveTitle}
+          onDirty={setTitleDirty}
+        />
       </div>
       {patientEditing && (
         <VisitPatientDetails
@@ -858,50 +837,27 @@ export function VisitWorkspace({
                               {tr(s.speaker) || t("Участник", "Speaker")}
                             </span>
                             <span>{s.time || "—"}</span>
-                            {editingPhrase !== i && !editingText && (
+                            {editingPhrase !== i && (
                               <button
                                 type="button"
                                 className="phrase-edit-trigger"
                                 aria-label={
                                   t(
-                                    "Редактировать реплику ",
-                                    "Edit utterance ",
+                                    "Действия с репликой ",
+                                    "Utterance actions ",
                                   ) +
                                   (i + 1)
                                 }
-                                disabled={
-                                  !!busy ||
-                                  applyingAudio ||
-                                  speechDirty ||
-                                  !!voiceActivity.pending ||
-                                  textDirty
-                                }
+                                disabled={transcriptLocked || textDirty}
                                 onClick={() => {
                                   setSpeechDirty(true);
                                   setEditingPhrase(i);
                                   setSelectedAnnotation(null);
                                 }}
                               >
-                                <Pencil size={14} />
-                                <span>{t("Изменить", "Edit")}</span>
+                                <MoreHorizontal size={16} />
                               </button>
                             )}
-                            <button
-                              hidden={!editingText}
-                              disabled={
-                                applyingAudio ||
-                                speechDirty ||
-                                !!voiceActivity.pending
-                              }
-                              className="icon-button"
-                              aria-label={tr("Удалить фрагмент ") + (i + 1)}
-                              onClick={() => {
-                                setSegments(segments.filter((_, j) => i !== j));
-                                setTextDirty(true);
-                              }}
-                            >
-                              <X size={13} />
-                            </button>
                           </div>
                           {editingPhrase === i ? (
                             <PhraseEditor
@@ -912,6 +868,13 @@ export function VisitWorkspace({
                               lang={lang}
                               onDirty={setSpeechDirty}
                               onCancel={() => closePhrase(i)}
+                              onRemove={() => {
+                                setSegments(
+                                  segments.filter((_, index) => index !== i),
+                                );
+                                setTextDirty(true);
+                                closePhrase(i);
+                              }}
                               onSave={async (parts, mergePrevious) => {
                                 setApplyingAudio(true);
                                 try {
@@ -942,22 +905,102 @@ export function VisitWorkspace({
                                 }
                               }}
                             />
-                          ) : !editingText ? (
+                          ) : inlineEdit?.index === i ? (
+                            <AutoGrowTextarea
+                              className="segment-text visit-inline-transcript"
+                              aria-label={tr("Текст фрагмента ") + (i + 1)}
+                              value={s.text}
+                              rows={1}
+                              maxLength={20000}
+                              readOnly={transcriptLocked}
+                              initialSelection={inlineEdit.offset}
+                              onBlur={() =>
+                                setInlineEdit((current) =>
+                                  current?.index === i ? null : current,
+                                )
+                              }
+                              onChange={(event) => {
+                                const text = event.target.value;
+                                inlineTyped.current = true;
+                                setSegments((current) =>
+                                  current.map((part, index) =>
+                                    index === i ? { ...part, text } : part,
+                                  ),
+                                );
+                                setTextDirty(true);
+                              }}
+                            />
+                          ) : (
                             <p
                               className="segment-text"
-                              onDoubleClick={(event) => {
+                              data-editable={!transcriptLocked}
+                              tabIndex={transcriptLocked ? undefined : 0}
+                              onPointerMove={(event) => {
                                 if (
-                                  !busy &&
-                                  !applyingAudio &&
-                                  !speechDirty &&
-                                  !voiceActivity.pending &&
-                                  !textDirty &&
-                                  !(event.target as Element).closest("button")
-                                ) {
-                                  setSpeechDirty(true);
-                                  setEditingPhrase(i);
-                                  setSelectedAnnotation(null);
-                                }
+                                  transcriptLocked ||
+                                  event.pointerType !== "mouse" ||
+                                  event.buttons ||
+                                  (event.target as Element).closest("button")
+                                )
+                                  return;
+                                if (
+                                  textEntryFocused() &&
+                                  (!document.activeElement?.matches(
+                                    ".visit-inline-transcript",
+                                  ) ||
+                                    inlineTyped.current)
+                                )
+                                  return;
+                                const element = event.currentTarget;
+                                const caret = caretAtPoint(
+                                  element,
+                                  event.clientX,
+                                  event.clientY,
+                                );
+                                if (caret)
+                                  openInlineText(
+                                    i,
+                                    Math.min(
+                                      s.text.length,
+                                      textOffset(element, caret),
+                                    ),
+                                  );
+                              }}
+                              onClick={(event) => {
+                                if (
+                                  transcriptLocked ||
+                                  (event.target as Element).closest("button")
+                                )
+                                  return;
+                                const element = event.currentTarget;
+                                const touch =
+                                  (event.nativeEvent as PointerEvent)
+                                    .pointerType === "touch" ||
+                                  matchMedia("(pointer: coarse)").matches;
+                                const caret = touch
+                                  ? null
+                                  : caretAtPoint(
+                                      element,
+                                      event.clientX,
+                                      event.clientY,
+                                    );
+                                const offset = caret
+                                  ? Math.min(
+                                      s.text.length,
+                                      textOffset(element, caret),
+                                    )
+                                  : s.text.length;
+                                flushSync(() => openInlineText(i, offset));
+                              }}
+                              onKeyDown={(event) => {
+                                if (
+                                  transcriptLocked ||
+                                  event.target !== event.currentTarget ||
+                                  event.key !== "Enter"
+                                )
+                                  return;
+                                event.preventDefault();
+                                openInlineText(i, s.text.length);
                               }}
                             >
                               {marks[i]?.length
@@ -1029,33 +1072,11 @@ export function VisitWorkspace({
                                 : s.text ||
                                   t("Пустой фрагмент", "Empty segment")}
                             </p>
-                          ) : (
-                            <textarea
-                              aria-label={tr("Текст фрагмента ") + (i + 1)}
-                              disabled={
-                                applyingAudio ||
-                                speechDirty ||
-                                !!voiceActivity.pending
-                              }
-                              value={s.text}
-                              rows={Math.max(2, Math.ceil(s.text.length / 65))}
-                              maxLength={20000}
-                              onChange={(ev) => {
-                                setSegments(
-                                  segments.map((seg, j) =>
-                                    i === j
-                                      ? { ...seg, text: ev.target.value }
-                                      : seg,
-                                  ),
-                                );
-                                setTextDirty(true);
-                              }}
-                            />
                           )}
                           <div
                             id={"annotation-detail-" + i}
                             hidden={
-                              editingText ||
+                              inlineEdit?.index === i ||
                               editingPhrase !== null ||
                               selectedAnnotation?.segment !== i ||
                               !marks[i]?.some(
@@ -1128,55 +1149,45 @@ export function VisitWorkspace({
                         )}
                         text=""
                       >
-                        <Button onClick={() => setEditingText(true)}>
+                        <Button
+                          onClick={addSegment}
+                          disabled={transcriptLocked}
+                        >
                           {t("Добавить текст", "Add text")}
                         </Button>
                       </Empty>
                     )}
                   </div>
                 )}
-                <div
-                  className="transcript-bottom"
-                  hidden={!editingText && !textDirty}
-                >
-                  <Button
-                    variant="ghost"
-                    disabled={!!busy || applyingAudio || speechDirty}
-                    onClick={() => {
-                      setEditingText(true);
-                      setSegments([
-                        ...segments,
-                        {
-                          speaker: segments.length % 2 ? "Врач" : "Пациент",
-                          text: "",
-                          time: "",
-                        },
-                      ]);
-                      setTextDirty(true);
-                    }}
-                  >
-                    <Plus size={16} />
-                    {t("Добавить фрагмент", "Add segment")}
-                  </Button>
-                  <Button
-                    disabled={
-                      !textDirty || !!busy || applyingAudio || speechDirty
-                    }
-                    onClick={() =>
-                      action("saveText", async () => {
-                        await saveText();
-                        notify("Текст сохранён");
-                      })
-                    }
-                  >
-                    {busy === "saveText" ? (
-                      <Loader2 className="spin" size={15} />
-                    ) : (
-                      <Check size={15} />
-                    )}{" "}
-                    {t("Сохранить текст", "Save text")}
-                  </Button>
-                </div>
+                {(!translation || !e.analysis || e.analysis_stale) &&
+                  (segments.length > 0 || textDirty) && (
+                    <div className="transcript-bottom">
+                      <Button
+                        variant="ghost"
+                        disabled={transcriptLocked || segments.length >= 500}
+                        onClick={addSegment}
+                      >
+                        <Plus size={16} />
+                        {t("Добавить фрагмент", "Add segment")}
+                      </Button>
+                      <Button
+                        disabled={!textDirty || transcriptLocked}
+                        onClick={() =>
+                          action("saveText", async () => {
+                            await saveText();
+                            notify("Текст сохранён");
+                          })
+                        }
+                      >
+                        {busy === "saveText" ? (
+                          <Loader2 className="spin" size={15} />
+                        ) : (
+                          <Check size={15} />
+                        )}{" "}
+                        {t("Сохранить текст", "Save text")}
+                      </Button>
+                    </div>
+                  )}
               </section>
               <section
                 className="panel clinical-card"
