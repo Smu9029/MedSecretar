@@ -1,0 +1,582 @@
+{
+  "pdf_sha256": "c9cd92868bcb5f32083015660951644dc6b7624708c3e12eee7d78981158d74a",
+  "revision": 2,
+  "fields": [
+    {
+      "id": "auto_p0_414_370",
+      "label": "Дата направления",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.3495025,
+        "y": 0.2077465,
+        "width": 0.2562189,
+        "height": 0.0114437
+      },
+      "kind": "text",
+      "font_size": 7.1,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_1040_370",
+      "label": "Дата регистрации в СОКБ",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.869403,
+        "y": 0.2077465,
+        "width": 0.0659204,
+        "height": 0.0114437
+      },
+      "kind": "text",
+      "font_size": 7.1,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_493_440",
+      "label": "Направившая медицинская организация",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.4154229,
+        "y": 0.2491197,
+        "width": 0.5186567,
+        "height": 0.0114437
+      },
+      "kind": "text",
+      "font_size": 7.1,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_580_496",
+      "label": "ФИО направившего врача",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.4863184,
+        "y": 0.2825704,
+        "width": 0.4502488,
+        "height": 0.0114437
+      },
+      "kind": "text",
+      "font_size": 7.1,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_429_527",
+      "label": "Контактный телефон направившего врача",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.3631841,
+        "y": 0.3001761,
+        "width": 0.2848259,
+        "height": 0.0114437
+      },
+      "kind": "text",
+      "font_size": 7.1,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_862_527",
+      "label": "Электронная почта направившего врача",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.7263682,
+        "y": 0.3001761,
+        "width": 0.2114428,
+        "height": 0.0114437
+      },
+      "kind": "text",
+      "font_size": 7.1,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_492_612",
+      "label": "ФИО пациента",
+      "semantic_key": "patient.full_name",
+      "page": 0,
+      "box": {
+        "x": 0.4154229,
+        "y": 0.3521127,
+        "width": 0.5211443,
+        "height": 0.0114437
+      },
+      "kind": "text",
+      "font_size": 7.1,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_492_645",
+      "label": "Дата рождения",
+      "semantic_key": "patient.birth_date",
+      "page": 0,
+      "box": {
+        "x": 0.4154229,
+        "y": 0.3705986,
+        "width": 0.2151741,
+        "height": 0.0114437
+      },
+      "kind": "date",
+      "font_size": 7.1,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_871_645",
+      "label": "Паспорт",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.7313433,
+        "y": 0.3705986,
+        "width": 0.2052239,
+        "height": 0.0114437
+      },
+      "kind": "text",
+      "font_size": 7.1,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_492_677",
+      "label": "Страховая компания",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.4154229,
+        "y": 0.3890845,
+        "width": 0.2151741,
+        "height": 0.0114437
+      },
+      "kind": "text",
+      "font_size": 7.1,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_871_678",
+      "label": "ОКАТО",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.7313433,
+        "y": 0.3890845,
+        "width": 0.2052239,
+        "height": 0.0114437
+      },
+      "kind": "text",
+      "font_size": 7.1,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_493_708",
+      "label": "Номер полиса ОМС",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.4154229,
+        "y": 0.4084507,
+        "width": 0.2151741,
+        "height": 0.0114437
+      },
+      "kind": "text",
+      "font_size": 7.1,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_871_708",
+      "label": "СНИЛС",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.7313433,
+        "y": 0.4084507,
+        "width": 0.2052239,
+        "height": 0.0114437
+      },
+      "kind": "text",
+      "font_size": 7.1,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_294_739",
+      "label": "Адрес",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.2475124,
+        "y": 0.4269366,
+        "width": 0.6890547,
+        "height": 0.0114437
+      },
+      "kind": "text",
+      "font_size": 7.1,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_410_772",
+      "label": "Контактный телефон пациента",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.3420398,
+        "y": 0.4454225,
+        "width": 0.3059701,
+        "height": 0.0114437
+      },
+      "kind": "text",
+      "font_size": 7.1,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_862_772",
+      "label": "Электронная почта пациента",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.7263682,
+        "y": 0.4454225,
+        "width": 0.210199,
+        "height": 0.0114437
+      },
+      "kind": "text",
+      "font_size": 7.1,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_495_858",
+      "label": "Клинический диагноз",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.4154229,
+        "y": 0.4850352,
+        "width": 0.5211443,
+        "height": 0.0228873
+      },
+      "kind": "multiline",
+      "font_size": 11.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_495_913",
+      "label": "Сопутствующая патология",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.4154229,
+        "y": 0.5140845,
+        "width": 0.5211443,
+        "height": 0.0264085
+      },
+      "kind": "multiline",
+      "font_size": 11.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p0_730_658",
+      "label": "Причина: признаки прогресса заболевания",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.9079602,
+        "y": 0.5704225,
+        "width": 0.0136816,
+        "height": 0.0088028
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p0_730_678",
+      "label": "Причина: коррекция ранее назначенной терапии",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.9079602,
+        "y": 0.5880282,
+        "width": 0.0136816,
+        "height": 0.0088028
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p0_730_698",
+      "label": "Причина: контроль состояния",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.9079602,
+        "y": 0.6056338,
+        "width": 0.0136816,
+        "height": 0.0088028
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p0_730_720",
+      "label": "Причина: выписка рецепта и получение препарата",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.9079602,
+        "y": 0.625,
+        "width": 0.0136816,
+        "height": 0.0088028
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p0_730_740",
+      "label": "Причина: плановая госпитализация",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.9079602,
+        "y": 0.6426056,
+        "width": 0.0136816,
+        "height": 0.0088028
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p0_730_760",
+      "label": "Причина: консультация после ТКМ",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.9079602,
+        "y": 0.6602113,
+        "width": 0.0136816,
+        "height": 0.0088028
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p0_730_781",
+      "label": "Причина: диспансерное наблюдение или мониторинг здоровья",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.9079602,
+        "y": 0.6786972,
+        "width": 0.0136816,
+        "height": 0.0088028
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_261_1192",
+      "label": "Другая цель обращения",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.2201493,
+        "y": 0.6954225,
+        "width": 0.7164179,
+        "height": 0.0114437
+      },
+      "kind": "text",
+      "font_size": 7.1,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p0_362_855",
+      "label": "Состояние пациента: удовлетворительное",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.4502488,
+        "y": 0.743838,
+        "width": 0.0136816,
+        "height": 0.0088028
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p0_501_855",
+      "label": "Состояние пациента: средней тяжести",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.6231343,
+        "y": 0.743838,
+        "width": 0.0136816,
+        "height": 0.0088028
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p0_659_855",
+      "label": "Состояние пациента: тяжёлое",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.8196517,
+        "y": 0.743838,
+        "width": 0.0136816,
+        "height": 0.0088028
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_275_1373",
+      "label": "Дата и время приёма",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.2325871,
+        "y": 0.8036972,
+        "width": 0.2574627,
+        "height": 0.0114437
+      },
+      "kind": "text",
+      "font_size": 7.1,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_688_1373",
+      "label": "ФИО врача консультанта",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.579602,
+        "y": 0.8036972,
+        "width": 0.1430348,
+        "height": 0.0114437
+      },
+      "kind": "text",
+      "font_size": 7.1,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_874_1373",
+      "label": "Планируемые исследования",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.8656716,
+        "y": 0.8036972,
+        "width": 0.0708955,
+        "height": 0.0114437
+      },
+      "kind": "text",
+      "font_size": 7.1,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p0_359_948",
+      "label": "ТМК",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.4465174,
+        "y": 0.8257042,
+        "width": 0.0136816,
+        "height": 0.0088028
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p0_427_984",
+      "label": "Очная консультация",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.5310945,
+        "y": 0.8573944,
+        "width": 0.0136816,
+        "height": 0.0088028
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p0_490_967",
+      "label": "Консультация срочная",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.6094527,
+        "y": 0.8424296,
+        "width": 0.0136816,
+        "height": 0.0088028
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p0_626_967",
+      "label": "Консультация плановая",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.778607,
+        "y": 0.8424296,
+        "width": 0.0136816,
+        "height": 0.0088028
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1000,
+      "required": false
+    }
+  ]
+}

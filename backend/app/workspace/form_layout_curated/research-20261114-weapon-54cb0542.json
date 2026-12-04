@@ -1,0 +1,390 @@
+{
+  "pdf_sha256": "0cd567ada7cdc67ee11dfdd49c11ca928659645452b5b0b0967b89217af41515",
+  "revision": 3,
+  "fields": [
+    {
+      "id": "auto_p0_676_723",
+      "label": "Серия заключения",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.56759,
+        "y": 0.415677,
+        "width": 0.051217,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_406_955",
+      "label": "День рождения",
+      "semantic_key": "patient.birth_day",
+      "page": 0,
+      "box": {
+        "x": 0.34089,
+        "y": 0.553444,
+        "width": 0.078086,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_567_955",
+      "label": "Месяц рождения",
+      "semantic_key": "patient.birth_month",
+      "page": 0,
+      "box": {
+        "x": 0.476071,
+        "y": 0.553444,
+        "width": 0.178002,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_823_955",
+      "label": "Год рождения",
+      "semantic_key": "patient.birth_year",
+      "page": 0,
+      "box": {
+        "x": 0.691016,
+        "y": 0.553444,
+        "width": 0.087322,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_633_1332",
+      "label": "День выдачи заключения",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.531486,
+        "y": 0.777316,
+        "width": 0.041982,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_751_1332",
+      "label": "Месяц выдачи заключения",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.630563,
+        "y": 0.777316,
+        "width": 0.069689,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_878_1332",
+      "label": "Год выдачи заключения",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.737196,
+        "y": 0.777316,
+        "width": 0.042821,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p0_clinic",
+      "label": "Наименование медицинской организации",
+      "semantic_key": "clinic.name",
+      "page": 0,
+      "box": {
+        "x": 0.144703,
+        "y": 0.142466,
+        "width": 0.369509,
+        "height": 0.024658
+      },
+      "kind": "text",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p0_address",
+      "label": "Адрес медицинской организации",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.144703,
+        "y": 0.23105,
+        "width": 0.369509,
+        "height": 0.022831
+      },
+      "kind": "text",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p0_licence",
+      "label": "Лицензия",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.144703,
+        "y": 0.274886,
+        "width": 0.369509,
+        "height": 0.022831
+      },
+      "kind": "text",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p0_okud",
+      "label": "Код формы по ОКУД",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.711886,
+        "y": 0.126941,
+        "width": 0.138243,
+        "height": 0.015525
+      },
+      "kind": "text",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p0_okpo",
+      "label": "Код учреждения по ОКПО",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.75969,
+        "y": 0.172603,
+        "width": 0.096899,
+        "height": 0.016438
+      },
+      "kind": "text",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p0_certificate_no",
+      "label": "Номер заключения",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.638243,
+        "y": 0.415525,
+        "width": 0.046512,
+        "height": 0.012785
+      },
+      "kind": "text",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p0_patient",
+      "label": "ФИО пациента",
+      "semantic_key": "patient.full_name",
+      "page": 0,
+      "box": {
+        "x": 0.144703,
+        "y": 0.513242,
+        "width": 0.698966,
+        "height": 0.022831
+      },
+      "kind": "text",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p0_region",
+      "label": "Субъект Российской Федерации",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.144703,
+        "y": 0.626484,
+        "width": 0.706718,
+        "height": 0.020091
+      },
+      "kind": "text",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p0_district",
+      "label": "Район регистрации",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.144703,
+        "y": 0.669406,
+        "width": 0.706718,
+        "height": 0.019178
+      },
+      "kind": "text",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p0_city",
+      "label": "Город регистрации",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.144703,
+        "y": 0.707763,
+        "width": 0.366925,
+        "height": 0.021918
+      },
+      "kind": "text",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p0_settlement",
+      "label": "Населённый пункт",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.679587,
+        "y": 0.694064,
+        "width": 0.170543,
+        "height": 0.020091
+      },
+      "kind": "text",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p0_street",
+      "label": "Улица",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.196382,
+        "y": 0.733333,
+        "width": 0.165375,
+        "height": 0.015525
+      },
+      "kind": "text",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p0_house",
+      "label": "Дом",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.408269,
+        "y": 0.733333,
+        "width": 0.193798,
+        "height": 0.015525
+      },
+      "kind": "text",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p0_apartment",
+      "label": "Квартира",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.689922,
+        "y": 0.733333,
+        "width": 0.160207,
+        "height": 0.015525
+      },
+      "kind": "text",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p0_doctor",
+      "label": "ФИО врача",
+      "semantic_key": "doctor.name",
+      "page": 0,
+      "box": {
+        "x": 0.182171,
+        "y": 0.889498,
+        "width": 0.324289,
+        "height": 0.022831
+      },
+      "kind": "text",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p0_seal",
+      "label": "Печать и подпись врача",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.509044,
+        "y": 0.910502,
+        "width": 0.342377,
+        "height": 0.056621
+      },
+      "kind": "protected",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p0_signature",
+      "label": "Подпись врача",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.509044,
+        "y": 0.889498,
+        "width": 0.337209,
+        "height": 0.019178
+      },
+      "kind": "protected",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,1286 @@
+{
+  "pdf_sha256": "cf3cb87b4faefa0eb2eec96d0a820a6edf1df871281c5e7c438f25d9b2d359ab",
+  "revision": 2,
+  "fields": [
+    {
+      "id": "p0_widget0",
+      "label": "ФИО пациента",
+      "semantic_key": "patient.full_name",
+      "page": 0,
+      "box": {
+        "x": 0.7058512438680601,
+        "y": 0.2756049163119212,
+        "width": 0.2610472175284971,
+        "height": 0.03010537678552719
+      },
+      "kind": "text",
+      "font_size": 10.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "p0_widget1",
+      "label": "Номер медицинской карты",
+      "semantic_key": "patient.chart_number",
+      "page": 0,
+      "box": {
+        "x": 0.7058512438680601,
+        "y": 0.30871728520100783,
+        "width": 0.07490328307610405,
+        "height": 0.03063116361505927
+      },
+      "kind": "text",
+      "font_size": 10.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "p0_widget2",
+      "label": "Диагноз по МКБ-10",
+      "semantic_key": "clinical.diagnosis_code",
+      "page": 0,
+      "box": {
+        "x": 0.8997753777039293,
+        "y": 0.30866017458009337,
+        "width": 0.06711711878823398,
+        "height": 0.030654694831396555
+      },
+      "kind": "text",
+      "font_size": 10.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "p0_widget3",
+      "label": "Телефон пациента",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.7058583726562382,
+        "y": 0.34232857739596484,
+        "width": 0.26102459453744237,
+        "height": 0.03061609133269944
+      },
+      "kind": "text",
+      "font_size": 10.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "p0_widget4",
+      "label": "Электронная почта пациента",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.705857208772454,
+        "y": 0.3759348454968019,
+        "width": 0.2610424892506239,
+        "height": 0.03063116361505927
+      },
+      "kind": "text",
+      "font_size": 10.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "p0_widget5",
+      "label": "Дата рождения",
+      "semantic_key": "patient.birth_date",
+      "page": 0,
+      "box": {
+        "x": 0.7058583726562382,
+        "y": 0.40955121305214537,
+        "width": 0.2610067725669973,
+        "height": 0.030612656492841877
+      },
+      "kind": "date",
+      "font_size": 10.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "p0_widget6",
+      "label": "Направляющая клиника",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.706083656911211,
+        "y": 0.5040670349498544,
+        "width": 0.2596134581918759,
+        "height": 0.028502742027531607
+      },
+      "kind": "text",
+      "font_size": 10.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "p0_widget7",
+      "label": "Адрес клиники — строка 1",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.7060859846787794,
+        "y": 0.5355414978895728,
+        "width": 0.25958014201855417,
+        "height": 0.03064126306956564
+      },
+      "kind": "text",
+      "font_size": 10.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "p0_widget8",
+      "label": "Адрес клиники — строка 2",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.7060896218156049,
+        "y": 0.5691696054199517,
+        "width": 0.25956821220976645,
+        "height": 0.030605991878192972
+      },
+      "kind": "text",
+      "font_size": 10.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "p0_widget9",
+      "label": "ФИО направляющего врача",
+      "semantic_key": "doctor.name",
+      "page": 0,
+      "box": {
+        "x": 0.7060824202846904,
+        "y": 0.6028027370444505,
+        "width": 0.25956348393189327,
+        "height": 0.03062947182826373
+      },
+      "kind": "text",
+      "font_size": 10.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "p0_widget10",
+      "label": "Телефон направляющей клиники",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.706093186209694,
+        "y": 0.6363736826876484,
+        "width": 0.2595646478156774,
+        "height": 0.03064295485636113
+      },
+      "kind": "text",
+      "font_size": 10.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "p0_widget11",
+      "label": "Электронная почта клиники",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.7061051160184816,
+        "y": 0.6700068655784137,
+        "width": 0.259540788198102,
+        "height": 0.030607632398721933
+      },
+      "kind": "text",
+      "font_size": 10.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "p0_widget12",
+      "label": "Дата направления",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.7060896218156049,
+        "y": 0.7036467130838279,
+        "width": 0.07464111825372036,
+        "height": 0.030597532944215515
+      },
+      "kind": "date",
+      "font_size": 10.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "p0_widget13",
+      "label": "Подпись врача",
+      "semantic_key": "protected.signature",
+      "page": 0,
+      "box": {
+        "x": 0.8428148762096844,
+        "y": 0.7024254173227894,
+        "width": 0.1235639401743367,
+        "height": 0.032821740424127874
+      },
+      "kind": "protected",
+      "font_size": 10.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "p1_widget0",
+      "label": "Комментарий врача — строка 1",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.034504770996045195,
+        "y": 0.6678313815582115,
+        "width": 0.43159101067448735,
+        "height": 0.025769583560015658
+      },
+      "kind": "text",
+      "font_size": 10.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "p1_widget1",
+      "label": "Комментарий врача — строка 2",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.034496546520398484,
+        "y": 0.6961930080604926,
+        "width": 0.43159923515013404,
+        "height": 0.025964446639096334
+      },
+      "kind": "text",
+      "font_size": 10.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "p1_widget2",
+      "label": "Комментарий врача — строка 3",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.034504770996045195,
+        "y": 0.7247495489081208,
+        "width": 0.43159101067448735,
+        "height": 0.02598792658916709
+      },
+      "kind": "text",
+      "font_size": 10.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "p1_widget3",
+      "label": "Комментарий врача — строка 4",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.03451287499153457,
+        "y": 0.7533514091353616,
+        "width": 0.43158290667899796,
+        "height": 0.025954347184589915
+      },
+      "kind": "text",
+      "font_size": 10.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "p1_widget4",
+      "label": "Комментарий врача — строка 5",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.03449666700055583,
+        "y": 0.7818977992622169,
+        "width": 0.4315991146699767,
+        "height": 0.02599802604367351
+      },
+      "kind": "text",
+      "font_size": 10.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "p1_widget5",
+      "label": "Комментарий врача — строка 6",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.034504770996045195,
+        "y": 0.8104626965112895,
+        "width": 0.43159101067448735,
+        "height": 0.025999717830469
+      },
+      "kind": "text",
+      "font_size": 10.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "p1_widget6",
+      "label": "Комментарий врача — строка 7",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.03451287499153457,
+        "y": 0.8390539958876252,
+        "width": 0.43158290667899796,
+        "height": 0.025965061834294693
+      },
+      "kind": "text",
+      "font_size": 10.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "p1_widget7",
+      "label": "Комментарий врача — строка 8",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.034520978987023936,
+        "y": 0.8676334527563924,
+        "width": 0.4315748026835086,
+        "height": 0.025965113100561127
+      },
+      "kind": "text",
+      "font_size": 10.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "p1_widget8",
+      "label": "Комментарий врача — строка 9",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.034496546520398484,
+        "y": 0.8961673339142144,
+        "width": 0.43159923515013404,
+        "height": 0.025999564031669312
+      },
+      "kind": "text",
+      "font_size": 10.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "p1_widget9",
+      "label": "Комментарий врача — строка 10",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.03450465051588785,
+        "y": 0.9247698093366535,
+        "width": 0.43217631009850305,
+        "height": 0.025999564031669312
+      },
+      "kind": "text",
+      "font_size": 10.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "p1_widget10",
+      "label": "Аппарат — не имеет значения",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.03377823973052599,
+        "y": 0.08145297212078907,
+        "width": 0.005797114179254252,
+        "height": 0.008291908481101512
+      },
+      "kind": "checkbox",
+      "font_size": 10.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "p1_widget11",
+      "label": "Аппарат — NewTom",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.14813212656043173,
+        "y": 0.08182260190247065,
+        "width": 0.005820837404198725,
+        "height": 0.008239821954306992
+      },
+      "kind": "checkbox",
+      "font_size": 10.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "p1_widget12",
+      "label": "Аппарат — Planmeca",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.3104921504404173,
+        "y": 0.08177892304338705,
+        "width": 0.005819673520414558,
+        "height": 0.008204550762934325
+      },
+      "kind": "checkbox",
+      "font_size": 10.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "p1_widget13",
+      "label": "Planmeca — Romexis Viewer",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.31821990231086944,
+        "y": 0.09800500399774346,
+        "width": 0.005161751840045706,
+        "height": 0.007289037775240895
+      },
+      "kind": "checkbox",
+      "font_size": 10.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "p1_widget14",
+      "label": "Planmeca — Picasso Viewer",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.39709434231000523,
+        "y": 0.09802848394781422,
+        "width": 0.005160587956261538,
+        "height": 0.007289037775240895
+      },
+      "kind": "checkbox",
+      "font_size": 10.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "p1_widget15",
+      "label": "КТ ВНЧС — срочно",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.11784006883790642,
+        "y": 0.5502993334770155,
+        "width": 0.0051506767584119885,
+        "height": 0.007280681373796499
+      },
+      "kind": "checkbox",
+      "font_size": 10.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "p1_widget16",
+      "label": "КТ ВНЧС двух суставов в двух положениях",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.1080373758727037,
+        "y": 0.5184822068118103,
+        "width": 0.005857781621503975,
+        "height": 0.008241513741102484
+      },
+      "kind": "checkbox",
+      "font_size": 10.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "p1_widget17",
+      "label": "КТ ВНЧС одного сустава",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.10804547759498255,
+        "y": 0.4279964261260277,
+        "width": 0.005857781621503975,
+        "height": 0.008241565007369013
+      },
+      "kind": "checkbox",
+      "font_size": 10.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "p1_widget18",
+      "label": "КТ ВНЧС одного сустава — правый",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.1549147502410876,
+        "y": 0.4464030151947062,
+        "width": 0.005167716744439563,
+        "height": 0.0072437183956283405
+      },
+      "kind": "checkbox",
+      "font_size": 10.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "p1_widget19",
+      "label": "КТ ВНЧС одного сустава — закрытый рот",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.16705580393562938,
+        "y": 0.4598169363648239,
+        "width": 0.00513434601406539,
+        "height": 0.007302520803338295
+      },
+      "kind": "checkbox",
+      "font_size": 10.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "p1_widget20",
+      "label": "КТ ВНЧС одного сустава — открытый рот",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.11788607861874928,
+        "y": 0.45963217274024964,
+        "width": 0.005142802357184731,
+        "height": 0.007290729562036386
+      },
+      "kind": "checkbox",
+      "font_size": 10.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "p1_widget21",
+      "label": "КТ ВНЧС одного сустава — левый",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.11789406213408131,
+        "y": 0.4463895834328753,
+        "width": 0.005134818841852708,
+        "height": 0.007257150157459211
+      },
+      "kind": "checkbox",
+      "font_size": 10.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "p1_widget22",
+      "label": "КТ двух челюстей",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.10805358841010347,
+        "y": 0.33753417665658225,
+        "width": 0.005817136617478755,
+        "height": 0.008207985602791838
+      },
+      "kind": "checkbox",
+      "font_size": 10.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "p1_widget23",
+      "label": "КТ двух челюстей и ВНЧС — в каппе",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.11786164615212383,
+        "y": 0.2921199544509475,
+        "width": 0.005150549458623095,
+        "height": 0.007245358916157302
+      },
+      "kind": "checkbox",
+      "font_size": 10.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "p1_widget24",
+      "label": "КТ двух челюстей и ВНЧС — с прикусной пластиной",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.11784543361472406,
+        "y": 0.2787060332808298,
+        "width": 0.005142929656973624,
+        "height": 0.007257098891192681
+      },
+      "kind": "checkbox",
+      "font_size": 10.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "p1_widget25",
+      "label": "КТ двух челюстей и ВНЧС — в естественной окклюзии",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.11784531540777723,
+        "y": 0.2652954444180366,
+        "width": 0.005135900890058301,
+        "height": 0.007235259461650884
+      },
+      "kind": "checkbox",
+      "font_size": 10.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "p1_widget26",
+      "label": "КТ двух челюстей и ВНЧС",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.10801294340607825,
+        "y": 0.24706018721210146,
+        "width": 0.005857781621503975,
+        "height": 0.008243256794164504
+      },
+      "kind": "checkbox",
+      "font_size": 10.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "p1_widget27",
+      "label": "Ортопантомограмма (ОПТГ)",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.33690401966905403,
+        "y": 0.24665702929210925,
+        "width": 0.005857790714346039,
+        "height": 0.008241565007369013
+      },
+      "kind": "checkbox",
+      "font_size": 10.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "p1_widget28",
+      "label": "ТРГ черепа в одной проекции",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.33693024342556605,
+        "y": 0.3379121628397082,
+        "width": 0.005857790714346039,
+        "height": 0.008241565007369013
+      },
+      "kind": "checkbox",
+      "font_size": 10.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "p1_widget29",
+      "label": "ТРГ — боковая проекция",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.34777102070498334,
+        "y": 0.35490933970894295,
+        "width": 0.005151022286410413,
+        "height": 0.007257098891192681
+      },
+      "kind": "checkbox",
+      "font_size": 10.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "p1_widget30",
+      "label": "ТРГ — подбородочно-теменная проекция",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.3477626552902846,
+        "y": 0.3683451003086024,
+        "width": 0.005159387701109116,
+        "height": 0.007280681373796499
+      },
+      "kind": "checkbox",
+      "font_size": 10.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "p1_widget31",
+      "label": "ТРГ — прямая проекция",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.3917180721399902,
+        "y": 0.3548639690630639,
+        "width": 0.005142693243079965,
+        "height": 0.00728232189432546
+      },
+      "kind": "checkbox",
+      "font_size": 10.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "p1_widget32",
+      "label": "Рентгенограмма костей кисти",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.3369147492226893,
+        "y": 0.42866165720052146,
+        "width": 0.005857790714346039,
+        "height": 0.008241565007369013
+      },
+      "kind": "checkbox",
+      "font_size": 10.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "p1_widget33",
+      "label": "Зонограмма ВНЧС с закрытым и открытым ртом",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.3369635959702561,
+        "y": 0.5193994115862993,
+        "width": 0.005857790714346039,
+        "height": 0.008241565007369013
+      },
+      "kind": "checkbox",
+      "font_size": 10.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "p1_widget34",
+      "label": "Описание компьютерной томографии",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.7499829963853407,
+        "y": 0.20678140945731377,
+        "width": 0.00582087377556698,
+        "height": 0.008206242549729816
+      },
+      "kind": "checkbox",
+      "font_size": 10.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "p1_widget35",
+      "label": "Стандартная 3D-цефалометрия",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.5337528479690629,
+        "y": 0.1349206121356276,
+        "width": 0.0057982144131439725,
+        "height": 0.008187786693779002
+      },
+      "kind": "checkbox",
+      "font_size": 10.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "p1_widget36",
+      "label": "Дополнительная 3D диагностика — платная распечатка",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.8018199068791133,
+        "y": 0.10469094541352499,
+        "width": 0.005860154853282629,
+        "height": 0.00831713148423429
+      },
+      "kind": "checkbox",
+      "font_size": 10.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "p1_widget37",
+      "label": "Рентгенологический паспорт зубов",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.7499818325015565,
+        "y": 0.13403534624518687,
+        "width": 0.005808943966779265,
+        "height": 0.008206242549729816
+      },
+      "kind": "checkbox",
+      "font_size": 10.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "p1_widget38",
+      "label": "Расширенная 3D-цефалометрия",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.5337385540213385,
+        "y": 0.17129869346894422,
+        "width": 0.005820837404198725,
+        "height": 0.008293651534163532
+      },
+      "kind": "checkbox",
+      "font_size": 10.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "p1_widget39",
+      "label": "Дополнительная 3D диагностика — срочно",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.8926888239587223,
+        "y": 0.104687561839934,
+        "width": 0.005857754342977784,
+        "height": 0.008206293815996347
+      },
+      "kind": "checkbox",
+      "font_size": 10.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "p1_widget40",
+      "label": "Консилиум врачей",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.7499186918062655,
+        "y": 0.16916355600050118,
+        "width": 0.005882777844337382,
+        "height": 0.00818609490698351
+      },
+      "kind": "checkbox",
+      "font_size": 10.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "p1_widget41",
+      "label": "Распечатка зоны интереса",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.7499723032030736,
+        "y": 0.24193315042896535,
+        "width": 0.00582080103283047,
+        "height": 0.008256688555995375
+      },
+      "kind": "checkbox",
+      "font_size": 10.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "p1_widget42",
+      "label": "Описание ОПТГ",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.7499556451164128,
+        "y": 0.4025175017907307,
+        "width": 0.005875649056159357,
+        "height": 0.008214650217440743
+      },
+      "kind": "checkbox",
+      "font_size": 10.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "p1_widget43",
+      "label": "Детская 3D-цефалометрия",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.5336968360619497,
+        "y": 0.20768015837585185,
+        "width": 0.005870884406917922,
+        "height": 0.008302007935607928
+      },
+      "kind": "checkbox",
+      "font_size": 10.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "p1_widget44",
+      "label": "Сравнительная 3D-цефалометрия",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.5337576126183042,
+        "y": 0.24192812633484542,
+        "width": 0.005820837404198725,
+        "height": 0.008293600267897003
+      },
+      "kind": "checkbox",
+      "font_size": 10.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "p1_widget45",
+      "label": "Ортодонтический анализ и расчёт ТРГ",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.5337111300096741,
+        "y": 0.3225932384716009,
+        "width": 0.005820837404198725,
+        "height": 0.008293600267897003
+      },
+      "kind": "checkbox",
+      "font_size": 10.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "p1_widget46",
+      "label": "Ортопедический анализ и расчёт ТРГ",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.5337683421719396,
+        "y": 0.3625444247832616,
+        "width": 0.005820837404198725,
+        "height": 0.008293651534163532
+      },
+      "kind": "checkbox",
+      "font_size": 10.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "p1_widget47",
+      "label": "Сравнительный анализ и расчёт ТРГ",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.5337528479690629,
+        "y": 0.40256451295713874,
+        "width": 0.005820837404198725,
+        "height": 0.008293651534163532
+      },
+      "kind": "checkbox",
+      "font_size": 10.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "p1_widget48",
+      "label": "Описание зонограммы ВНЧС",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.7499484435854982,
+        "y": 0.32270074383251435,
+        "width": 0.00582087377556698,
+        "height": 0.008293600267897003
+      },
+      "kind": "checkbox",
+      "font_size": 10.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "p1_widget49",
+      "label": "Описание рентгенограммы костей кисти",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.7499532446061079,
+        "y": 0.3625897954291407,
+        "width": 0.00582080103283047,
+        "height": 0.008293651534163532
+      },
+      "kind": "checkbox",
+      "font_size": 10.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "p1_widget50",
+      "label": "Дополнительная 2D диагностика — срочно",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.8927400348452257,
+        "y": 0.2922912863136909,
+        "width": 0.00582087377556698,
+        "height": 0.008293651534163532
+      },
+      "kind": "checkbox",
+      "font_size": 10.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "p1_widget51",
+      "label": "Пакет «Комплекс»",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.5337457191808848,
+        "y": 0.5365847356536992,
+        "width": 0.005820837404198725,
+        "height": 0.008293600267897003
+      },
+      "kind": "checkbox",
+      "font_size": 10.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "p1_widget52",
+      "label": "Пакет «Ортопед»",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.5337349896272495,
+        "y": 0.6190371949067579,
+        "width": 0.005820837404198725,
+        "height": 0.008293651534163532
+      },
+      "kind": "checkbox",
+      "font_size": 10.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "p1_widget53",
+      "label": "Пакет «Ортодонт 3 / 3+»",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.6641364560626234,
+        "y": 0.5366972651087327,
+        "width": 0.00582080103283047,
+        "height": 0.00829195974736804
+      },
+      "kind": "checkbox",
+      "font_size": 10.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "p1_widget54",
+      "label": "Пакет «Ортодонт 3 / 3+» — расширенная цефалометрия",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.6735839917096558,
+        "y": 0.5828724837747393,
+        "width": 0.00512596241368256,
+        "height": 0.007263866038374646
+      },
+      "kind": "checkbox",
+      "font_size": 10.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "p1_widget55",
+      "label": "Пакет «Ортодонт 2»",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.6641543507758049,
+        "y": 0.6190775414585171,
+        "width": 0.005808871224042755,
+        "height": 0.008241513741102484
+      },
+      "kind": "checkbox",
+      "font_size": 10.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "p1_widget56",
+      "label": "Пакет «Ортодонт 2» — боковая ТРГ",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.673536272474505,
+        "y": 0.6770355424924551,
+        "width": 0.005186848084141814,
+        "height": 0.007262174251579155
+      },
+      "kind": "checkbox",
+      "font_size": 10.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "p1_widget57",
+      "label": "Пакет «Ортодонт 2» — прямая ТРГ",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.7175691967099624,
+        "y": 0.6770422583733706,
+        "width": 0.005137892222470275,
+        "height": 0.007280681373796499
+      },
+      "kind": "checkbox",
+      "font_size": 10.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "p1_widget58",
+      "label": "Пакет «Ортодонт 1»",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.8141349611993881,
+        "y": 0.5366821415601063,
+        "width": 0.005808943966779265,
+        "height": 0.008191170267369985
+      },
+      "kind": "checkbox",
+      "font_size": 10.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "p1_widget59",
+      "label": "Пакет «Ортодонт: детский»",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.8141528559125696,
+        "y": 0.6190926650071434,
+        "width": 0.005810107850563432,
+        "height": 0.008191119001103454
+      },
+      "kind": "checkbox",
+      "font_size": 10.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "p1_widget60",
+      "label": "Пакет «Ортодонт 1» — боковая ТРГ",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.8236218506668727,
+        "y": 0.5710426389741333,
+        "width": 0.00514982203125799,
+        "height": 0.007314260778373674
+      },
+      "kind": "checkbox",
+      "font_size": 10.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "p1_widget61",
+      "label": "Пакет «Ортодонт 1» — прямая ТРГ",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.867570102357032,
+        "y": 0.5710829855258924,
+        "width": 0.005150985915042158,
+        "height": 0.007314260778373674
+      },
+      "kind": "checkbox",
+      "font_size": 10.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "p1_widget62",
+      "label": "Пакеты — платная распечатка",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.8317988616780134,
+        "y": 0.5088983884141519,
+        "width": 0.005808943966779265,
+        "height": 0.008191170267369985
+      },
+      "kind": "checkbox",
+      "font_size": 10.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "p1_widget63",
+      "label": "Пакеты — срочно",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.9226999310471601,
+        "y": 0.508884956652321,
+        "width": 0.005844660650405901,
+        "height": 0.008206293815996347
+      },
+      "kind": "checkbox",
+      "font_size": 10.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "p1_widget64",
+      "label": "Пакет «Имплантолог»",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.5337361898824019,
+        "y": 0.713178414194932,
+        "width": 0.00582080103283047,
+        "height": 0.008293651534163532
+      },
+      "kind": "checkbox",
+      "font_size": 10.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "p1_widget65",
+      "label": "Аппарат — Dentri",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.2339071971445275,
+        "y": 0.08181583475528868,
+        "width": 0.005819637149046303,
+        "height": 0.008204550762934325
+      },
+      "kind": "checkbox",
+      "font_size": 10.0,
+      "max_length": 1000,
+      "required": false
+    }
+  ]
+}

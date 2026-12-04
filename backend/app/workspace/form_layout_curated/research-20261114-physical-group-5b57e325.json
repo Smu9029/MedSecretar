@@ -1,0 +1,310 @@
+{
+  "pdf_sha256": "e442b3a7c89a062a6f4523fe320885c044dc806e43ea425dcd44f376747f1eee",
+  "revision": 3,
+  "fields": [
+    {
+      "id": "auto_p0_159_445",
+      "label": "Наименование медицинской организации",
+      "semantic_key": "clinic.name",
+      "page": 0,
+      "box": {
+        "x": 0.133613,
+        "y": 0.250594,
+        "width": 0.753782,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_248_542",
+      "label": "ФИО пациента",
+      "semantic_key": "patient.full_name",
+      "page": 0,
+      "box": {
+        "x": 0.211886,
+        "y": 0.306849,
+        "width": 0.484496,
+        "height": 0.014612
+      },
+      "kind": "text",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p0_birth_date",
+      "label": "Дата рождения пациента",
+      "semantic_key": "patient.birth_date",
+      "page": 0,
+      "box": {
+        "x": 0.702842,
+        "y": 0.306849,
+        "width": 0.180879,
+        "height": 0.014612
+      },
+      "kind": "date",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p0_admit",
+      "label": "Допущен",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.164083,
+        "y": 0.404566,
+        "width": 0.020672,
+        "height": 0.020091
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p0_unrestricted",
+      "label": "Без ограничений",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.478036,
+        "y": 0.404566,
+        "width": 0.021964,
+        "height": 0.020091
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p0_limited",
+      "label": "С ограничениями",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.660207,
+        "y": 0.404566,
+        "width": 0.021964,
+        "height": 0.020091
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p0_not_admit",
+      "label": "Не допущен",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.164083,
+        "y": 0.442922,
+        "width": 0.020672,
+        "height": 0.021005
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p0_group_main",
+      "label": "Основная группа",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.164083,
+        "y": 0.543379,
+        "width": 0.020672,
+        "height": 0.020091
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p0_group_prep",
+      "label": "Подготовительная группа",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.164083,
+        "y": 0.581735,
+        "width": 0.020672,
+        "height": 0.021005
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_169_1156",
+      "label": "Специальная группа",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.164083,
+        "y": 0.620091,
+        "width": 0.020672,
+        "height": 0.021918
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_561_1155",
+      "label": "Подгруппа А",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.379845,
+        "y": 0.620091,
+        "width": 0.021964,
+        "height": 0.021005
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_753_1155",
+      "label": "Подгруппа Б",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.543928,
+        "y": 0.620091,
+        "width": 0.021964,
+        "height": 0.021005
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p0_doctor_position",
+      "label": "Должность врача",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.142119,
+        "y": 0.672146,
+        "width": 0.297158,
+        "height": 0.012785
+      },
+      "kind": "text",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p0_doctor_signature",
+      "label": "Подпись врача",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.470284,
+        "y": 0.672146,
+        "width": 0.130491,
+        "height": 0.013699
+      },
+      "kind": "protected",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p0_doctor_name",
+      "label": "ФИО врача",
+      "semantic_key": "doctor.name",
+      "page": 0,
+      "box": {
+        "x": 0.631783,
+        "y": 0.672146,
+        "width": 0.268734,
+        "height": 0.012785
+      },
+      "kind": "text",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p0_stamp",
+      "label": "Печать медицинской организации",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.142119,
+        "y": 0.731507,
+        "width": 0.129199,
+        "height": 0.021918
+      },
+      "kind": "protected",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p0_issue_day",
+      "label": "День выдачи",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.276486,
+        "y": 0.76347,
+        "width": 0.036176,
+        "height": 0.014612
+      },
+      "kind": "text",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_330_1312",
+      "label": "Месяц выдачи",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.315245,
+        "y": 0.76347,
+        "width": 0.103359,
+        "height": 0.014612
+      },
+      "kind": "text",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p0_issue_year",
+      "label": "Год выдачи",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.444444,
+        "y": 0.76347,
+        "width": 0.027132,
+        "height": 0.014612
+      },
+      "kind": "text",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    }
+  ]
+}

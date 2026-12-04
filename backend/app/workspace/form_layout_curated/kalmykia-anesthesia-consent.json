@@ -1,0 +1,534 @@
+{
+  "pdf_sha256": "e3a6bc57ea5a9366f50aae9fe8a2de4fa61087fe66d9ded988e8ba9d1804b831",
+  "revision": 2,
+  "fields": [
+    {
+      "id": "auto_p0_197_389",
+      "label": "ФИО гражданина или законного представителя",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.1654229,
+        "y": 0.2181179,
+        "width": 0.6393035,
+        "height": 0.0114336
+      },
+      "kind": "text",
+      "font_size": 7.1,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_173_434",
+      "label": "Год рождения гражданина или представителя",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.1455224,
+        "y": 0.2453826,
+        "width": 0.1156716,
+        "height": 0.0114336
+      },
+      "kind": "number",
+      "font_size": 7.1,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_833_434",
+      "label": "Адрес проживания: начало",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.7002488,
+        "y": 0.2453826,
+        "width": 0.1044776,
+        "height": 0.0114336
+      },
+      "kind": "text",
+      "font_size": 7.1,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_173_456",
+      "label": "Адрес проживания: продолжение",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.1455224,
+        "y": 0.2585752,
+        "width": 0.6604478,
+        "height": 0.0114336
+      },
+      "kind": "text",
+      "font_size": 7.1,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_435_524",
+      "label": "ФИО ребёнка или представляемого лица",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.3022388,
+        "y": 0.299912,
+        "width": 0.2773632,
+        "height": 0.0114336
+      },
+      "kind": "text",
+      "font_size": 7.1,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_759_524",
+      "label": "Год рождения представляемого лица",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.6393035,
+        "y": 0.299912,
+        "width": 0.1467662,
+        "height": 0.0114336
+      },
+      "kind": "number",
+      "font_size": 7.1,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_173_592",
+      "label": "Название отделения",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.1455224,
+        "y": 0.3394899,
+        "width": 0.659204,
+        "height": 0.0114336
+      },
+      "kind": "text",
+      "font_size": 7.1,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_173_638",
+      "label": "Название отделения — продолжение",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.1455224,
+        "y": 0.3667546,
+        "width": 0.659204,
+        "height": 0.0114336
+      },
+      "kind": "text",
+      "font_size": 7.1,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_173_683",
+      "label": "Вид обезболивания и возможное изменение тактики",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.1455224,
+        "y": 0.3931398,
+        "width": 0.659204,
+        "height": 0.0114336
+      },
+      "kind": "text",
+      "font_size": 7.1,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_353_1528",
+      "label": "Возможные осложнения и последствия",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.2985075,
+        "y": 0.8953386,
+        "width": 0.5062189,
+        "height": 0.0114336
+      },
+      "kind": "text",
+      "font_size": 7.1,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_173_90",
+      "label": "Возможные осложнения и последствия — продолжение",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.1455224,
+        "y": 0.0413369,
+        "width": 0.659204,
+        "height": 0.0114336
+      },
+      "kind": "text",
+      "font_size": 7.1,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_173_181",
+      "label": "ФИО анестезиолога-реаниматолога",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.1455224,
+        "y": 0.0949868,
+        "width": 0.659204,
+        "height": 0.0114336
+      },
+      "kind": "text",
+      "font_size": 7.1,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p1_123_202",
+      "label": "День оформления согласия",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.1529851,
+        "y": 0.1662269,
+        "width": 0.0186567,
+        "height": 0.0114336
+      },
+      "kind": "number",
+      "font_size": 7.1,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_233_300",
+      "label": "Месяц оформления согласия",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.1965174,
+        "y": 0.1662269,
+        "width": 0.1044776,
+        "height": 0.0114336
+      },
+      "kind": "text",
+      "font_size": 7.1,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p1_272_202",
+      "label": "Год оформления согласия",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.3383085,
+        "y": 0.1662269,
+        "width": 0.0186567,
+        "height": 0.0114336
+      },
+      "kind": "number",
+      "font_size": 7.1,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p1_607_208",
+      "label": "Подпись пациента или представителя",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.7549751,
+        "y": 0.1565523,
+        "width": 0.0485075,
+        "height": 0.0263852
+      },
+      "kind": "protected",
+      "font_size": 11.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_233_420",
+      "label": "Должность и ФИО врача",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.1965174,
+        "y": 0.2365875,
+        "width": 0.4266169,
+        "height": 0.0114336
+      },
+      "kind": "text",
+      "font_size": 7.1,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p1_607_288",
+      "label": "Подпись врача",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.7549751,
+        "y": 0.2269129,
+        "width": 0.0485075,
+        "height": 0.0263852
+      },
+      "kind": "protected",
+      "font_size": 11.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_173_1158",
+      "label": "Дополнительная информация — строка 1",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.1455224,
+        "y": 0.6754617,
+        "width": 0.659204,
+        "height": 0.0114336
+      },
+      "kind": "text",
+      "font_size": 7.1,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_173_1180",
+      "label": "Дополнительная информация — строка 2",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.1455224,
+        "y": 0.6886544,
+        "width": 0.659204,
+        "height": 0.0114336
+      },
+      "kind": "text",
+      "font_size": 7.1,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_173_1203",
+      "label": "Дополнительная информация — строка 3",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.1455224,
+        "y": 0.701847,
+        "width": 0.659204,
+        "height": 0.0114336
+      },
+      "kind": "text",
+      "font_size": 7.1,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p1_123_842",
+      "label": "День оформления дополнения",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.1529851,
+        "y": 0.7291117,
+        "width": 0.0186567,
+        "height": 0.0114336
+      },
+      "kind": "number",
+      "font_size": 7.1,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_233_1248",
+      "label": "Месяц оформления дополнения",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.1965174,
+        "y": 0.7291117,
+        "width": 0.1057214,
+        "height": 0.0114336
+      },
+      "kind": "text",
+      "font_size": 7.1,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p1_272_842",
+      "label": "Год оформления дополнения",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.3383085,
+        "y": 0.7291117,
+        "width": 0.0186567,
+        "height": 0.0114336
+      },
+      "kind": "number",
+      "font_size": 7.1,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p1_607_848",
+      "label": "Подпись пациента или представителя под дополнением",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.7549751,
+        "y": 0.7194371,
+        "width": 0.0485075,
+        "height": 0.0263852
+      },
+      "kind": "protected",
+      "font_size": 11.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_233_1316",
+      "label": "Должность и ФИО врача под дополнением",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.1965174,
+        "y": 0.76781,
+        "width": 0.4266169,
+        "height": 0.0114336
+      },
+      "kind": "text",
+      "font_size": 7.1,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p1_607_894",
+      "label": "Подпись врача под дополнением",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.7549751,
+        "y": 0.7616535,
+        "width": 0.0485075,
+        "height": 0.0246262
+      },
+      "kind": "protected",
+      "font_size": 11.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_509_1407",
+      "label": "Должность, ФИО и подпись члена консилиума № 1",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.4291045,
+        "y": 0.8240985,
+        "width": 0.3756219,
+        "height": 0.0114336
+      },
+      "kind": "protected",
+      "font_size": 7.1,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_509_1430",
+      "label": "Должность, ФИО и подпись члена консилиума № 2",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.4291045,
+        "y": 0.8364116,
+        "width": 0.3756219,
+        "height": 0.0114336
+      },
+      "kind": "protected",
+      "font_size": 7.1,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_509_1453",
+      "label": "Должность, ФИО и подпись члена консилиума № 3",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.4291045,
+        "y": 0.8504837,
+        "width": 0.3756219,
+        "height": 0.0114336
+      },
+      "kind": "protected",
+      "font_size": 7.1,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p1_123_1030",
+      "label": "День оформления консилиума",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.1529851,
+        "y": 0.8944591,
+        "width": 0.0186567,
+        "height": 0.0114336
+      },
+      "kind": "number",
+      "font_size": 7.1,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_233_1527",
+      "label": "Месяц оформления консилиума",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.1965174,
+        "y": 0.8944591,
+        "width": 0.1044776,
+        "height": 0.0114336
+      },
+      "kind": "text",
+      "font_size": 7.1,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p1_272_1030",
+      "label": "Год оформления консилиума",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.3383085,
+        "y": 0.8944591,
+        "width": 0.0186567,
+        "height": 0.0114336
+      },
+      "kind": "number",
+      "font_size": 7.1,
+      "max_length": 1000,
+      "required": false
+    }
+  ]
+}

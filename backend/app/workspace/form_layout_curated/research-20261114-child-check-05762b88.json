@@ -1,0 +1,5446 @@
+{
+  "pdf_sha256": "034e3fe1884c92b40f5c84f8f48efd09f78208ce3a555cfba1de872092878be0",
+  "revision": 2,
+  "fields": [
+    {
+      "id": "auto_p0_173_420",
+      "label": "Наименование медицинской организации",
+      "semantic_key": "clinic.name",
+      "page": 0,
+      "box": {
+        "x": 0.145378,
+        "y": 0.235748,
+        "width": 0.453782,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_173_468",
+      "label": "Адрес медицинской организации",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.145378,
+        "y": 0.264252,
+        "width": 0.453782,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_173_516",
+      "label": "ОГРН или ОГРНИП",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.145378,
+        "y": 0.292755,
+        "width": 0.453782,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_865_740",
+      "label": "ФИО пациента",
+      "semantic_key": "patient.full_name",
+      "page": 0,
+      "box": {
+        "x": 0.726891,
+        "y": 0.425772,
+        "width": 0.17395,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_173_788",
+      "label": "ФИО несовершеннолетнего — продолжение",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.145378,
+        "y": 0.454276,
+        "width": 0.722689,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_356_897",
+      "label": "Дата рождения",
+      "semantic_key": "patient.birth_date",
+      "page": 0,
+      "box": {
+        "x": 0.29916,
+        "y": 0.519002,
+        "width": 0.568908,
+        "height": 0.013064
+      },
+      "kind": "date",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_753_945",
+      "label": "Номер полиса ОМС",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.632773,
+        "y": 0.547506,
+        "width": 0.235294,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_587_993",
+      "label": "Страховая медицинская организация",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.493277,
+        "y": 0.57601,
+        "width": 0.37479,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_753_1041",
+      "label": "СНИЛС",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.632773,
+        "y": 0.604513,
+        "width": 0.235294,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_682_1136",
+      "label": "Постоянная регистрация — адрес",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.573109,
+        "y": 0.660926,
+        "width": 0.327731,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_173_1184",
+      "label": "Постоянная регистрация — продолжение",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.145378,
+        "y": 0.68943,
+        "width": 0.722689,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_619_1232",
+      "label": "Фактическое проживание — адрес",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.520168,
+        "y": 0.717933,
+        "width": 0.380672,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_173_1280",
+      "label": "Фактическое проживание — продолжение",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.145378,
+        "y": 0.746437,
+        "width": 0.722689,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p0_sex0",
+      "label": "Мужской пол",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.191214,
+        "y": 0.476712,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p0_sex1",
+      "label": "Женский пол",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.299742,
+        "y": 0.476712,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p0_category0",
+      "label": "Ребёнок-сирота",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.288114,
+        "y": 0.76895,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p0_category1",
+      "label": "Ребёнок без попечения родителей",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.288114,
+        "y": 0.805479,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p0_category2",
+      "label": "Ребёнок в трудной жизненной ситуации",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.288114,
+        "y": 0.842009,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p0_category3",
+      "label": "Нет категории",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.288114,
+        "y": 0.878539,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p0_okud",
+      "label": "Код формы по ОКУД",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.857881,
+        "y": 0.126941,
+        "width": 0.065891,
+        "height": 0.013699
+      },
+      "kind": "text",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_571_104",
+      "label": "Организация первичной медико-санитарной помощи",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.479832,
+        "y": 0.0481,
+        "width": 0.273109,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_173_165",
+      "label": "Организация первичной помощи — продолжение 1",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.145378,
+        "y": 0.084323,
+        "width": 0.755462,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_173_213",
+      "label": "Организация первичной помощи — продолжение 2",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.145378,
+        "y": 0.112827,
+        "width": 0.722689,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_660_273",
+      "label": "Адрес организации первичной помощи",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.554622,
+        "y": 0.148456,
+        "width": 0.107563,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_173_334",
+      "label": "Адрес организации первичной помощи — продолжение 1",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.145378,
+        "y": 0.184679,
+        "width": 0.755462,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_173_382",
+      "label": "Адрес организации первичной помощи — продолжение 2",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.145378,
+        "y": 0.213183,
+        "width": 0.722689,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_395_443",
+      "label": "Наименование образовательной организации",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.331933,
+        "y": 0.249406,
+        "width": 0.503361,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_173_503",
+      "label": "Образовательная организация — продолжение 1",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.145378,
+        "y": 0.285036,
+        "width": 0.755462,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_173_552",
+      "label": "Образовательная организация — продолжение 2",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.145378,
+        "y": 0.314133,
+        "width": 0.721849,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_395_613",
+      "label": "Адрес образовательной организации",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.331933,
+        "y": 0.350356,
+        "width": 0.503361,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_173_673",
+      "label": "Адрес образовательной организации — продолжение 1",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.145378,
+        "y": 0.385986,
+        "width": 0.755462,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_173_721",
+      "label": "Адрес образовательной организации — продолжение 2",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.145378,
+        "y": 0.414489,
+        "width": 0.722689,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_446_782",
+      "label": "Дата начала профилактического осмотра",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.37479,
+        "y": 0.450713,
+        "width": 0.384034,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_575_857",
+      "label": "Наименование и адрес организации профилактического осмотра",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.483193,
+        "y": 0.495249,
+        "width": 0.347059,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_173_917",
+      "label": "Организация профилактического осмотра — продолжение",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.145378,
+        "y": 0.530879,
+        "width": 0.722689,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_179_998",
+      "label": "Возраст в днях",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.15042,
+        "y": 0.578979,
+        "width": 0.163025,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_506_998",
+      "label": "Возраст в месяцах",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.42521,
+        "y": 0.578979,
+        "width": 0.189916,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_838_998",
+      "label": "Возраст в годах",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.704202,
+        "y": 0.578979,
+        "width": 0.089076,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_275_1093",
+      "label": "Масса 0–4 лет, кг",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.231092,
+        "y": 0.635392,
+        "width": 0.12521,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_527_1093",
+      "label": "Рост 0–4 лет, см",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.442857,
+        "y": 0.635392,
+        "width": 0.098319,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_888_1093",
+      "label": "Окружность головы 0–4 лет, см",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.746218,
+        "y": 0.635392,
+        "width": 0.070588,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_275_1434",
+      "label": "Масса 5–17 лет, кг",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.231092,
+        "y": 0.837886,
+        "width": 0.134454,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_538_1434",
+      "label": "Рост 5–17 лет, см",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.452101,
+        "y": 0.837886,
+        "width": 0.155462,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p1_youngerfit0",
+      "label": "Нормальное физическое развитие",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.329457,
+        "y": 0.66484,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p1_youngerfit1",
+      "label": "Физическое развитие с нарушениями",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.466408,
+        "y": 0.66484,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p1_youngerbody0",
+      "label": "Дефицит массы тела",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.68863,
+        "y": 0.66484,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p1_youngerbody1",
+      "label": "Избыток массы тела",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.68863,
+        "y": 0.70137,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p1_youngerbody2",
+      "label": "Низкий рост",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.68863,
+        "y": 0.7379,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p1_youngerbody3",
+      "label": "Высокий рост",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.68863,
+        "y": 0.774429,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p1_olderfit0",
+      "label": "Нормальное физическое развитие",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.329457,
+        "y": 0.86758,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p1_olderfit1",
+      "label": "Физическое развитие с нарушениями",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.466408,
+        "y": 0.86758,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p1_olderbody0",
+      "label": "Дефицит массы тела",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.68863,
+        "y": 0.86758,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p1_olderbody1",
+      "label": "Избыток массы тела",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.68863,
+        "y": 0.90411,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p2_491_247",
+      "label": "Индекс массы тела",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.412605,
+        "y": 0.133017,
+        "width": 0.115966,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p2_333_295",
+      "label": "SDS ИМТ",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.279832,
+        "y": 0.16152,
+        "width": 0.245378,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p2_282_450",
+      "label": "Жалобы (0–4 года)",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.236975,
+        "y": 0.253563,
+        "width": 0.663866,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p2_173_498",
+      "label": "Жалобы (0–4 года) — продолжение",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.145378,
+        "y": 0.282067,
+        "width": 0.722689,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p2_641_547",
+      "label": "Познавательная функция — возраст развития",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.538655,
+        "y": 0.311164,
+        "width": 0.328571,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p2_826_609",
+      "label": "Когнитивные нарушения — уточнение",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.694118,
+        "y": 0.347981,
+        "width": 0.17395,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p2_826_672",
+      "label": "Нарушения навыков — уточнение",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.694118,
+        "y": 0.385392,
+        "width": 0.173109,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p2_641_719",
+      "label": "Моторная функция — возраст развития",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.538655,
+        "y": 0.413302,
+        "width": 0.329412,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p2_826_782",
+      "label": "Эмоциональные нарушения — уточнение",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.694118,
+        "y": 0.450713,
+        "width": 0.173109,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p2_641_891",
+      "label": "Речевое развитие — возраст развития",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.538655,
+        "y": 0.515439,
+        "width": 0.328571,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p2_826_1077",
+      "label": "Коммуникативные нарушения — уточнение",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.694118,
+        "y": 0.625891,
+        "width": 0.17395,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p2_282_1260",
+      "label": "Жалобы (5–17 лет)",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.236975,
+        "y": 0.734561,
+        "width": 0.663866,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p2_173_1308",
+      "label": "Жалобы (5–17 лет) — продолжение",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.145378,
+        "y": 0.763064,
+        "width": 0.722689,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p2_oldergrowth0",
+      "label": "Низкий рост",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.68863,
+        "y": 0.03379,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p2_oldergrowth1",
+      "label": "Высокий рост",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.68863,
+        "y": 0.07032,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p2_cog0",
+      "label": "Нарушение когнитивных функций: нет",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.55168,
+        "y": 0.333333,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p2_cog1",
+      "label": "Нарушение когнитивных функций: да",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.629199,
+        "y": 0.333333,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p2_study0",
+      "label": "Нарушение учебных навыков: нет",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.55168,
+        "y": 0.370776,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p2_study1",
+      "label": "Нарушение учебных навыков: да",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.629199,
+        "y": 0.370776,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p2_emotion0",
+      "label": "Эмоциональные нарушения: нет",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.55168,
+        "y": 0.43653,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p2_emotion1",
+      "label": "Эмоциональные нарушения: да",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.629199,
+        "y": 0.43653,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p2_comm0",
+      "label": "Нарушение коммуникативных навыков: нет",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.55168,
+        "y": 0.610959,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p2_comm1",
+      "label": "Нарушение коммуникативных навыков: да",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.629199,
+        "y": 0.610959,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p2_prerech0",
+      "label": "Предречевое развитие: да",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.55168,
+        "y": 0.473059,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p2_prerech1",
+      "label": "Предречевое развитие неактивно",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.621447,
+        "y": 0.473059,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p2_prerech2",
+      "label": "Предречевое развитие: нет",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.745478,
+        "y": 0.473059,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p2_understand0",
+      "label": "Понимание речи: да",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.55168,
+        "y": 0.5379,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p2_understand1",
+      "label": "Понимание речи частичное",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.621447,
+        "y": 0.5379,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p2_understand2",
+      "label": "Понимание речи: нет",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.729974,
+        "y": 0.5379,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p2_active0",
+      "label": "Активная речь: да",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.55168,
+        "y": 0.574429,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p2_active1",
+      "label": "Активная речь не используется",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.621447,
+        "y": 0.574429,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p2_active2",
+      "label": "Активная речь: нет",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.768734,
+        "y": 0.574429,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p2_sense0",
+      "label": "Сенсорное развитие: развито",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.55168,
+        "y": 0.647489,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p2_sense1",
+      "label": "Сенсорное развитие: частично развито",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.665375,
+        "y": 0.647489,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p2_sense2",
+      "label": "Сенсорное развитие: не развито",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.846253,
+        "y": 0.647489,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p2_look0",
+      "label": "Внешний вид опрятный",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.55168,
+        "y": 0.785388,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p2_look1",
+      "label": "Внешний вид неопрятный",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.667959,
+        "y": 0.785388,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p2_contact0",
+      "label": "Доступен к контакту",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.55168,
+        "y": 0.821918,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p2_contact1",
+      "label": "Частично доступен к контакту",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.621447,
+        "y": 0.821918,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p2_contact2",
+      "label": "Недоступен к контакту",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.806202,
+        "y": 0.821918,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p2_mood0",
+      "label": "Ровный фон настроения",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.55168,
+        "y": 0.859361,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p2_mood1",
+      "label": "Лабильный фон настроения",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.662791,
+        "y": 0.859361,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p2_mood2",
+      "label": "Дисфоричный фон настроения",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.55168,
+        "y": 0.894977,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p2_mood3",
+      "label": "Тревожный фон настроения",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.711886,
+        "y": 0.894977,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_826_228",
+      "label": "Когнитивные нарушения — уточнение",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.694118,
+        "y": 0.121734,
+        "width": 0.173109,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_530_556",
+      "label": "Мальчики: Ax",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.445378,
+        "y": 0.316508,
+        "width": 0.069748,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_638_556",
+      "label": "Мальчики: P",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.536134,
+        "y": 0.316508,
+        "width": 0.079832,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_761_556",
+      "label": "Мальчики: G",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.639496,
+        "y": 0.316508,
+        "width": 0.070588,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_880_556",
+      "label": "Мальчики: Te",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.739496,
+        "y": 0.316508,
+        "width": 0.081513,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_507_604",
+      "label": "Девочки: P",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.42605,
+        "y": 0.345012,
+        "width": 0.069748,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_626_604",
+      "label": "Девочки: Ax",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.52605,
+        "y": 0.345012,
+        "width": 0.070588,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_753_604",
+      "label": "Девочки: Ma",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.632773,
+        "y": 0.345012,
+        "width": 0.079832,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_891_604",
+      "label": "Девочки: Me",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.748739,
+        "y": 0.345012,
+        "width": 0.070588,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_403_698",
+      "label": "Возраст менархе",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.338655,
+        "y": 0.400831,
+        "width": 0.1,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_461_1017",
+      "label": "Практически здоров до осмотра",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.387395,
+        "y": 0.590261,
+        "width": 0.19916,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_946_1017",
+      "label": "Код МКБ (здоров до осмотра)",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.794958,
+        "y": 0.590261,
+        "width": 0.073109,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_332_1065",
+      "label": "Диагноз 15.2",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.278992,
+        "y": 0.618765,
+        "width": 0.307563,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_865_1065",
+      "label": "Код МКБ 15.2",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.726891,
+        "y": 0.618765,
+        "width": 0.141176,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_332_1216",
+      "label": "Диагноз 15.3",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.278992,
+        "y": 0.708432,
+        "width": 0.307563,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_865_1216",
+      "label": "Код МКБ 15.3",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.726891,
+        "y": 0.708432,
+        "width": 0.141176,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_332_1367",
+      "label": "Диагноз 15.4",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.278992,
+        "y": 0.7981,
+        "width": 0.307563,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_865_1367",
+      "label": "Код МКБ 15.4",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.726891,
+        "y": 0.7981,
+        "width": 0.141176,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_330_1519",
+      "label": "Диагноз 15.5",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.277311,
+        "y": 0.888361,
+        "width": 0.308403,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_863_1519",
+      "label": "Код МКБ 15.5",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.72521,
+        "y": 0.888361,
+        "width": 0.142857,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p3_percept0",
+      "label": "Обманы восприятия: да",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.55168,
+        "y": 0.03379,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p3_percept1",
+      "label": "Обманы восприятия: нет",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.621447,
+        "y": 0.03379,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p3_intel0",
+      "label": "Интеллектуальная функция без особенностей",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.55168,
+        "y": 0.07032,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p3_intel1",
+      "label": "Интеллектуальная функция нарушена",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.742894,
+        "y": 0.07032,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p3_cog0",
+      "label": "Когнитивные нарушения: нет",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.55168,
+        "y": 0.107763,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p3_cog1",
+      "label": "Когнитивные нарушения: да",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.629199,
+        "y": 0.107763,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p3_study0",
+      "label": "Нарушения учебных навыков: да",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.55168,
+        "y": 0.144292,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p3_study1",
+      "label": "Нарушения учебных навыков: нет",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.621447,
+        "y": 0.144292,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p3_suicidal0",
+      "label": "Суицидальные наклонности: да",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.55168,
+        "y": 0.180822,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p3_suicidal1",
+      "label": "Суицидальные наклонности: нет",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.621447,
+        "y": 0.180822,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p3_harm0",
+      "label": "Самоповреждения: есть",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.55168,
+        "y": 0.217352,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p3_harm1",
+      "label": "Самоповреждения: нет",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.635659,
+        "y": 0.217352,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p3_social0",
+      "label": "Социальная сфера нарушена",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.55168,
+        "y": 0.253881,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p3_social1",
+      "label": "Социальная сфера не нарушена",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.680879,
+        "y": 0.253881,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p3_cycle0",
+      "label": "Регулярная менструация",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.55168,
+        "y": 0.43105,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p3_cycle1",
+      "label": "Нерегулярная менструация",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.696382,
+        "y": 0.43105,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p3_flow0",
+      "label": "Обильная менструация",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.55168,
+        "y": 0.46758,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p3_flow1",
+      "label": "Умеренная менструация",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.682171,
+        "y": 0.46758,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p3_flow2",
+      "label": "Скудная менструация",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.873385,
+        "y": 0.46758,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p3_pain0",
+      "label": "Болезненная менструация",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.55168,
+        "y": 0.520548,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p3_pain1",
+      "label": "Безболезненная менструация",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.709302,
+        "y": 0.520548,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p3_watch20",
+      "label": "15.2. Диспансерное наблюдение установлено: да",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.559432,
+        "y": 0.641096,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p3_watch21",
+      "label": "15.2. Диспансерное наблюдение установлено: нет",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.178295,
+        "y": 0.665753,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p3_watch30",
+      "label": "15.3. Диспансерное наблюдение установлено: да",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.559432,
+        "y": 0.731507,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p3_watch31",
+      "label": "15.3. Диспансерное наблюдение установлено: нет",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.178295,
+        "y": 0.756164,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p3_watch40",
+      "label": "15.4. Диспансерное наблюдение установлено: да",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.559432,
+        "y": 0.821005,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p3_watch41",
+      "label": "15.4. Диспансерное наблюдение установлено: нет",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.178295,
+        "y": 0.845662,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p4_332_194",
+      "label": "Диагноз 15.6",
+      "semantic_key": "",
+      "page": 4,
+      "box": {
+        "x": 0.278992,
+        "y": 0.101544,
+        "width": 0.307563,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p4_865_194",
+      "label": "Код МКБ 15.6",
+      "semantic_key": "",
+      "page": 4,
+      "box": {
+        "x": 0.726891,
+        "y": 0.101544,
+        "width": 0.141176,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p4_461_836",
+      "label": "Практически здоров по результатам осмотра",
+      "semantic_key": "",
+      "page": 4,
+      "box": {
+        "x": 0.387395,
+        "y": 0.482779,
+        "width": 0.182353,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p4_826_836",
+      "label": "Код МКБ (здоров после осмотра)",
+      "semantic_key": "",
+      "page": 4,
+      "box": {
+        "x": 0.694118,
+        "y": 0.482779,
+        "width": 0.17395,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p4_461_885",
+      "label": "Диагноз 16.2",
+      "semantic_key": "",
+      "page": 4,
+      "box": {
+        "x": 0.387395,
+        "y": 0.511876,
+        "width": 0.182353,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p4_826_885",
+      "label": "Код МКБ 16.2",
+      "semantic_key": "",
+      "page": 4,
+      "box": {
+        "x": 0.694118,
+        "y": 0.511876,
+        "width": 0.17395,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p4_old_status",
+      "label": "Код по МКБ 15.5 — продолжение",
+      "semantic_key": "",
+      "page": 4,
+      "box": {
+        "x": 0.722222,
+        "y": 0.012785,
+        "width": 0.143411,
+        "height": 0.012785
+      },
+      "kind": "text",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p4_watch50",
+      "label": "15.5. Диспансерное наблюдение установлено: да",
+      "semantic_key": "",
+      "page": 4,
+      "box": {
+        "x": 0.559432,
+        "y": 0.034703,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p4_watch51",
+      "label": "15.5. Диспансерное наблюдение установлено: нет",
+      "semantic_key": "",
+      "page": 4,
+      "box": {
+        "x": 0.178295,
+        "y": 0.059361,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p4_watch60",
+      "label": "15.6. Диспансерное наблюдение установлено: да",
+      "semantic_key": "",
+      "page": 4,
+      "box": {
+        "x": 0.559432,
+        "y": 0.124201,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p4_watch61",
+      "label": "15.6. Диспансерное наблюдение установлено: нет",
+      "semantic_key": "",
+      "page": 4,
+      "box": {
+        "x": 0.178295,
+        "y": 0.148858,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p4_health0",
+      "label": "Группа здоровья I",
+      "semantic_key": "",
+      "page": 4,
+      "box": {
+        "x": 0.365633,
+        "y": 0.185388,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p4_health1",
+      "label": "Группа здоровья II",
+      "semantic_key": "",
+      "page": 4,
+      "box": {
+        "x": 0.427649,
+        "y": 0.185388,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p4_health2",
+      "label": "Группа здоровья III",
+      "semantic_key": "",
+      "page": 4,
+      "box": {
+        "x": 0.5,
+        "y": 0.185388,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p4_health3",
+      "label": "Группа здоровья IV",
+      "semantic_key": "",
+      "page": 4,
+      "box": {
+        "x": 0.580103,
+        "y": 0.185388,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p4_health4",
+      "label": "Группа здоровья V",
+      "semantic_key": "",
+      "page": 4,
+      "box": {
+        "x": 0.662791,
+        "y": 0.185388,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p4_sports0",
+      "label": "Основная группа",
+      "semantic_key": "",
+      "page": 4,
+      "box": {
+        "x": 0.590439,
+        "y": 0.221918,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p4_sports1",
+      "label": "Подготовительная группа",
+      "semantic_key": "",
+      "page": 4,
+      "box": {
+        "x": 0.590439,
+        "y": 0.265753,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p4_sports2",
+      "label": "Специальная группа",
+      "semantic_key": "",
+      "page": 4,
+      "box": {
+        "x": 0.590439,
+        "y": 0.302283,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p4_sports3",
+      "label": "Подгруппа А",
+      "semantic_key": "",
+      "page": 4,
+      "box": {
+        "x": 0.638243,
+        "y": 0.338813,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p4_sports4",
+      "label": "Подгруппа Б",
+      "semantic_key": "",
+      "page": 4,
+      "box": {
+        "x": 0.638243,
+        "y": 0.376256,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p4_sports5",
+      "label": "Не допущен",
+      "semantic_key": "",
+      "page": 4,
+      "box": {
+        "x": 0.590439,
+        "y": 0.412785,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p4_d2_first0",
+      "label": "Диагноз установлен впервые: да",
+      "semantic_key": "",
+      "page": 4,
+      "box": {
+        "x": 0.445736,
+        "y": 0.533333,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p4_d2_first1",
+      "label": "Диагноз установлен впервые: нет",
+      "semantic_key": "",
+      "page": 4,
+      "box": {
+        "x": 0.502584,
+        "y": 0.533333,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p4_d2follow0",
+      "label": "Наблюдение установлено ранее",
+      "semantic_key": "",
+      "page": 4,
+      "box": {
+        "x": 0.151163,
+        "y": 0.598174,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p4_d2follow1",
+      "label": "Наблюдение установлено впервые",
+      "semantic_key": "",
+      "page": 4,
+      "box": {
+        "x": 0.378553,
+        "y": 0.598174,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p4_d2follow2",
+      "label": "Наблюдение не установлено",
+      "semantic_key": "",
+      "page": 4,
+      "box": {
+        "x": 0.612403,
+        "y": 0.598174,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p4_d2_cons_assign_yn0",
+      "label": "Дополнительные консультации или исследования назначены: нет",
+      "semantic_key": "",
+      "page": 4,
+      "box": {
+        "x": 0.427649,
+        "y": 0.663014,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p4_d2_cons_assign_yn1",
+      "label": "Дополнительные консультации или исследования назначены: да",
+      "semantic_key": "",
+      "page": 4,
+      "box": {
+        "x": 0.492248,
+        "y": 0.663014,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p4_d2_cons_assign_region0",
+      "label": "Дополнительные консультации или исследования назначены: амбулаторно",
+      "semantic_key": "",
+      "page": 4,
+      "box": {
+        "x": 0.590439,
+        "y": 0.663014,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p4_d2_cons_assign_region1",
+      "label": "Дополнительные консультации или исследования назначены: дневной стационар",
+      "semantic_key": "",
+      "page": 4,
+      "box": {
+        "x": 0.590439,
+        "y": 0.699543,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p4_d2_cons_assign_region2",
+      "label": "Дополнительные консультации или исследования назначены: стационар",
+      "semantic_key": "",
+      "page": 4,
+      "box": {
+        "x": 0.590439,
+        "y": 0.743379,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p4_d2_cons_done_yn0",
+      "label": "Дополнительные консультации или исследования выполнены: нет",
+      "semantic_key": "",
+      "page": 4,
+      "box": {
+        "x": 0.427649,
+        "y": 0.808219,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p4_d2_cons_done_yn1",
+      "label": "Дополнительные консультации или исследования выполнены: да",
+      "semantic_key": "",
+      "page": 4,
+      "box": {
+        "x": 0.492248,
+        "y": 0.808219,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p4_d2_cons_done_region0",
+      "label": "Дополнительные консультации или исследования выполнены: амбулаторно",
+      "semantic_key": "",
+      "page": 4,
+      "box": {
+        "x": 0.590439,
+        "y": 0.808219,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p4_d2_cons_done_region1",
+      "label": "Дополнительные консультации или исследования выполнены: дневной стационар",
+      "semantic_key": "",
+      "page": 4,
+      "box": {
+        "x": 0.590439,
+        "y": 0.844749,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p4_d2_cons_done_region2",
+      "label": "Дополнительные консультации или исследования выполнены: стационар",
+      "semantic_key": "",
+      "page": 4,
+      "box": {
+        "x": 0.590439,
+        "y": 0.888584,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p5_332_533",
+      "label": "Диагноз 16.3",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.278992,
+        "y": 0.30285,
+        "width": 0.290756,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p5_826_533",
+      "label": "Код МКБ 16.3",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.694118,
+        "y": 0.30285,
+        "width": 0.173109,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p5_d2_care_yn0",
+      "label": "Лечение назначено: нет",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.427649,
+        "y": 0.03379,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p5_d2_care_yn1",
+      "label": "Лечение назначено: да",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.492248,
+        "y": 0.03379,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p5_d2_care_region0",
+      "label": "Лечение назначено: амбулаторно",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.590439,
+        "y": 0.03379,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p5_d2_care_region1",
+      "label": "Лечение назначено: дневной стационар",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.590439,
+        "y": 0.07032,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p5_d2_care_region2",
+      "label": "Лечение назначено: стационар",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.590439,
+        "y": 0.114155,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p5_d2_rehab_yn0",
+      "label": "Реабилитация или санаторно-курортное лечение назначены: нет",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.427649,
+        "y": 0.178995,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p5_d2_rehab_yn1",
+      "label": "Реабилитация или санаторно-курортное лечение назначены: да",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.492248,
+        "y": 0.178995,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p5_d2_rehab_region0",
+      "label": "Реабилитация или санаторно-курортное лечение назначены: амбулаторно",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.590439,
+        "y": 0.178995,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p5_d2_rehab_region1",
+      "label": "Реабилитация или санаторно-курортное лечение назначены: дневной стационар",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.590439,
+        "y": 0.215525,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p5_d2_rehab_region2",
+      "label": "Реабилитация или санаторно-курортное лечение назначены: стационар",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.590439,
+        "y": 0.259361,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p5_d3_first0",
+      "label": "Диагноз установлен впервые: да",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.445736,
+        "y": 0.324201,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p5_d3_first1",
+      "label": "Диагноз установлен впервые: нет",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.502584,
+        "y": 0.324201,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p5_d3_follow0",
+      "label": "Наблюдение было установлено ранее",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.590439,
+        "y": 0.361644,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p5_d3_follow1",
+      "label": "Наблюдение установлено впервые",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.590439,
+        "y": 0.398174,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p5_d3_follow2",
+      "label": "Наблюдение не установлено",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.590439,
+        "y": 0.434703,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p5_d3_cons_assign_yn0",
+      "label": "Дополнительные консультации или исследования назначены: нет",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.427649,
+        "y": 0.499543,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p5_d3_cons_assign_yn1",
+      "label": "Дополнительные консультации или исследования назначены: да",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.492248,
+        "y": 0.499543,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p5_d3_cons_assign_region0",
+      "label": "Дополнительные консультации или исследования назначены: амбулаторно",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.590439,
+        "y": 0.499543,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p5_d3_cons_assign_region1",
+      "label": "Дополнительные консультации или исследования назначены: дневной стационар",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.590439,
+        "y": 0.536073,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p5_d3_cons_assign_region2",
+      "label": "Дополнительные консультации или исследования назначены: стационар",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.590439,
+        "y": 0.579909,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p5_d3_cons_done_yn0",
+      "label": "Дополнительные консультации или исследования выполнены: нет",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.427649,
+        "y": 0.644749,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p5_d3_cons_done_yn1",
+      "label": "Дополнительные консультации или исследования выполнены: да",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.492248,
+        "y": 0.644749,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p5_d3_cons_done_region0",
+      "label": "Дополнительные консультации или исследования выполнены: амбулаторно",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.590439,
+        "y": 0.644749,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p5_d3_cons_done_region1",
+      "label": "Дополнительные консультации или исследования выполнены: дневной стационар",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.590439,
+        "y": 0.681279,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p5_d3_cons_done_region2",
+      "label": "Дополнительные консультации или исследования выполнены: стационар",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.590439,
+        "y": 0.725114,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p5_d3_care_yn0",
+      "label": "Лечение назначено: нет",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.427649,
+        "y": 0.761644,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p5_d3_care_yn1",
+      "label": "Лечение назначено: да",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.492248,
+        "y": 0.761644,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p5_d3_care_region0",
+      "label": "Лечение назначено: амбулаторно",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.590439,
+        "y": 0.761644,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p5_d3_care_region1",
+      "label": "Лечение назначено: дневной стационар",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.590439,
+        "y": 0.798174,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p5_d3_care_region2",
+      "label": "Лечение назначено: стационар",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.590439,
+        "y": 0.842009,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p6_332_288",
+      "label": "Диагноз 16.4",
+      "semantic_key": "",
+      "page": 6,
+      "box": {
+        "x": 0.278992,
+        "y": 0.157363,
+        "width": 0.290756,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p6_826_288",
+      "label": "Код МКБ 16.4",
+      "semantic_key": "",
+      "page": 6,
+      "box": {
+        "x": 0.694118,
+        "y": 0.157363,
+        "width": 0.173109,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p6_332_1437",
+      "label": "Диагноз 16.5",
+      "semantic_key": "",
+      "page": 6,
+      "box": {
+        "x": 0.278992,
+        "y": 0.839667,
+        "width": 0.211765,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p6_753_1437",
+      "label": "Код МКБ 16.5",
+      "semantic_key": "",
+      "page": 6,
+      "box": {
+        "x": 0.632773,
+        "y": 0.839667,
+        "width": 0.235294,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p6_d3_rehab_yn0",
+      "label": "Реабилитация или санаторно-курортное лечение назначены: нет",
+      "semantic_key": "",
+      "page": 6,
+      "box": {
+        "x": 0.427649,
+        "y": 0.03379,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p6_d3_rehab_yn1",
+      "label": "Реабилитация или санаторно-курортное лечение назначены: да",
+      "semantic_key": "",
+      "page": 6,
+      "box": {
+        "x": 0.492248,
+        "y": 0.03379,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p6_d3_rehab_region0",
+      "label": "Реабилитация или санаторно-курортное лечение назначены: амбулаторно",
+      "semantic_key": "",
+      "page": 6,
+      "box": {
+        "x": 0.590439,
+        "y": 0.03379,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p6_d3_rehab_region1",
+      "label": "Реабилитация или санаторно-курортное лечение назначены: дневной стационар",
+      "semantic_key": "",
+      "page": 6,
+      "box": {
+        "x": 0.590439,
+        "y": 0.07032,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p6_d3_rehab_region2",
+      "label": "Реабилитация или санаторно-курортное лечение назначены: стационар",
+      "semantic_key": "",
+      "page": 6,
+      "box": {
+        "x": 0.590439,
+        "y": 0.114155,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p6_d4_first0",
+      "label": "Диагноз установлен впервые: да",
+      "semantic_key": "",
+      "page": 6,
+      "box": {
+        "x": 0.445736,
+        "y": 0.179909,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p6_d4_first1",
+      "label": "Диагноз установлен впервые: нет",
+      "semantic_key": "",
+      "page": 6,
+      "box": {
+        "x": 0.502584,
+        "y": 0.179909,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p6_d4_follow0",
+      "label": "Наблюдение было установлено ранее",
+      "semantic_key": "",
+      "page": 6,
+      "box": {
+        "x": 0.151163,
+        "y": 0.243836,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p6_d4_follow1",
+      "label": "Наблюдение установлено впервые",
+      "semantic_key": "",
+      "page": 6,
+      "box": {
+        "x": 0.378553,
+        "y": 0.243836,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p6_d4_follow2",
+      "label": "Наблюдение не установлено",
+      "semantic_key": "",
+      "page": 6,
+      "box": {
+        "x": 0.638243,
+        "y": 0.243836,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p6_d4_cons_assign_yn0",
+      "label": "Дополнительные консультации или исследования назначены: нет",
+      "semantic_key": "",
+      "page": 6,
+      "box": {
+        "x": 0.427649,
+        "y": 0.308676,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p6_d4_cons_assign_yn1",
+      "label": "Дополнительные консультации или исследования назначены: да",
+      "semantic_key": "",
+      "page": 6,
+      "box": {
+        "x": 0.492248,
+        "y": 0.308676,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p6_d4_cons_assign_region0",
+      "label": "Дополнительные консультации или исследования назначены: амбулаторно",
+      "semantic_key": "",
+      "page": 6,
+      "box": {
+        "x": 0.590439,
+        "y": 0.308676,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p6_d4_cons_assign_region1",
+      "label": "Дополнительные консультации или исследования назначены: дневной стационар",
+      "semantic_key": "",
+      "page": 6,
+      "box": {
+        "x": 0.590439,
+        "y": 0.345205,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p6_d4_cons_assign_region2",
+      "label": "Дополнительные консультации или исследования назначены: стационар",
+      "semantic_key": "",
+      "page": 6,
+      "box": {
+        "x": 0.590439,
+        "y": 0.389041,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p6_d4_cons_done_yn0",
+      "label": "Дополнительные консультации или исследования выполнены: нет",
+      "semantic_key": "",
+      "page": 6,
+      "box": {
+        "x": 0.427649,
+        "y": 0.453881,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p6_d4_cons_done_yn1",
+      "label": "Дополнительные консультации или исследования выполнены: да",
+      "semantic_key": "",
+      "page": 6,
+      "box": {
+        "x": 0.492248,
+        "y": 0.453881,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p6_d4_cons_done_region0",
+      "label": "Дополнительные консультации или исследования выполнены: амбулаторно",
+      "semantic_key": "",
+      "page": 6,
+      "box": {
+        "x": 0.590439,
+        "y": 0.453881,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p6_d4_cons_done_region1",
+      "label": "Дополнительные консультации или исследования выполнены: дневной стационар",
+      "semantic_key": "",
+      "page": 6,
+      "box": {
+        "x": 0.590439,
+        "y": 0.490411,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p6_d4_cons_done_region2",
+      "label": "Дополнительные консультации или исследования выполнены: стационар",
+      "semantic_key": "",
+      "page": 6,
+      "box": {
+        "x": 0.590439,
+        "y": 0.534247,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p6_d4_care_yn0",
+      "label": "Лечение назначено: нет",
+      "semantic_key": "",
+      "page": 6,
+      "box": {
+        "x": 0.427649,
+        "y": 0.570776,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p6_d4_care_yn1",
+      "label": "Лечение назначено: да",
+      "semantic_key": "",
+      "page": 6,
+      "box": {
+        "x": 0.492248,
+        "y": 0.570776,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p6_d4_care_region0",
+      "label": "Лечение назначено: амбулаторно",
+      "semantic_key": "",
+      "page": 6,
+      "box": {
+        "x": 0.590439,
+        "y": 0.570776,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p6_d4_care_region1",
+      "label": "Лечение назначено: дневной стационар",
+      "semantic_key": "",
+      "page": 6,
+      "box": {
+        "x": 0.590439,
+        "y": 0.607306,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p6_d4_care_region2",
+      "label": "Лечение назначено: стационар",
+      "semantic_key": "",
+      "page": 6,
+      "box": {
+        "x": 0.590439,
+        "y": 0.651142,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p6_d4_rehab_yn0",
+      "label": "Реабилитация или санаторно-курортное лечение назначены: нет",
+      "semantic_key": "",
+      "page": 6,
+      "box": {
+        "x": 0.427649,
+        "y": 0.715982,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p6_d4_rehab_yn1",
+      "label": "Реабилитация или санаторно-курортное лечение назначены: да",
+      "semantic_key": "",
+      "page": 6,
+      "box": {
+        "x": 0.492248,
+        "y": 0.715982,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p6_d4_rehab_region0",
+      "label": "Реабилитация или санаторно-курортное лечение назначены: амбулаторно",
+      "semantic_key": "",
+      "page": 6,
+      "box": {
+        "x": 0.590439,
+        "y": 0.715982,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p6_d4_rehab_region1",
+      "label": "Реабилитация или санаторно-курортное лечение назначены: дневной стационар",
+      "semantic_key": "",
+      "page": 6,
+      "box": {
+        "x": 0.590439,
+        "y": 0.752511,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p6_d4_rehab_region2",
+      "label": "Реабилитация или санаторно-курортное лечение назначены: стационар",
+      "semantic_key": "",
+      "page": 6,
+      "box": {
+        "x": 0.590439,
+        "y": 0.796347,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p6_d5_first0",
+      "label": "Диагноз установлен впервые: да",
+      "semantic_key": "",
+      "page": 6,
+      "box": {
+        "x": 0.445736,
+        "y": 0.8621,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p6_d5_first1",
+      "label": "Диагноз установлен впервые: нет",
+      "semantic_key": "",
+      "page": 6,
+      "box": {
+        "x": 0.502584,
+        "y": 0.8621,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p7_332_1084",
+      "label": "Диагноз 16.6",
+      "semantic_key": "",
+      "page": 7,
+      "box": {
+        "x": 0.278992,
+        "y": 0.630048,
+        "width": 0.211765,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p7_753_1084",
+      "label": "Код МКБ 16.6",
+      "semantic_key": "",
+      "page": 7,
+      "box": {
+        "x": 0.632773,
+        "y": 0.630048,
+        "width": 0.234454,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p7_d5_follow0",
+      "label": "Наблюдение было установлено ранее",
+      "semantic_key": "",
+      "page": 7,
+      "box": {
+        "x": 0.151163,
+        "y": 0.03379,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p7_d5_follow1",
+      "label": "Наблюдение установлено впервые",
+      "semantic_key": "",
+      "page": 7,
+      "box": {
+        "x": 0.378553,
+        "y": 0.03379,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p7_d5_follow2",
+      "label": "Наблюдение не установлено",
+      "semantic_key": "",
+      "page": 7,
+      "box": {
+        "x": 0.638243,
+        "y": 0.03379,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p7_d5_cons_assign_yn0",
+      "label": "Дополнительные консультации или исследования назначены: нет",
+      "semantic_key": "",
+      "page": 7,
+      "box": {
+        "x": 0.427649,
+        "y": 0.09863,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p7_d5_cons_assign_yn1",
+      "label": "Дополнительные консультации или исследования назначены: да",
+      "semantic_key": "",
+      "page": 7,
+      "box": {
+        "x": 0.492248,
+        "y": 0.09863,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p7_d5_cons_assign_region0",
+      "label": "Дополнительные консультации или исследования назначены: амбулаторно",
+      "semantic_key": "",
+      "page": 7,
+      "box": {
+        "x": 0.590439,
+        "y": 0.09863,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p7_d5_cons_assign_region1",
+      "label": "Дополнительные консультации или исследования назначены: дневной стационар",
+      "semantic_key": "",
+      "page": 7,
+      "box": {
+        "x": 0.590439,
+        "y": 0.13516,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p7_d5_cons_assign_region2",
+      "label": "Дополнительные консультации или исследования назначены: стационар",
+      "semantic_key": "",
+      "page": 7,
+      "box": {
+        "x": 0.590439,
+        "y": 0.178995,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p7_d5_cons_done_yn0",
+      "label": "Дополнительные консультации или исследования выполнены: нет",
+      "semantic_key": "",
+      "page": 7,
+      "box": {
+        "x": 0.427649,
+        "y": 0.243836,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p7_d5_cons_done_yn1",
+      "label": "Дополнительные консультации или исследования выполнены: да",
+      "semantic_key": "",
+      "page": 7,
+      "box": {
+        "x": 0.492248,
+        "y": 0.243836,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p7_d5_cons_done_region0",
+      "label": "Дополнительные консультации или исследования выполнены: амбулаторно",
+      "semantic_key": "",
+      "page": 7,
+      "box": {
+        "x": 0.590439,
+        "y": 0.243836,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p7_d5_cons_done_region1",
+      "label": "Дополнительные консультации или исследования выполнены: дневной стационар",
+      "semantic_key": "",
+      "page": 7,
+      "box": {
+        "x": 0.590439,
+        "y": 0.280365,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p7_d5_cons_done_region2",
+      "label": "Дополнительные консультации или исследования выполнены: стационар",
+      "semantic_key": "",
+      "page": 7,
+      "box": {
+        "x": 0.590439,
+        "y": 0.324201,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p7_d5_care_yn0",
+      "label": "Лечение назначено: нет",
+      "semantic_key": "",
+      "page": 7,
+      "box": {
+        "x": 0.427649,
+        "y": 0.361644,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p7_d5_care_yn1",
+      "label": "Лечение назначено: да",
+      "semantic_key": "",
+      "page": 7,
+      "box": {
+        "x": 0.492248,
+        "y": 0.361644,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p7_d5_care_region0",
+      "label": "Лечение назначено: амбулаторно",
+      "semantic_key": "",
+      "page": 7,
+      "box": {
+        "x": 0.590439,
+        "y": 0.361644,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p7_d5_care_region1",
+      "label": "Лечение назначено: дневной стационар",
+      "semantic_key": "",
+      "page": 7,
+      "box": {
+        "x": 0.590439,
+        "y": 0.398174,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p7_d5_care_region2",
+      "label": "Лечение назначено: стационар",
+      "semantic_key": "",
+      "page": 7,
+      "box": {
+        "x": 0.590439,
+        "y": 0.442009,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p7_d5_rehab_yn0",
+      "label": "Реабилитация или санаторно-курортное лечение назначены: нет",
+      "semantic_key": "",
+      "page": 7,
+      "box": {
+        "x": 0.427649,
+        "y": 0.506849,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p7_d5_rehab_yn1",
+      "label": "Реабилитация или санаторно-курортное лечение назначены: да",
+      "semantic_key": "",
+      "page": 7,
+      "box": {
+        "x": 0.492248,
+        "y": 0.506849,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p7_d5_rehab_region0",
+      "label": "Реабилитация или санаторно-курортное лечение назначены: амбулаторно",
+      "semantic_key": "",
+      "page": 7,
+      "box": {
+        "x": 0.590439,
+        "y": 0.506849,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p7_d5_rehab_region1",
+      "label": "Реабилитация или санаторно-курортное лечение назначены: дневной стационар",
+      "semantic_key": "",
+      "page": 7,
+      "box": {
+        "x": 0.590439,
+        "y": 0.543379,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p7_d5_rehab_region2",
+      "label": "Реабилитация или санаторно-курортное лечение назначены: стационар",
+      "semantic_key": "",
+      "page": 7,
+      "box": {
+        "x": 0.590439,
+        "y": 0.587215,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p7_d6_first0",
+      "label": "Диагноз установлен впервые: да",
+      "semantic_key": "",
+      "page": 7,
+      "box": {
+        "x": 0.445736,
+        "y": 0.652055,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p7_d6_first1",
+      "label": "Диагноз установлен впервые: нет",
+      "semantic_key": "",
+      "page": 7,
+      "box": {
+        "x": 0.502584,
+        "y": 0.652055,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p7_d6_follow0",
+      "label": "Наблюдение было установлено ранее",
+      "semantic_key": "",
+      "page": 7,
+      "box": {
+        "x": 0.151163,
+        "y": 0.716895,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p7_d6_follow1",
+      "label": "Наблюдение установлено впервые",
+      "semantic_key": "",
+      "page": 7,
+      "box": {
+        "x": 0.378553,
+        "y": 0.716895,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p7_d6_follow2",
+      "label": "Наблюдение не установлено",
+      "semantic_key": "",
+      "page": 7,
+      "box": {
+        "x": 0.638243,
+        "y": 0.716895,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p7_d6_cons_assign_yn0",
+      "label": "Дополнительные консультации или исследования назначены: нет",
+      "semantic_key": "",
+      "page": 7,
+      "box": {
+        "x": 0.427649,
+        "y": 0.780822,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p7_d6_cons_assign_yn1",
+      "label": "Дополнительные консультации или исследования назначены: да",
+      "semantic_key": "",
+      "page": 7,
+      "box": {
+        "x": 0.492248,
+        "y": 0.780822,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p7_d6_cons_assign_region0",
+      "label": "Дополнительные консультации или исследования назначены: амбулаторно",
+      "semantic_key": "",
+      "page": 7,
+      "box": {
+        "x": 0.590439,
+        "y": 0.780822,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p7_d6_cons_assign_region1",
+      "label": "Дополнительные консультации или исследования назначены: дневной стационар",
+      "semantic_key": "",
+      "page": 7,
+      "box": {
+        "x": 0.590439,
+        "y": 0.817352,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p7_d6_cons_assign_region2",
+      "label": "Дополнительные консультации или исследования назначены: стационар",
+      "semantic_key": "",
+      "page": 7,
+      "box": {
+        "x": 0.590439,
+        "y": 0.861187,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p8_501_853",
+      "label": "Дата первого установления инвалидности",
+      "semantic_key": "",
+      "page": 8,
+      "box": {
+        "x": 0.421008,
+        "y": 0.492874,
+        "width": 0.115126,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p8_588_902",
+      "label": "Дата последнего освидетельствования",
+      "semantic_key": "",
+      "page": 8,
+      "box": {
+        "x": 0.494118,
+        "y": 0.521971,
+        "width": 0.041176,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p8_173_1406",
+      "label": "Рекомендации по образу жизни — строка 1",
+      "semantic_key": "",
+      "page": 8,
+      "box": {
+        "x": 0.145378,
+        "y": 0.821259,
+        "width": 0.755462,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p8_173_1454",
+      "label": "Рекомендации по образу жизни — строка 2",
+      "semantic_key": "",
+      "page": 8,
+      "box": {
+        "x": 0.145378,
+        "y": 0.849762,
+        "width": 0.755462,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p8_173_1502",
+      "label": "Рекомендации по образу жизни — строка 3",
+      "semantic_key": "",
+      "page": 8,
+      "box": {
+        "x": 0.145378,
+        "y": 0.878266,
+        "width": 0.755462,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p8_171_1550",
+      "label": "Рекомендации по образу жизни — строка 4",
+      "semantic_key": "",
+      "page": 8,
+      "box": {
+        "x": 0.143697,
+        "y": 0.90677,
+        "width": 0.757143,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p8_d6_cons_done_yn0",
+      "label": "Дополнительные консультации или исследования выполнены: нет",
+      "semantic_key": "",
+      "page": 8,
+      "box": {
+        "x": 0.427649,
+        "y": 0.03379,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p8_d6_cons_done_yn1",
+      "label": "Дополнительные консультации или исследования выполнены: да",
+      "semantic_key": "",
+      "page": 8,
+      "box": {
+        "x": 0.492248,
+        "y": 0.03379,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p8_d6_cons_done_region0",
+      "label": "Дополнительные консультации или исследования выполнены: амбулаторно",
+      "semantic_key": "",
+      "page": 8,
+      "box": {
+        "x": 0.590439,
+        "y": 0.03379,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p8_d6_cons_done_region1",
+      "label": "Дополнительные консультации или исследования выполнены: дневной стационар",
+      "semantic_key": "",
+      "page": 8,
+      "box": {
+        "x": 0.590439,
+        "y": 0.07032,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p8_d6_cons_done_region2",
+      "label": "Дополнительные консультации или исследования выполнены: стационар",
+      "semantic_key": "",
+      "page": 8,
+      "box": {
+        "x": 0.590439,
+        "y": 0.114155,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p8_d6_care_yn0",
+      "label": "Лечение назначено: нет",
+      "semantic_key": "",
+      "page": 8,
+      "box": {
+        "x": 0.427649,
+        "y": 0.151598,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p8_d6_care_yn1",
+      "label": "Лечение назначено: да",
+      "semantic_key": "",
+      "page": 8,
+      "box": {
+        "x": 0.492248,
+        "y": 0.151598,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p8_d6_care_region0",
+      "label": "Лечение назначено: амбулаторно",
+      "semantic_key": "",
+      "page": 8,
+      "box": {
+        "x": 0.590439,
+        "y": 0.151598,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p8_d6_care_region1",
+      "label": "Лечение назначено: дневной стационар",
+      "semantic_key": "",
+      "page": 8,
+      "box": {
+        "x": 0.590439,
+        "y": 0.188128,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p8_d6_care_region2",
+      "label": "Лечение назначено: стационар",
+      "semantic_key": "",
+      "page": 8,
+      "box": {
+        "x": 0.590439,
+        "y": 0.231963,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p8_d6_rehab_yn0",
+      "label": "Реабилитация или санаторно-курортное лечение назначены: нет",
+      "semantic_key": "",
+      "page": 8,
+      "box": {
+        "x": 0.427649,
+        "y": 0.296804,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p8_d6_rehab_yn1",
+      "label": "Реабилитация или санаторно-курортное лечение назначены: да",
+      "semantic_key": "",
+      "page": 8,
+      "box": {
+        "x": 0.492248,
+        "y": 0.296804,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p8_d6_rehab_region0",
+      "label": "Реабилитация или санаторно-курортное лечение назначены: амбулаторно",
+      "semantic_key": "",
+      "page": 8,
+      "box": {
+        "x": 0.590439,
+        "y": 0.296804,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p8_d6_rehab_region1",
+      "label": "Реабилитация или санаторно-курортное лечение назначены: дневной стационар",
+      "semantic_key": "",
+      "page": 8,
+      "box": {
+        "x": 0.590439,
+        "y": 0.333333,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p8_d6_rehab_region2",
+      "label": "Реабилитация или санаторно-курортное лечение назначены: стационар",
+      "semantic_key": "",
+      "page": 8,
+      "box": {
+        "x": 0.590439,
+        "y": 0.377169,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p8_disability0",
+      "label": "Инвалидность: нет",
+      "semantic_key": "",
+      "page": 8,
+      "box": {
+        "x": 0.427649,
+        "y": 0.413699,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p8_disability1",
+      "label": "Инвалидность: да",
+      "semantic_key": "",
+      "page": 8,
+      "box": {
+        "x": 0.492248,
+        "y": 0.413699,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p8_disabledtype0",
+      "label": "Инвалидность с рождения",
+      "semantic_key": "",
+      "page": 8,
+      "box": {
+        "x": 0.590439,
+        "y": 0.413699,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p8_disabledtype1",
+      "label": "Приобретённая инвалидность",
+      "semantic_key": "",
+      "page": 8,
+      "box": {
+        "x": 0.590439,
+        "y": 0.450228,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p8_health0",
+      "label": "Группа здоровья I",
+      "semantic_key": "",
+      "page": 8,
+      "box": {
+        "x": 0.334625,
+        "y": 0.543379,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p8_health1",
+      "label": "Группа здоровья II",
+      "semantic_key": "",
+      "page": 8,
+      "box": {
+        "x": 0.427649,
+        "y": 0.543379,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p8_health2",
+      "label": "Группа здоровья III",
+      "semantic_key": "",
+      "page": 8,
+      "box": {
+        "x": 0.5,
+        "y": 0.543379,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p8_health3",
+      "label": "Группа здоровья IV",
+      "semantic_key": "",
+      "page": 8,
+      "box": {
+        "x": 0.580103,
+        "y": 0.543379,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p8_health4",
+      "label": "Группа здоровья V",
+      "semantic_key": "",
+      "page": 8,
+      "box": {
+        "x": 0.662791,
+        "y": 0.543379,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p8_sports0",
+      "label": "Основная группа",
+      "semantic_key": "",
+      "page": 8,
+      "box": {
+        "x": 0.590439,
+        "y": 0.580822,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p8_sports1",
+      "label": "Подготовительная группа",
+      "semantic_key": "",
+      "page": 8,
+      "box": {
+        "x": 0.590439,
+        "y": 0.624658,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p8_sports2",
+      "label": "Специальная группа",
+      "semantic_key": "",
+      "page": 8,
+      "box": {
+        "x": 0.590439,
+        "y": 0.661187,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p8_sports3",
+      "label": "Подгруппа А",
+      "semantic_key": "",
+      "page": 8,
+      "box": {
+        "x": 0.590439,
+        "y": 0.697717,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p8_sports4",
+      "label": "Подгруппа Б",
+      "semantic_key": "",
+      "page": 8,
+      "box": {
+        "x": 0.670543,
+        "y": 0.697717,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p8_sports5",
+      "label": "Не допущен",
+      "semantic_key": "",
+      "page": 8,
+      "box": {
+        "x": 0.590439,
+        "y": 0.734247,
+        "width": 0.018088,
+        "height": 0.017352
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p9_173_91",
+      "label": "Рекомендации по образу жизни — строка 6",
+      "semantic_key": "",
+      "page": 9,
+      "box": {
+        "x": 0.145378,
+        "y": 0.04038,
+        "width": 0.755462,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p9_173_140",
+      "label": "Рекомендации по образу жизни — строка 7",
+      "semantic_key": "",
+      "page": 9,
+      "box": {
+        "x": 0.145378,
+        "y": 0.069477,
+        "width": 0.755462,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p9_173_188",
+      "label": "Рекомендации по образу жизни — строка 8",
+      "semantic_key": "",
+      "page": 9,
+      "box": {
+        "x": 0.145378,
+        "y": 0.097981,
+        "width": 0.755462,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p9_173_236",
+      "label": "Рекомендации по образу жизни — строка 9",
+      "semantic_key": "",
+      "page": 9,
+      "box": {
+        "x": 0.145378,
+        "y": 0.126485,
+        "width": 0.755462,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p9_650_298",
+      "label": "Рекомендации по диспансерному наблюдению, лечению и реабилитации",
+      "semantic_key": "",
+      "page": 9,
+      "box": {
+        "x": 0.546218,
+        "y": 0.163302,
+        "width": 0.12521,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p9_173_358",
+      "label": "Рекомендации — продолжение 1",
+      "semantic_key": "",
+      "page": 9,
+      "box": {
+        "x": 0.145378,
+        "y": 0.198931,
+        "width": 0.755462,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p9_173_406",
+      "label": "Рекомендации — продолжение 2",
+      "semantic_key": "",
+      "page": 9,
+      "box": {
+        "x": 0.145378,
+        "y": 0.227435,
+        "width": 0.755462,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p9_173_455",
+      "label": "Рекомендации — продолжение 3",
+      "semantic_key": "",
+      "page": 9,
+      "box": {
+        "x": 0.145378,
+        "y": 0.256532,
+        "width": 0.755462,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p9_173_503",
+      "label": "Рекомендации — продолжение 4",
+      "semantic_key": "",
+      "page": 9,
+      "box": {
+        "x": 0.145378,
+        "y": 0.285036,
+        "width": 0.755462,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p9_173_551",
+      "label": "Рекомендации — продолжение 5",
+      "semantic_key": "",
+      "page": 9,
+      "box": {
+        "x": 0.145378,
+        "y": 0.313539,
+        "width": 0.755462,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p9_173_599",
+      "label": "Рекомендации — продолжение 6",
+      "semantic_key": "",
+      "page": 9,
+      "box": {
+        "x": 0.145378,
+        "y": 0.342043,
+        "width": 0.755462,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p9_557_776",
+      "label": "Подпись ответственного врача",
+      "semantic_key": "",
+      "page": 9,
+      "box": {
+        "x": 0.468067,
+        "y": 0.44715,
+        "width": 0.148739,
+        "height": 0.013064
+      },
+      "kind": "protected",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p9_772_776",
+      "label": "ФИО врача",
+      "semantic_key": "doctor.name",
+      "page": 9,
+      "box": {
+        "x": 0.648739,
+        "y": 0.44715,
+        "width": 0.24958,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p9_557_925",
+      "label": "Подпись руководителя",
+      "semantic_key": "",
+      "page": 9,
+      "box": {
+        "x": 0.468067,
+        "y": 0.535629,
+        "width": 0.148739,
+        "height": 0.013064
+      },
+      "kind": "protected",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p9_772_925",
+      "label": "ФИО руководителя медицинской организации",
+      "semantic_key": "",
+      "page": 9,
+      "box": {
+        "x": 0.648739,
+        "y": 0.535629,
+        "width": 0.24958,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p9_388_1061",
+      "label": "Месяц заполнения карты",
+      "semantic_key": "",
+      "page": 9,
+      "box": {
+        "x": 0.32605,
+        "y": 0.61639,
+        "width": 0.135294,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p9_recommend_previous",
+      "label": "Рекомендации по образу жизни — строка 5",
+      "semantic_key": "",
+      "page": 9,
+      "box": {
+        "x": 0.143411,
+        "y": 0.012785,
+        "width": 0.755814,
+        "height": 0.012785
+      },
+      "kind": "text",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p9_completed_day",
+      "label": "День заполнения карты",
+      "semantic_key": "",
+      "page": 9,
+      "box": {
+        "x": 0.293282,
+        "y": 0.617352,
+        "width": 0.018088,
+        "height": 0.012785
+      },
+      "kind": "text",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p9_completed_year",
+      "label": "Год заполнения карты",
+      "semantic_key": "",
+      "page": 9,
+      "box": {
+        "x": 0.481912,
+        "y": 0.617352,
+        "width": 0.021964,
+        "height": 0.012785
+      },
+      "kind": "text",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p9_seal",
+      "label": "Печать медицинской организации",
+      "semantic_key": "",
+      "page": 9,
+      "box": {
+        "x": 0.142119,
+        "y": 0.638356,
+        "width": 0.219638,
+        "height": 0.03653
+      },
+      "kind": "protected",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,1126 @@
+{
+  "pdf_sha256": "1aa4225f9416ccc6c71e3a0f9488334dabd747d7d40a35b46f87e206b395cd4c",
+  "revision": 2,
+  "fields": [
+    {
+      "id": "surname",
+      "label": "Фамилия",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.580119,
+        "y": 0.114376,
+        "width": 0.396142,
+        "height": 0.018888
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "auto_p0_932_208",
+      "label": "Имя",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.553412,
+        "y": 0.155299,
+        "width": 0.130564,
+        "height": 0.017838
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "auto_p0_1266_208",
+      "label": "Отчество",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.752226,
+        "y": 0.155299,
+        "width": 0.224777,
+        "height": 0.017838
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "auto_p0_1335_250",
+      "label": "День рождения",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.792285,
+        "y": 0.189927,
+        "width": 0.025964,
+        "height": 0.018888
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "auto_p0_1390_250",
+      "label": "Месяц рождения",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.824184,
+        "y": 0.189927,
+        "width": 0.026706,
+        "height": 0.018888
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "auto_p0_1445_250",
+      "label": "Год рождения",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.857567,
+        "y": 0.189927,
+        "width": 0.054896,
+        "height": 0.018888
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "auto_p0_939_330",
+      "label": "Врач",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.557122,
+        "y": 0.257083,
+        "width": 0.425816,
+        "height": 0.016789
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "auto_p0_999_369",
+      "label": "Отделение",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.59273,
+        "y": 0.290661,
+        "width": 0.389466,
+        "height": 0.016789
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "auto_p0_1059_409",
+      "label": "Номер направления",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.62908,
+        "y": 0.32319,
+        "width": 0.068991,
+        "height": 0.017838
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "auto_p0_1264_407",
+      "label": "Дата направления: день",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.750742,
+        "y": 0.321091,
+        "width": 0.025964,
+        "height": 0.018888
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "auto_p0_1318_407",
+      "label": "Дата направления: месяц",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.783383,
+        "y": 0.321091,
+        "width": 0.025964,
+        "height": 0.018888
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "auto_p0_1373_407",
+      "label": "Дата направления: год",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.815282,
+        "y": 0.321091,
+        "width": 0.040801,
+        "height": 0.018888
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "auto_p0_633_988",
+      "label": "Суточный диурез, мл",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.376113,
+        "y": 0.809024,
+        "width": 0.051187,
+        "height": 0.019937
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "organization",
+      "label": "ЛПУ, выдавшее направление",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.523739,
+        "y": 0.377754,
+        "width": 0.460682,
+        "height": 0.019937
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "icd_main",
+      "label": "Код диагноза: основная часть",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.606083,
+        "y": 0.225603,
+        "width": 0.054896,
+        "height": 0.016789
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "icd_sub",
+      "label": "Код диагноза: дополнительная часть",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.66543,
+        "y": 0.225603,
+        "width": 0.047478,
+        "height": 0.016789
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "sex_f",
+      "label": "Пол: женский",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.555638,
+        "y": 0.197272,
+        "width": 0.006677,
+        "height": 0.009444
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "sex_m",
+      "label": "Пол: мужской",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.598665,
+        "y": 0.197272,
+        "width": 0.006677,
+        "height": 0.009444
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "urgent",
+      "label": "Срочно",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.521513,
+        "y": 0.414481,
+        "width": 0.009644,
+        "height": 0.013641
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "paid",
+      "label": "Платно",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.635757,
+        "y": 0.414481,
+        "width": 0.009644,
+        "height": 0.013641
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "blood_left_1",
+      "label": "А09.05.042 АЛТ A09.05.041 АСТ",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.014837,
+        "y": 0.062959,
+        "width": 0.005935,
+        "height": 0.008395
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "blood_left_2",
+      "label": "A09.05.041 АСТ",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.014837,
+        "y": 0.084995,
+        "width": 0.005935,
+        "height": 0.008395
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "blood_left_3",
+      "label": "A09.05.045 Амилаза",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.014837,
+        "y": 0.115425,
+        "width": 0.005935,
+        "height": 0.008395
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "blood_left_4",
+      "label": "A09.05.046 Щелочная фосфатаза",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.014837,
+        "y": 0.145855,
+        "width": 0.005935,
+        "height": 0.008395
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "blood_left_5",
+      "label": "A09.05.044 ГГТ",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.014837,
+        "y": 0.167891,
+        "width": 0.005935,
+        "height": 0.008395
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "blood_left_6",
+      "label": "A09.05.039 ЛДГ",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.014837,
+        "y": 0.19937,
+        "width": 0.005935,
+        "height": 0.008395
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "blood_left_7",
+      "label": "A09.05.039.001 ЛДГ1",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.014837,
+        "y": 0.229801,
+        "width": 0.005935,
+        "height": 0.008395
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "blood_left_8",
+      "label": "A09.05.173.001 Липаза",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.014837,
+        "y": 0.252886,
+        "width": 0.005935,
+        "height": 0.008395
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "blood_left_9",
+      "label": "A09.05.043 Креатинкиназа",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.014837,
+        "y": 0.27702,
+        "width": 0.005935,
+        "height": 0.008395
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "blood_left_10",
+      "label": "A09.05.177.001 Креатинкиназа МВ",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.014837,
+        "y": 0.299056,
+        "width": 0.005935,
+        "height": 0.008395
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "blood_left_11",
+      "label": "А09.05.032 Кальций общий",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.014837,
+        "y": 0.370409,
+        "width": 0.005935,
+        "height": 0.008395
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "blood_left_12",
+      "label": "А09.05.127 Магний",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.014837,
+        "y": 0.393494,
+        "width": 0.005935,
+        "height": 0.008395
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "blood_left_13",
+      "label": "А09.05.033 Фосфор",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.014837,
+        "y": 0.41553,
+        "width": 0.005935,
+        "height": 0.008395
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "blood_left_14",
+      "label": "А09.05.031 Калий",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.014837,
+        "y": 0.439664,
+        "width": 0.005935,
+        "height": 0.008395
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "blood_left_15",
+      "label": "А09.05.030 Натрий",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.014837,
+        "y": 0.460651,
+        "width": 0.005935,
+        "height": 0.008395
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "blood_left_16",
+      "label": "А09.05.034 Хлор",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.014837,
+        "y": 0.483736,
+        "width": 0.005935,
+        "height": 0.008395
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "blood_left_17",
+      "label": "Биохимия крови: обмен железа А09.05.007 Железо",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.014837,
+        "y": 0.543547,
+        "width": 0.005935,
+        "height": 0.008395
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "blood_left_18",
+      "label": "А12.05.011 ОЖСС",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.014837,
+        "y": 0.56873,
+        "width": 0.005935,
+        "height": 0.008395
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "blood_left_19",
+      "label": "А09.05.076. 002 Ферритин",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.014837,
+        "y": 0.590766,
+        "width": 0.005935,
+        "height": 0.008395
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "blood_left_20",
+      "label": "A09.05.054.002.1 Иммуноглобулин А",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.014837,
+        "y": 0.693599,
+        "width": 0.005935,
+        "height": 0.008395
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "blood_left_21",
+      "label": "A09.05.054.003.1 Иммуноглобулин M",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.014837,
+        "y": 0.717733,
+        "width": 0.005935,
+        "height": 0.008395
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "blood_left_22",
+      "label": "A09.05.054.004.1 Иммуноглобулин G",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.014837,
+        "y": 0.740818,
+        "width": 0.005935,
+        "height": 0.008395
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "blood_left_23",
+      "label": "A09.05.054.001.1 Иммуноглобулин E",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.014837,
+        "y": 0.764953,
+        "width": 0.005935,
+        "height": 0.008395
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "blood_left_24",
+      "label": "А09.28.011 Глюкоза",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.014837,
+        "y": 0.848898,
+        "width": 0.005935,
+        "height": 0.008395
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "blood_left_25",
+      "label": "А09.28.010 Мочевая кислота А09.28.027 Амилаза",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.014837,
+        "y": 0.871983,
+        "width": 0.005935,
+        "height": 0.008395
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "blood_left_26",
+      "label": "А09.28.027 Амилаза А09.28.006 Креатинин",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.014837,
+        "y": 0.89297,
+        "width": 0.005935,
+        "height": 0.008395
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "blood_left_27",
+      "label": "А09.28.006 Креатинин",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.014837,
+        "y": 0.913956,
+        "width": 0.005935,
+        "height": 0.008395
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "blood_left_28",
+      "label": "А09.28.009 Мочевина",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.014837,
+        "y": 0.935992,
+        "width": 0.005935,
+        "height": 0.008395
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "blood_right_1",
+      "label": "А09.05.021 Билирубин общий □ А09.05.022 Билирубин прямой",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.273739,
+        "y": 0.062959,
+        "width": 0.005935,
+        "height": 0.008395
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "blood_right_2",
+      "label": "А09.05.022 Билирубин прямой",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.273739,
+        "y": 0.084995,
+        "width": 0.005935,
+        "height": 0.008395
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "blood_right_3",
+      "label": "А09.05.023 Глюкоза",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.273739,
+        "y": 0.145855,
+        "width": 0.005935,
+        "height": 0.008395
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "blood_right_4",
+      "label": "А12.22.005 Глюкозотолерантный тест",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.273739,
+        "y": 0.16894,
+        "width": 0.005935,
+        "height": 0.008395
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "blood_right_5",
+      "label": "А09.05.010 Общий белок",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.273739,
+        "y": 0.229801,
+        "width": 0.005935,
+        "height": 0.008395
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "blood_right_6",
+      "label": "А09.05.011 Альбумин",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.273739,
+        "y": 0.252886,
+        "width": 0.005935,
+        "height": 0.008395
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "blood_right_7",
+      "label": "А09.05.020 Креатинин",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.273739,
+        "y": 0.275971,
+        "width": 0.005935,
+        "height": 0.008395
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "blood_right_8",
+      "label": "А09.05.017 Мочевина",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.273739,
+        "y": 0.299056,
+        "width": 0.005935,
+        "height": 0.008395
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "blood_right_9",
+      "label": "А09.05.018 Мочевая кислота",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.273739,
+        "y": 0.322141,
+        "width": 0.005935,
+        "height": 0.008395
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "blood_right_10",
+      "label": "А09.05.014.004 Белковые фракции",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.273739,
+        "y": 0.347324,
+        "width": 0.005935,
+        "height": 0.008395
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "blood_right_11",
+      "label": "Биохимия крови: липидный статус □ А09.05.025 Триглицериды □ А09.05.026 Холестерин",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.273739,
+        "y": 0.460651,
+        "width": 0.005935,
+        "height": 0.008395
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "blood_right_12",
+      "label": "А09.05.026 Холестерин",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.273739,
+        "y": 0.480588,
+        "width": 0.005935,
+        "height": 0.008395
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "blood_right_13",
+      "label": "Белки острой фазы □ A12.06.015 Антистрептолизин-О",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.273739,
+        "y": 0.543547,
+        "width": 0.005935,
+        "height": 0.008395
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "blood_right_14",
+      "label": "А09.05.209.001 Прокальцитониновый тест",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.273739,
+        "y": 0.56873,
+        "width": 0.005935,
+        "height": 0.008395
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "blood_right_15",
+      "label": "А09.05.009 СРБ □ А12.06.019 Ревматоидный фактор",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.273739,
+        "y": 0.590766,
+        "width": 0.005935,
+        "height": 0.008395
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "blood_right_16",
+      "label": "А09.05.009 СРБ □ А12.06.019 Ревматоидный фактор □ А09.05.105 Серомукоиды",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.273739,
+        "y": 0.610703,
+        "width": 0.005935,
+        "height": 0.008395
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "blood_right_17",
+      "label": "А12.06.019 Ревматоидный фактор □ А09.05.105 Серомукоиды",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.273739,
+        "y": 0.629591,
+        "width": 0.005935,
+        "height": 0.008395
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "blood_right_18",
+      "label": "А09.05.034 хлориды пота",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.273739,
+        "y": 0.693599,
+        "width": 0.005935,
+        "height": 0.008395
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "blood_right_19",
+      "label": "Суточный диурез _________, мл",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.273739,
+        "y": 0.818468,
+        "width": 0.005935,
+        "height": 0.008395
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "blood_right_20",
+      "label": "А09.28.012 Кальций",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.273739,
+        "y": 0.848898,
+        "width": 0.005935,
+        "height": 0.008395
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "blood_right_21",
+      "label": "А09.28.026 Фосфор",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.273739,
+        "y": 0.871983,
+        "width": 0.005935,
+        "height": 0.008395
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "urine_single_1",
+      "label": "Разовая порция □ Суточ Глюкоза □ А09.2",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.083086,
+        "y": 0.827912,
+        "width": 0.005935,
+        "height": 0.008395
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,454 @@
+{
+  "pdf_sha256": "b745ed1a46e84df4ea090968b31bf70687c5e47a39a397126d60e571d47192ea",
+  "revision": 2,
+  "fields": [
+    {
+      "id": "auto_p0_110_627",
+      "label": "Наименование и адрес медицинской организации",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.095488,
+        "y": 0.356825,
+        "width": 0.450157,
+        "height": 0.014837
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "auto_p0_110_676",
+      "label": "ОГРН или ОГРНИП",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.095488,
+        "y": 0.386499,
+        "width": 0.450157,
+        "height": 0.014095
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "auto_p0_200_817",
+      "label": "Наименование работодателя, которому выдаётся заключение",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.166842,
+        "y": 0.471068,
+        "width": 0.682057,
+        "height": 0.011869
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "auto_p0_596_930",
+      "label": "Фамилия, имя, отчество пострадавшего",
+      "semantic_key": "patient.full_name",
+      "page": 0,
+      "box": {
+        "x": 0.499475,
+        "y": 0.537834,
+        "width": 0.349423,
+        "height": 0.013353
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "auto_p0_116_953",
+      "label": "Дата рождения и должность пострадавшего",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.096537,
+        "y": 0.552671,
+        "width": 0.752361,
+        "height": 0.011869
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "medical_organization",
+      "label": "Медицинская организация, оказавшая помощь",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.408185,
+        "y": 0.59273,
+        "width": 0.440714,
+        "height": 0.011869
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "auto_p0_116_1066",
+      "label": "Структурное подразделение, оказавшее помощь",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.095488,
+        "y": 0.617953,
+        "width": 0.741868,
+        "height": 0.013353
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "start_day",
+      "label": "День начала оказания помощи",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.256034,
+        "y": 0.647626,
+        "width": 0.018888,
+        "height": 0.011128
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "auto_p0_356_1111",
+      "label": "Месяц начала оказания помощи",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.299056,
+        "y": 0.645401,
+        "width": 0.137461,
+        "height": 0.012611
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "start_year",
+      "label": "Год начала оказания помощи: последние две цифры",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.470094,
+        "y": 0.647626,
+        "width": 0.016789,
+        "height": 0.010386
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "end_day",
+      "label": "День окончания оказания помощи",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.588667,
+        "y": 0.647626,
+        "width": 0.018888,
+        "height": 0.011128
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "auto_p0_752_1111",
+      "label": "Месяц окончания оказания помощи",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.63064,
+        "y": 0.645401,
+        "width": 0.136411,
+        "height": 0.012611
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "end_year",
+      "label": "Год окончания оказания помощи: последние две цифры",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.802728,
+        "y": 0.647626,
+        "width": 0.017838,
+        "height": 0.010386
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "auto_p0_236_1134",
+      "label": "Повреждения здоровья, полученные при несчастном случае",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.197272,
+        "y": 0.660237,
+        "width": 0.651626,
+        "height": 0.011128
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "auto_p0_116_1179",
+      "label": "Повреждения и коды диагнозов — продолжение",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.095488,
+        "y": 0.686944,
+        "width": 0.75341,
+        "height": 0.011128
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "auto_p0_116_1270",
+      "label": "Дополнительные сведения о повреждениях и кодах диагнозов",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.095488,
+        "y": 0.740356,
+        "width": 0.75341,
+        "height": 0.012611
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "auto_p0_272_1338",
+      "label": "Заключительный диагноз и код МКБ",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.227702,
+        "y": 0.780415,
+        "width": 0.621196,
+        "height": 0.011869
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "auto_p0_116_1360",
+      "label": "Заключительный диагноз — характер повреждения",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.095488,
+        "y": 0.795252,
+        "width": 0.75341,
+        "height": 0.011128
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "auto_p0_116_1383",
+      "label": "Заключительный диагноз — локализация повреждения",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.095488,
+        "y": 0.809347,
+        "width": 0.75341,
+        "height": 0.011128
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "auto_p0_680_1474",
+      "label": "Категория тяжести повреждения",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.570829,
+        "y": 0.862018,
+        "width": 0.278069,
+        "height": 0.011869
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "auto_p0_116_1497",
+      "label": "Степень тяжести — продолжение",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.096537,
+        "y": 0.876113,
+        "width": 0.752361,
+        "height": 0.011128
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "auto_p1_116_166",
+      "label": "Степень тяжести — продолжение на обороте",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.096537,
+        "y": 0.08457,
+        "width": 0.752361,
+        "height": 0.012611
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "issue_day",
+      "label": "День выдачи заключения",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.528856,
+        "y": 0.126855,
+        "width": 0.017838,
+        "height": 0.010386
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "auto_p1_740_234",
+      "label": "Месяц выдачи заключения",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.621196,
+        "y": 0.124629,
+        "width": 0.126967,
+        "height": 0.012611
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "auto_p1_956_234",
+      "label": "Год выдачи заключения",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.802728,
+        "y": 0.124629,
+        "width": 0.036726,
+        "height": 0.012611
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "auto_p1_453_366",
+      "label": "Подпись уполномоченного лица",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.380353,
+        "y": 0.203682,
+        "width": 0.185558,
+        "height": 0.013064
+      },
+      "kind": "protected",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "auto_p1_714_366",
+      "label": "ФИО руководителя медицинской организации",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.599496,
+        "y": 0.203682,
+        "width": 0.248531,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "seal",
+      "label": "Печать медицинской организации",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.094439,
+        "y": 0.353858,
+        "width": 0.251836,
+        "height": 0.040801
+      },
+      "kind": "protected",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    }
+  ]
+}

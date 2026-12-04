@@ -1,0 +1,5622 @@
+{
+  "pdf_sha256": "ec4fca102b4903bab16693027c3b9c18b40ceafa7d0d8a3effe5fd08e64e59f5",
+  "revision": 3,
+  "fields": [
+    {
+      "id": "auto_p0_110_376",
+      "label": "Наименование медицинской организации",
+      "semantic_key": "clinic.name",
+      "page": 0,
+      "box": {
+        "x": 0.092359,
+        "y": 0.20962,
+        "width": 0.754828,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_110_463",
+      "label": "Адрес медицинской организации",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.092359,
+        "y": 0.261283,
+        "width": 0.754828,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_311_551",
+      "label": "ОГРН медицинской организации",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.261125,
+        "y": 0.313539,
+        "width": 0.429891,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p0_4204_3697",
+      "label": "Номер протокола врачебной комиссии",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.706152,
+        "y": 0.439135,
+        "width": 0.073711,
+        "height": 0.012122
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p0_4872_3697",
+      "label": "Дата протокола — день",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.81833,
+        "y": 0.439135,
+        "width": 0.017915,
+        "height": 0.012122
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p0_569_3811",
+      "label": "Дата протокола — месяц",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.095562,
+        "y": 0.452675,
+        "width": 0.111003,
+        "height": 0.012122
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p0_1373_3811",
+      "label": "Дата протокола — год",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.230694,
+        "y": 0.452675,
+        "width": 0.017915,
+        "height": 0.012122
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p0_990_4183",
+      "label": "на дому",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.166291,
+        "y": 0.496854,
+        "width": 0.015502,
+        "height": 0.014712
+      },
+      "kind": "checkbox",
+      "font_size": 8.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p0_4027_4371",
+      "label": "(при нуждаемости",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.676417,
+        "y": 0.519125,
+        "width": 0.015502,
+        "height": 0.014712
+      },
+      "kind": "checkbox",
+      "font_size": 8.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p0_4673_4788",
+      "label": "(при",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.78498,
+        "y": 0.568714,
+        "width": 0.015502,
+        "height": 0.014712
+      },
+      "kind": "checkbox",
+      "font_size": 8.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p0_785_5428",
+      "label": "5.1. Установление группы инвалидности",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.131933,
+        "y": 0.644671,
+        "width": 0.015502,
+        "height": 0.014712
+      },
+      "kind": "checkbox",
+      "font_size": 8.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p0_2294_5428",
+      "label": "5.2. Установление категории \"ребенок-инвалид\"",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.385329,
+        "y": 0.644671,
+        "width": 0.015502,
+        "height": 0.014712
+      },
+      "kind": "checkbox",
+      "font_size": 8.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p0_3802_5428",
+      "label": "5.3. Установление причин инвалидности",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.638723,
+        "y": 0.644671,
+        "width": 0.015502,
+        "height": 0.014712
+      },
+      "kind": "checkbox",
+      "font_size": 8.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p0_785_5837",
+      "label": "5.4. Установление времени наступления инвалидности",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.131933,
+        "y": 0.69331,
+        "width": 0.015502,
+        "height": 0.014712
+      },
+      "kind": "checkbox",
+      "font_size": 8.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p0_2294_5837",
+      "label": "5.5. Установление срока инвалидности",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.385329,
+        "y": 0.69331,
+        "width": 0.015502,
+        "height": 0.014712
+      },
+      "kind": "checkbox",
+      "font_size": 8.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p0_3802_5837",
+      "label": "5.6. Определение степени утраты профессиональной трудоспособности в процентах",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.638723,
+        "y": 0.69331,
+        "width": 0.015502,
+        "height": 0.014712
+      },
+      "kind": "checkbox",
+      "font_size": 8.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p0_785_6362",
+      "label": "5.7. Определение стойкой утраты трудоспособности сотрудника органов внутренних дел Российской Федерации, сотрудника органов принудительного исполнения Российской Федерации, лица, проходящего службу",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.131933,
+        "y": 0.755596,
+        "width": 0.015502,
+        "height": 0.014712
+      },
+      "kind": "checkbox",
+      "font_size": 8.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p0_2294_6362",
+      "label": "5.8. Определение нуждаемости по состоянию здоровья в постоянном постороннем уходе (помощи, надзоре) отца, матери, жены, родного брата, родной сестры, дедушки, бабушки или усыновителя гражданина, при",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.385329,
+        "y": 0.755596,
+        "width": 0.015502,
+        "height": 0.014712
+      },
+      "kind": "checkbox",
+      "font_size": 8.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p0_3802_6362",
+      "label": "5.9. Определение нуждаемости по состоянию здоровья в постоянном постороннем уходе (помощи, надзоре) отца, матери, родного брата, родной сестры, дедушки, бабушки или усыновителя государственного",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.638723,
+        "y": 0.755596,
+        "width": 0.015502,
+        "height": 0.014712
+      },
+      "kind": "checkbox",
+      "font_size": 8.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p1_841_1637",
+      "label": "5.10. Разработка индивидуальной программы реабилитации или абилитации инвалида (ребенка-инвалида)",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.141274,
+        "y": 0.194474,
+        "width": 0.015502,
+        "height": 0.014712
+      },
+      "kind": "checkbox",
+      "font_size": 8.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p1_2350_1637",
+      "label": "5.11. Разработка программы реабилитации лица, пострадавшего в результате несчастного случая на производстве и профессионального заболевания",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.394669,
+        "y": 0.194474,
+        "width": 0.015502,
+        "height": 0.014712
+      },
+      "kind": "checkbox",
+      "font_size": 8.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_110_661",
+      "label": "Фамилия, имя, отчество гражданина",
+      "semantic_key": "patient.full_name",
+      "page": 1,
+      "box": {
+        "x": 0.092359,
+        "y": 0.37886,
+        "width": 0.754828,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p1_2342_3366",
+      "label": "7. Дата рождения — день",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.393449,
+        "y": 0.399796,
+        "width": 0.017764,
+        "height": 0.012122
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p1_2516_3366",
+      "label": "7. Дата рождения — месяц",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.42266,
+        "y": 0.399796,
+        "width": 0.120456,
+        "height": 0.012122
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p1_3267_3366",
+      "label": "7. Дата рождения — год",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.548724,
+        "y": 0.399796,
+        "width": 0.036486,
+        "height": 0.012122
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p1_711_3596",
+      "label": "возраст (число полных лет, для ребенка в возрасте до 1 года - число полных месяцев)",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.119388,
+        "y": 0.427162,
+        "width": 0.58717,
+        "height": 0.012122
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p1_785_4075",
+      "label": "8.1. Мужской",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.131933,
+        "y": 0.483967,
+        "width": 0.015502,
+        "height": 0.014712
+      },
+      "kind": "checkbox",
+      "font_size": 8.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p1_3054_4075",
+      "label": "8.2. Женский",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.512992,
+        "y": 0.483967,
+        "width": 0.015502,
+        "height": 0.014712
+      },
+      "kind": "checkbox",
+      "font_size": 8.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p1_785_4821",
+      "label": "9.1. Гражданин Российской Федерации",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.131933,
+        "y": 0.572633,
+        "width": 0.015502,
+        "height": 0.014712
+      },
+      "kind": "checkbox",
+      "font_size": 8.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p1_2578_4821",
+      "label": "9.2. Гражданин иностранного государства, находящийся на территории Российской Федерации",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.433119,
+        "y": 0.572633,
+        "width": 0.015502,
+        "height": 0.014712
+      },
+      "kind": "checkbox",
+      "font_size": 8.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p1_3802_4821",
+      "label": "9.3. Лицо без гражданства, находящееся на территории Российской Федерации",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.638723,
+        "y": 0.572633,
+        "width": 0.015502,
+        "height": 0.014712
+      },
+      "kind": "checkbox",
+      "font_size": 8.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p1_853_5913",
+      "label": "10.1. Гражданин, состоящий на воинском учете",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.143268,
+        "y": 0.702266,
+        "width": 0.015502,
+        "height": 0.014712
+      },
+      "kind": "checkbox",
+      "font_size": 8.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p1_3187_5913",
+      "label": "10.2. Гражданин, не состоящий на воинском учете, но обязанный состоять на воинском учете",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.535333,
+        "y": 0.702266,
+        "width": 0.015502,
+        "height": 0.014712
+      },
+      "kind": "checkbox",
+      "font_size": 8.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p1_944_6437",
+      "label": "10.3. Гражданин, поступающий на воинский учет",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.158588,
+        "y": 0.764564,
+        "width": 0.015502,
+        "height": 0.014712
+      },
+      "kind": "checkbox",
+      "font_size": 8.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p1_3187_6437",
+      "label": "10.4. Гражданин, не состоящий на воинском учете",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.535333,
+        "y": 0.764564,
+        "width": 0.015502,
+        "height": 0.014712
+      },
+      "kind": "checkbox",
+      "font_size": 8.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p2_293_228",
+      "label": "11.1. Государство",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.244798,
+        "y": 0.123392,
+        "width": 0.540642,
+        "height": 0.012122
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p2_338_251",
+      "label": "11.2. Почтовый индекс",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.282492,
+        "y": 0.136932,
+        "width": 0.493713,
+        "height": 0.012122
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p2_478_274",
+      "label": "11.3. Субъект Российской Федерации",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.399873,
+        "y": 0.150615,
+        "width": 0.382761,
+        "height": 0.012122
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p2_234_297",
+      "label": "11.4. Район",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.195293,
+        "y": 0.164298,
+        "width": 0.587321,
+        "height": 0.012122
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p2_505_320",
+      "label": "11.5. Наименование населенного пункта",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.422694,
+        "y": 0.177981,
+        "width": 0.353796,
+        "height": 0.012122
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p2_235_343",
+      "label": "11.6. Улица",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.19546,
+        "y": 0.191665,
+        "width": 0.587354,
+        "height": 0.012122
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p2_393_366",
+      "label": "11.7. Дом (корпус, строение)",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.328165,
+        "y": 0.205348,
+        "width": 0.139161,
+        "height": 0.012122
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p2_264_389",
+      "label": "11.8. Квартира",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.219853,
+        "y": 0.218888,
+        "width": 0.176554,
+        "height": 0.012122
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p2_3027_1985",
+      "label": "(в случае если гражданин не имеет",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.508423,
+        "y": 0.235796,
+        "width": 0.015502,
+        "height": 0.014712
+      },
+      "kind": "checkbox",
+      "font_size": 8.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p2_942_2625",
+      "label": "13.1. В медицинской организации, оказывающей медицинскую помощь в стационарных условиях",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.158215,
+        "y": 0.311754,
+        "width": 0.015502,
+        "height": 0.014712
+      },
+      "kind": "checkbox",
+      "font_size": 8.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p2_543_586",
+      "label": "13.1.1. Адрес медицинской организации:",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.362931,
+        "y": 0.335942,
+        "width": 0.213846,
+        "height": 0.012122
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p2_845_586",
+      "label": "13.1.2. ОГРН медицинской организации:",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.616341,
+        "y": 0.335942,
+        "width": 0.213846,
+        "height": 0.012122
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p2_434_609",
+      "label": "13.1.1. Адрес медицинской организации:",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.362931,
+        "y": 0.349625,
+        "width": 0.213846,
+        "height": 0.012122
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p2_736_609",
+      "label": "13.1.2. ОГРН медицинской организации:",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.616341,
+        "y": 0.349625,
+        "width": 0.213846,
+        "height": 0.012122
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p2_434_632",
+      "label": "13.1.1. Адрес медицинской организации:",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.362931,
+        "y": 0.363165,
+        "width": 0.213846,
+        "height": 0.012122
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p2_951_3307",
+      "label": "13.2. В организации социального обслуживания, оказывающей социальные услуги в стационарной форме социального обслуживания",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.159743,
+        "y": 0.392747,
+        "width": 0.015502,
+        "height": 0.014712
+      },
+      "kind": "checkbox",
+      "font_size": 8.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p2_434_723",
+      "label": "13.2.1. Адрес организации социального обслуживания:",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.362931,
+        "y": 0.4169,
+        "width": 0.213846,
+        "height": 0.012122
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p2_736_723",
+      "label": "13.2.2. ОГРН организации социального обслуживания:",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.616341,
+        "y": 0.4169,
+        "width": 0.213846,
+        "height": 0.012122
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p2_434_746",
+      "label": "13.2.1. Адрес организации социального обслуживания:",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.362931,
+        "y": 0.430583,
+        "width": 0.213846,
+        "height": 0.012122
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p2_736_746",
+      "label": "13.2.2. ОГРН организации социального обслуживания:",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.616341,
+        "y": 0.430583,
+        "width": 0.213846,
+        "height": 0.012122
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p2_434_769",
+      "label": "13.2.1. Адрес организации социального обслуживания:",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.362931,
+        "y": 0.444266,
+        "width": 0.213846,
+        "height": 0.012122
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p2_889_4061",
+      "label": "13.3. В исправительном учреждении",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.149282,
+        "y": 0.482364,
+        "width": 0.015502,
+        "height": 0.014712
+      },
+      "kind": "checkbox",
+      "font_size": 8.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p2_434_874",
+      "label": "13.3.1. Адрес исправительного учреждения:",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.362931,
+        "y": 0.506552,
+        "width": 0.213846,
+        "height": 0.012122
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p2_736_874",
+      "label": "13.3.2. ОГРН исправительного учреждения:",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.616341,
+        "y": 0.506552,
+        "width": 0.213846,
+        "height": 0.012122
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p2_434_897",
+      "label": "13.3.1. Адрес исправительного учреждения:",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.362931,
+        "y": 0.520235,
+        "width": 0.213846,
+        "height": 0.012122
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p2_736_897",
+      "label": "13.3.2. ОГРН исправительного учреждения:",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.616341,
+        "y": 0.520235,
+        "width": 0.213846,
+        "height": 0.012122
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p2_434_919",
+      "label": "13.3.1. Адрес исправительного учреждения:",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.362931,
+        "y": 0.533775,
+        "width": 0.213885,
+        "height": 0.012122
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p2_841_4743",
+      "label": "13.4. Иная организация",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.141274,
+        "y": 0.563369,
+        "width": 0.015502,
+        "height": 0.014712
+      },
+      "kind": "checkbox",
+      "font_size": 8.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p2_2161_4831",
+      "label": "13.4.1. Адрес организации:",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.362931,
+        "y": 0.57385,
+        "width": 0.213846,
+        "height": 0.012122
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p2_3669_4831",
+      "label": "13.4.2. ОГРН организации:",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.616341,
+        "y": 0.57385,
+        "width": 0.213846,
+        "height": 0.012122
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p2_434_1010",
+      "label": "13.4.1. Адрес организации:",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.362931,
+        "y": 0.587533,
+        "width": 0.213846,
+        "height": 0.012122
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p2_736_1010",
+      "label": "13.4.2. ОГРН организации:",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.616341,
+        "y": 0.587533,
+        "width": 0.213846,
+        "height": 0.012122
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p2_434_1033",
+      "label": "13.4.1. Адрес организации:",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.362931,
+        "y": 0.601217,
+        "width": 0.213846,
+        "height": 0.012122
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p2_841_5310",
+      "label": "13.5. По месту жительства (по месту пребывания, фактического проживания на территории Российской Федерации)",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.141274,
+        "y": 0.630703,
+        "width": 0.015502,
+        "height": 0.014712
+      },
+      "kind": "checkbox",
+      "font_size": 8.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p2_388_1205",
+      "label": "14.1. Номера телефонов",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.29939,
+        "y": 0.703554,
+        "width": 0.484478,
+        "height": 0.012122
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p2_553_1228",
+      "label": "14.2. Адрес электронной почты (при наличии)",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.463248,
+        "y": 0.717237,
+        "width": 0.297632,
+        "height": 0.012122
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p2_978_6383",
+      "label": "СНИЛС",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.164274,
+        "y": 0.758144,
+        "width": 0.055174,
+        "height": 0.012122
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p2_1346_6383",
+      "label": "СНИЛС: -",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.226013,
+        "y": 0.758144,
+        "width": 0.073745,
+        "height": 0.012122
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p2_1824_6383",
+      "label": "СНИЛС: --",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.30644,
+        "y": 0.758144,
+        "width": 0.055023,
+        "height": 0.012122
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p2_2184_6383",
+      "label": "СНИЛС: --",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.366888,
+        "y": 0.758144,
+        "width": 0.0272,
+        "height": 0.012122
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p2_569_6614",
+      "label": "Номер",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.095562,
+        "y": 0.785545,
+        "width": 0.232383,
+        "height": 0.012122
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p2_509_1389",
+      "label": "16.1. Наименование",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.263352,
+        "y": 0.812769,
+        "width": 0.522659,
+        "height": 0.012122
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p2_230_1412",
+      "label": "16.2. Серия",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.191428,
+        "y": 0.826452,
+        "width": 0.101735,
+        "height": 0.012122
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p2_427_1412",
+      "label": "16.2. Серия , номер",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.356842,
+        "y": 0.826452,
+        "width": 0.120389,
+        "height": 0.012122
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p2_278_1435",
+      "label": "16.3. Кем выдан",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.231531,
+        "y": 0.840135,
+        "width": 0.549911,
+        "height": 0.012122
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p2_2371_7188",
+      "label": "16.4. Дата выдачи — день",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.398267,
+        "y": 0.853818,
+        "width": 0.017764,
+        "height": 0.012122
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p2_511_1458",
+      "label": "16.4. Дата выдачи — месяц",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.427478,
+        "y": 0.853818,
+        "width": 0.101718,
+        "height": 0.012122
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p2_639_1458",
+      "label": "16.4. Дата выдачи — год",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.534805,
+        "y": 0.853818,
+        "width": 0.036486,
+        "height": 0.012122
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_537_251",
+      "label": "17.1. Фамилия, имя, отчество (при наличии)",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.449646,
+        "y": 0.136932,
+        "width": 0.325773,
+        "height": 0.012122
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p3_2565_1268",
+      "label": "17.1.1. Дата рождения — день",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.430875,
+        "y": 0.150615,
+        "width": 0.017764,
+        "height": 0.012122
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_550_274",
+      "label": "17.1.1. Дата рождения — месяц",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.460086,
+        "y": 0.150615,
+        "width": 0.101701,
+        "height": 0.012122
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_677_274",
+      "label": "17.1.1. Дата рождения — год",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.567429,
+        "y": 0.150615,
+        "width": 0.036486,
+        "height": 0.012122
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p3_569_1498",
+      "label": "17.2. Документ, удостоверяющий полномочия законного или уполномоченного представителя",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.095562,
+        "y": 0.177981,
+        "width": 0.55918,
+        "height": 0.012122
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_332_343",
+      "label": "17.2.1. Наименование",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.277272,
+        "y": 0.191665,
+        "width": 0.503384,
+        "height": 0.012122
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_246_366",
+      "label": "17.2.2. Серия",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.205348,
+        "y": 0.205348,
+        "width": 0.111188,
+        "height": 0.012122
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_455_366",
+      "label": "17.2.2. Серия , номер",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.380181,
+        "y": 0.205348,
+        "width": 0.101701,
+        "height": 0.012122
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_294_389",
+      "label": "17.2.3. Кем выдан",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.245434,
+        "y": 0.218888,
+        "width": 0.531616,
+        "height": 0.012122
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p3_2453_1958",
+      "label": "17.2.4. Дата выдачи — день",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.41212,
+        "y": 0.232571,
+        "width": 0.017915,
+        "height": 0.012122
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_528_412",
+      "label": "17.2.4. Дата выдачи — месяц",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.441515,
+        "y": 0.232571,
+        "width": 0.08298,
+        "height": 0.012122
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_633_412",
+      "label": "17.2.4. Дата выдачи — год",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.53012,
+        "y": 0.232571,
+        "width": 0.036452,
+        "height": 0.012122
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_525_458",
+      "label": "17.3.1. Наименование",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.277272,
+        "y": 0.259937,
+        "width": 0.503384,
+        "height": 0.012122
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_246_481",
+      "label": "17.3.2. Серия",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.205348,
+        "y": 0.27362,
+        "width": 0.111188,
+        "height": 0.012122
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_455_481",
+      "label": "17.3.2. Серия , номер",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.380181,
+        "y": 0.27362,
+        "width": 0.102048,
+        "height": 0.012122
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_294_504",
+      "label": "17.3.3. Кем выдан",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.245434,
+        "y": 0.287303,
+        "width": 0.531173,
+        "height": 0.012122
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p3_2453_2533",
+      "label": "17.3.4. Дата выдачи — день",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.41212,
+        "y": 0.300844,
+        "width": 0.017915,
+        "height": 0.012122
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_528_527",
+      "label": "17.3.4. Дата выдачи — месяц",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.441515,
+        "y": 0.300844,
+        "width": 0.138993,
+        "height": 0.012122
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_700_527",
+      "label": "17.3.4. Дата выдачи — год",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.5861,
+        "y": 0.300844,
+        "width": 0.036452,
+        "height": 0.012122
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_404_573",
+      "label": "17.4.1. Номера телефонов",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.313343,
+        "y": 0.32821,
+        "width": 0.475209,
+        "height": 0.012122
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_570_596",
+      "label": "17.4.2. Адрес электронной почты (при наличии)",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.477235,
+        "y": 0.341928,
+        "width": 0.288514,
+        "height": 0.012122
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_774_619",
+      "label": "17.5. Страховой номер индивидуального лицевого счета (СНИЛС)",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.648789,
+        "y": 0.355611,
+        "width": 0.055174,
+        "height": 0.012122
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_849_619",
+      "label": "17.5. Страховой номер индивидуального лицевого счета (СНИЛС): -",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.71108,
+        "y": 0.355611,
+        "width": 0.073745,
+        "height": 0.012122
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_944_619",
+      "label": "17.5. Страховой номер индивидуального лицевого счета (СНИЛС): --",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.791356,
+        "y": 0.355611,
+        "width": 0.055174,
+        "height": 0.012122
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p3_569_3109",
+      "label": "17.5. Страховой номер индивидуального лицевого счета (СНИЛС): --",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.095562,
+        "y": 0.369294,
+        "width": 0.027007,
+        "height": 0.012122
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_332_711",
+      "label": "17.6.1. Наименование",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.277272,
+        "y": 0.410201,
+        "width": 0.503384,
+        "height": 0.012122
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_250_734",
+      "label": "17.6.2. Адрес",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.208777,
+        "y": 0.423884,
+        "width": 0.568599,
+        "height": 0.012122
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_757_757",
+      "label": "17.6.3. Основной государственный регистрационный номер (ОГРН)",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.634274,
+        "y": 0.437567,
+        "width": 0.129842,
+        "height": 0.012122
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p3_841_4162",
+      "label": "18.1. Первично",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.141274,
+        "y": 0.494348,
+        "width": 0.015502,
+        "height": 0.014712
+      },
+      "kind": "checkbox",
+      "font_size": 8.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p3_3106_4162",
+      "label": "18.2. Повторно",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.521743,
+        "y": 0.494348,
+        "width": 0.015502,
+        "height": 0.014712
+      },
+      "kind": "checkbox",
+      "font_size": 8.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p3_3415_4775",
+      "label": "направление и проведение медико-социальной экспертизы",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.57364,
+        "y": 0.567152,
+        "width": 0.017764,
+        "height": 0.012122
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p3_3589_4775",
+      "label": "направление и проведение медико-социальной экспертизы",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.602852,
+        "y": 0.567152,
+        "width": 0.073878,
+        "height": 0.012122
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p3_4173_4775",
+      "label": "направление и проведение медико-социальной экспертизы \"\" 20",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.700909,
+        "y": 0.567152,
+        "width": 0.017764,
+        "height": 0.012122
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p3_924_5369",
+      "label": "19.2.1. личным присутствием (очно)",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.155283,
+        "y": 0.637651,
+        "width": 0.015502,
+        "height": 0.014712
+      },
+      "kind": "checkbox",
+      "font_size": 8.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p3_3189_5369",
+      "label": "19.2.2. без личного присутствия (заочно)",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.535753,
+        "y": 0.637651,
+        "width": 0.015502,
+        "height": 0.014712
+      },
+      "kind": "checkbox",
+      "font_size": 8.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p3_924_6230",
+      "label": "19.3.1. по каналам телефонной связи, включая мобильную связь, в том числе посредством направления коротких текстовых сообщений",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.155283,
+        "y": 0.739965,
+        "width": 0.015502,
+        "height": 0.014712
+      },
+      "kind": "checkbox",
+      "font_size": 8.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p3_2432_6230",
+      "label": "19.3.2. в форме документа на бумажном носителе заказным почтовым отправлением",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.408594,
+        "y": 0.739965,
+        "width": 0.015502,
+        "height": 0.014712
+      },
+      "kind": "checkbox",
+      "font_size": 8.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p3_3940_6230",
+      "label": "19.3.3. в форме электронного документа с использованием федеральной государственной информационной системы \"Единый портал государственных и муниципальных услуг (функций)\"",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.661903,
+        "y": 0.739965,
+        "width": 0.015502,
+        "height": 0.014712
+      },
+      "kind": "checkbox",
+      "font_size": 8.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p4_924_1747",
+      "label": "20.1.1. Первая группа",
+      "semantic_key": "",
+      "page": 4,
+      "box": {
+        "x": 0.155283,
+        "y": 0.207527,
+        "width": 0.015502,
+        "height": 0.014712
+      },
+      "kind": "checkbox",
+      "font_size": 8.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p4_2057_1747",
+      "label": "20.1.2. Вторая группа",
+      "semantic_key": "",
+      "page": 4,
+      "box": {
+        "x": 0.345603,
+        "y": 0.207527,
+        "width": 0.015502,
+        "height": 0.014712
+      },
+      "kind": "checkbox",
+      "font_size": 8.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p4_3190_1747",
+      "label": "20.1.3. Третья группа",
+      "semantic_key": "",
+      "page": 4,
+      "box": {
+        "x": 0.535921,
+        "y": 0.207527,
+        "width": 0.015502,
+        "height": 0.014712
+      },
+      "kind": "checkbox",
+      "font_size": 8.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p4_4323_1747",
+      "label": "20.1.4. Категория \"ребенок-инвалид\"",
+      "semantic_key": "",
+      "page": 4,
+      "box": {
+        "x": 0.726239,
+        "y": 0.207527,
+        "width": 0.015502,
+        "height": 0.014712
+      },
+      "kind": "checkbox",
+      "font_size": 8.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p4_3829_2245",
+      "label": "20.2. Дата, до которой установлена инвалидность (день, месяц, год)",
+      "semantic_key": "",
+      "page": 4,
+      "box": {
+        "x": 0.643185,
+        "y": 0.266636,
+        "width": 0.017915,
+        "height": 0.012122
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p4_4004_2245",
+      "label": "20.2. Дата, до которой установлена инвалидность (день, месяц, год)",
+      "semantic_key": "",
+      "page": 4,
+      "box": {
+        "x": 0.672597,
+        "y": 0.266636,
+        "width": 0.073895,
+        "height": 0.012122
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p4_4588_2245",
+      "label": "20.2. Дата, до которой установлена инвалидность (день, месяц, год) \"\" 20",
+      "semantic_key": "",
+      "page": 4,
+      "box": {
+        "x": 0.770705,
+        "y": 0.266636,
+        "width": 0.017697,
+        "height": 0.012122
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p4_924_2839",
+      "label": "20.3.1. Один год",
+      "semantic_key": "",
+      "page": 4,
+      "box": {
+        "x": 0.155283,
+        "y": 0.337172,
+        "width": 0.015502,
+        "height": 0.014712
+      },
+      "kind": "checkbox",
+      "font_size": 8.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p4_2057_2839",
+      "label": "20.3.2. Два года",
+      "semantic_key": "",
+      "page": 4,
+      "box": {
+        "x": 0.345603,
+        "y": 0.337172,
+        "width": 0.015502,
+        "height": 0.014712
+      },
+      "kind": "checkbox",
+      "font_size": 8.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p4_3190_2839",
+      "label": "20.3.3. Три года",
+      "semantic_key": "",
+      "page": 4,
+      "box": {
+        "x": 0.535921,
+        "y": 0.337172,
+        "width": 0.015502,
+        "height": 0.014712
+      },
+      "kind": "checkbox",
+      "font_size": 8.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p4_4323_2839",
+      "label": "20.3.4. Четыре и более лет",
+      "semantic_key": "",
+      "page": 4,
+      "box": {
+        "x": 0.726239,
+        "y": 0.337172,
+        "width": 0.015502,
+        "height": 0.014712
+      },
+      "kind": "checkbox",
+      "font_size": 8.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p4_924_3815",
+      "label": "20.4.1. Общее заболевание",
+      "semantic_key": "",
+      "page": 4,
+      "box": {
+        "x": 0.155283,
+        "y": 0.453145,
+        "width": 0.015502,
+        "height": 0.014712
+      },
+      "kind": "checkbox",
+      "font_size": 8.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p4_2057_3815",
+      "label": "20.4.2. Трудовое увечье",
+      "semantic_key": "",
+      "page": 4,
+      "box": {
+        "x": 0.345603,
+        "y": 0.453145,
+        "width": 0.015502,
+        "height": 0.014712
+      },
+      "kind": "checkbox",
+      "font_size": 8.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p4_3190_3815",
+      "label": "20.4.3. Профессиональное заболевание",
+      "semantic_key": "",
+      "page": 4,
+      "box": {
+        "x": 0.535921,
+        "y": 0.453145,
+        "width": 0.015502,
+        "height": 0.014712
+      },
+      "kind": "checkbox",
+      "font_size": 8.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p4_4323_3815",
+      "label": "20.4.4. Инвалидность с детства",
+      "semantic_key": "",
+      "page": 4,
+      "box": {
+        "x": 0.726239,
+        "y": 0.453145,
+        "width": 0.015502,
+        "height": 0.014712
+      },
+      "kind": "checkbox",
+      "font_size": 8.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p4_924_4340",
+      "label": "20.4.5. Инвалидность с детства вследствие ранения (контузии, увечья), связанная с боевыми действиями в период Великой Отечественной войны 1941 - 1945 годов",
+      "semantic_key": "",
+      "page": 4,
+      "box": {
+        "x": 0.155283,
+        "y": 0.515443,
+        "width": 0.015502,
+        "height": 0.014712
+      },
+      "kind": "checkbox",
+      "font_size": 8.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p4_2057_4340",
+      "label": "20.4.6. Военная травма",
+      "semantic_key": "",
+      "page": 4,
+      "box": {
+        "x": 0.345603,
+        "y": 0.515443,
+        "width": 0.015502,
+        "height": 0.014712
+      },
+      "kind": "checkbox",
+      "font_size": 8.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p4_3190_4340",
+      "label": "20.4.7. Заболевание получено в период военной службы",
+      "semantic_key": "",
+      "page": 4,
+      "box": {
+        "x": 0.535921,
+        "y": 0.515443,
+        "width": 0.015502,
+        "height": 0.014712
+      },
+      "kind": "checkbox",
+      "font_size": 8.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p4_4323_4340",
+      "label": "20.4.8. Заболевание радиационно обусловленное получено при исполнении обязанностей военной службы (служебных обязанностей) в связи с катастрофой на Чернобыльской АЭС",
+      "semantic_key": "",
+      "page": 4,
+      "box": {
+        "x": 0.726239,
+        "y": 0.515443,
+        "width": 0.015502,
+        "height": 0.014712
+      },
+      "kind": "checkbox",
+      "font_size": 8.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p4_924_5784",
+      "label": "20.4.9. Заболевание связано с катастрофой на Чернобыльской АЭС",
+      "semantic_key": "",
+      "page": 4,
+      "box": {
+        "x": 0.155283,
+        "y": 0.687003,
+        "width": 0.015502,
+        "height": 0.014712
+      },
+      "kind": "checkbox",
+      "font_size": 8.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p4_2113_5784",
+      "label": "20.4.10. Заболевание, полученное при исполнении иных обязанностей военной службы (служебных обязанностей), связано с катастрофой на Чернобыльской АЭС",
+      "semantic_key": "",
+      "page": 4,
+      "box": {
+        "x": 0.354942,
+        "y": 0.687003,
+        "width": 0.015502,
+        "height": 0.014712
+      },
+      "kind": "checkbox",
+      "font_size": 8.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p4_3246_5784",
+      "label": "20.4.11. Заболевание связано с аварией на производственном объединении \"Маяк\"",
+      "semantic_key": "",
+      "page": 4,
+      "box": {
+        "x": 0.54526,
+        "y": 0.687003,
+        "width": 0.015502,
+        "height": 0.014712
+      },
+      "kind": "checkbox",
+      "font_size": 8.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p4_4379_5784",
+      "label": "20.4.12. Заболевание, полученное при исполнении иных обязанностей военной службы (служебных обязанностей), связано с аварией на производственном объединении \"Маяк\"",
+      "semantic_key": "",
+      "page": 4,
+      "box": {
+        "x": 0.735578,
+        "y": 0.687003,
+        "width": 0.015502,
+        "height": 0.014712
+      },
+      "kind": "checkbox",
+      "font_size": 8.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p4_980_7113",
+      "label": "20.4.13. Заболевание связано",
+      "semantic_key": "",
+      "page": 4,
+      "box": {
+        "x": 0.164626,
+        "y": 0.844904,
+        "width": 0.015502,
+        "height": 0.014712
+      },
+      "kind": "checkbox",
+      "font_size": 8.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p4_2113_7113",
+      "label": "20.4.14. Заболевание",
+      "semantic_key": "",
+      "page": 4,
+      "box": {
+        "x": 0.354942,
+        "y": 0.844904,
+        "width": 0.015502,
+        "height": 0.014712
+      },
+      "kind": "checkbox",
+      "font_size": 8.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p4_3246_7113",
+      "label": "20.4.15. Заболевание",
+      "semantic_key": "",
+      "page": 4,
+      "box": {
+        "x": 0.54526,
+        "y": 0.844904,
+        "width": 0.015502,
+        "height": 0.014712
+      },
+      "kind": "checkbox",
+      "font_size": 8.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p4_4379_7113",
+      "label": "20.4.16. Инвалидность",
+      "semantic_key": "",
+      "page": 4,
+      "box": {
+        "x": 0.735578,
+        "y": 0.844904,
+        "width": 0.015502,
+        "height": 0.014712
+      },
+      "kind": "checkbox",
+      "font_size": 8.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p5_980_3017",
+      "label": "20.4.17. Иные причины, установленные законодательством Российской Федерации (указать):",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.164626,
+        "y": 0.358361,
+        "width": 0.015502,
+        "height": 0.014712
+      },
+      "kind": "checkbox",
+      "font_size": 8.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p5_370_688",
+      "label": "20.4.18. Причины инвалидности, установленные в соответствии с законодательством, действовавшим на момент установления инвалидно…",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.309262,
+        "y": 0.396233,
+        "width": 0.512468,
+        "height": 0.012122
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p5_370_711",
+      "label": "20.4.18. Причины инвалидности, установленные в соответствии с законодательством, действовавшим на момент установления инвалидно…",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.309262,
+        "y": 0.409773,
+        "width": 0.512551,
+        "height": 0.012122
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p5_370_734",
+      "label": "20.4.18. Причины инвалидности, установленные в соответствии с законодательством, действовавшим на момент установления инвалидно…",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.309262,
+        "y": 0.423456,
+        "width": 0.512468,
+        "height": 0.012122
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p5_631_3754",
+      "label": "20.4.17. Иные причины, установленные законодательством Российской Федерации (указать):",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.106044,
+        "y": 0.445834,
+        "width": 0.157715,
+        "height": 0.012122
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p5_128_794",
+      "label": "20.4.17. Иные причины, установленные законодательством Российской Федерации (указать):",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.106044,
+        "y": 0.459374,
+        "width": 0.157715,
+        "height": 0.012122
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p5_3448_4320",
+      "label": "направления гражданина на медико-социальную экспертизу",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.579245,
+        "y": 0.513108,
+        "width": 0.195124,
+        "height": 0.012122
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p5_1109_4550",
+      "label": "процентах",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.186225,
+        "y": 0.540474,
+        "width": 0.428642,
+        "height": 0.012122
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p5_2007_4780",
+      "label": "процентах (день, месяц, год)",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.337067,
+        "y": 0.567722,
+        "width": 0.017764,
+        "height": 0.012122
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p5_2181_4780",
+      "label": "процентах (день, месяц, год)",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.366278,
+        "y": 0.567722,
+        "width": 0.12059,
+        "height": 0.012122
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p5_2931_4780",
+      "label": "процентах (день, месяц, год)",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.492359,
+        "y": 0.567722,
+        "width": 0.036419,
+        "height": 0.012122
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p5_110_1101",
+      "label": "до которых они установлены",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.092359,
+        "y": 0.640143,
+        "width": 0.759026,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p5_110_1145",
+      "label": "до которых они установлены",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.092359,
+        "y": 0.666271,
+        "width": 0.759026,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p5_110_1190",
+      "label": "21. Сведения о получении образования (при получении образования)",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.092359,
+        "y": 0.692993,
+        "width": 0.759026,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p5_377_1279",
+      "label": "образование",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.316541,
+        "y": 0.745843,
+        "width": 0.534845,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p5_110_1323",
+      "label": "образование",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.092359,
+        "y": 0.771971,
+        "width": 0.759026,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p5_110_1368",
+      "label": "образование",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.092359,
+        "y": 0.798694,
+        "width": 0.759026,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p5_1005_7010",
+      "label": "указать)",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.168892,
+        "y": 0.832581,
+        "width": 0.493964,
+        "height": 0.012122
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p6_110_240",
+      "label": "22. Сведения о трудовой деятельности (при осуществлении трудовой деятельности)",
+      "semantic_key": "",
+      "page": 6,
+      "box": {
+        "x": 0.092359,
+        "y": 0.12886,
+        "width": 0.759026,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p6_550_1850",
+      "label": "22.1. Основная профессия (специальность, должность)",
+      "semantic_key": "",
+      "page": 6,
+      "box": {
+        "x": 0.092387,
+        "y": 0.219736,
+        "width": 0.757576,
+        "height": 0.017816
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p6_110_501",
+      "label": "22.2. Квалификация (класс, разряд, категория, звание)",
+      "semantic_key": "",
+      "page": 6,
+      "box": {
+        "x": 0.092359,
+        "y": 0.283848,
+        "width": 0.759026,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p6_335_545",
+      "label": "22.3. Стаж работы",
+      "semantic_key": "",
+      "page": 6,
+      "box": {
+        "x": 0.281276,
+        "y": 0.309976,
+        "width": 0.570109,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p6_110_655",
+      "label": "указанием профессии (специальности, должности)",
+      "semantic_key": "",
+      "page": 6,
+      "box": {
+        "x": 0.092359,
+        "y": 0.375297,
+        "width": 0.759026,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p6_110_699",
+      "label": "указанием профессии (специальности, должности)",
+      "semantic_key": "",
+      "page": 6,
+      "box": {
+        "x": 0.092359,
+        "y": 0.401425,
+        "width": 0.759026,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p6_110_744",
+      "label": "22.5. Условия и характер выполняемого труда",
+      "semantic_key": "",
+      "page": 6,
+      "box": {
+        "x": 0.092359,
+        "y": 0.428147,
+        "width": 0.759026,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p6_643_788",
+      "label": "выполняемого труда",
+      "semantic_key": "",
+      "page": 6,
+      "box": {
+        "x": 0.539882,
+        "y": 0.454276,
+        "width": 0.311503,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p6_110_831",
+      "label": "22.5. Условия и характер выполняемого труда",
+      "semantic_key": "",
+      "page": 6,
+      "box": {
+        "x": 0.092359,
+        "y": 0.47981,
+        "width": 0.759026,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p6_110_876",
+      "label": "22.5. Условия и характер выполняемого труда",
+      "semantic_key": "",
+      "page": 6,
+      "box": {
+        "x": 0.092359,
+        "y": 0.506532,
+        "width": 0.759026,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p6_670_920",
+      "label": "(наименование организации)",
+      "semantic_key": "",
+      "page": 6,
+      "box": {
+        "x": 0.562552,
+        "y": 0.53266,
+        "width": 0.288833,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p6_110_964",
+      "label": "22.6. Место работы (наименование организации)",
+      "semantic_key": "",
+      "page": 6,
+      "box": {
+        "x": 0.092359,
+        "y": 0.558789,
+        "width": 0.759026,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p6_110_1008",
+      "label": "22.6. Место работы (наименование организации)",
+      "semantic_key": "",
+      "page": 6,
+      "box": {
+        "x": 0.092359,
+        "y": 0.584917,
+        "width": 0.759026,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p6_419_1052",
+      "label": "Адрес места работы",
+      "semantic_key": "",
+      "page": 6,
+      "box": {
+        "x": 0.351805,
+        "y": 0.611045,
+        "width": 0.49958,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p6_550_5360",
+      "label": "22.7. Адрес места работы — продолжение",
+      "semantic_key": "",
+      "page": 6,
+      "box": {
+        "x": 0.092387,
+        "y": 0.63664,
+        "width": 0.757576,
+        "height": 0.016629
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p6_564_1258",
+      "label": "23. Наблюдается в медицинской организации с",
+      "semantic_key": "",
+      "page": 6,
+      "box": {
+        "x": 0.472182,
+        "y": 0.734626,
+        "width": 0.036452,
+        "height": 0.012122
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p6_110_1356",
+      "label": "24. Анамнез заболевания",
+      "semantic_key": "",
+      "page": 6,
+      "box": {
+        "x": 0.092359,
+        "y": 0.791568,
+        "width": 0.759026,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p6_110_1401",
+      "label": "24. Анамнез заболевания",
+      "semantic_key": "",
+      "page": 6,
+      "box": {
+        "x": 0.092359,
+        "y": 0.81829,
+        "width": 0.759026,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p6_110_1445",
+      "label": "24. Анамнез заболевания",
+      "semantic_key": "",
+      "page": 6,
+      "box": {
+        "x": 0.092359,
+        "y": 0.844418,
+        "width": 0.759026,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p7_110_240",
+      "label": "24. Анамнез заболевания — продолжение",
+      "semantic_key": "",
+      "page": 7,
+      "box": {
+        "x": 0.092359,
+        "y": 0.12886,
+        "width": 0.759026,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p7_110_285",
+      "label": "24. Анамнез заболевания — продолжение",
+      "semantic_key": "",
+      "page": 7,
+      "box": {
+        "x": 0.092359,
+        "y": 0.155582,
+        "width": 0.759026,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p7_110_329",
+      "label": "24. Анамнез заболевания — продолжение",
+      "semantic_key": "",
+      "page": 7,
+      "box": {
+        "x": 0.092359,
+        "y": 0.18171,
+        "width": 0.759026,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p7_110_373",
+      "label": "24. Анамнез заболевания — продолжение",
+      "semantic_key": "",
+      "page": 7,
+      "box": {
+        "x": 0.092359,
+        "y": 0.207838,
+        "width": 0.759026,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p7_110_418",
+      "label": "24. Анамнез заболевания — продолжение",
+      "semantic_key": "",
+      "page": 7,
+      "box": {
+        "x": 0.092359,
+        "y": 0.234561,
+        "width": 0.759026,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p7_110_462",
+      "label": "24. Анамнез заболевания — продолжение",
+      "semantic_key": "",
+      "page": 7,
+      "box": {
+        "x": 0.092359,
+        "y": 0.260689,
+        "width": 0.759026,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p7_110_507",
+      "label": "24. Анамнез заболевания — продолжение",
+      "semantic_key": "",
+      "page": 7,
+      "box": {
+        "x": 0.092359,
+        "y": 0.287411,
+        "width": 0.759026,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p7_110_551",
+      "label": "25. Анамнез жизни",
+      "semantic_key": "",
+      "page": 7,
+      "box": {
+        "x": 0.092359,
+        "y": 0.313539,
+        "width": 0.759026,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p7_110_638",
+      "label": "25. Анамнез жизни",
+      "semantic_key": "",
+      "page": 7,
+      "box": {
+        "x": 0.092359,
+        "y": 0.365202,
+        "width": 0.759026,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p7_110_682",
+      "label": "25. Анамнез жизни",
+      "semantic_key": "",
+      "page": 7,
+      "box": {
+        "x": 0.092359,
+        "y": 0.39133,
+        "width": 0.759026,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p7_110_727",
+      "label": "25. Анамнез жизни",
+      "semantic_key": "",
+      "page": 7,
+      "box": {
+        "x": 0.092359,
+        "y": 0.418052,
+        "width": 0.759026,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p7_110_771",
+      "label": "25. Анамнез жизни",
+      "semantic_key": "",
+      "page": 7,
+      "box": {
+        "x": 0.092359,
+        "y": 0.444181,
+        "width": 0.759026,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p7_110_816",
+      "label": "25. Анамнез жизни",
+      "semantic_key": "",
+      "page": 7,
+      "box": {
+        "x": 0.092359,
+        "y": 0.470903,
+        "width": 0.759026,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p7_110_860",
+      "label": "25. Анамнез жизни",
+      "semantic_key": "",
+      "page": 7,
+      "box": {
+        "x": 0.092359,
+        "y": 0.497031,
+        "width": 0.759026,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p7_110_904",
+      "label": "25. Анамнез жизни",
+      "semantic_key": "",
+      "page": 7,
+      "box": {
+        "x": 0.092359,
+        "y": 0.523159,
+        "width": 0.759026,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p7_110_949",
+      "label": "25. Анамнез жизни",
+      "semantic_key": "",
+      "page": 7,
+      "box": {
+        "x": 0.092359,
+        "y": 0.549881,
+        "width": 0.759026,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p7_110_993",
+      "label": "25. Анамнез жизни",
+      "semantic_key": "",
+      "page": 7,
+      "box": {
+        "x": 0.092359,
+        "y": 0.57601,
+        "width": 0.759026,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p7_110_1038",
+      "label": "25. Анамнез жизни",
+      "semantic_key": "",
+      "page": 7,
+      "box": {
+        "x": 0.092359,
+        "y": 0.602732,
+        "width": 0.759026,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p7_110_1082",
+      "label": "26. Частота и длительность временной нетрудоспособности (сведения за последние 12",
+      "semantic_key": "",
+      "page": 7,
+      "box": {
+        "x": 0.092359,
+        "y": 0.62886,
+        "width": 0.759026,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p7_109_1307",
+      "label": "N п/п",
+      "semantic_key": "",
+      "page": 7,
+      "box": {
+        "x": 0.091917,
+        "y": 0.751508,
+        "width": 0.043177,
+        "height": 0.023518
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p7_168_1307",
+      "label": "Дата (число, месяц, год) начала временной нетрудоспособности",
+      "semantic_key": "",
+      "page": 7,
+      "box": {
+        "x": 0.139125,
+        "y": 0.751508,
+        "width": 0.202422,
+        "height": 0.023518
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p7_414_1307",
+      "label": "Дата (число, месяц, год) окончания временной нетрудоспособности",
+      "semantic_key": "",
+      "page": 7,
+      "box": {
+        "x": 0.345579,
+        "y": 0.751508,
+        "width": 0.202177,
+        "height": 0.023518
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p7_659_1307",
+      "label": "Число дней (месяцев и дней) временной нетрудоспособности",
+      "semantic_key": "",
+      "page": 7,
+      "box": {
+        "x": 0.551787,
+        "y": 0.751508,
+        "width": 0.202211,
+        "height": 0.023518
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p7_905_1307",
+      "label": "Диагноз",
+      "semantic_key": "",
+      "page": 7,
+      "box": {
+        "x": 0.758029,
+        "y": 0.751508,
+        "width": 0.08975,
+        "height": 0.023518
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p7_109_1352",
+      "label": "N п/п",
+      "semantic_key": "",
+      "page": 7,
+      "box": {
+        "x": 0.091917,
+        "y": 0.777877,
+        "width": 0.043177,
+        "height": 0.023553
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p7_168_1352",
+      "label": "Дата (число, месяц, год) начала временной нетрудоспособности",
+      "semantic_key": "",
+      "page": 7,
+      "box": {
+        "x": 0.139125,
+        "y": 0.777877,
+        "width": 0.202422,
+        "height": 0.023553
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p7_414_1352",
+      "label": "Дата (число, месяц, год) окончания временной нетрудоспособности",
+      "semantic_key": "",
+      "page": 7,
+      "box": {
+        "x": 0.345579,
+        "y": 0.777877,
+        "width": 0.202177,
+        "height": 0.023553
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p7_659_1352",
+      "label": "Число дней (месяцев и дней) временной нетрудоспособности",
+      "semantic_key": "",
+      "page": 7,
+      "box": {
+        "x": 0.551787,
+        "y": 0.777877,
+        "width": 0.202211,
+        "height": 0.023553
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p7_905_1352",
+      "label": "Диагноз",
+      "semantic_key": "",
+      "page": 7,
+      "box": {
+        "x": 0.758029,
+        "y": 0.777877,
+        "width": 0.08975,
+        "height": 0.023553
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p7_109_1396",
+      "label": "N п/п",
+      "semantic_key": "",
+      "page": 7,
+      "box": {
+        "x": 0.091917,
+        "y": 0.804281,
+        "width": 0.043177,
+        "height": 0.023518
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p7_168_1396",
+      "label": "Дата (число, месяц, год) начала временной нетрудоспособности",
+      "semantic_key": "",
+      "page": 7,
+      "box": {
+        "x": 0.139125,
+        "y": 0.804281,
+        "width": 0.202422,
+        "height": 0.023518
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p7_414_1396",
+      "label": "Дата (число, месяц, год) окончания временной нетрудоспособности",
+      "semantic_key": "",
+      "page": 7,
+      "box": {
+        "x": 0.345579,
+        "y": 0.804281,
+        "width": 0.202177,
+        "height": 0.023518
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p7_659_1396",
+      "label": "Число дней (месяцев и дней) временной нетрудоспособности",
+      "semantic_key": "",
+      "page": 7,
+      "box": {
+        "x": 0.551787,
+        "y": 0.804281,
+        "width": 0.202211,
+        "height": 0.023518
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p7_905_1396",
+      "label": "Диагноз",
+      "semantic_key": "",
+      "page": 7,
+      "box": {
+        "x": 0.758029,
+        "y": 0.804281,
+        "width": 0.08975,
+        "height": 0.023518
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p7_109_1440",
+      "label": "N п/п",
+      "semantic_key": "",
+      "page": 7,
+      "box": {
+        "x": 0.091917,
+        "y": 0.830649,
+        "width": 0.043177,
+        "height": 0.023518
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p7_168_1440",
+      "label": "Дата (число, месяц, год) начала временной нетрудоспособности",
+      "semantic_key": "",
+      "page": 7,
+      "box": {
+        "x": 0.139125,
+        "y": 0.830649,
+        "width": 0.202422,
+        "height": 0.023518
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p7_414_1440",
+      "label": "Дата (число, месяц, год) окончания временной нетрудоспособности",
+      "semantic_key": "",
+      "page": 7,
+      "box": {
+        "x": 0.345579,
+        "y": 0.830649,
+        "width": 0.202177,
+        "height": 0.023518
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p7_659_1440",
+      "label": "Число дней (месяцев и дней) временной нетрудоспособности",
+      "semantic_key": "",
+      "page": 7,
+      "box": {
+        "x": 0.551787,
+        "y": 0.830649,
+        "width": 0.202211,
+        "height": 0.023518
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p7_905_1440",
+      "label": "Диагноз",
+      "semantic_key": "",
+      "page": 7,
+      "box": {
+        "x": 0.758029,
+        "y": 0.830649,
+        "width": 0.08975,
+        "height": 0.023518
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p8_4872_1065",
+      "label": "26.1. Наличие листка нетрудоспособности в форме электронного документа (далее - ЭЛН)",
+      "semantic_key": "",
+      "page": 8,
+      "box": {
+        "x": 0.818391,
+        "y": 0.126534,
+        "width": 0.015502,
+        "height": 0.014712
+      },
+      "kind": "checkbox",
+      "font_size": 8.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p8_238_286",
+      "label": "26.2. N ЭЛН",
+      "semantic_key": "",
+      "page": 8,
+      "box": {
+        "x": 0.198722,
+        "y": 0.157742,
+        "width": 0.157883,
+        "height": 0.012122
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p8_1638_1774",
+      "label": "(ребенка-инвалида) N",
+      "semantic_key": "",
+      "page": 8,
+      "box": {
+        "x": 0.275112,
+        "y": 0.210764,
+        "width": 0.045905,
+        "height": 0.012122
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p8_955_376",
+      "label": "(ребенка-инвалида) N к протоколу проведения медико-социальной экспертизы N",
+      "semantic_key": "",
+      "page": 8,
+      "box": {
+        "x": 0.800181,
+        "y": 0.210764,
+        "width": 0.045721,
+        "height": 0.012122
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p8_733_1890",
+      "label": "от",
+      "semantic_key": "",
+      "page": 8,
+      "box": {
+        "x": 0.123167,
+        "y": 0.224447,
+        "width": 0.017764,
+        "height": 0.012122
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p8_183_399",
+      "label": "от",
+      "semantic_key": "",
+      "page": 8,
+      "box": {
+        "x": 0.152379,
+        "y": 0.224447,
+        "width": 0.092537,
+        "height": 0.012122
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p8_1602_1890",
+      "label": "от \"\" 20",
+      "semantic_key": "",
+      "page": 8,
+      "box": {
+        "x": 0.269044,
+        "y": 0.224447,
+        "width": 0.017915,
+        "height": 0.012122
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p8_2057_2254",
+      "label": "27.1.1. Полное",
+      "semantic_key": "",
+      "page": 8,
+      "box": {
+        "x": 0.345603,
+        "y": 0.267688,
+        "width": 0.015502,
+        "height": 0.014712
+      },
+      "kind": "checkbox",
+      "font_size": 8.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p8_3190_2254",
+      "label": "27.1.2. Частичное",
+      "semantic_key": "",
+      "page": 8,
+      "box": {
+        "x": 0.535921,
+        "y": 0.267688,
+        "width": 0.015502,
+        "height": 0.014712
+      },
+      "kind": "checkbox",
+      "font_size": 8.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p8_4323_2254",
+      "label": "27.1.3. Положительные результаты отсутствуют",
+      "semantic_key": "",
+      "page": 8,
+      "box": {
+        "x": 0.726239,
+        "y": 0.267688,
+        "width": 0.015502,
+        "height": 0.014712
+      },
+      "kind": "checkbox",
+      "font_size": 8.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p8_841_2369",
+      "label": "27.1. Восстановление нарушенных функций",
+      "semantic_key": "",
+      "page": 8,
+      "box": {
+        "x": 0.141274,
+        "y": 0.281347,
+        "width": 0.015502,
+        "height": 0.014712
+      },
+      "kind": "checkbox",
+      "font_size": 8.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p8_841_2893",
+      "label": "27.2. Достижение компенсации утраченных либо отсутствующих функций",
+      "semantic_key": "",
+      "page": 8,
+      "box": {
+        "x": 0.141274,
+        "y": 0.343645,
+        "width": 0.015502,
+        "height": 0.014712
+      },
+      "kind": "checkbox",
+      "font_size": 8.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p8_2057_2893",
+      "label": "27.2.1. Полное",
+      "semantic_key": "",
+      "page": 8,
+      "box": {
+        "x": 0.345603,
+        "y": 0.343645,
+        "width": 0.015502,
+        "height": 0.014712
+      },
+      "kind": "checkbox",
+      "font_size": 8.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p8_3190_2893",
+      "label": "27.2.2. Частичное",
+      "semantic_key": "",
+      "page": 8,
+      "box": {
+        "x": 0.535921,
+        "y": 0.343645,
+        "width": 0.015502,
+        "height": 0.014712
+      },
+      "kind": "checkbox",
+      "font_size": 8.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p8_4323_2893",
+      "label": "27.2.3. Положительные результаты отсутствуют",
+      "semantic_key": "",
+      "page": 8,
+      "box": {
+        "x": 0.726239,
+        "y": 0.343645,
+        "width": 0.015502,
+        "height": 0.014712
+      },
+      "kind": "checkbox",
+      "font_size": 8.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p8_110_780",
+      "label": "27. Результаты реабилитации — подробности",
+      "semantic_key": "",
+      "page": 8,
+      "box": {
+        "x": 0.092359,
+        "y": 0.449525,
+        "width": 0.758186,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p8_110_824",
+      "label": "27. Результаты реабилитации — подробности",
+      "semantic_key": "",
+      "page": 8,
+      "box": {
+        "x": 0.092359,
+        "y": 0.475653,
+        "width": 0.759026,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p8_110_869",
+      "label": "27. Результаты реабилитации — подробности",
+      "semantic_key": "",
+      "page": 8,
+      "box": {
+        "x": 0.092359,
+        "y": 0.502375,
+        "width": 0.758186,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p8_110_913",
+      "label": "27. Результаты реабилитации — подробности",
+      "semantic_key": "",
+      "page": 8,
+      "box": {
+        "x": 0.092359,
+        "y": 0.528504,
+        "width": 0.759026,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p8_220_1013",
+      "label": "28.1. Рост:",
+      "semantic_key": "",
+      "page": 8,
+      "box": {
+        "x": 0.183397,
+        "y": 0.589244,
+        "width": 0.111154,
+        "height": 0.012122
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p8_513_1013",
+      "label": "28.2. Вес:",
+      "semantic_key": "",
+      "page": 8,
+      "box": {
+        "x": 0.428977,
+        "y": 0.589244,
+        "width": 0.111154,
+        "height": 0.012122
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p8_3584_5076",
+      "label": "28.3. Индекс массы тела:",
+      "semantic_key": "",
+      "page": 8,
+      "box": {
+        "x": 0.602029,
+        "y": 0.602927,
+        "width": 0.157715,
+        "height": 0.012122
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p8_569_5413",
+      "label": "28.4. Телосложение:",
+      "semantic_key": "",
+      "page": 8,
+      "box": {
+        "x": 0.095562,
+        "y": 0.642978,
+        "width": 0.185705,
+        "height": 0.012122
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p8_3584_5758",
+      "label": "28.6. Объём талии",
+      "semantic_key": "",
+      "page": 8,
+      "box": {
+        "x": 0.602029,
+        "y": 0.683885,
+        "width": 0.064258,
+        "height": 0.012122
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p8_4000_5758",
+      "label": "28.6. Объём талии",
+      "semantic_key": "",
+      "page": 8,
+      "box": {
+        "x": 0.671929,
+        "y": 0.683885,
+        "width": 0.073711,
+        "height": 0.012122
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p8_2080_6000",
+      "label": "28.5. Суточный объём физиологических отправлений, мл",
+      "semantic_key": "",
+      "page": 8,
+      "box": {
+        "x": 0.349392,
+        "y": 0.712657,
+        "width": 0.374588,
+        "height": 0.015441
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p8_375_1263",
+      "label": "28.7. Масса тела при рождении (в отношении детей в возрасте до 3 лет):",
+      "semantic_key": "",
+      "page": 8,
+      "box": {
+        "x": 0.313477,
+        "y": 0.737619,
+        "width": 0.027,
+        "height": 0.012122
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p8_827_1263",
+      "label": "28.8. Физическое развитие (в отношении детей в возрасте до 3 лет):",
+      "semantic_key": "",
+      "page": 8,
+      "box": {
+        "x": 0.693323,
+        "y": 0.737619,
+        "width": 0.073711,
+        "height": 0.012122
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p8_569_6663",
+      "label": "29. Состояние здоровья гражданина при направлении на медико-социальную экспертизу",
+      "semantic_key": "",
+      "page": 8,
+      "box": {
+        "x": 0.095562,
+        "y": 0.791389,
+        "width": 0.58717,
+        "height": 0.012122
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p8_110_1408",
+      "label": "29. Состояние здоровья гражданина при направлении на медико-социальную экспертизу",
+      "semantic_key": "",
+      "page": 8,
+      "box": {
+        "x": 0.092359,
+        "y": 0.822447,
+        "width": 0.759026,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p8_110_1453",
+      "label": "29. Состояние здоровья гражданина при направлении на медико-социальную экспертизу",
+      "semantic_key": "",
+      "page": 8,
+      "box": {
+        "x": 0.092359,
+        "y": 0.849169,
+        "width": 0.758186,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p9_110_240",
+      "label": "29. Состояние здоровья — продолжение",
+      "semantic_key": "",
+      "page": 9,
+      "box": {
+        "x": 0.092359,
+        "y": 0.12886,
+        "width": 0.759026,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p9_110_285",
+      "label": "29. Состояние здоровья — продолжение",
+      "semantic_key": "",
+      "page": 9,
+      "box": {
+        "x": 0.092359,
+        "y": 0.155582,
+        "width": 0.758186,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p9_110_329",
+      "label": "29. Состояние здоровья — продолжение",
+      "semantic_key": "",
+      "page": 9,
+      "box": {
+        "x": 0.092359,
+        "y": 0.18171,
+        "width": 0.759026,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p9_110_373",
+      "label": "29. Состояние здоровья — продолжение",
+      "semantic_key": "",
+      "page": 9,
+      "box": {
+        "x": 0.092359,
+        "y": 0.207838,
+        "width": 0.759026,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p9_110_418",
+      "label": "29. Состояние здоровья — продолжение",
+      "semantic_key": "",
+      "page": 9,
+      "box": {
+        "x": 0.092359,
+        "y": 0.234561,
+        "width": 0.758186,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p9_110_462",
+      "label": "29.1. Жалобы гражданина на состояние своего здоровья",
+      "semantic_key": "",
+      "page": 9,
+      "box": {
+        "x": 0.092359,
+        "y": 0.260689,
+        "width": 0.759026,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p9_110_549",
+      "label": "29.1. Жалобы гражданина на состояние своего здоровья",
+      "semantic_key": "",
+      "page": 9,
+      "box": {
+        "x": 0.092359,
+        "y": 0.312352,
+        "width": 0.759026,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p9_110_594",
+      "label": "29.1. Жалобы гражданина на состояние своего здоровья",
+      "semantic_key": "",
+      "page": 9,
+      "box": {
+        "x": 0.092359,
+        "y": 0.339074,
+        "width": 0.759026,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p9_110_638",
+      "label": "29.1. Жалобы гражданина на состояние своего здоровья",
+      "semantic_key": "",
+      "page": 9,
+      "box": {
+        "x": 0.092359,
+        "y": 0.365202,
+        "width": 0.759026,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p9_110_682",
+      "label": "29.1. Жалобы гражданина на состояние своего здоровья",
+      "semantic_key": "",
+      "page": 9,
+      "box": {
+        "x": 0.092359,
+        "y": 0.39133,
+        "width": 0.759026,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p9_110_727",
+      "label": "29.1. Жалобы гражданина на состояние своего здоровья",
+      "semantic_key": "",
+      "page": 9,
+      "box": {
+        "x": 0.092359,
+        "y": 0.418052,
+        "width": 0.758186,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p9_110_771",
+      "label": "30. Сведения о медицинских обследованиях, необходимых для получения клинико-",
+      "semantic_key": "",
+      "page": 9,
+      "box": {
+        "x": 0.092359,
+        "y": 0.444181,
+        "width": 0.759026,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p9_109_996",
+      "label": "N п/п",
+      "semantic_key": "",
+      "page": 9,
+      "box": {
+        "x": 0.091917,
+        "y": 0.566916,
+        "width": 0.044386,
+        "height": 0.023532
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p9_169_996",
+      "label": "Дата обследования",
+      "semantic_key": "",
+      "page": 9,
+      "box": {
+        "x": 0.140335,
+        "y": 0.566916,
+        "width": 0.174756,
+        "height": 0.023532
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p9_382_996",
+      "label": "Код (при наличии)",
+      "semantic_key": "",
+      "page": 9,
+      "box": {
+        "x": 0.319122,
+        "y": 0.566916,
+        "width": 0.174814,
+        "height": 0.023532
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p9_595_996",
+      "label": "Наименование обследования",
+      "semantic_key": "",
+      "page": 9,
+      "box": {
+        "x": 0.497967,
+        "y": 0.566916,
+        "width": 0.174797,
+        "height": 0.023532
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p9_808_996",
+      "label": "Результат обследования",
+      "semantic_key": "",
+      "page": 9,
+      "box": {
+        "x": 0.676796,
+        "y": 0.566916,
+        "width": 0.175015,
+        "height": 0.023532
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p9_109_1041",
+      "label": "N п/п",
+      "semantic_key": "",
+      "page": 9,
+      "box": {
+        "x": 0.091917,
+        "y": 0.593299,
+        "width": 0.044386,
+        "height": 0.023518
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p9_169_1041",
+      "label": "Дата обследования",
+      "semantic_key": "",
+      "page": 9,
+      "box": {
+        "x": 0.140335,
+        "y": 0.593299,
+        "width": 0.174756,
+        "height": 0.023518
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p9_382_1041",
+      "label": "Код (при наличии)",
+      "semantic_key": "",
+      "page": 9,
+      "box": {
+        "x": 0.319122,
+        "y": 0.593299,
+        "width": 0.174814,
+        "height": 0.023518
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p9_595_1041",
+      "label": "Наименование обследования",
+      "semantic_key": "",
+      "page": 9,
+      "box": {
+        "x": 0.497967,
+        "y": 0.593299,
+        "width": 0.174797,
+        "height": 0.023518
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p9_808_1041",
+      "label": "Результат обследования",
+      "semantic_key": "",
+      "page": 9,
+      "box": {
+        "x": 0.676796,
+        "y": 0.593299,
+        "width": 0.175015,
+        "height": 0.023518
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p9_110_1195",
+      "label": "31.1. Основное заболевание",
+      "semantic_key": "",
+      "page": 9,
+      "box": {
+        "x": 0.092359,
+        "y": 0.695962,
+        "width": 0.759026,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p9_110_1239",
+      "label": "31.1. Основное заболевание",
+      "semantic_key": "",
+      "page": 9,
+      "box": {
+        "x": 0.092359,
+        "y": 0.72209,
+        "width": 0.759026,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p9_110_1284",
+      "label": "31.1. Основное заболевание",
+      "semantic_key": "",
+      "page": 9,
+      "box": {
+        "x": 0.092359,
+        "y": 0.748812,
+        "width": 0.759026,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p9_110_1328",
+      "label": "31.2. Код основного заболевания по Международной статистической классификации болезней",
+      "semantic_key": "",
+      "page": 9,
+      "box": {
+        "x": 0.092359,
+        "y": 0.774941,
+        "width": 0.759026,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p9_116_1406",
+      "label": "31.2. Код основного заболевания по МКБ",
+      "semantic_key": "",
+      "page": 9,
+      "box": {
+        "x": 0.095562,
+        "y": 0.822461,
+        "width": 0.689862,
+        "height": 0.012122
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p10_110_240",
+      "label": "31.3. Осложнения основного заболевания — продолжение",
+      "semantic_key": "",
+      "page": 10,
+      "box": {
+        "x": 0.092359,
+        "y": 0.12886,
+        "width": 0.759026,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p10_110_285",
+      "label": "31.3. Осложнения основного заболевания — продолжение",
+      "semantic_key": "",
+      "page": 10,
+      "box": {
+        "x": 0.092359,
+        "y": 0.155582,
+        "width": 0.759026,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p10_110_329",
+      "label": "31.3. Осложнения основного заболевания — продолжение",
+      "semantic_key": "",
+      "page": 10,
+      "box": {
+        "x": 0.092359,
+        "y": 0.18171,
+        "width": 0.759026,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p10_110_373",
+      "label": "31.4. Сопутствующие заболевания",
+      "semantic_key": "",
+      "page": 10,
+      "box": {
+        "x": 0.092359,
+        "y": 0.207838,
+        "width": 0.759026,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p10_503_418",
+      "label": "Сопутствующие заболевания",
+      "semantic_key": "",
+      "page": 10,
+      "box": {
+        "x": 0.422334,
+        "y": 0.234561,
+        "width": 0.429051,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p10_110_461",
+      "label": "31.4. Сопутствующие заболевания",
+      "semantic_key": "",
+      "page": 10,
+      "box": {
+        "x": 0.092359,
+        "y": 0.260095,
+        "width": 0.759026,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p10_110_506",
+      "label": "31.4. Сопутствующие заболевания",
+      "semantic_key": "",
+      "page": 10,
+      "box": {
+        "x": 0.092359,
+        "y": 0.286817,
+        "width": 0.759026,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p10_110_550",
+      "label": "31.4. Сопутствующие заболевания",
+      "semantic_key": "",
+      "page": 10,
+      "box": {
+        "x": 0.092359,
+        "y": 0.312945,
+        "width": 0.759026,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p10_110_595",
+      "label": "31.5. Коды сопутствующих заболеваний по МКБ",
+      "semantic_key": "",
+      "page": 10,
+      "box": {
+        "x": 0.092359,
+        "y": 0.339667,
+        "width": 0.759026,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p10_661_639",
+      "label": "заболеваний по МКБ",
+      "semantic_key": "",
+      "page": 10,
+      "box": {
+        "x": 0.554996,
+        "y": 0.365796,
+        "width": 0.29639,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p10_110_769",
+      "label": "31.6. Осложнения, вызванные сопутствующими заболеваниями",
+      "semantic_key": "",
+      "page": 10,
+      "box": {
+        "x": 0.092359,
+        "y": 0.442993,
+        "width": 0.759026,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p10_110_813",
+      "label": "31.6. Осложнения, вызванные сопутствующими заболеваниями",
+      "semantic_key": "",
+      "page": 10,
+      "box": {
+        "x": 0.092359,
+        "y": 0.469121,
+        "width": 0.759026,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p10_110_858",
+      "label": "31.6. Осложнения, вызванные сопутствующими заболеваниями",
+      "semantic_key": "",
+      "page": 10,
+      "box": {
+        "x": 0.092359,
+        "y": 0.495843,
+        "width": 0.759026,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p10_110_902",
+      "label": "32. Клинический прогноз: благоприятный, относительно благоприятный, сомнительный",
+      "semantic_key": "",
+      "page": 10,
+      "box": {
+        "x": 0.092359,
+        "y": 0.521971,
+        "width": 0.759026,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p10_110_1188",
+      "label": "35. Рекомендуемые мероприятия по медицинской реабилитации",
+      "semantic_key": "",
+      "page": 10,
+      "box": {
+        "x": 0.092359,
+        "y": 0.691805,
+        "width": 0.759026,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p10_110_1233",
+      "label": "35. Рекомендуемые мероприятия по медицинской реабилитации",
+      "semantic_key": "",
+      "page": 10,
+      "box": {
+        "x": 0.092359,
+        "y": 0.718527,
+        "width": 0.759026,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p10_110_1277",
+      "label": "35. Рекомендуемые мероприятия по медицинской реабилитации",
+      "semantic_key": "",
+      "page": 10,
+      "box": {
+        "x": 0.092359,
+        "y": 0.744656,
+        "width": 0.759026,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p10_110_1322",
+      "label": "35. Рекомендуемые мероприятия по медицинской реабилитации",
+      "semantic_key": "",
+      "page": 10,
+      "box": {
+        "x": 0.092359,
+        "y": 0.771378,
+        "width": 0.759026,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p10_110_1366",
+      "label": "35.1. Перечень лекарственных препаратов для медицинского применения и медицинских",
+      "semantic_key": "",
+      "page": 10,
+      "box": {
+        "x": 0.092359,
+        "y": 0.797506,
+        "width": 0.759026,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p11_110_240",
+      "label": "35.1. Лекарства и медицинские изделия — продолжение",
+      "semantic_key": "",
+      "page": 11,
+      "box": {
+        "x": 0.092359,
+        "y": 0.12886,
+        "width": 0.759026,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p11_110_285",
+      "label": "35.1. Лекарства и медицинские изделия — продолжение",
+      "semantic_key": "",
+      "page": 11,
+      "box": {
+        "x": 0.092359,
+        "y": 0.155582,
+        "width": 0.759026,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p11_110_329",
+      "label": "35.1. Лекарства и медицинские изделия — продолжение",
+      "semantic_key": "",
+      "page": 11,
+      "box": {
+        "x": 0.092359,
+        "y": 0.18171,
+        "width": 0.759026,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p11_110_373",
+      "label": "35.1. Лекарства и медицинские изделия — продолжение",
+      "semantic_key": "",
+      "page": 11,
+      "box": {
+        "x": 0.092359,
+        "y": 0.207838,
+        "width": 0.759026,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p11_110_418",
+      "label": "36. Рекомендуемые мероприятия по реконструктивной хирургии",
+      "semantic_key": "",
+      "page": 11,
+      "box": {
+        "x": 0.092359,
+        "y": 0.234561,
+        "width": 0.759026,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p11_110_505",
+      "label": "36. Рекомендуемые мероприятия по реконструктивной хирургии",
+      "semantic_key": "",
+      "page": 11,
+      "box": {
+        "x": 0.092359,
+        "y": 0.286223,
+        "width": 0.759026,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p11_110_549",
+      "label": "36. Рекомендуемые мероприятия по реконструктивной хирургии",
+      "semantic_key": "",
+      "page": 11,
+      "box": {
+        "x": 0.092359,
+        "y": 0.312352,
+        "width": 0.759026,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p11_110_594",
+      "label": "36. Рекомендуемые мероприятия по реконструктивной хирургии",
+      "semantic_key": "",
+      "page": 11,
+      "box": {
+        "x": 0.092359,
+        "y": 0.339074,
+        "width": 0.759026,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p11_110_638",
+      "label": "36. Рекомендуемые мероприятия по реконструктивной хирургии",
+      "semantic_key": "",
+      "page": 11,
+      "box": {
+        "x": 0.092359,
+        "y": 0.365202,
+        "width": 0.759026,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p11_110_682",
+      "label": "36. Рекомендуемые мероприятия по реконструктивной хирургии",
+      "semantic_key": "",
+      "page": 11,
+      "box": {
+        "x": 0.092359,
+        "y": 0.39133,
+        "width": 0.759026,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p11_110_727",
+      "label": "37. Рекомендуемые мероприятия по протезированию и ортезированию, техническим",
+      "semantic_key": "",
+      "page": 11,
+      "box": {
+        "x": 0.092359,
+        "y": 0.418052,
+        "width": 0.759026,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p11_110_836",
+      "label": "средствам реабилитации",
+      "semantic_key": "",
+      "page": 11,
+      "box": {
+        "x": 0.092359,
+        "y": 0.482779,
+        "width": 0.759026,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p11_110_881",
+      "label": "средствам реабилитации",
+      "semantic_key": "",
+      "page": 11,
+      "box": {
+        "x": 0.092359,
+        "y": 0.509501,
+        "width": 0.759026,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p11_110_925",
+      "label": "средствам реабилитации",
+      "semantic_key": "",
+      "page": 11,
+      "box": {
+        "x": 0.092359,
+        "y": 0.535629,
+        "width": 0.759026,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p11_110_970",
+      "label": "средствам реабилитации",
+      "semantic_key": "",
+      "page": 11,
+      "box": {
+        "x": 0.092359,
+        "y": 0.562352,
+        "width": 0.759026,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p11_110_1014",
+      "label": "средствам реабилитации",
+      "semantic_key": "",
+      "page": 11,
+      "box": {
+        "x": 0.092359,
+        "y": 0.58848,
+        "width": 0.759026,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p11_110_1058",
+      "label": "38. Санаторно-курортное лечение (заполняется в отношении граждан, пострадавших в",
+      "semantic_key": "",
+      "page": 11,
+      "box": {
+        "x": 0.092359,
+        "y": 0.614608,
+        "width": 0.759026,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p11_110_1168",
+      "label": "результате несчастных случаев на производстве и профессиональных заболеваний)",
+      "semantic_key": "",
+      "page": 11,
+      "box": {
+        "x": 0.092359,
+        "y": 0.679929,
+        "width": 0.759026,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p11_110_1213",
+      "label": "результате несчастных случаев на производстве и профессиональных заболеваний)",
+      "semantic_key": "",
+      "page": 11,
+      "box": {
+        "x": 0.092359,
+        "y": 0.706651,
+        "width": 0.759026,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p11_110_1257",
+      "label": "результате несчастных случаев на производстве и профессиональных заболеваний)",
+      "semantic_key": "",
+      "page": 11,
+      "box": {
+        "x": 0.092359,
+        "y": 0.732779,
+        "width": 0.759026,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p11_110_1301",
+      "label": "результате несчастных случаев на производстве и профессиональных заболеваний)",
+      "semantic_key": "",
+      "page": 11,
+      "box": {
+        "x": 0.092359,
+        "y": 0.758907,
+        "width": 0.759026,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p11_110_1346",
+      "label": "39. Посторонний специальный медицинский уход (заполняется в отношении граждан",
+      "semantic_key": "",
+      "page": 11,
+      "box": {
+        "x": 0.092359,
+        "y": 0.785629,
+        "width": 0.759026,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p12_110_240",
+      "label": "39. Посторонний специальный медицинский уход — продолжение",
+      "semantic_key": "",
+      "page": 12,
+      "box": {
+        "x": 0.092437,
+        "y": 0.217,
+        "width": 0.759664,
+        "height": 0.022
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p12_110_285",
+      "label": "39. Посторонний специальный медицинский уход — продолжение",
+      "semantic_key": "",
+      "page": 12,
+      "box": {
+        "x": 0.092437,
+        "y": 0.262,
+        "width": 0.759664,
+        "height": 0.022
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p12_2197_1597",
+      "label": "Дата оформления — день",
+      "semantic_key": "",
+      "page": 12,
+      "box": {
+        "x": 0.369204,
+        "y": 0.319372,
+        "width": 0.017774,
+        "height": 0.020411
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p12_2371_1597",
+      "label": "Дата оформления — месяц",
+      "semantic_key": "",
+      "page": 12,
+      "box": {
+        "x": 0.398431,
+        "y": 0.319372,
+        "width": 0.120521,
+        "height": 0.020411
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p12_3232_1597",
+      "label": "Дата оформления — год",
+      "semantic_key": "",
+      "page": 12,
+      "box": {
+        "x": 0.543127,
+        "y": 0.319372,
+        "width": 0.017707,
+        "height": 0.020411
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p12_427_441",
+      "label": "Председатель врачебной комиссии — подпись",
+      "semantic_key": "",
+      "page": 12,
+      "box": {
+        "x": 0.358824,
+        "y": 0.418,
+        "width": 0.14958,
+        "height": 0.022
+      },
+      "kind": "protected",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p12_643_441",
+      "label": "Председатель врачебной комиссии — ФИО",
+      "semantic_key": "",
+      "page": 12,
+      "box": {
+        "x": 0.540336,
+        "y": 0.418,
+        "width": 0.311765,
+        "height": 0.022
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p12_428_573",
+      "label": "Член врачебной комиссии 1 — подпись",
+      "semantic_key": "",
+      "page": 12,
+      "box": {
+        "x": 0.359664,
+        "y": 0.55,
+        "width": 0.148739,
+        "height": 0.022
+      },
+      "kind": "protected",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p12_643_573",
+      "label": "Член врачебной комиссии 1 — ФИО",
+      "semantic_key": "",
+      "page": 12,
+      "box": {
+        "x": 0.540336,
+        "y": 0.55,
+        "width": 0.310924,
+        "height": 0.022
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p12_428_661",
+      "label": "Член врачебной комиссии 2 — подпись",
+      "semantic_key": "",
+      "page": 12,
+      "box": {
+        "x": 0.359664,
+        "y": 0.638,
+        "width": 0.148739,
+        "height": 0.022
+      },
+      "kind": "protected",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p12_643_661",
+      "label": "Член врачебной комиссии 2 — ФИО",
+      "semantic_key": "",
+      "page": 12,
+      "box": {
+        "x": 0.540336,
+        "y": 0.638,
+        "width": 0.311765,
+        "height": 0.022
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p12_427_748",
+      "label": "Член врачебной комиссии 3 — подпись",
+      "semantic_key": "",
+      "page": 12,
+      "box": {
+        "x": 0.358824,
+        "y": 0.725,
+        "width": 0.14958,
+        "height": 0.022
+      },
+      "kind": "protected",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p12_643_748",
+      "label": "Член врачебной комиссии 3 — ФИО",
+      "semantic_key": "",
+      "page": 12,
+      "box": {
+        "x": 0.540336,
+        "y": 0.725,
+        "width": 0.311765,
+        "height": 0.022
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p12_427_836",
+      "label": "Член врачебной комиссии 4 — подпись",
+      "semantic_key": "",
+      "page": 12,
+      "box": {
+        "x": 0.358824,
+        "y": 0.813,
+        "width": 0.14958,
+        "height": 0.022
+      },
+      "kind": "protected",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p12_643_836",
+      "label": "Член врачебной комиссии 4 — ФИО",
+      "semantic_key": "",
+      "page": 12,
+      "box": {
+        "x": 0.540336,
+        "y": 0.813,
+        "width": 0.311765,
+        "height": 0.022
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p12_580_4380",
+      "label": "Место печати (при наличии)",
+      "semantic_key": "",
+      "page": 12,
+      "box": {
+        "x": 0.097479,
+        "y": 0.876,
+        "width": 0.159664,
+        "height": 0.058
+      },
+      "kind": "protected",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "choice_p10_clinical_prognosis_0",
+      "label": "Клинический прогноз: благоприятный",
+      "semantic_key": "",
+      "page": 10,
+      "box": {
+        "x": 0.32993794,
+        "y": 0.54208973,
+        "width": 0.11950598,
+        "height": 0.01319057
+      },
+      "kind": "underline",
+      "font_size": 8.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "choice_p10_clinical_prognosis_1",
+      "label": "Клинический прогноз: относительно благоприятный",
+      "semantic_key": "",
+      "page": 10,
+      "box": {
+        "x": 0.46970459,
+        "y": 0.54208973,
+        "width": 0.2425418,
+        "height": 0.01319057
+      },
+      "kind": "underline",
+      "font_size": 8.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "choice_p10_clinical_prognosis_2",
+      "label": "Клинический прогноз: сомнительный (неопределённый)",
+      "semantic_key": "",
+      "page": 10,
+      "box": {
+        "x": 0.73230627,
+        "y": 0.54208973,
+        "width": 0.11428595,
+        "height": 0.01319057
+      },
+      "kind": "underline",
+      "font_size": 8.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "choice_p10_clinical_prognosis_3",
+      "label": "Клинический прогноз: неблагоприятный",
+      "semantic_key": "",
+      "page": 10,
+      "box": {
+        "x": 0.24946418,
+        "y": 0.55579651,
+        "width": 0.13824416,
+        "height": 0.01319057
+      },
+      "kind": "underline",
+      "font_size": 8.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "choice_p10_rehabilitation_potential_0",
+      "label": "Реабилитационный потенциал: высокий",
+      "semantic_key": "",
+      "page": 10,
+      "box": {
+        "x": 0.37422357,
+        "y": 0.58145216,
+        "width": 0.06491429,
+        "height": 0.01319057
+      },
+      "kind": "underline",
+      "font_size": 8.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "choice_p10_rehabilitation_potential_1",
+      "label": "Реабилитационный потенциал: удовлетворительный",
+      "semantic_key": "",
+      "page": 10,
+      "box": {
+        "x": 0.44910928,
+        "y": 0.58145216,
+        "width": 0.16623396,
+        "height": 0.01319057
+      },
+      "kind": "underline",
+      "font_size": 8.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "choice_p10_rehabilitation_potential_2",
+      "label": "Реабилитационный потенциал: низкий",
+      "semantic_key": "",
+      "page": 10,
+      "box": {
+        "x": 0.62491312,
+        "y": 0.58145216,
+        "width": 0.05245007,
+        "height": 0.01319057
+      },
+      "kind": "underline",
+      "font_size": 8.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "choice_p10_rehabilitation_potential_3",
+      "label": "Реабилитационный потенциал: отсутствует",
+      "semantic_key": "",
+      "page": 10,
+      "box": {
+        "x": 0.68711711,
+        "y": 0.58145216,
+        "width": 0.09183365,
+        "height": 0.01319057
+      },
+      "kind": "underline",
+      "font_size": 8.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "choice_p10_rehabilitation_prognosis_0",
+      "label": "Реабилитационный прогноз: благоприятный",
+      "semantic_key": "",
+      "page": 10,
+      "box": {
+        "x": 0.35657287,
+        "y": 0.62093334,
+        "width": 0.11952272,
+        "height": 0.01319057
+      },
+      "kind": "underline",
+      "font_size": 8.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "choice_p10_rehabilitation_prognosis_1",
+      "label": "Реабилитационный прогноз: относительно благоприятный",
+      "semantic_key": "",
+      "page": 10,
+      "box": {
+        "x": 0.48748908,
+        "y": 0.62093334,
+        "width": 0.23385865,
+        "height": 0.01319057
+      },
+      "kind": "underline",
+      "font_size": 8.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "choice_p10_rehabilitation_prognosis_2",
+      "label": "Реабилитационный прогноз: сомнительный (неопределённый)",
+      "semantic_key": "",
+      "page": 10,
+      "box": {
+        "x": 0.73254049,
+        "y": 0.62093334,
+        "width": 0.11428595,
+        "height": 0.01319057
+      },
+      "kind": "underline",
+      "font_size": 8.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "choice_p10_rehabilitation_prognosis_3",
+      "label": "Реабилитационный прогноз: неблагоприятный",
+      "semantic_key": "",
+      "page": 10,
+      "box": {
+        "x": 0.24946418,
+        "y": 0.63461637,
+        "width": 0.13824416,
+        "height": 0.01319057
+      },
+      "kind": "underline",
+      "font_size": 8.0,
+      "max_length": 1,
+      "required": false
+    }
+  ]
+}

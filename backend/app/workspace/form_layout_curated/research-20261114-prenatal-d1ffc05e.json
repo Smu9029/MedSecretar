@@ -1,0 +1,1094 @@
+{
+  "pdf_sha256": "8be3af8e0eaed22bafc72a98f6f9ebe81cc2671e01dfb33ae36d075f0ed71bba",
+  "revision": 2,
+  "fields": [
+    {
+      "id": "auto_p0_861_171",
+      "label": "Заказчик",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.721931,
+        "y": 0.087537,
+        "width": 0.217209,
+        "height": 0.012611
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "barcode",
+      "label": "Зона штрихкода",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.410283,
+        "y": 0.02819,
+        "width": 0.19937,
+        "height": 0.077151
+      },
+      "kind": "protected",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "surname",
+      "label": "Фамилия",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.158447,
+        "y": 0.118694,
+        "width": 0.362015,
+        "height": 0.018546
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "name",
+      "label": "Имя",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.158447,
+        "y": 0.139466,
+        "width": 0.362015,
+        "height": 0.017804
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "patronymic",
+      "label": "Отчество",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.158447,
+        "y": 0.159496,
+        "width": 0.362015,
+        "height": 0.018546
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "birth_day",
+      "label": "День рождения",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.160546,
+        "y": 0.181009,
+        "width": 0.038825,
+        "height": 0.017804
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "birth_month",
+      "label": "Месяц рождения",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.222455,
+        "y": 0.181009,
+        "width": 0.039874,
+        "height": 0.017804
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "birth_year",
+      "label": "Год рождения",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.284365,
+        "y": 0.181009,
+        "width": 0.080797,
+        "height": 0.017804
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "gestation",
+      "label": "Срок беременности, недель",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.479538,
+        "y": 0.181009,
+        "width": 0.039874,
+        "height": 0.018546
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "sample_day",
+      "label": "День забора",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.159496,
+        "y": 0.204006,
+        "width": 0.039874,
+        "height": 0.018546
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "sample_month",
+      "label": "Месяц забора",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.222455,
+        "y": 0.204006,
+        "width": 0.039874,
+        "height": 0.018546
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "sample_year",
+      "label": "Год забора",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.284365,
+        "y": 0.204006,
+        "width": 0.080797,
+        "height": 0.018546
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "sample_time",
+      "label": "Время забора",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.478489,
+        "y": 0.203264,
+        "width": 0.040923,
+        "height": 0.019288
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "containers",
+      "label": "Количество контейнеров",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.159496,
+        "y": 0.224777,
+        "width": 0.039874,
+        "height": 0.018546
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "tests",
+      "label": "Количество исследований",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.326338,
+        "y": 0.224777,
+        "width": 0.040923,
+        "height": 0.018546
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "address",
+      "label": "Адрес прописки",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.159496,
+        "y": 0.247033,
+        "width": 0.360965,
+        "height": 0.017804
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "address_more",
+      "label": "Адрес прописки — продолжение",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.159496,
+        "y": 0.267062,
+        "width": 0.360965,
+        "height": 0.017804
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "phone",
+      "label": "Телефон пациента",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.64638,
+        "y": 0.132789,
+        "width": 0.298006,
+        "height": 0.018546
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "email",
+      "label": "Электронная почта пациента",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.64638,
+        "y": 0.152077,
+        "width": 0.298006,
+        "height": 0.018546
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "email_more",
+      "label": "Электронная почта — продолжение",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.64638,
+        "y": 0.172107,
+        "width": 0.298006,
+        "height": 0.018546
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "doctor",
+      "label": "ФИО врача",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.64638,
+        "y": 0.191395,
+        "width": 0.298006,
+        "height": 0.018546
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "us_doctor",
+      "label": "ФИО врача УЗИ",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.64638,
+        "y": 0.212166,
+        "width": 0.298006,
+        "height": 0.018546
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "us_doctor_more",
+      "label": "ФИО врача УЗИ — продолжение",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.64638,
+        "y": 0.232196,
+        "width": 0.298006,
+        "height": 0.018546
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "auto_p0_862_554",
+      "label": "Подпись и расшифровка",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.723762,
+        "y": 0.315321,
+        "width": 0.230898,
+        "height": 0.013064
+      },
+      "kind": "protected",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "auto_p0_189_778",
+      "label": "Первый триместр: Масса тела, кг",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.158538,
+        "y": 0.448337,
+        "width": 0.10332,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "auto_p0_382_780",
+      "label": "Первый триместр: КТР",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.320633,
+        "y": 0.449525,
+        "width": 0.116436,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "auto_p0_619_779",
+      "label": "Первый триместр: ТВП",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.519458,
+        "y": 0.448931,
+        "width": 0.116886,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "auto_p0_951_779",
+      "label": "Первый триместр: Количество плодов",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.798563,
+        "y": 0.448931,
+        "width": 0.111639,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "auto_p0_266_820",
+      "label": "Первый триместр: Длина носовой кости",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.223308,
+        "y": 0.473278,
+        "width": 0.712041,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "auto_p0_341_861",
+      "label": "Первый триместр: ЭКО и дата переноса",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.286015,
+        "y": 0.497625,
+        "width": 0.653532,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "auto_p0_663_908",
+      "label": "Первый триместр: Возраст донора",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.556303,
+        "y": 0.525534,
+        "width": 0.380725,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "auto_p0_405_992",
+      "label": "Первый триместр: Вредные привычки",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.34019,
+        "y": 0.575416,
+        "width": 0.596837,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "auto_p0_116_1026",
+      "label": "Первый триместр: Раса",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.097517,
+        "y": 0.595606,
+        "width": 0.842029,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "auto_p0_339_1062",
+      "label": "Первый триместр: Диабет в анамнезе",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.284935,
+        "y": 0.616983,
+        "width": 0.654611,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "auto_p0_459_1099",
+      "label": "Первый триместр: Принимаемые препараты",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.385636,
+        "y": 0.638955,
+        "width": 0.552231,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "auto_p0_187_1285",
+      "label": "Второй триместр: Масса тела, кг",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.157219,
+        "y": 0.749406,
+        "width": 0.103455,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "auto_p0_384_1286",
+      "label": "Второй триместр: КТР",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.32273,
+        "y": 0.75,
+        "width": 0.116586,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "auto_p0_614_1287",
+      "label": "Второй триместр: ТВП",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.515348,
+        "y": 0.750594,
+        "width": 0.117038,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "auto_p0_947_1287",
+      "label": "Второй триместр: Количество плодов",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.794783,
+        "y": 0.750594,
+        "width": 0.119842,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "auto_p0_266_1330",
+      "label": "Второй триместр: Длина носовой кости",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.223673,
+        "y": 0.776128,
+        "width": 0.714195,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "auto_p0_343_1371",
+      "label": "Второй триместр: ЭКО и дата переноса",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.28807,
+        "y": 0.800475,
+        "width": 0.649797,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "auto_p0_663_1408",
+      "label": "Второй триместр: Возраст донора",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.557065,
+        "y": 0.822447,
+        "width": 0.383321,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "auto_p0_399_1493",
+      "label": "Второй триместр: Вредные привычки",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.334805,
+        "y": 0.872922,
+        "width": 0.605581,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "auto_p0_118_1531",
+      "label": "Второй триместр: Раса",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.099349,
+        "y": 0.895487,
+        "width": 0.840198,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "auto_p0_340_1568",
+      "label": "Второй триместр: Диабет в анамнезе",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.285379,
+        "y": 0.917458,
+        "width": 0.653328,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "auto_p0_460_1606",
+      "label": "Второй триместр: Принимаемые препараты",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.386199,
+        "y": 0.940024,
+        "width": 0.552508,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "trimester1_grid_46",
+      "label": "1 триместр: Дата последнего менструального цикла",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.119622,
+        "y": 0.406528,
+        "width": 0.133263,
+        "height": 0.018546
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "trimester1_grid_47",
+      "label": "1 триместр: Дата последнего УЗИ плода",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.453305,
+        "y": 0.408012,
+        "width": 0.133263,
+        "height": 0.018546
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "trimester1_grid_48",
+      "label": "1 триместр: Срок беременности по УЗИ: месяц",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.771249,
+        "y": 0.40727,
+        "width": 0.044071,
+        "height": 0.018546
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "trimester1_grid_49",
+      "label": "1 триместр: Срок беременности по УЗИ: неделя",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.816369,
+        "y": 0.40727,
+        "width": 0.044071,
+        "height": 0.018546
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "trimester1_grid_50",
+      "label": "1 триместр: Срок беременности по УЗИ: день",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.86149,
+        "y": 0.40727,
+        "width": 0.044071,
+        "height": 0.018546
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "trimester2_grid_51",
+      "label": "2 триместр: Дата последнего менструального цикла",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.103882,
+        "y": 0.709941,
+        "width": 0.133263,
+        "height": 0.018546
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "trimester2_grid_52",
+      "label": "2 триместр: Дата последнего УЗИ плода",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.437566,
+        "y": 0.711424,
+        "width": 0.133263,
+        "height": 0.018546
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "trimester2_grid_53",
+      "label": "2 триместр: Срок беременности по УЗИ: месяц",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.756558,
+        "y": 0.712908,
+        "width": 0.044071,
+        "height": 0.018546
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "trimester2_grid_54",
+      "label": "2 триместр: Срок беременности по УЗИ: неделя",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.801679,
+        "y": 0.712908,
+        "width": 0.044071,
+        "height": 0.018546
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "trimester2_grid_55",
+      "label": "2 триместр: Срок беременности по УЗИ: день",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.8468,
+        "y": 0.712908,
+        "width": 0.044071,
+        "height": 0.018546
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "sms",
+      "label": "Согласие на SMS-оповещение",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.64638,
+        "y": 0.118694,
+        "width": 0.017838,
+        "height": 0.012611
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "prep",
+      "label": "Предупреждён о правилах подготовки",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.043022,
+        "y": 0.293027,
+        "width": 0.011542,
+        "height": 0.00816
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "labeled",
+      "label": "Пробирки промаркированы в присутствии пациента",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.043022,
+        "y": 0.304896,
+        "width": 0.011542,
+        "height": 0.00816
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "read",
+      "label": "С данными бланка ознакомлен",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.043022,
+        "y": 0.316024,
+        "width": 0.011542,
+        "height": 0.00816
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "tri1_check0",
+      "label": "1 триместр: Донорская яйцеклетка: да",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.298006,
+        "y": 0.522255,
+        "width": 0.019937,
+        "height": 0.014095
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "tri1_check1",
+      "label": "1 триместр: Донорская яйцеклетка: нет",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.359916,
+        "y": 0.522255,
+        "width": 0.019937,
+        "height": 0.014095
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "tri1_check2",
+      "label": "1 триместр: Предыдущая беременность с трисомией 21: да",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.448059,
+        "y": 0.545994,
+        "width": 0.019937,
+        "height": 0.014095
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "tri1_check3",
+      "label": "1 триместр: Предыдущая беременность с трисомией 21: нет",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.509969,
+        "y": 0.545994,
+        "width": 0.019937,
+        "height": 0.014095
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "tri2_check0",
+      "label": "2 триместр: Донорская яйцеклетка: да",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.298006,
+        "y": 0.819733,
+        "width": 0.019937,
+        "height": 0.014095
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "tri2_check1",
+      "label": "2 триместр: Донорская яйцеклетка: нет",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.359916,
+        "y": 0.819733,
+        "width": 0.019937,
+        "height": 0.014095
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "tri2_check2",
+      "label": "2 триместр: Предыдущая беременность с трисомией 21: да",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.448059,
+        "y": 0.845697,
+        "width": 0.019937,
+        "height": 0.014095
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "tri2_check3",
+      "label": "2 триместр: Предыдущая беременность с трисомией 21: нет",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.509969,
+        "y": 0.845697,
+        "width": 0.019937,
+        "height": 0.014095
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    }
+  ]
+}

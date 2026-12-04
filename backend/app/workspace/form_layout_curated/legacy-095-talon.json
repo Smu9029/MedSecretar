@@ -1,0 +1,646 @@
+{
+  "pdf_sha256": "3967abfb1c4e8459cd08287e20ab70caafeb41d719a0c06f71e0bd80bf78396e",
+  "revision": 2,
+  "fields": [
+    {
+      "id": "auto_p0_551_80",
+      "label": "Код формы по ОКУД (талон)",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.327182,
+        "y": 0.047859,
+        "width": 0.134814,
+        "height": 0.018472
+      },
+      "kind": "text",
+      "font_size": 7.9,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_1393_80",
+      "label": "Код формы по ОКУД (справка)",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.827122,
+        "y": 0.047859,
+        "width": 0.134873,
+        "height": 0.018472
+      },
+      "kind": "text",
+      "font_size": 7.9,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_558_102",
+      "label": "Код учреждения по ОКПО (талон)",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.331354,
+        "y": 0.070529,
+        "width": 0.130641,
+        "height": 0.014274
+      },
+      "kind": "text",
+      "font_size": 6.1,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_1400_102",
+      "label": "Код учреждения по ОКПО (справка)",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.831354,
+        "y": 0.070529,
+        "width": 0.130641,
+        "height": 0.014274
+      },
+      "kind": "text",
+      "font_size": 6.1,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_900_206",
+      "label": "Наименование учреждения (справка)",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.534125,
+        "y": 0.15425,
+        "width": 0.200297,
+        "height": 0.017838
+      },
+      "kind": "text",
+      "font_size": 7.9,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_issuer",
+      "label": "Наименование учреждения (талон)",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.034866,
+        "y": 0.155299,
+        "width": 0.199555,
+        "height": 0.017838
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_498_327",
+      "label": "Номер справки (талон)",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.295724,
+        "y": 0.255248,
+        "width": 0.122922,
+        "height": 0.018472
+      },
+      "kind": "text",
+      "font_size": 7.9,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_347_377",
+      "label": "Дата выдачи (талон)",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.206057,
+        "y": 0.297229,
+        "width": 0.141924,
+        "height": 0.018472
+      },
+      "kind": "text",
+      "font_size": 7.9,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_277_434",
+      "label": "Фамилия, имя, отчество (талон)",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.164489,
+        "y": 0.345088,
+        "width": 0.292755,
+        "height": 0.018472
+      },
+      "kind": "text",
+      "font_size": 7.9,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_name2",
+      "label": "ФИО — продолжение (талон)",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.034866,
+        "y": 0.36936,
+        "width": 0.422849,
+        "height": 0.017838
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_1173_478",
+      "label": "Дата выдачи — день (справка)",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.696556,
+        "y": 0.382032,
+        "width": 0.021378,
+        "height": 0.018472
+      },
+      "kind": "text",
+      "font_size": 7.9,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_1228_478",
+      "label": "Дата выдачи — месяц (справка)",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.729216,
+        "y": 0.382032,
+        "width": 0.095606,
+        "height": 0.018472
+      },
+      "kind": "text",
+      "font_size": 7.9,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_year",
+      "label": "Дата выдачи — год (две цифры, справка)",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.843472,
+        "y": 0.383001,
+        "width": 0.020772,
+        "height": 0.016789
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_school1",
+      "label": "Название учебного учреждения (талон)",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.034866,
+        "y": 0.418678,
+        "width": 0.422849,
+        "height": 0.017838
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_900_549",
+      "label": "Название учебного заведения (справка)",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.534125,
+        "y": 0.440714,
+        "width": 0.426558,
+        "height": 0.018888
+      },
+      "kind": "text",
+      "font_size": 7.9,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_school2",
+      "label": "Название учебного учреждения — продолжение (талон)",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.034866,
+        "y": 0.442812,
+        "width": 0.422849,
+        "height": 0.017838
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_256_579",
+      "label": "Диагноз заболевания (талон)",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.152019,
+        "y": 0.466835,
+        "width": 0.305226,
+        "height": 0.018472
+      },
+      "kind": "text",
+      "font_size": 7.9,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_diagnosis2",
+      "label": "Диагноз — продолжение 1 (талон)",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.034866,
+        "y": 0.49213,
+        "width": 0.422849,
+        "height": 0.017838
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_900_614",
+      "label": "Название дошкольного учреждения (справка)",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.534125,
+        "y": 0.495278,
+        "width": 0.426558,
+        "height": 0.017838
+      },
+      "kind": "text",
+      "font_size": 7.9,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_diagnosis3",
+      "label": "Диагноз — продолжение 2 (талон)",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.034866,
+        "y": 0.516264,
+        "width": 0.422849,
+        "height": 0.017838
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_397_666",
+      "label": "Освобождён с (талон)",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.235748,
+        "y": 0.539882,
+        "width": 0.097387,
+        "height": 0.018472
+      },
+      "kind": "text",
+      "font_size": 7.9,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_596_666",
+      "label": "Освобождён по (талон)",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.353919,
+        "y": 0.539882,
+        "width": 0.103919,
+        "height": 0.018472
+      },
+      "kind": "text",
+      "font_size": 7.9,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_1121_679",
+      "label": "Фамилия, имя, отчество (справка)",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.665677,
+        "y": 0.550798,
+        "width": 0.295724,
+        "height": 0.018472
+      },
+      "kind": "text",
+      "font_size": 7.9,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_397_695",
+      "label": "Освобождение продлено с (талон)",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.235748,
+        "y": 0.564232,
+        "width": 0.097387,
+        "height": 0.018472
+      },
+      "kind": "text",
+      "font_size": 7.9,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_596_695",
+      "label": "Освобождение продлено по (талон)",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.353919,
+        "y": 0.564232,
+        "width": 0.103919,
+        "height": 0.018472
+      },
+      "kind": "text",
+      "font_size": 7.9,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_900_702",
+      "label": "ФИО — продолжение (справка)",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.534442,
+        "y": 0.573468,
+        "width": 0.42696,
+        "height": 0.015113
+      },
+      "kind": "text",
+      "font_size": 6.4,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_901_749",
+      "label": "Дата рождения (справка)",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.535036,
+        "y": 0.609572,
+        "width": 0.426366,
+        "height": 0.018472
+      },
+      "kind": "text",
+      "font_size": 7.9,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_546_752",
+      "label": "Фамилия врача, выдавшего справку (талон)",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.324228,
+        "y": 0.612091,
+        "width": 0.13361,
+        "height": 0.018472
+      },
+      "kind": "text",
+      "font_size": 7.9,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_1344_773",
+      "label": "Диагноз заболевания или причина отсутствия (справка)",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.7981,
+        "y": 0.632242,
+        "width": 0.163302,
+        "height": 0.015953
+      },
+      "kind": "text",
+      "font_size": 6.8,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_900_795",
+      "label": "Диагноз — продолжение (справка)",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.534442,
+        "y": 0.652393,
+        "width": 0.42696,
+        "height": 0.014274
+      },
+      "kind": "text",
+      "font_size": 6.1,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_900_841",
+      "label": "Контакт с инфекционными больными (справка)",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.534125,
+        "y": 0.686254,
+        "width": 0.426558,
+        "height": 0.018888
+      },
+      "kind": "text",
+      "font_size": 7.9,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_900_906",
+      "label": "Сведения о контакте — продолжение (справка)",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.534442,
+        "y": 0.741394,
+        "width": 0.42696,
+        "height": 0.018472
+      },
+      "kind": "text",
+      "font_size": 7.9,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_901_953",
+      "label": "Освобождение от занятий (справка)",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.535036,
+        "y": 0.780856,
+        "width": 0.426366,
+        "height": 0.018472
+      },
+      "kind": "text",
+      "font_size": 7.9,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_901_977",
+      "label": "Освобождение от занятий — продолжение (справка)",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.535036,
+        "y": 0.803526,
+        "width": 0.426366,
+        "height": 0.015953
+      },
+      "kind": "text",
+      "font_size": 6.8,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_1019_1000",
+      "label": "Освобождение с (справка)",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.605107,
+        "y": 0.823678,
+        "width": 0.127078,
+        "height": 0.015113
+      },
+      "kind": "text",
+      "font_size": 6.4,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_1268_1000",
+      "label": "Освобождение по (справка)",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.752969,
+        "y": 0.823678,
+        "width": 0.14133,
+        "height": 0.015113
+      },
+      "kind": "text",
+      "font_size": 6.4,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_1019_1024",
+      "label": "Продление освобождения с (справка)",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.605107,
+        "y": 0.842989,
+        "width": 0.127078,
+        "height": 0.015953
+      },
+      "kind": "text",
+      "font_size": 6.8,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_1268_1024",
+      "label": "Продление освобождения по (справка)",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.752969,
+        "y": 0.842989,
+        "width": 0.14133,
+        "height": 0.015953
+      },
+      "kind": "text",
+      "font_size": 6.8,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_stamp",
+      "label": "Место печати",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.563056,
+        "y": 0.865687,
+        "width": 0.040059,
+        "height": 0.03148
+      },
+      "kind": "protected",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_1162_1089",
+      "label": "Подпись врача",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.690024,
+        "y": 0.895046,
+        "width": 0.138955,
+        "height": 0.018472
+      },
+      "kind": "protected",
+      "font_size": 7.9,
+      "max_length": 1000,
+      "required": false
+    }
+  ]
+}

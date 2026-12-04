@@ -9,6 +9,7 @@ import {
   useState,
 } from "react";
 import { Loader2, AlertCircle, ChevronRight } from "./WorkspaceIcons";
+import { PaperFieldInk, paperText, type PaperMetric } from "./PaperFieldInk";
 import PDFField from "./PDFField";
 import type { FieldBox } from "./form-editor";
 import workerUrl from "pdfjs-dist/build/pdf.worker.min.mjs?url";
@@ -37,6 +38,7 @@ const PDFPreview = forwardRef<
     onZoom?: () => void;
     onReady: (v: boolean) => void;
     overlays?: PDFOverlay[];
+    paperMetrics?: Record<string, PaperMetric>;
     documentLabel?: string;
     selectedField?: string;
     onSelectField?: (id: string) => void;
@@ -57,6 +59,7 @@ const PDFPreview = forwardRef<
       onZoom,
       onReady,
       overlays,
+      paperMetrics,
       selectedField,
       onSelectField,
       onAddField,
@@ -351,6 +354,8 @@ const PDFPreview = forwardRef<
                             key={f.id}
                             field={f}
                             pageWidth={p.width}
+                            pageHeight={p.height}
+                            paperMetric={paperMetrics?.[f.id]}
                             selected={selectedField === f.id}
                             disabled={fieldsDisabled}
                             layoutMode={layoutMode}
@@ -372,6 +377,7 @@ const PDFPreview = forwardRef<
                               height: `${f.box.height * 100}%`,
                               fontSize: `${(100 * (f.font_size || 10)) / p.width}cqw`,
                             }}
+                            data-underlined={f.kind === "underline" && f.value === true || undefined}
                             title={f.label}
                             aria-label={`${tr("Поле")} ${f.label}`}
                             onClick={(e) => {
@@ -385,7 +391,11 @@ const PDFPreview = forwardRef<
                                 ? f.value
                                   ? "×"
                                   : ""
-                                : String(f.value ?? "")}
+                                : f.kind === "underline"
+                                  ? ""
+                                  : paperMetrics?.[f.id] && paperText(f) && !/[\r\n]/.test(paperText(f))
+                                    ? <PaperFieldInk field={f} width={p.width} height={p.height} metric={paperMetrics[f.id]}/>
+                                    : String(f.value ?? "")}
                           </button>
                         ),
                       )}

@@ -1,0 +1,7270 @@
+{
+  "pdf_sha256": "bb27805f6aae801119303fcbc258023d6eb5e83042d73b62d67a20670660ff8c",
+  "revision": 2,
+  "fields": [
+    {
+      "id": "auto_p0_108_402",
+      "label": "Медицинская организация: наименование и адрес",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.088785,
+        "y": 0.227575,
+        "width": 0.330607,
+        "height": 0.010797
+      },
+      "kind": "text",
+      "font_size": 8.3,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_109_424",
+      "label": "ОГРН или ОГРНИП медицинской организации",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.088785,
+        "y": 0.240864,
+        "width": 0.330607,
+        "height": 0.010797
+      },
+      "kind": "text",
+      "font_size": 8.3,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_792_538",
+      "label": "Номер амбулаторной карты",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.658879,
+        "y": 0.30814,
+        "width": 0.049065,
+        "height": 0.010797
+      },
+      "kind": "text",
+      "font_size": 8.3,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "cur_p0_393_437",
+      "label": "ФИО пациента на титульном листе",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.459112,
+        "y": 0.351329,
+        "width": 0.471963,
+        "height": 0.010797
+      },
+      "kind": "text",
+      "font_size": 8.3,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_810_634",
+      "label": "Гражданство пациента",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.675234,
+        "y": 0.365449,
+        "width": 0.257009,
+        "height": 0.010797
+      },
+      "kind": "text",
+      "font_size": 8.3,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_457_655",
+      "label": "Документ, удостоверяющий личность — вид",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.380841,
+        "y": 0.377076,
+        "width": 0.206776,
+        "height": 0.010797
+      },
+      "kind": "text",
+      "font_size": 8.3,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_768_657",
+      "label": "Документ, удостоверяющий личность — серия",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.640187,
+        "y": 0.378738,
+        "width": 0.100467,
+        "height": 0.010797
+      },
+      "kind": "text",
+      "font_size": 8.3,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_917_658",
+      "label": "Документ, удостоверяющий личность — номер",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.765187,
+        "y": 0.378738,
+        "width": 0.16472,
+        "height": 0.010797
+      },
+      "kind": "text",
+      "font_size": 8.3,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_261_677",
+      "label": "Телефон пациента",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.21729,
+        "y": 0.391196,
+        "width": 0.205607,
+        "height": 0.010797
+      },
+      "kind": "text",
+      "font_size": 8.3,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_759_680",
+      "label": "Электронная почта пациента",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.630841,
+        "y": 0.392857,
+        "width": 0.301402,
+        "height": 0.010797
+      },
+      "kind": "text",
+      "font_size": 8.3,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_512_586",
+      "label": "Дата заполнения медицинской карты — день",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.425234,
+        "y": 0.33887,
+        "width": 0.049065,
+        "height": 0.009136
+      },
+      "kind": "number",
+      "font_size": 7.0,
+      "max_length": 12,
+      "required": false
+    },
+    {
+      "id": "auto_p0_635_586",
+      "label": "Дата заполнения медицинской карты — месяц",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.530374,
+        "y": 0.33887,
+        "width": 0.095794,
+        "height": 0.009136
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 12,
+      "required": false
+    },
+    {
+      "id": "auto_p0_795_587",
+      "label": "Дата заполнения медицинской карты — год",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.662383,
+        "y": 0.339701,
+        "width": 0.080607,
+        "height": 0.009136
+      },
+      "kind": "number",
+      "font_size": 7.0,
+      "max_length": 12,
+      "required": false
+    },
+    {
+      "id": "cur_p0_185_452",
+      "label": "Дата рождения пациента — день",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.216121,
+        "y": 0.365449,
+        "width": 0.025701,
+        "height": 0.009136
+      },
+      "kind": "number",
+      "font_size": 7.0,
+      "max_length": 12,
+      "required": false
+    },
+    {
+      "id": "cur_p0_214_452",
+      "label": "Дата рождения пациента — месяц",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.25,
+        "y": 0.365449,
+        "width": 0.091121,
+        "height": 0.009136
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 12,
+      "required": false
+    },
+    {
+      "id": "auto_p0_416_632",
+      "label": "Дата рождения пациента — год",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.348131,
+        "y": 0.365449,
+        "width": 0.029206,
+        "height": 0.009136
+      },
+      "kind": "number",
+      "font_size": 7.0,
+      "max_length": 12,
+      "required": false
+    },
+    {
+      "id": "auto_p0_712_703",
+      "label": "Регистрация по месту жительства — субъект РФ",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.593458,
+        "y": 0.407807,
+        "width": 0.329439,
+        "height": 0.009136
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "cur_p0_114_518",
+      "label": "Регистрация по месту жительства — район",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.133178,
+        "y": 0.420266,
+        "width": 0.390187,
+        "height": 0.009136
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_808_727",
+      "label": "Регистрация по месту жительства — населённый пункт",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.670561,
+        "y": 0.421927,
+        "width": 0.254673,
+        "height": 0.009136
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_161_746",
+      "label": "Регистрация по месту жительства — улица",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.133178,
+        "y": 0.432724,
+        "width": 0.228972,
+        "height": 0.009136
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_483_748",
+      "label": "Регистрация по месту жительства — дом",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.401869,
+        "y": 0.433555,
+        "width": 0.099299,
+        "height": 0.009136
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_762_749",
+      "label": "Регистрация по месту жительства — строение или корпус",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.635514,
+        "y": 0.434385,
+        "width": 0.114486,
+        "height": 0.009136
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_997_750",
+      "label": "Регистрация по месту жительства — квартира",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.831776,
+        "y": 0.436047,
+        "width": 0.098131,
+        "height": 0.009136
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_717_796",
+      "label": "Регистрация по месту пребывания — субъект РФ",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.593458,
+        "y": 0.462625,
+        "width": 0.33528,
+        "height": 0.009136
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "cur_p0_114_584",
+      "label": "Регистрация по месту пребывания — район",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.133178,
+        "y": 0.475083,
+        "width": 0.390187,
+        "height": 0.009136
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_808_819",
+      "label": "Регистрация по месту пребывания — населённый пункт",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.670561,
+        "y": 0.476744,
+        "width": 0.258178,
+        "height": 0.009136
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_160_838",
+      "label": "Регистрация по месту пребывания — улица",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.133178,
+        "y": 0.488372,
+        "width": 0.228972,
+        "height": 0.009136
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_483_840",
+      "label": "Регистрация по месту пребывания — дом",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.401869,
+        "y": 0.489203,
+        "width": 0.098131,
+        "height": 0.009136
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_762_841",
+      "label": "Регистрация по месту пребывания — строение или корпус",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.635514,
+        "y": 0.490033,
+        "width": 0.114486,
+        "height": 0.009136
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_997_842",
+      "label": "Регистрация по месту пребывания — квартира",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.831776,
+        "y": 0.490864,
+        "width": 0.098131,
+        "height": 0.009136
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_556_887",
+      "label": "Полис ОМС — номер",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.463785,
+        "y": 0.516611,
+        "width": 0.464953,
+        "height": 0.009967
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_737_911",
+      "label": "Дата выдачи полиса ОМС — день",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.615654,
+        "y": 0.531561,
+        "width": 0.047897,
+        "height": 0.009136
+      },
+      "kind": "number",
+      "font_size": 7.0,
+      "max_length": 12,
+      "required": false
+    },
+    {
+      "id": "auto_p0_860_911",
+      "label": "Дата выдачи полиса ОМС — месяц",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.719626,
+        "y": 0.531561,
+        "width": 0.095794,
+        "height": 0.009136
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 12,
+      "required": false
+    },
+    {
+      "id": "auto_p0_1018_912",
+      "label": "Дата выдачи полиса ОМС — год",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.850467,
+        "y": 0.532392,
+        "width": 0.080607,
+        "height": 0.009136
+      },
+      "kind": "number",
+      "font_size": 7.0,
+      "max_length": 12,
+      "required": false
+    },
+    {
+      "id": "cur_p0_220_686",
+      "label": "Страховая медицинская организация",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.257009,
+        "y": 0.55897,
+        "width": 0.671729,
+        "height": 0.009967
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_574_980",
+      "label": "СНИЛС",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.477804,
+        "y": 0.572259,
+        "width": 0.448598,
+        "height": 0.009967
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_409_1002",
+      "label": "Код меры социальной поддержки",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.341121,
+        "y": 0.584718,
+        "width": 0.223131,
+        "height": 0.009967
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_732_1050",
+      "label": "Контактное лицо: ФИО и телефон",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.607477,
+        "y": 0.612957,
+        "width": 0.32243,
+        "height": 0.009967
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_100_1072",
+      "label": "Контактное лицо: ФИО и телефон — продолжение 1",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.082944,
+        "y": 0.626246,
+        "width": 0.846963,
+        "height": 0.009967
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "cur_p0_71_783",
+      "label": "Контактное лицо: ФИО и телефон — продолжение 2",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.082944,
+        "y": 0.639535,
+        "width": 0.846963,
+        "height": 0.009967
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_331_1139",
+      "label": "Иная занятость",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.274533,
+        "y": 0.665282,
+        "width": 0.156542,
+        "height": 0.009967
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_304_1164",
+      "label": "Группа инвалидности пациента",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.253505,
+        "y": 0.681063,
+        "width": 0.671729,
+        "height": 0.009967
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_307_1186",
+      "label": "Место работы или учёбы",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.257009,
+        "y": 0.692691,
+        "width": 0.671729,
+        "height": 0.009967
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_99_1210",
+      "label": "Место работы или учёбы — продолжение 1",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.082944,
+        "y": 0.706811,
+        "width": 0.845794,
+        "height": 0.009967
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_101_336",
+      "label": "Диспансерное наблюдение, строка 1 — дата начала",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.087617,
+        "y": 0.188382,
+        "width": 0.119159,
+        "height": 0.009129
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_259_336",
+      "label": "Диспансерное наблюдение, строка 1 — дата прекращения",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.216121,
+        "y": 0.188656,
+        "width": 0.119159,
+        "height": 0.009129
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_412_336",
+      "label": "Диспансерное наблюдение, строка 1 — диагноз",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.344626,
+        "y": 0.188929,
+        "width": 0.25,
+        "height": 0.009129
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_722_336",
+      "label": "Диспансерное наблюдение, строка 1 — код МКБ",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.603972,
+        "y": 0.189482,
+        "width": 0.125,
+        "height": 0.009129
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_884_336",
+      "label": "Диспансерное наблюдение, строка 1 — ФИО, должность и специальность врача",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.738318,
+        "y": 0.189768,
+        "width": 0.190421,
+        "height": 0.009129
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_101_361",
+      "label": "Диспансерное наблюдение, строка 2 — дата начала",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.087617,
+        "y": 0.20332,
+        "width": 0.119159,
+        "height": 0.009129
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_259_361",
+      "label": "Диспансерное наблюдение, строка 2 — дата прекращения",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.216121,
+        "y": 0.203593,
+        "width": 0.119159,
+        "height": 0.009129
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_412_361",
+      "label": "Диспансерное наблюдение, строка 2 — диагноз",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.344626,
+        "y": 0.203867,
+        "width": 0.25,
+        "height": 0.009129
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_722_361",
+      "label": "Диспансерное наблюдение, строка 2 — код МКБ",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.603972,
+        "y": 0.20442,
+        "width": 0.125,
+        "height": 0.009129
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_884_361",
+      "label": "Диспансерное наблюдение, строка 2 — ФИО, должность и специальность врача",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.738318,
+        "y": 0.204706,
+        "width": 0.190421,
+        "height": 0.009129
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_101_385",
+      "label": "Диспансерное наблюдение, строка 3 — дата начала",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.087617,
+        "y": 0.217427,
+        "width": 0.119159,
+        "height": 0.009129
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_259_385",
+      "label": "Диспансерное наблюдение, строка 3 — дата прекращения",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.216121,
+        "y": 0.217701,
+        "width": 0.119159,
+        "height": 0.009129
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_412_385",
+      "label": "Диспансерное наблюдение, строка 3 — диагноз",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.344626,
+        "y": 0.217975,
+        "width": 0.25,
+        "height": 0.009129
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_722_385",
+      "label": "Диспансерное наблюдение, строка 3 — код МКБ",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.603972,
+        "y": 0.218528,
+        "width": 0.125,
+        "height": 0.009129
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_884_385",
+      "label": "Диспансерное наблюдение, строка 3 — ФИО, должность и специальность врача",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.738318,
+        "y": 0.218814,
+        "width": 0.190421,
+        "height": 0.009129
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_101_409",
+      "label": "Диспансерное наблюдение, строка 4 — дата начала",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.087617,
+        "y": 0.231535,
+        "width": 0.119159,
+        "height": 0.009129
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_259_409",
+      "label": "Диспансерное наблюдение, строка 4 — дата прекращения",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.216121,
+        "y": 0.231809,
+        "width": 0.119159,
+        "height": 0.009129
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_412_409",
+      "label": "Диспансерное наблюдение, строка 4 — диагноз",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.344626,
+        "y": 0.232083,
+        "width": 0.25,
+        "height": 0.009129
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_722_409",
+      "label": "Диспансерное наблюдение, строка 4 — код МКБ",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.603972,
+        "y": 0.232636,
+        "width": 0.125,
+        "height": 0.009129
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_884_409",
+      "label": "Диспансерное наблюдение, строка 4 — ФИО, должность и специальность врача",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.738318,
+        "y": 0.232922,
+        "width": 0.190421,
+        "height": 0.009129
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_101_433",
+      "label": "Диспансерное наблюдение, строка 5 — дата начала",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.087617,
+        "y": 0.246473,
+        "width": 0.119159,
+        "height": 0.009129
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_259_433",
+      "label": "Диспансерное наблюдение, строка 5 — дата прекращения",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.216121,
+        "y": 0.246747,
+        "width": 0.119159,
+        "height": 0.009129
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_412_433",
+      "label": "Диспансерное наблюдение, строка 5 — диагноз",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.344626,
+        "y": 0.247021,
+        "width": 0.25,
+        "height": 0.009129
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_722_433",
+      "label": "Диспансерное наблюдение, строка 5 — код МКБ",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.603972,
+        "y": 0.247573,
+        "width": 0.125,
+        "height": 0.009129
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_884_433",
+      "label": "Диспансерное наблюдение, строка 5 — ФИО, должность и специальность врача",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.738318,
+        "y": 0.24786,
+        "width": 0.190421,
+        "height": 0.009129
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_101_663",
+      "label": "Уточнённый диагноз, строка 1 — дата",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.087617,
+        "y": 0.381743,
+        "width": 0.079439,
+        "height": 0.009129
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_211_663",
+      "label": "Уточнённый диагноз, строка 1 — диагноз",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.176402,
+        "y": 0.381963,
+        "width": 0.371495,
+        "height": 0.009129
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_667_663",
+      "label": "Уточнённый диагноз, строка 1 — код МКБ",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.557243,
+        "y": 0.38291,
+        "width": 0.060748,
+        "height": 0.009129
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_751_663",
+      "label": "Уточнённый диагноз, строка 1 — установлен: 1 — впервые, 2 — повторно",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.627336,
+        "y": 0.383085,
+        "width": 0.127336,
+        "height": 0.009129
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_915_663",
+      "label": "Уточнённый диагноз, строка 1 — ФИО, должность и специальность врача",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.764019,
+        "y": 0.383424,
+        "width": 0.163551,
+        "height": 0.009129
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_101_687",
+      "label": "Уточнённый диагноз, строка 2 — дата",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.087617,
+        "y": 0.39668,
+        "width": 0.079439,
+        "height": 0.009129
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_211_687",
+      "label": "Уточнённый диагноз, строка 2 — диагноз",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.176402,
+        "y": 0.396901,
+        "width": 0.371495,
+        "height": 0.009129
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_667_687",
+      "label": "Уточнённый диагноз, строка 2 — код МКБ",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.557243,
+        "y": 0.397848,
+        "width": 0.060748,
+        "height": 0.009129
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_751_687",
+      "label": "Уточнённый диагноз, строка 2 — установлен: 1 — впервые, 2 — повторно",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.627336,
+        "y": 0.398022,
+        "width": 0.127336,
+        "height": 0.009129
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_915_687",
+      "label": "Уточнённый диагноз, строка 2 — ФИО, должность и специальность врача",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.764019,
+        "y": 0.398362,
+        "width": 0.163551,
+        "height": 0.009129
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_101_711",
+      "label": "Уточнённый диагноз, строка 3 — дата",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.087617,
+        "y": 0.410788,
+        "width": 0.079439,
+        "height": 0.009129
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_211_711",
+      "label": "Уточнённый диагноз, строка 3 — диагноз",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.176402,
+        "y": 0.411009,
+        "width": 0.371495,
+        "height": 0.009129
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_667_711",
+      "label": "Уточнённый диагноз, строка 3 — код МКБ",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.557243,
+        "y": 0.411956,
+        "width": 0.060748,
+        "height": 0.009129
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_751_711",
+      "label": "Уточнённый диагноз, строка 3 — установлен: 1 — впервые, 2 — повторно",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.627336,
+        "y": 0.41213,
+        "width": 0.127336,
+        "height": 0.009129
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_915_711",
+      "label": "Уточнённый диагноз, строка 3 — ФИО, должность и специальность врача",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.764019,
+        "y": 0.41247,
+        "width": 0.163551,
+        "height": 0.009129
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_101_735",
+      "label": "Уточнённый диагноз, строка 4 — дата",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.087617,
+        "y": 0.424896,
+        "width": 0.079439,
+        "height": 0.009129
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_211_735",
+      "label": "Уточнённый диагноз, строка 4 — диагноз",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.176402,
+        "y": 0.425117,
+        "width": 0.371495,
+        "height": 0.009129
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_667_735",
+      "label": "Уточнённый диагноз, строка 4 — код МКБ",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.557243,
+        "y": 0.426064,
+        "width": 0.060748,
+        "height": 0.009129
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_751_735",
+      "label": "Уточнённый диагноз, строка 4 — установлен: 1 — впервые, 2 — повторно",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.627336,
+        "y": 0.426238,
+        "width": 0.127336,
+        "height": 0.009129
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_915_735",
+      "label": "Уточнённый диагноз, строка 4 — ФИО, должность и специальность врача",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.764019,
+        "y": 0.426578,
+        "width": 0.163551,
+        "height": 0.009129
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_101_759",
+      "label": "Уточнённый диагноз, строка 5 — дата",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.087617,
+        "y": 0.439834,
+        "width": 0.079439,
+        "height": 0.009129
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_211_759",
+      "label": "Уточнённый диагноз, строка 5 — диагноз",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.176402,
+        "y": 0.440055,
+        "width": 0.371495,
+        "height": 0.009129
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_667_759",
+      "label": "Уточнённый диагноз, строка 5 — код МКБ",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.557243,
+        "y": 0.441002,
+        "width": 0.060748,
+        "height": 0.009129
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_751_759",
+      "label": "Уточнённый диагноз, строка 5 — установлен: 1 — впервые, 2 — повторно",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.627336,
+        "y": 0.441176,
+        "width": 0.127336,
+        "height": 0.009129
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_915_759",
+      "label": "Уточнённый диагноз, строка 5 — ФИО, должность и специальность врача",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.764019,
+        "y": 0.441516,
+        "width": 0.163551,
+        "height": 0.009129
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_230_780",
+      "label": "Группа крови пациента",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.190421,
+        "y": 0.452282,
+        "width": 0.057243,
+        "height": 0.009959
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_513_782",
+      "label": "Резус-принадлежность пациента",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.42757,
+        "y": 0.452282,
+        "width": 0.046729,
+        "height": 0.009959
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_802_783",
+      "label": "Антиген K1 системы Kell",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.669393,
+        "y": 0.454772,
+        "width": 0.064252,
+        "height": 0.009959
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_447_814",
+      "label": "Иные сведения о группе крови",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.371495,
+        "y": 0.472199,
+        "width": 0.558411,
+        "height": 0.009959
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_232_928",
+      "label": "Дата осмотра врачом",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.191589,
+        "y": 0.541079,
+        "width": 0.081776,
+        "height": 0.009959
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_246_952",
+      "label": "Врач осмотра — должность и специальность",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.202103,
+        "y": 0.554357,
+        "width": 0.122664,
+        "height": 0.009959
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "cur_p1_450_616",
+      "label": "Аллергические реакции или непереносимость с указанием типа и вида",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.525701,
+        "y": 0.500415,
+        "width": 0.403037,
+        "height": 0.009959
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_100_883",
+      "label": "Аллергические реакции или непереносимость с указанием типа и вида — продолжение 1",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.082944,
+        "y": 0.512863,
+        "width": 0.845794,
+        "height": 0.009959
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_188_977",
+      "label": "Жалобы",
+      "semantic_key": "complaints",
+      "page": 1,
+      "box": {
+        "x": 0.155374,
+        "y": 0.566805,
+        "width": 0.772196,
+        "height": 0.011618
+      },
+      "kind": "text",
+      "font_size": 8.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_99_999",
+      "label": "Жалобы — дополнительные строки",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.081776,
+        "y": 0.582573,
+        "width": 0.846963,
+        "height": 0.009959
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_99_1022",
+      "label": "Жалобы — дополнительные строки — продолжение 1",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.081776,
+        "y": 0.595851,
+        "width": 0.848131,
+        "height": 0.009959
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_372_1046",
+      "label": "Анамнез заболевания и жизни",
+      "semantic_key": "history",
+      "page": 1,
+      "box": {
+        "x": 0.308411,
+        "y": 0.607469,
+        "width": 0.616822,
+        "height": 0.011618
+      },
+      "kind": "text",
+      "font_size": 8.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_99_1068",
+      "label": "Анамнез — дополнительные строки",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.081776,
+        "y": 0.622407,
+        "width": 0.845794,
+        "height": 0.009959
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_99_1091",
+      "label": "Анамнез — дополнительные строки — продолжение 1",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.081776,
+        "y": 0.636515,
+        "width": 0.845794,
+        "height": 0.009959
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_99_1114",
+      "label": "Анамнез — дополнительные строки — продолжение 2",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.081776,
+        "y": 0.650622,
+        "width": 0.845794,
+        "height": 0.009959
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_296_1138",
+      "label": "Объективные данные осмотра",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.247664,
+        "y": 0.6639,
+        "width": 0.681075,
+        "height": 0.009959
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_98_1160",
+      "label": "Объективные данные осмотра — продолжение 1",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.081776,
+        "y": 0.677178,
+        "width": 0.846963,
+        "height": 0.009959
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_98_1183",
+      "label": "Объективные данные осмотра — продолжение 2",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.081776,
+        "y": 0.691286,
+        "width": 0.846963,
+        "height": 0.009959
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_397_1207",
+      "label": "Основное заболевание",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.331776,
+        "y": 0.704564,
+        "width": 0.595794,
+        "height": 0.009959
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "cur_p1_69_878",
+      "label": "Основное заболевание",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.080607,
+        "y": 0.717842,
+        "width": 0.620327,
+        "height": 0.009959
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_960_1231",
+      "label": "Основное заболевание — код МКБ",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.803738,
+        "y": 0.719502,
+        "width": 0.123832,
+        "height": 0.009959
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_224_1251",
+      "label": "Осложнения основного заболевания",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.184579,
+        "y": 0.73195,
+        "width": 0.516355,
+        "height": 0.009959
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_956_1254",
+      "label": "Осложнения основного заболевания — код МКБ",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.803738,
+        "y": 0.73361,
+        "width": 0.123832,
+        "height": 0.009959
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_98_1274",
+      "label": "Осложнения основного заболевания — продолжение",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.080607,
+        "y": 0.745228,
+        "width": 0.620327,
+        "height": 0.009959
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_960_1277",
+      "label": "Осложнения основного заболевания — код МКБ (дополнительный)",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.803738,
+        "y": 0.746888,
+        "width": 0.123832,
+        "height": 0.009959
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_367_1297",
+      "label": "Сопутствующее заболевание 1",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.304907,
+        "y": 0.759336,
+        "width": 0.396028,
+        "height": 0.009959
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_966_1300",
+      "label": "Сопутствующее заболевание 1 — код МКБ",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.803738,
+        "y": 0.760996,
+        "width": 0.123832,
+        "height": 0.009959
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_97_1320",
+      "label": "Сопутствующее заболевание 2",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.080607,
+        "y": 0.772614,
+        "width": 0.620327,
+        "height": 0.009959
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_965_1323",
+      "label": "Сопутствующее заболевание 2 — код МКБ",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.803738,
+        "y": 0.774274,
+        "width": 0.123832,
+        "height": 0.009959
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_97_1343",
+      "label": "Сопутствующее заболевание 3",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.080607,
+        "y": 0.786722,
+        "width": 0.620327,
+        "height": 0.009959
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_965_1346",
+      "label": "Сопутствующее заболевание 3 — код МКБ",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.803738,
+        "y": 0.788382,
+        "width": 0.123832,
+        "height": 0.009959
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_516_1367",
+      "label": "Внешняя причина при травмах или отравлениях",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.429907,
+        "y": 0.80083,
+        "width": 0.497664,
+        "height": 0.009959
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_97_1388",
+      "label": "Внешняя причина при травмах или отравлениях",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.080607,
+        "y": 0.814108,
+        "width": 0.620327,
+        "height": 0.009959
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_964_1391",
+      "label": "Внешняя причина при травмах или отравлениях — код МКБ",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.803738,
+        "y": 0.815768,
+        "width": 0.123832,
+        "height": 0.009959
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_255_1410",
+      "label": "Группа здоровья пациента",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.21028,
+        "y": 0.827386,
+        "width": 0.114486,
+        "height": 0.009959
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_644_1413",
+      "label": "Диспансерное наблюдение пациента",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.537383,
+        "y": 0.828216,
+        "width": 0.385514,
+        "height": 0.009959
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_96_1473",
+      "label": "Назначения, строка 1 — исследования и консультации",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.082944,
+        "y": 0.862241,
+        "width": 0.39486,
+        "height": 0.009129
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_584_1473",
+      "label": "Назначения, строка 1 — лекарственные препараты и физиотерапия",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.48715,
+        "y": 0.863389,
+        "width": 0.436916,
+        "height": 0.009129
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_96_1497",
+      "label": "Назначения, строка 2 — исследования и консультации",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.082944,
+        "y": 0.877178,
+        "width": 0.39486,
+        "height": 0.009129
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_584_1497",
+      "label": "Назначения, строка 2 — лекарственные препараты и физиотерапия",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.48715,
+        "y": 0.878327,
+        "width": 0.436916,
+        "height": 0.009129
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_95_1521",
+      "label": "Назначения, строка 3 — исследования и консультации",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.082944,
+        "y": 0.891286,
+        "width": 0.39486,
+        "height": 0.009129
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_584_1521",
+      "label": "Назначения, строка 3 — лекарственные препараты и физиотерапия",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.48715,
+        "y": 0.892435,
+        "width": 0.436916,
+        "height": 0.009129
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "cur_p1_71_1122",
+      "label": "Документы и рецепты, строка 1 — листок нетрудоспособности или справка",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.082944,
+        "y": 0.921162,
+        "width": 0.39486,
+        "height": 0.009129
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "cur_p1_417_1123",
+      "label": "Документы и рецепты, строка 1 — льготные рецепты",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.48715,
+        "y": 0.92231,
+        "width": 0.435748,
+        "height": 0.009129
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "cur_p1_68_1157",
+      "label": "Информированное согласие или отказ от вмешательства",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.079439,
+        "y": 0.93195,
+        "width": 0.845794,
+        "height": 0.027386
+      },
+      "kind": "protected",
+      "font_size": 8.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "cur_p1_68_1199",
+      "label": "ФИО и подпись лечащего врача",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.079439,
+        "y": 0.960166,
+        "width": 0.845794,
+        "height": 0.034025
+      },
+      "kind": "protected",
+      "font_size": 8.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "cur_p2_121_113",
+      "label": "Динамическое наблюдение 1 — дата — день",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.14152,
+        "y": 0.083817,
+        "width": 0.02807,
+        "height": 0.009129
+      },
+      "kind": "number",
+      "font_size": 7.0,
+      "max_length": 12,
+      "required": false
+    },
+    {
+      "id": "cur_p2_156_113",
+      "label": "Динамическое наблюдение 1 — дата — месяц",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.182456,
+        "y": 0.083817,
+        "width": 0.080702,
+        "height": 0.009129
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 12,
+      "required": false
+    },
+    {
+      "id": "cur_p2_230_113",
+      "label": "Динамическое наблюдение 1 — дата — год",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.269006,
+        "y": 0.083817,
+        "width": 0.038596,
+        "height": 0.009129
+      },
+      "kind": "number",
+      "font_size": 7.0,
+      "max_length": 12,
+      "required": false
+    },
+    {
+      "id": "auto_p2_192_184",
+      "label": "Динамическое наблюдение 1 — жалобы",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.157895,
+        "y": 0.097925,
+        "width": 0.773099,
+        "height": 0.009959
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p2_411_208",
+      "label": "Динамическое наблюдение 1 — сведения о динамике",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.34152,
+        "y": 0.112863,
+        "width": 0.589474,
+        "height": 0.009959
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p2_101_233",
+      "label": "Динамическое наблюдение 1 — сведения о динамике — продолжение 1",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.08655,
+        "y": 0.126971,
+        "width": 0.844444,
+        "height": 0.009959
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p2_101_257",
+      "label": "Динамическое наблюдение 1 — сведения о динамике — продолжение 2",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.08655,
+        "y": 0.141079,
+        "width": 0.844444,
+        "height": 0.009959
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p2_101_281",
+      "label": "Динамическое наблюдение 1 — сведения о динамике — продолжение 3",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.08655,
+        "y": 0.155187,
+        "width": 0.844444,
+        "height": 0.009959
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p2_101_329",
+      "label": "Динамическое наблюдение 1, назначения, строка 1 — исследования и консультации",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.087719,
+        "y": 0.184232,
+        "width": 0.394152,
+        "height": 0.009129
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p2_589_329",
+      "label": "Динамическое наблюдение 1, назначения, строка 1 — лекарственные препараты и физиотерапия",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.491228,
+        "y": 0.185091,
+        "width": 0.437427,
+        "height": 0.009129
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p2_101_353",
+      "label": "Динамическое наблюдение 1, назначения, строка 2 — исследования и консультации",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.087719,
+        "y": 0.19834,
+        "width": 0.394152,
+        "height": 0.009129
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p2_589_353",
+      "label": "Динамическое наблюдение 1, назначения, строка 2 — лекарственные препараты и физиотерапия",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.491228,
+        "y": 0.199199,
+        "width": 0.437427,
+        "height": 0.009129
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p2_101_377",
+      "label": "Динамическое наблюдение 1, назначения, строка 3 — исследования и консультации",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.087719,
+        "y": 0.213278,
+        "width": 0.394152,
+        "height": 0.009129
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p2_589_377",
+      "label": "Динамическое наблюдение 1, назначения, строка 3 — лекарственные препараты и физиотерапия",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.491228,
+        "y": 0.214137,
+        "width": 0.437427,
+        "height": 0.009129
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p2_101_426",
+      "label": "Динамическое наблюдение 1, документ или рецепт, строка 1 — листок нетрудоспособности или справка",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.087719,
+        "y": 0.241494,
+        "width": 0.394152,
+        "height": 0.009129
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p2_589_426",
+      "label": "Динамическое наблюдение 1, документ или рецепт, строка 1 — льготный рецепт",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.491228,
+        "y": 0.242353,
+        "width": 0.437427,
+        "height": 0.009129
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p2_645_450",
+      "label": "Динамическое наблюдение 1 — ФИО врача",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.536842,
+        "y": 0.256432,
+        "width": 0.394152,
+        "height": 0.009959
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "cur_p2_121_356",
+      "label": "Динамическое наблюдение 2 — дата — день",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.14152,
+        "y": 0.285477,
+        "width": 0.02807,
+        "height": 0.009129
+      },
+      "kind": "number",
+      "font_size": 7.0,
+      "max_length": 12,
+      "required": false
+    },
+    {
+      "id": "cur_p2_156_356",
+      "label": "Динамическое наблюдение 2 — дата — месяц",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.182456,
+        "y": 0.285477,
+        "width": 0.080702,
+        "height": 0.009129
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 12,
+      "required": false
+    },
+    {
+      "id": "cur_p2_230_356",
+      "label": "Динамическое наблюдение 2 — дата — год",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.269006,
+        "y": 0.285477,
+        "width": 0.038596,
+        "height": 0.009129
+      },
+      "kind": "number",
+      "font_size": 7.0,
+      "max_length": 12,
+      "required": false
+    },
+    {
+      "id": "auto_p2_191_522",
+      "label": "Динамическое наблюдение 2 — жалобы",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.157895,
+        "y": 0.299585,
+        "width": 0.773099,
+        "height": 0.009959
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p2_410_546",
+      "label": "Динамическое наблюдение 2 — сведения о динамике",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.34152,
+        "y": 0.314523,
+        "width": 0.589474,
+        "height": 0.009959
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p2_101_571",
+      "label": "Динамическое наблюдение 2 — сведения о динамике — продолжение 1",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.08655,
+        "y": 0.328631,
+        "width": 0.844444,
+        "height": 0.009959
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p2_101_595",
+      "label": "Динамическое наблюдение 2 — сведения о динамике — продолжение 2",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.08655,
+        "y": 0.342739,
+        "width": 0.844444,
+        "height": 0.009959
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p2_100_622",
+      "label": "Динамическое наблюдение 2 — сведения о динамике — продолжение 3",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.08655,
+        "y": 0.356846,
+        "width": 0.844444,
+        "height": 0.009959
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p2_100_671",
+      "label": "Динамическое наблюдение 2, назначения, строка 1 — исследования и консультации",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.087719,
+        "y": 0.385892,
+        "width": 0.394152,
+        "height": 0.009129
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p2_588_671",
+      "label": "Динамическое наблюдение 2, назначения, строка 1 — лекарственные препараты и физиотерапия",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.491228,
+        "y": 0.386751,
+        "width": 0.437427,
+        "height": 0.009129
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p2_100_695",
+      "label": "Динамическое наблюдение 2, назначения, строка 2 — исследования и консультации",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.087719,
+        "y": 0.4,
+        "width": 0.394152,
+        "height": 0.009129
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p2_588_695",
+      "label": "Динамическое наблюдение 2, назначения, строка 2 — лекарственные препараты и физиотерапия",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.491228,
+        "y": 0.400859,
+        "width": 0.437427,
+        "height": 0.009129
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p2_100_719",
+      "label": "Динамическое наблюдение 2, назначения, строка 3 — исследования и консультации",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.087719,
+        "y": 0.414938,
+        "width": 0.394152,
+        "height": 0.009129
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p2_588_719",
+      "label": "Динамическое наблюдение 2, назначения, строка 3 — лекарственные препараты и физиотерапия",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.491228,
+        "y": 0.415797,
+        "width": 0.437427,
+        "height": 0.009129
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p2_100_767",
+      "label": "Динамическое наблюдение 2, документ или рецепт, строка 1 — листок нетрудоспособности или справка",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.087719,
+        "y": 0.443154,
+        "width": 0.394152,
+        "height": 0.009129
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p2_588_767",
+      "label": "Динамическое наблюдение 2, документ или рецепт, строка 1 — льготный рецепт",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.491228,
+        "y": 0.444012,
+        "width": 0.437427,
+        "height": 0.009129
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p2_644_791",
+      "label": "Динамическое наблюдение 2 — ФИО врача",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.536842,
+        "y": 0.458091,
+        "width": 0.394152,
+        "height": 0.009959
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "cur_p2_121_598",
+      "label": "Динамическое наблюдение 3 — дата — день",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.14152,
+        "y": 0.486307,
+        "width": 0.02807,
+        "height": 0.009129
+      },
+      "kind": "number",
+      "font_size": 7.0,
+      "max_length": 12,
+      "required": false
+    },
+    {
+      "id": "cur_p2_156_598",
+      "label": "Динамическое наблюдение 3 — дата — месяц",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.182456,
+        "y": 0.486307,
+        "width": 0.080702,
+        "height": 0.009129
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 12,
+      "required": false
+    },
+    {
+      "id": "cur_p2_230_598",
+      "label": "Динамическое наблюдение 3 — дата — год",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.269006,
+        "y": 0.486307,
+        "width": 0.038596,
+        "height": 0.009129
+      },
+      "kind": "number",
+      "font_size": 7.0,
+      "max_length": 12,
+      "required": false
+    },
+    {
+      "id": "auto_p2_189_863",
+      "label": "Динамическое наблюдение 3 — жалобы",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.157895,
+        "y": 0.500415,
+        "width": 0.773099,
+        "height": 0.009959
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p2_409_887",
+      "label": "Динамическое наблюдение 3 — сведения о динамике",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.34152,
+        "y": 0.515353,
+        "width": 0.589474,
+        "height": 0.009959
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p2_99_912",
+      "label": "Динамическое наблюдение 3 — сведения о динамике — продолжение 1",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.08655,
+        "y": 0.529461,
+        "width": 0.844444,
+        "height": 0.009959
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p2_99_936",
+      "label": "Динамическое наблюдение 3 — сведения о динамике — продолжение 2",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.08655,
+        "y": 0.543568,
+        "width": 0.844444,
+        "height": 0.009959
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p2_99_960",
+      "label": "Динамическое наблюдение 3 — сведения о динамике — продолжение 3",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.08655,
+        "y": 0.557676,
+        "width": 0.844444,
+        "height": 0.009959
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p2_99_1008",
+      "label": "Динамическое наблюдение 3, назначения, строка 1 — исследования и консультации",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.087719,
+        "y": 0.586722,
+        "width": 0.394152,
+        "height": 0.009129
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p2_586_1008",
+      "label": "Динамическое наблюдение 3, назначения, строка 1 — лекарственные препараты и физиотерапия",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.491228,
+        "y": 0.587581,
+        "width": 0.437427,
+        "height": 0.009129
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p2_99_1032",
+      "label": "Динамическое наблюдение 3, назначения, строка 2 — исследования и консультации",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.087719,
+        "y": 0.60083,
+        "width": 0.394152,
+        "height": 0.009129
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p2_586_1032",
+      "label": "Динамическое наблюдение 3, назначения, строка 2 — лекарственные препараты и физиотерапия",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.491228,
+        "y": 0.601689,
+        "width": 0.437427,
+        "height": 0.009129
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p2_99_1056",
+      "label": "Динамическое наблюдение 3, назначения, строка 3 — исследования и консультации",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.087719,
+        "y": 0.615768,
+        "width": 0.394152,
+        "height": 0.009129
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p2_586_1056",
+      "label": "Динамическое наблюдение 3, назначения, строка 3 — лекарственные препараты и физиотерапия",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.491228,
+        "y": 0.616627,
+        "width": 0.437427,
+        "height": 0.009129
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p2_98_1105",
+      "label": "Динамическое наблюдение 3, документ или рецепт, строка 1 — листок нетрудоспособности или справка",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.087719,
+        "y": 0.643983,
+        "width": 0.394152,
+        "height": 0.009129
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p2_586_1105",
+      "label": "Динамическое наблюдение 3, документ или рецепт, строка 1 — льготный рецепт",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.491228,
+        "y": 0.644842,
+        "width": 0.437427,
+        "height": 0.009129
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p2_643_1129",
+      "label": "Динамическое наблюдение 3 — ФИО врача",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.536842,
+        "y": 0.658921,
+        "width": 0.394152,
+        "height": 0.009959
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "cur_p3_190_63",
+      "label": "Этапный эпикриз",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.222222,
+        "y": 0.041494,
+        "width": 0.706433,
+        "height": 0.009959
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_104_112",
+      "label": "Этапный эпикриз — продолжение 1",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.08655,
+        "y": 0.054772,
+        "width": 0.842105,
+        "height": 0.009959
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_104_135",
+      "label": "Этапный эпикриз — продолжение 2",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.08655,
+        "y": 0.06888,
+        "width": 0.842105,
+        "height": 0.009959
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_104_158",
+      "label": "Этапный эпикриз — продолжение 3",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.08655,
+        "y": 0.082158,
+        "width": 0.842105,
+        "height": 0.009959
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_104_181",
+      "label": "Этапный эпикриз — продолжение 4",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.08655,
+        "y": 0.096266,
+        "width": 0.842105,
+        "height": 0.009959
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_104_204",
+      "label": "Этапный эпикриз — продолжение 5",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.08655,
+        "y": 0.109544,
+        "width": 0.842105,
+        "height": 0.009959
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "cur_p3_505_163",
+      "label": "Этапный эпикриз — обследование, лечение и реабилитация",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.590643,
+        "y": 0.124481,
+        "width": 0.34152,
+        "height": 0.009959
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_104_250",
+      "label": "Этапный эпикриз — обследование, лечение и реабилитация — продолжение 1",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.08655,
+        "y": 0.136929,
+        "width": 0.845614,
+        "height": 0.009959
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_104_274",
+      "label": "Этапный эпикриз — обследование, лечение и реабилитация — продолжение 2",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.08655,
+        "y": 0.151037,
+        "width": 0.845614,
+        "height": 0.009959
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_104_297",
+      "label": "Этапный эпикриз — обследование, лечение и реабилитация — продолжение 3",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.08655,
+        "y": 0.164315,
+        "width": 0.845614,
+        "height": 0.009959
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_104_320",
+      "label": "Этапный эпикриз — обследование, лечение и реабилитация — продолжение 4",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.08655,
+        "y": 0.178423,
+        "width": 0.845614,
+        "height": 0.009959
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_104_343",
+      "label": "Этапный эпикриз — обследование, лечение и реабилитация — продолжение 5",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.08655,
+        "y": 0.192531,
+        "width": 0.845614,
+        "height": 0.009959
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_402_367",
+      "label": "Основное заболевание",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.334503,
+        "y": 0.205809,
+        "width": 0.596491,
+        "height": 0.009959
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_103_388",
+      "label": "Основное заболевание",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.08538,
+        "y": 0.219502,
+        "width": 0.619883,
+        "height": 0.009959
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "cur_p3_691_279",
+      "label": "Основное заболевание — код МКБ",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.808187,
+        "y": 0.221162,
+        "width": 0.122807,
+        "height": 0.009959
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_440_412",
+      "label": "Осложнения основного заболевания",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.366082,
+        "y": 0.233195,
+        "width": 0.339181,
+        "height": 0.009959
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "cur_p3_691_296",
+      "label": "Осложнения основного заболевания — код МКБ",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.808187,
+        "y": 0.234855,
+        "width": 0.122807,
+        "height": 0.009959
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_103_435",
+      "label": "Осложнения основного заболевания — продолжение",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.08538,
+        "y": 0.246888,
+        "width": 0.619883,
+        "height": 0.009959
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_966_438",
+      "label": "Осложнения основного заболевания — код МКБ (дополнительный)",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.808187,
+        "y": 0.248548,
+        "width": 0.122807,
+        "height": 0.009959
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_372_458",
+      "label": "Сопутствующее заболевание 1",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.309942,
+        "y": 0.260581,
+        "width": 0.395322,
+        "height": 0.009959
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_966_461",
+      "label": "Сопутствующее заболевание 1 — код МКБ",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.808187,
+        "y": 0.262241,
+        "width": 0.122807,
+        "height": 0.009959
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_103_481",
+      "label": "Сопутствующее заболевание 2",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.08538,
+        "y": 0.274274,
+        "width": 0.619883,
+        "height": 0.009959
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_970_484",
+      "label": "Сопутствующее заболевание 2 — код МКБ",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.808187,
+        "y": 0.275934,
+        "width": 0.122807,
+        "height": 0.009959
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_103_504",
+      "label": "Сопутствующее заболевание 3",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.08538,
+        "y": 0.287967,
+        "width": 0.619883,
+        "height": 0.009959
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_970_507",
+      "label": "Сопутствующее заболевание 3 — код МКБ",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.808187,
+        "y": 0.289627,
+        "width": 0.122807,
+        "height": 0.009959
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_522_529",
+      "label": "Внешняя причина при травмах или отравлениях",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.433918,
+        "y": 0.30166,
+        "width": 0.497076,
+        "height": 0.009959
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_103_550",
+      "label": "Внешняя причина при травмах или отравлениях",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.08538,
+        "y": 0.315353,
+        "width": 0.619883,
+        "height": 0.009959
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_965_553",
+      "label": "Внешняя причина при травмах или отравлениях — код МКБ",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.808187,
+        "y": 0.317012,
+        "width": 0.122807,
+        "height": 0.009959
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_239_574",
+      "label": "Рекомендации к этапному эпикризу",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.19883,
+        "y": 0.329461,
+        "width": 0.732164,
+        "height": 0.009959
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_103_597",
+      "label": "Рекомендации к этапному эпикризу — продолжение 1",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.08538,
+        "y": 0.342739,
+        "width": 0.845614,
+        "height": 0.009959
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_102_620",
+      "label": "Рекомендации к этапному эпикризу — продолжение 2",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.08538,
+        "y": 0.356846,
+        "width": 0.845614,
+        "height": 0.009959
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_102_643",
+      "label": "Рекомендации к этапному эпикризу — продолжение 3",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.08538,
+        "y": 0.370124,
+        "width": 0.845614,
+        "height": 0.009959
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_496_667",
+      "label": "Листок нетрудоспособности к этапному эпикризу",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.412865,
+        "y": 0.385062,
+        "width": 0.51462,
+        "height": 0.009959
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "cur_p3_72_516",
+      "label": "ФИО и подпись лечащего врача к эпикризу",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.084211,
+        "y": 0.39834,
+        "width": 0.846784,
+        "height": 0.029046
+      },
+      "kind": "protected",
+      "font_size": 8.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "cur_p3_117_558",
+      "label": "Дата консультации заведующего отделением — день",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.136842,
+        "y": 0.453112,
+        "width": 0.023392,
+        "height": 0.009129
+      },
+      "kind": "number",
+      "font_size": 7.0,
+      "max_length": 12,
+      "required": false
+    },
+    {
+      "id": "auto_p3_215_780",
+      "label": "Дата консультации заведующего отделением — месяц",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.178947,
+        "y": 0.453112,
+        "width": 0.079532,
+        "height": 0.009129
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 12,
+      "required": false
+    },
+    {
+      "id": "cur_p3_229_558",
+      "label": "Дата консультации заведующего отделением — год",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.267836,
+        "y": 0.453112,
+        "width": 0.02924,
+        "height": 0.009129
+      },
+      "kind": "number",
+      "font_size": 7.0,
+      "max_length": 12,
+      "required": false
+    },
+    {
+      "id": "auto_p3_390_806",
+      "label": "Консультация заведующего — жалобы и динамика состояния",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.325146,
+        "y": 0.46722,
+        "width": 0.607018,
+        "height": 0.009959
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_101_828",
+      "label": "Консультация заведующего — жалобы и динамика состояния — продолжение 1",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.08538,
+        "y": 0.479668,
+        "width": 0.846784,
+        "height": 0.009959
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_101_851",
+      "label": "Консультация заведующего — жалобы и динамика состояния — продолжение 2",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.08538,
+        "y": 0.493776,
+        "width": 0.846784,
+        "height": 0.009959
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_101_874",
+      "label": "Консультация заведующего — жалобы и динамика состояния — продолжение 3",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.08538,
+        "y": 0.507054,
+        "width": 0.846784,
+        "height": 0.009959
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_101_898",
+      "label": "Консультация заведующего — жалобы и динамика состояния — продолжение 4",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.08538,
+        "y": 0.521162,
+        "width": 0.846784,
+        "height": 0.009959
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_700_923",
+      "label": "Консультация заведующего — обследование, лечение и реабилитация",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.584795,
+        "y": 0.536929,
+        "width": 0.346199,
+        "height": 0.009959
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_101_944",
+      "label": "Консультация заведующего — обследование, лечение и реабилитация — продолжение 1",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.084211,
+        "y": 0.549378,
+        "width": 0.846784,
+        "height": 0.009959
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_101_967",
+      "label": "Консультация заведующего — обследование, лечение и реабилитация — продолжение 2",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.084211,
+        "y": 0.562656,
+        "width": 0.846784,
+        "height": 0.009959
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_100_990",
+      "label": "Консультация заведующего — обследование, лечение и реабилитация — продолжение 3",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.084211,
+        "y": 0.575934,
+        "width": 0.846784,
+        "height": 0.009959
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_100_1013",
+      "label": "Консультация заведующего — обследование, лечение и реабилитация — продолжение 4",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.084211,
+        "y": 0.590041,
+        "width": 0.846784,
+        "height": 0.009959
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_100_1036",
+      "label": "Консультация заведующего — обследование, лечение и реабилитация — продолжение 5",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.084211,
+        "y": 0.60332,
+        "width": 0.846784,
+        "height": 0.009959
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_399_1060",
+      "label": "Основное заболевание",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.334503,
+        "y": 0.617427,
+        "width": 0.596491,
+        "height": 0.009959
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_100_1081",
+      "label": "Основное заболевание",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.08538,
+        "y": 0.631079,
+        "width": 0.619883,
+        "height": 0.009959
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_963_1084",
+      "label": "Основное заболевание — код МКБ",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.808187,
+        "y": 0.632739,
+        "width": 0.122807,
+        "height": 0.009959
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_436_1105",
+      "label": "Осложнения основного заболевания",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.366082,
+        "y": 0.64473,
+        "width": 0.339181,
+        "height": 0.009959
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_958_1107",
+      "label": "Осложнения основного заболевания — код МКБ",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.808187,
+        "y": 0.64639,
+        "width": 0.122807,
+        "height": 0.009959
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_100_1127",
+      "label": "Осложнения основного заболевания — продолжение",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.08538,
+        "y": 0.658382,
+        "width": 0.619883,
+        "height": 0.009959
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_963_1130",
+      "label": "Осложнения основного заболевания — код МКБ (дополнительный)",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.808187,
+        "y": 0.660041,
+        "width": 0.122807,
+        "height": 0.009959
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_369_1151",
+      "label": "Сопутствующее заболевание 1",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.309942,
+        "y": 0.672033,
+        "width": 0.395322,
+        "height": 0.009959
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_968_1153",
+      "label": "Сопутствующее заболевание 1 — код МКБ",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.808187,
+        "y": 0.673693,
+        "width": 0.122807,
+        "height": 0.009959
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_99_1173",
+      "label": "Сопутствующее заболевание 2",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.08538,
+        "y": 0.685685,
+        "width": 0.619883,
+        "height": 0.009959
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_967_1176",
+      "label": "Сопутствующее заболевание 2 — код МКБ",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.808187,
+        "y": 0.687344,
+        "width": 0.122807,
+        "height": 0.009959
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_99_1196",
+      "label": "Сопутствующее заболевание 3",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.08538,
+        "y": 0.699336,
+        "width": 0.619883,
+        "height": 0.009959
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_967_1199",
+      "label": "Сопутствующее заболевание 3 — код МКБ",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.808187,
+        "y": 0.700996,
+        "width": 0.122807,
+        "height": 0.009959
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_518_1221",
+      "label": "Внешняя причина при травмах или отравлениях",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.433918,
+        "y": 0.712988,
+        "width": 0.497076,
+        "height": 0.009959
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_99_1242",
+      "label": "Внешняя причина при травмах или отравлениях",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.08538,
+        "y": 0.726639,
+        "width": 0.619883,
+        "height": 0.009959
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_967_1245",
+      "label": "Внешняя причина при травмах или отравлениях — код МКБ",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.808187,
+        "y": 0.728299,
+        "width": 0.122807,
+        "height": 0.009959
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_1027_1268",
+      "label": "Консультация заведующего — рекомендации",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.859649,
+        "y": 0.741909,
+        "width": 0.069006,
+        "height": 0.009959
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_99_1288",
+      "label": "Консультация заведующего — рекомендации — продолжение 1",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.083041,
+        "y": 0.753527,
+        "width": 0.845614,
+        "height": 0.009959
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_99_1312",
+      "label": "Консультация заведующего — рекомендации — продолжение 2",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.083041,
+        "y": 0.766805,
+        "width": 0.845614,
+        "height": 0.009959
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_98_1335",
+      "label": "Консультация заведующего — рекомендации — продолжение 3",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.083041,
+        "y": 0.780083,
+        "width": 0.845614,
+        "height": 0.009959
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_98_1358",
+      "label": "Консультация заведующего — рекомендации — продолжение 4",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.083041,
+        "y": 0.794191,
+        "width": 0.845614,
+        "height": 0.009959
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_98_1380",
+      "label": "Консультация заведующего — рекомендации — продолжение 5",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.083041,
+        "y": 0.807469,
+        "width": 0.845614,
+        "height": 0.009959
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_98_1404",
+      "label": "Консультация заведующего — рекомендации — продолжение 6",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.083041,
+        "y": 0.821577,
+        "width": 0.845614,
+        "height": 0.009959
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_491_1427",
+      "label": "Листок нетрудоспособности к консультации заведующего",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.408187,
+        "y": 0.835685,
+        "width": 0.4,
+        "height": 0.009959
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_981_1429",
+      "label": "Число дней по листку нетрудоспособности",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.819883,
+        "y": 0.835685,
+        "width": 0.065497,
+        "height": 0.009959
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "cur_p3_70_1056",
+      "label": "ФИО и подпись заведующего отделением",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.081871,
+        "y": 0.848963,
+        "width": 0.846784,
+        "height": 0.026556
+      },
+      "kind": "protected",
+      "font_size": 8.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "cur_p3_70_1092",
+      "label": "ФИО и подпись лечащего врача к консультации",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.081871,
+        "y": 0.877178,
+        "width": 0.846784,
+        "height": 0.028216
+      },
+      "kind": "protected",
+      "font_size": 8.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "cur_p4_117_79",
+      "label": "Дата врачебной комиссии — день",
+      "semantic_key": "",
+      "page": 4,
+      "box": {
+        "x": 0.136842,
+        "y": 0.055602,
+        "width": 0.022222,
+        "height": 0.009129
+      },
+      "kind": "number",
+      "font_size": 7.0,
+      "max_length": 12,
+      "required": false
+    },
+    {
+      "id": "auto_p4_215_110",
+      "label": "Дата врачебной комиссии — месяц",
+      "semantic_key": "",
+      "page": 4,
+      "box": {
+        "x": 0.178947,
+        "y": 0.055602,
+        "width": 0.078363,
+        "height": 0.009129
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 12,
+      "required": false
+    },
+    {
+      "id": "auto_p4_319_110",
+      "label": "Дата врачебной комиссии — год",
+      "semantic_key": "",
+      "page": 4,
+      "box": {
+        "x": 0.267836,
+        "y": 0.055602,
+        "width": 0.02807,
+        "height": 0.009129
+      },
+      "kind": "number",
+      "font_size": 7.0,
+      "max_length": 12,
+      "required": false
+    },
+    {
+      "id": "auto_p4_390_135",
+      "label": "Врачебная комиссия — жалобы и динамика состояния",
+      "semantic_key": "",
+      "page": 4,
+      "box": {
+        "x": 0.325146,
+        "y": 0.06888,
+        "width": 0.605848,
+        "height": 0.009959
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p4_101_157",
+      "label": "Врачебная комиссия — жалобы и динамика состояния — продолжение 1",
+      "semantic_key": "",
+      "page": 4,
+      "box": {
+        "x": 0.084211,
+        "y": 0.082158,
+        "width": 0.846784,
+        "height": 0.009959
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p4_101_181",
+      "label": "Врачебная комиссия — жалобы и динамика состояния — продолжение 2",
+      "semantic_key": "",
+      "page": 4,
+      "box": {
+        "x": 0.084211,
+        "y": 0.096266,
+        "width": 0.846784,
+        "height": 0.009959
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p4_101_204",
+      "label": "Врачебная комиссия — жалобы и динамика состояния — продолжение 3",
+      "semantic_key": "",
+      "page": 4,
+      "box": {
+        "x": 0.084211,
+        "y": 0.109544,
+        "width": 0.846784,
+        "height": 0.009959
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p4_101_227",
+      "label": "Врачебная комиссия — жалобы и динамика состояния — продолжение 4",
+      "semantic_key": "",
+      "page": 4,
+      "box": {
+        "x": 0.084211,
+        "y": 0.123651,
+        "width": 0.846784,
+        "height": 0.009959
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "cur_p4_500_179",
+      "label": "Врачебная комиссия — обследование, лечение и реабилитация",
+      "semantic_key": "",
+      "page": 4,
+      "box": {
+        "x": 0.584795,
+        "y": 0.137759,
+        "width": 0.346199,
+        "height": 0.009959
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p4_101_274",
+      "label": "Врачебная комиссия — обследование, лечение и реабилитация — продолжение 1",
+      "semantic_key": "",
+      "page": 4,
+      "box": {
+        "x": 0.084211,
+        "y": 0.151037,
+        "width": 0.846784,
+        "height": 0.009959
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p4_101_297",
+      "label": "Врачебная комиссия — обследование, лечение и реабилитация — продолжение 2",
+      "semantic_key": "",
+      "page": 4,
+      "box": {
+        "x": 0.084211,
+        "y": 0.164315,
+        "width": 0.846784,
+        "height": 0.009959
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p4_101_320",
+      "label": "Врачебная комиссия — обследование, лечение и реабилитация — продолжение 3",
+      "semantic_key": "",
+      "page": 4,
+      "box": {
+        "x": 0.084211,
+        "y": 0.179253,
+        "width": 0.846784,
+        "height": 0.009959
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p4_101_343",
+      "label": "Врачебная комиссия — обследование, лечение и реабилитация — продолжение 4",
+      "semantic_key": "",
+      "page": 4,
+      "box": {
+        "x": 0.084211,
+        "y": 0.192531,
+        "width": 0.846784,
+        "height": 0.009959
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p4_400_366",
+      "label": "Основное заболевание",
+      "semantic_key": "",
+      "page": 4,
+      "box": {
+        "x": 0.334503,
+        "y": 0.205809,
+        "width": 0.596491,
+        "height": 0.009959
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p4_101_389",
+      "label": "Основное заболевание",
+      "semantic_key": "",
+      "page": 4,
+      "box": {
+        "x": 0.08538,
+        "y": 0.219502,
+        "width": 0.619883,
+        "height": 0.009959
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "cur_p4_691_279",
+      "label": "Основное заболевание — код МКБ",
+      "semantic_key": "",
+      "page": 4,
+      "box": {
+        "x": 0.808187,
+        "y": 0.221162,
+        "width": 0.122807,
+        "height": 0.009959
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p4_437_412",
+      "label": "Осложнения основного заболевания",
+      "semantic_key": "",
+      "page": 4,
+      "box": {
+        "x": 0.366082,
+        "y": 0.233195,
+        "width": 0.339181,
+        "height": 0.009959
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "cur_p4_691_296",
+      "label": "Осложнения основного заболевания — код МКБ",
+      "semantic_key": "",
+      "page": 4,
+      "box": {
+        "x": 0.808187,
+        "y": 0.234855,
+        "width": 0.122807,
+        "height": 0.009959
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p4_101_435",
+      "label": "Осложнения основного заболевания — продолжение",
+      "semantic_key": "",
+      "page": 4,
+      "box": {
+        "x": 0.08538,
+        "y": 0.246888,
+        "width": 0.619883,
+        "height": 0.009959
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p4_963_437",
+      "label": "Осложнения основного заболевания — код МКБ (дополнительный)",
+      "semantic_key": "",
+      "page": 4,
+      "box": {
+        "x": 0.808187,
+        "y": 0.248548,
+        "width": 0.122807,
+        "height": 0.009959
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p4_370_458",
+      "label": "Сопутствующее заболевание 1",
+      "semantic_key": "",
+      "page": 4,
+      "box": {
+        "x": 0.309942,
+        "y": 0.260581,
+        "width": 0.395322,
+        "height": 0.009959
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p4_969_460",
+      "label": "Сопутствующее заболевание 1 — код МКБ",
+      "semantic_key": "",
+      "page": 4,
+      "box": {
+        "x": 0.808187,
+        "y": 0.262241,
+        "width": 0.122807,
+        "height": 0.009959
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p4_101_481",
+      "label": "Сопутствующее заболевание 2",
+      "semantic_key": "",
+      "page": 4,
+      "box": {
+        "x": 0.08538,
+        "y": 0.274274,
+        "width": 0.619883,
+        "height": 0.009959
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p4_968_483",
+      "label": "Сопутствующее заболевание 2 — код МКБ",
+      "semantic_key": "",
+      "page": 4,
+      "box": {
+        "x": 0.808187,
+        "y": 0.275934,
+        "width": 0.122807,
+        "height": 0.009959
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p4_101_504",
+      "label": "Сопутствующее заболевание 3",
+      "semantic_key": "",
+      "page": 4,
+      "box": {
+        "x": 0.08538,
+        "y": 0.287967,
+        "width": 0.619883,
+        "height": 0.009959
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p4_968_506",
+      "label": "Сопутствующее заболевание 3 — код МКБ",
+      "semantic_key": "",
+      "page": 4,
+      "box": {
+        "x": 0.808187,
+        "y": 0.289627,
+        "width": 0.122807,
+        "height": 0.009959
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p4_520_529",
+      "label": "Внешняя причина при травмах или отравлениях",
+      "semantic_key": "",
+      "page": 4,
+      "box": {
+        "x": 0.433918,
+        "y": 0.30166,
+        "width": 0.497076,
+        "height": 0.009959
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p4_100_550",
+      "label": "Внешняя причина при травмах или отравлениях",
+      "semantic_key": "",
+      "page": 4,
+      "box": {
+        "x": 0.08538,
+        "y": 0.315353,
+        "width": 0.619883,
+        "height": 0.009959
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p4_968_552",
+      "label": "Внешняя причина при травмах или отравлениях — код МКБ",
+      "semantic_key": "",
+      "page": 4,
+      "box": {
+        "x": 0.808187,
+        "y": 0.317012,
+        "width": 0.122807,
+        "height": 0.009959
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p4_379_574",
+      "label": "Решение врачебной комиссии",
+      "semantic_key": "",
+      "page": 4,
+      "box": {
+        "x": 0.315789,
+        "y": 0.33029,
+        "width": 0.615205,
+        "height": 0.009959
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p4_100_597",
+      "label": "Решение врачебной комиссии — продолжение 1",
+      "semantic_key": "",
+      "page": 4,
+      "box": {
+        "x": 0.084211,
+        "y": 0.342739,
+        "width": 0.846784,
+        "height": 0.009959
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p4_100_620",
+      "label": "Решение врачебной комиссии — продолжение 2",
+      "semantic_key": "",
+      "page": 4,
+      "box": {
+        "x": 0.084211,
+        "y": 0.356846,
+        "width": 0.846784,
+        "height": 0.009959
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p4_100_643",
+      "label": "Решение врачебной комиссии — продолжение 3",
+      "semantic_key": "",
+      "page": 4,
+      "box": {
+        "x": 0.084211,
+        "y": 0.370124,
+        "width": 0.846784,
+        "height": 0.009959
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p4_100_666",
+      "label": "Решение врачебной комиссии — продолжение 4",
+      "semantic_key": "",
+      "page": 4,
+      "box": {
+        "x": 0.084211,
+        "y": 0.384232,
+        "width": 0.846784,
+        "height": 0.009959
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p4_236_690",
+      "label": "Рекомендации врачебной комиссии",
+      "semantic_key": "",
+      "page": 4,
+      "box": {
+        "x": 0.196491,
+        "y": 0.39834,
+        "width": 0.734503,
+        "height": 0.009959
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p4_100_712",
+      "label": "Рекомендации врачебной комиссии — продолжение 1",
+      "semantic_key": "",
+      "page": 4,
+      "box": {
+        "x": 0.084211,
+        "y": 0.411618,
+        "width": 0.846784,
+        "height": 0.009959
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p4_100_736",
+      "label": "Рекомендации врачебной комиссии — продолжение 2",
+      "semantic_key": "",
+      "page": 4,
+      "box": {
+        "x": 0.084211,
+        "y": 0.425726,
+        "width": 0.846784,
+        "height": 0.009959
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p4_100_759",
+      "label": "Рекомендации врачебной комиссии — продолжение 3",
+      "semantic_key": "",
+      "page": 4,
+      "box": {
+        "x": 0.084211,
+        "y": 0.439004,
+        "width": 0.846784,
+        "height": 0.009959
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "cur_p4_71_577",
+      "label": "ФИО и подпись председателя врачебной комиссии",
+      "semantic_key": "",
+      "page": 4,
+      "box": {
+        "x": 0.083041,
+        "y": 0.451452,
+        "width": 0.845614,
+        "height": 0.026556
+      },
+      "kind": "protected",
+      "font_size": 8.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "cur_p4_71_610",
+      "label": "ФИО и подпись члена комиссии 1",
+      "semantic_key": "",
+      "page": 4,
+      "box": {
+        "x": 0.083041,
+        "y": 0.478838,
+        "width": 0.845614,
+        "height": 0.026556
+      },
+      "kind": "protected",
+      "font_size": 8.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "cur_p4_71_643",
+      "label": "ФИО и подпись члена комиссии 2",
+      "semantic_key": "",
+      "page": 4,
+      "box": {
+        "x": 0.083041,
+        "y": 0.506224,
+        "width": 0.845614,
+        "height": 0.026556
+      },
+      "kind": "protected",
+      "font_size": 8.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "cur_p4_71_676",
+      "label": "ФИО и подпись члена комиссии 3",
+      "semantic_key": "",
+      "page": 4,
+      "box": {
+        "x": 0.083041,
+        "y": 0.53361,
+        "width": 0.845614,
+        "height": 0.026556
+      },
+      "kind": "protected",
+      "font_size": 8.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "cur_p5_118_80",
+      "label": "Дата диспансерного наблюдения — день",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.13785,
+        "y": 0.056385,
+        "width": 0.024533,
+        "height": 0.009121
+      },
+      "kind": "number",
+      "font_size": 7.0,
+      "max_length": 12,
+      "required": false
+    },
+    {
+      "id": "auto_p5_217_112",
+      "label": "Дата диспансерного наблюдения — месяц",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.178738,
+        "y": 0.056385,
+        "width": 0.081776,
+        "height": 0.009121
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 12,
+      "required": false
+    },
+    {
+      "id": "auto_p5_321_112",
+      "label": "Дата диспансерного наблюдения — год",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.268692,
+        "y": 0.056385,
+        "width": 0.029206,
+        "height": 0.009121
+      },
+      "kind": "number",
+      "font_size": 7.0,
+      "max_length": 12,
+      "required": false
+    },
+    {
+      "id": "auto_p5_392_137",
+      "label": "Диспансерное наблюдение — жалобы и динамика состояния",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.327103,
+        "y": 0.069652,
+        "width": 0.603972,
+        "height": 0.00995
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p5_103_160",
+      "label": "Диспансерное наблюдение — жалобы и динамика состояния — продолжение 1",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.084112,
+        "y": 0.082919,
+        "width": 0.846963,
+        "height": 0.00995
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p5_103_183",
+      "label": "Диспансерное наблюдение — жалобы и динамика состояния — продолжение 2",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.084112,
+        "y": 0.096186,
+        "width": 0.846963,
+        "height": 0.00995
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p5_103_206",
+      "label": "Диспансерное наблюдение — жалобы и динамика состояния — продолжение 3",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.084112,
+        "y": 0.110282,
+        "width": 0.846963,
+        "height": 0.00995
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p5_103_229",
+      "label": "Диспансерное наблюдение — жалобы и динамика состояния — продолжение 4",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.084112,
+        "y": 0.124378,
+        "width": 0.846963,
+        "height": 0.00995
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "cur_p5_432_181",
+      "label": "Диспансерное наблюдение — лечебно-профилактические мероприятия",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.504673,
+        "y": 0.139303,
+        "width": 0.426402,
+        "height": 0.00995
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p5_103_275",
+      "label": "Диспансерное наблюдение — лечебно-профилактические мероприятия — продолжение 1",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.084112,
+        "y": 0.151741,
+        "width": 0.846963,
+        "height": 0.00995
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p5_103_299",
+      "label": "Диспансерное наблюдение — лечебно-профилактические мероприятия — продолжение 2",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.084112,
+        "y": 0.165008,
+        "width": 0.846963,
+        "height": 0.00995
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p5_103_322",
+      "label": "Диспансерное наблюдение — лечебно-профилактические мероприятия — продолжение 3",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.084112,
+        "y": 0.179104,
+        "width": 0.846963,
+        "height": 0.00995
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p5_103_345",
+      "label": "Диспансерное наблюдение — лечебно-профилактические мероприятия — продолжение 4",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.084112,
+        "y": 0.192371,
+        "width": 0.846963,
+        "height": 0.00995
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p5_401_369",
+      "label": "Основное заболевание",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.334112,
+        "y": 0.207297,
+        "width": 0.594626,
+        "height": 0.00995
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p5_103_390",
+      "label": "Основное заболевание",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.08528,
+        "y": 0.221393,
+        "width": 0.620327,
+        "height": 0.00995
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "cur_p5_691_282",
+      "label": "Основное заболевание — код МКБ",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.807243,
+        "y": 0.223051,
+        "width": 0.121495,
+        "height": 0.00995
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p5_439_415",
+      "label": "Осложнения основного заболевания",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.364486,
+        "y": 0.23466,
+        "width": 0.341121,
+        "height": 0.00995
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "cur_p5_691_298",
+      "label": "Осложнения основного заболевания — код МКБ",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.807243,
+        "y": 0.236318,
+        "width": 0.121495,
+        "height": 0.00995
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p5_103_437",
+      "label": "Осложнения основного заболевания — продолжение",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.08528,
+        "y": 0.248756,
+        "width": 0.620327,
+        "height": 0.00995
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p5_965_440",
+      "label": "Осложнения основного заболевания — код МКБ (дополнительный)",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.807243,
+        "y": 0.250415,
+        "width": 0.121495,
+        "height": 0.00995
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p5_381_462",
+      "label": "Сопутствующее заболевание 1",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.317757,
+        "y": 0.262852,
+        "width": 0.610981,
+        "height": 0.00995
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p5_102_483",
+      "label": "Сопутствующее заболевание 1",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.08528,
+        "y": 0.276119,
+        "width": 0.620327,
+        "height": 0.00995
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p5_964_486",
+      "label": "Сопутствующее заболевание 1 — код МКБ",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.807243,
+        "y": 0.277778,
+        "width": 0.121495,
+        "height": 0.00995
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p5_102_506",
+      "label": "Сопутствующее заболевание 2",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.08528,
+        "y": 0.290216,
+        "width": 0.620327,
+        "height": 0.00995
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p5_964_509",
+      "label": "Сопутствующее заболевание 2 — код МКБ",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.807243,
+        "y": 0.291874,
+        "width": 0.121495,
+        "height": 0.00995
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p5_102_529",
+      "label": "Сопутствующее заболевание 3",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.08528,
+        "y": 0.303483,
+        "width": 0.620327,
+        "height": 0.00995
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p5_964_532",
+      "label": "Сопутствующее заболевание 3 — код МКБ",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.807243,
+        "y": 0.305141,
+        "width": 0.121495,
+        "height": 0.00995
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p5_517_553",
+      "label": "Внешняя причина при травмах или отравлениях",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.429907,
+        "y": 0.317579,
+        "width": 0.498832,
+        "height": 0.00995
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "cur_p5_73_412",
+      "label": "Внешняя причина при травмах или отравлениях",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.08528,
+        "y": 0.330846,
+        "width": 0.620327,
+        "height": 0.00995
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p5_969_578",
+      "label": "Внешняя причина при травмах или отравлениях — код МКБ",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.807243,
+        "y": 0.332504,
+        "width": 0.121495,
+        "height": 0.00995
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p5_760_600",
+      "label": "Рекомендации и дата следующего диспансерного осмотра",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.636682,
+        "y": 0.344942,
+        "width": 0.28972,
+        "height": 0.00995
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p5_102_622",
+      "label": "Рекомендации и дата следующего диспансерного осмотра — продолжение 1",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.084112,
+        "y": 0.35738,
+        "width": 0.84229,
+        "height": 0.00995
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p5_102_645",
+      "label": "Рекомендации и дата следующего диспансерного осмотра — продолжение 2",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.084112,
+        "y": 0.370647,
+        "width": 0.84229,
+        "height": 0.00995
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p5_102_668",
+      "label": "Рекомендации и дата следующего диспансерного осмотра — продолжение 3",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.084112,
+        "y": 0.384743,
+        "width": 0.84229,
+        "height": 0.00995
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p5_101_691",
+      "label": "Рекомендации и дата следующего диспансерного осмотра — продолжение 4",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.084112,
+        "y": 0.39801,
+        "width": 0.84229,
+        "height": 0.00995
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "cur_p5_71_532",
+      "label": "ФИО и подпись лечащего врача при диспансерном наблюдении",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.082944,
+        "y": 0.411277,
+        "width": 0.844626,
+        "height": 0.029022
+      },
+      "kind": "protected",
+      "font_size": 8.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p5_100_973",
+      "label": "Стационар или дневной стационар, строка 1 — даты поступления и выписки",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.086449,
+        "y": 0.564677,
+        "width": 0.154206,
+        "height": 0.009121
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p5_301_973",
+      "label": "Стационар или дневной стационар, строка 1 — медицинская организация",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.25,
+        "y": 0.565141,
+        "width": 0.26285,
+        "height": 0.009121
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p5_626_973",
+      "label": "Стационар или дневной стационар, строка 1 — диагноз",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.522196,
+        "y": 0.565914,
+        "width": 0.26285,
+        "height": 0.009121
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p5_951_973",
+      "label": "Стационар или дневной стационар, строка 1 — код МКБ",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.794393,
+        "y": 0.566687,
+        "width": 0.132009,
+        "height": 0.009121
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p5_100_997",
+      "label": "Стационар или дневной стационар, строка 2 — даты поступления и выписки",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.086449,
+        "y": 0.578773,
+        "width": 0.154206,
+        "height": 0.009121
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p5_301_997",
+      "label": "Стационар или дневной стационар, строка 2 — медицинская организация",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.25,
+        "y": 0.579237,
+        "width": 0.26285,
+        "height": 0.009121
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p5_626_997",
+      "label": "Стационар или дневной стационар, строка 2 — диагноз",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.522196,
+        "y": 0.58001,
+        "width": 0.26285,
+        "height": 0.009121
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p5_951_997",
+      "label": "Стационар или дневной стационар, строка 2 — код МКБ",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.794393,
+        "y": 0.580783,
+        "width": 0.132009,
+        "height": 0.009121
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p5_100_1021",
+      "label": "Стационар или дневной стационар, строка 3 — даты поступления и выписки",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.086449,
+        "y": 0.592869,
+        "width": 0.154206,
+        "height": 0.009121
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p5_301_1021",
+      "label": "Стационар или дневной стационар, строка 3 — медицинская организация",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.25,
+        "y": 0.593333,
+        "width": 0.26285,
+        "height": 0.009121
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p5_626_1021",
+      "label": "Стационар или дневной стационар, строка 3 — диагноз",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.522196,
+        "y": 0.594106,
+        "width": 0.26285,
+        "height": 0.009121
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p5_951_1021",
+      "label": "Стационар или дневной стационар, строка 3 — код МКБ",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.794393,
+        "y": 0.594879,
+        "width": 0.132009,
+        "height": 0.009121
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p5_100_1045",
+      "label": "Стационар или дневной стационар, строка 4 — даты поступления и выписки",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.086449,
+        "y": 0.606965,
+        "width": 0.154206,
+        "height": 0.009121
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p5_301_1045",
+      "label": "Стационар или дневной стационар, строка 4 — медицинская организация",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.25,
+        "y": 0.60743,
+        "width": 0.26285,
+        "height": 0.009121
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p5_626_1045",
+      "label": "Стационар или дневной стационар, строка 4 — диагноз",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.522196,
+        "y": 0.608202,
+        "width": 0.26285,
+        "height": 0.009121
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p5_951_1045",
+      "label": "Стационар или дневной стационар, строка 4 — код МКБ",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.794393,
+        "y": 0.608975,
+        "width": 0.132009,
+        "height": 0.009121
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p5_100_1069",
+      "label": "Стационар или дневной стационар, строка 5 — даты поступления и выписки",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.086449,
+        "y": 0.621061,
+        "width": 0.154206,
+        "height": 0.009121
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p5_301_1069",
+      "label": "Стационар или дневной стационар, строка 5 — медицинская организация",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.25,
+        "y": 0.621526,
+        "width": 0.26285,
+        "height": 0.009121
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p5_626_1069",
+      "label": "Стационар или дневной стационар, строка 5 — диагноз",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.522196,
+        "y": 0.622299,
+        "width": 0.26285,
+        "height": 0.009121
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p5_951_1069",
+      "label": "Стационар или дневной стационар, строка 5 — код МКБ",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.794393,
+        "y": 0.623071,
+        "width": 0.132009,
+        "height": 0.009121
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p5_99_1255",
+      "label": "Амбулаторное вмешательство, строка 1 — дата",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.08528,
+        "y": 0.733002,
+        "width": 0.149533,
+        "height": 0.009121
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p5_292_1255",
+      "label": "Амбулаторное вмешательство, строка 1 — вид операции",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.244159,
+        "y": 0.733453,
+        "width": 0.325935,
+        "height": 0.009121
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p5_695_1255",
+      "label": "Амбулаторное вмешательство, строка 1 — код операции",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.579439,
+        "y": 0.734405,
+        "width": 0.134346,
+        "height": 0.009121
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "cur_p5_619_898",
+      "label": "Амбулаторное вмешательство, строка 1 — ФИО, специализация и подпись лечащего врача",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.723131,
+        "y": 0.733983,
+        "width": 0.200935,
+        "height": 0.00995
+      },
+      "kind": "protected",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p5_99_1279",
+      "label": "Амбулаторное вмешательство, строка 2 — дата",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.08528,
+        "y": 0.746269,
+        "width": 0.149533,
+        "height": 0.009121
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p5_292_1279",
+      "label": "Амбулаторное вмешательство, строка 2 — вид операции",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.244159,
+        "y": 0.74672,
+        "width": 0.325935,
+        "height": 0.009121
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p5_695_1279",
+      "label": "Амбулаторное вмешательство, строка 2 — код операции",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.579439,
+        "y": 0.747672,
+        "width": 0.134346,
+        "height": 0.009121
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "cur_p5_619_914",
+      "label": "Амбулаторное вмешательство, строка 2 — ФИО, специализация и подпись лечащего врача",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.723131,
+        "y": 0.74725,
+        "width": 0.200935,
+        "height": 0.00995
+      },
+      "kind": "protected",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p5_98_1303",
+      "label": "Амбулаторное вмешательство, строка 3 — дата",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.08528,
+        "y": 0.761194,
+        "width": 0.149533,
+        "height": 0.009121
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p5_292_1303",
+      "label": "Амбулаторное вмешательство, строка 3 — вид операции",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.244159,
+        "y": 0.761645,
+        "width": 0.325935,
+        "height": 0.009121
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p5_695_1303",
+      "label": "Амбулаторное вмешательство, строка 3 — код операции",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.579439,
+        "y": 0.762597,
+        "width": 0.134346,
+        "height": 0.009121
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "cur_p5_619_932",
+      "label": "Амбулаторное вмешательство, строка 3 — ФИО, специализация и подпись лечащего врача",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.723131,
+        "y": 0.762176,
+        "width": 0.200935,
+        "height": 0.00995
+      },
+      "kind": "protected",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p5_98_1327",
+      "label": "Амбулаторное вмешательство, строка 4 — дата",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.08528,
+        "y": 0.774461,
+        "width": 0.149533,
+        "height": 0.009121
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p5_292_1327",
+      "label": "Амбулаторное вмешательство, строка 4 — вид операции",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.244159,
+        "y": 0.774912,
+        "width": 0.325935,
+        "height": 0.009121
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p5_695_1327",
+      "label": "Амбулаторное вмешательство, строка 4 — код операции",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.579439,
+        "y": 0.775864,
+        "width": 0.134346,
+        "height": 0.009121
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "cur_p5_619_948",
+      "label": "Амбулаторное вмешательство, строка 4 — ФИО, специализация и подпись лечащего врача",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.723131,
+        "y": 0.775443,
+        "width": 0.200935,
+        "height": 0.00995
+      },
+      "kind": "protected",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p5_98_1351",
+      "label": "Амбулаторное вмешательство, строка 5 — дата",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.08528,
+        "y": 0.788557,
+        "width": 0.149533,
+        "height": 0.009121
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p5_292_1351",
+      "label": "Амбулаторное вмешательство, строка 5 — вид операции",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.244159,
+        "y": 0.789008,
+        "width": 0.325935,
+        "height": 0.009121
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p5_695_1351",
+      "label": "Амбулаторное вмешательство, строка 5 — код операции",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.579439,
+        "y": 0.78996,
+        "width": 0.134346,
+        "height": 0.009121
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "cur_p5_619_965",
+      "label": "Амбулаторное вмешательство, строка 5 — ФИО, специализация и подпись лечащего врача",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.723131,
+        "y": 0.789539,
+        "width": 0.200935,
+        "height": 0.00995
+      },
+      "kind": "protected",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p5_96_1446",
+      "label": "Учет рентгеновской дозы, строка 1 — дата",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.082944,
+        "y": 0.845771,
+        "width": 0.155374,
+        "height": 0.009121
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p5_297_1446",
+      "label": "Учет рентгеновской дозы, строка 1 — название исследования",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.247664,
+        "y": 0.846239,
+        "width": 0.440421,
+        "height": 0.009121
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p5_835_1446",
+      "label": "Учет рентгеновской дозы, строка 1 — доза облучения",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.69743,
+        "y": 0.847516,
+        "width": 0.227804,
+        "height": 0.009121
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p5_96_1470",
+      "label": "Учет рентгеновской дозы, строка 2 — дата",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.082944,
+        "y": 0.859038,
+        "width": 0.155374,
+        "height": 0.009121
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p5_297_1470",
+      "label": "Учет рентгеновской дозы, строка 2 — название исследования",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.247664,
+        "y": 0.859506,
+        "width": 0.440421,
+        "height": 0.009121
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p5_835_1470",
+      "label": "Учет рентгеновской дозы, строка 2 — доза облучения",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.69743,
+        "y": 0.860783,
+        "width": 0.227804,
+        "height": 0.009121
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p5_96_1494",
+      "label": "Учет рентгеновской дозы, строка 3 — дата",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.082944,
+        "y": 0.873964,
+        "width": 0.155374,
+        "height": 0.009121
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p5_297_1494",
+      "label": "Учет рентгеновской дозы, строка 3 — название исследования",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.247664,
+        "y": 0.874431,
+        "width": 0.440421,
+        "height": 0.009121
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p5_835_1494",
+      "label": "Учет рентгеновской дозы, строка 3 — доза облучения",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.69743,
+        "y": 0.875708,
+        "width": 0.227804,
+        "height": 0.009121
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p5_96_1518",
+      "label": "Учет рентгеновской дозы, строка 4 — дата",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.082944,
+        "y": 0.887231,
+        "width": 0.155374,
+        "height": 0.009121
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p5_297_1518",
+      "label": "Учет рентгеновской дозы, строка 4 — название исследования",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.247664,
+        "y": 0.887698,
+        "width": 0.440421,
+        "height": 0.009121
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p5_835_1518",
+      "label": "Учет рентгеновской дозы, строка 4 — доза облучения",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.69743,
+        "y": 0.888975,
+        "width": 0.227804,
+        "height": 0.009121
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p5_96_1542",
+      "label": "Учет рентгеновской дозы, строка 5 — дата",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.082944,
+        "y": 0.902156,
+        "width": 0.155374,
+        "height": 0.009121
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p5_297_1542",
+      "label": "Учет рентгеновской дозы, строка 5 — название исследования",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.247664,
+        "y": 0.902624,
+        "width": 0.440421,
+        "height": 0.009121
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p5_835_1542",
+      "label": "Учет рентгеновской дозы, строка 5 — доза облучения",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.69743,
+        "y": 0.9039,
+        "width": 0.227804,
+        "height": 0.009121
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "cur_p6_422_63",
+      "label": "Результаты функциональных методов исследования",
+      "semantic_key": "",
+      "page": 6,
+      "box": {
+        "x": 0.492991,
+        "y": 0.041459,
+        "width": 0.436916,
+        "height": 0.00995
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p6_102_112",
+      "label": "Результаты функциональных методов исследования — продолжение 1",
+      "semantic_key": "",
+      "page": 6,
+      "box": {
+        "x": 0.084112,
+        "y": 0.054726,
+        "width": 0.845794,
+        "height": 0.00995
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p6_102_135",
+      "label": "Результаты функциональных методов исследования — продолжение 2",
+      "semantic_key": "",
+      "page": 6,
+      "box": {
+        "x": 0.084112,
+        "y": 0.068823,
+        "width": 0.845794,
+        "height": 0.00995
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p6_102_158",
+      "label": "Результаты функциональных методов исследования — продолжение 3",
+      "semantic_key": "",
+      "page": 6,
+      "box": {
+        "x": 0.084112,
+        "y": 0.08209,
+        "width": 0.845794,
+        "height": 0.00995
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p6_102_181",
+      "label": "Результаты функциональных методов исследования — продолжение 4",
+      "semantic_key": "",
+      "page": 6,
+      "box": {
+        "x": 0.084112,
+        "y": 0.096186,
+        "width": 0.845794,
+        "height": 0.00995
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p6_102_204",
+      "label": "Результаты функциональных методов исследования — продолжение 5",
+      "semantic_key": "",
+      "page": 6,
+      "box": {
+        "x": 0.084112,
+        "y": 0.109453,
+        "width": 0.845794,
+        "height": 0.00995
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p6_102_227",
+      "label": "Результаты функциональных методов исследования — продолжение 6",
+      "semantic_key": "",
+      "page": 6,
+      "box": {
+        "x": 0.084112,
+        "y": 0.123549,
+        "width": 0.845794,
+        "height": 0.00995
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p6_102_250",
+      "label": "Результаты функциональных методов исследования — продолжение 7",
+      "semantic_key": "",
+      "page": 6,
+      "box": {
+        "x": 0.084112,
+        "y": 0.136816,
+        "width": 0.845794,
+        "height": 0.00995
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p6_102_274",
+      "label": "Результаты функциональных методов исследования — продолжение 8",
+      "semantic_key": "",
+      "page": 6,
+      "box": {
+        "x": 0.084112,
+        "y": 0.150912,
+        "width": 0.845794,
+        "height": 0.00995
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p6_102_297",
+      "label": "Результаты функциональных методов исследования — продолжение 9",
+      "semantic_key": "",
+      "page": 6,
+      "box": {
+        "x": 0.084112,
+        "y": 0.165008,
+        "width": 0.845794,
+        "height": 0.00995
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p6_102_321",
+      "label": "Результаты функциональных методов исследования — продолжение 10",
+      "semantic_key": "",
+      "page": 6,
+      "box": {
+        "x": 0.084112,
+        "y": 0.178275,
+        "width": 0.845794,
+        "height": 0.00995
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p6_102_343",
+      "label": "Результаты функциональных методов исследования — продолжение 11",
+      "semantic_key": "",
+      "page": 6,
+      "box": {
+        "x": 0.084112,
+        "y": 0.192371,
+        "width": 0.845794,
+        "height": 0.00995
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "cur_p6_400_279",
+      "label": "Результаты лабораторных методов исследования",
+      "semantic_key": "",
+      "page": 6,
+      "box": {
+        "x": 0.46729,
+        "y": 0.220564,
+        "width": 0.462617,
+        "height": 0.00995
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p6_102_413",
+      "label": "Результаты лабораторных методов исследования — продолжение 1",
+      "semantic_key": "",
+      "page": 6,
+      "box": {
+        "x": 0.084112,
+        "y": 0.233002,
+        "width": 0.845794,
+        "height": 0.00995
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p6_102_436",
+      "label": "Результаты лабораторных методов исследования — продолжение 2",
+      "semantic_key": "",
+      "page": 6,
+      "box": {
+        "x": 0.084112,
+        "y": 0.246269,
+        "width": 0.845794,
+        "height": 0.00995
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p6_102_459",
+      "label": "Результаты лабораторных методов исследования — продолжение 3",
+      "semantic_key": "",
+      "page": 6,
+      "box": {
+        "x": 0.084112,
+        "y": 0.260365,
+        "width": 0.845794,
+        "height": 0.00995
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p6_102_482",
+      "label": "Результаты лабораторных методов исследования — продолжение 4",
+      "semantic_key": "",
+      "page": 6,
+      "box": {
+        "x": 0.084112,
+        "y": 0.274461,
+        "width": 0.845794,
+        "height": 0.00995
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p6_102_505",
+      "label": "Результаты лабораторных методов исследования — продолжение 5",
+      "semantic_key": "",
+      "page": 6,
+      "box": {
+        "x": 0.084112,
+        "y": 0.287728,
+        "width": 0.845794,
+        "height": 0.00995
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p6_101_528",
+      "label": "Результаты лабораторных методов исследования — продолжение 6",
+      "semantic_key": "",
+      "page": 6,
+      "box": {
+        "x": 0.084112,
+        "y": 0.301824,
+        "width": 0.845794,
+        "height": 0.00995
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p6_101_551",
+      "label": "Результаты лабораторных методов исследования — продолжение 7",
+      "semantic_key": "",
+      "page": 6,
+      "box": {
+        "x": 0.084112,
+        "y": 0.315091,
+        "width": 0.845794,
+        "height": 0.00995
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p6_101_574",
+      "label": "Результаты лабораторных методов исследования — продолжение 8",
+      "semantic_key": "",
+      "page": 6,
+      "box": {
+        "x": 0.084112,
+        "y": 0.329187,
+        "width": 0.845794,
+        "height": 0.00995
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p6_101_597",
+      "label": "Результаты лабораторных методов исследования — продолжение 9",
+      "semantic_key": "",
+      "page": 6,
+      "box": {
+        "x": 0.084112,
+        "y": 0.342454,
+        "width": 0.845794,
+        "height": 0.00995
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p6_101_620",
+      "label": "Результаты лабораторных методов исследования — продолжение 10",
+      "semantic_key": "",
+      "page": 6,
+      "box": {
+        "x": 0.084112,
+        "y": 0.356551,
+        "width": 0.845794,
+        "height": 0.00995
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p6_101_643",
+      "label": "Результаты лабораторных методов исследования — продолжение 11",
+      "semantic_key": "",
+      "page": 6,
+      "box": {
+        "x": 0.084112,
+        "y": 0.369818,
+        "width": 0.845794,
+        "height": 0.00995
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "cur_p7_130_63",
+      "label": "Заключительный эпикриз",
+      "semantic_key": "",
+      "page": 7,
+      "box": {
+        "x": 0.152225,
+        "y": 0.041494,
+        "width": 0.777518,
+        "height": 0.009959
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p7_99_111",
+      "label": "Заключительный эпикриз — продолжение 1",
+      "semantic_key": "",
+      "page": 7,
+      "box": {
+        "x": 0.081967,
+        "y": 0.054772,
+        "width": 0.847775,
+        "height": 0.009959
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p7_99_135",
+      "label": "Заключительный эпикриз — продолжение 2",
+      "semantic_key": "",
+      "page": 7,
+      "box": {
+        "x": 0.081967,
+        "y": 0.06888,
+        "width": 0.847775,
+        "height": 0.009959
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p7_99_158",
+      "label": "Заключительный эпикриз — продолжение 3",
+      "semantic_key": "",
+      "page": 7,
+      "box": {
+        "x": 0.081967,
+        "y": 0.082158,
+        "width": 0.847775,
+        "height": 0.009959
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p7_99_181",
+      "label": "Заключительный эпикриз — продолжение 4",
+      "semantic_key": "",
+      "page": 7,
+      "box": {
+        "x": 0.081967,
+        "y": 0.095436,
+        "width": 0.847775,
+        "height": 0.009959
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p7_99_204",
+      "label": "Заключительный эпикриз — продолжение 5",
+      "semantic_key": "",
+      "page": 7,
+      "box": {
+        "x": 0.081967,
+        "y": 0.109544,
+        "width": 0.847775,
+        "height": 0.009959
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p7_99_227",
+      "label": "Заключительный эпикриз — продолжение 6",
+      "semantic_key": "",
+      "page": 7,
+      "box": {
+        "x": 0.081967,
+        "y": 0.122822,
+        "width": 0.847775,
+        "height": 0.009959
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p7_99_250",
+      "label": "Заключительный эпикриз — продолжение 7",
+      "semantic_key": "",
+      "page": 7,
+      "box": {
+        "x": 0.081967,
+        "y": 0.136929,
+        "width": 0.847775,
+        "height": 0.009959
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p7_99_273",
+      "label": "Заключительный эпикриз — продолжение 8",
+      "semantic_key": "",
+      "page": 7,
+      "box": {
+        "x": 0.081967,
+        "y": 0.150207,
+        "width": 0.847775,
+        "height": 0.009959
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p7_99_296",
+      "label": "Заключительный эпикриз — продолжение 9",
+      "semantic_key": "",
+      "page": 7,
+      "box": {
+        "x": 0.081967,
+        "y": 0.164315,
+        "width": 0.847775,
+        "height": 0.009959
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p7_99_320",
+      "label": "Заключительный эпикриз — продолжение 10",
+      "semantic_key": "",
+      "page": 7,
+      "box": {
+        "x": 0.081967,
+        "y": 0.177593,
+        "width": 0.847775,
+        "height": 0.009959
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p7_99_343",
+      "label": "Заключительный эпикриз — продолжение 11",
+      "semantic_key": "",
+      "page": 7,
+      "box": {
+        "x": 0.081967,
+        "y": 0.191701,
+        "width": 0.847775,
+        "height": 0.009959
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p7_99_366",
+      "label": "Заключительный эпикриз — продолжение 12",
+      "semantic_key": "",
+      "page": 7,
+      "box": {
+        "x": 0.081967,
+        "y": 0.204979,
+        "width": 0.847775,
+        "height": 0.009959
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p7_99_389",
+      "label": "Заключительный эпикриз — продолжение 13",
+      "semantic_key": "",
+      "page": 7,
+      "box": {
+        "x": 0.081967,
+        "y": 0.219087,
+        "width": 0.847775,
+        "height": 0.009959
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p7_99_412",
+      "label": "Заключительный эпикриз — продолжение 14",
+      "semantic_key": "",
+      "page": 7,
+      "box": {
+        "x": 0.081967,
+        "y": 0.233195,
+        "width": 0.847775,
+        "height": 0.009959
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p7_99_435",
+      "label": "Заключительный эпикриз — продолжение 15",
+      "semantic_key": "",
+      "page": 7,
+      "box": {
+        "x": 0.081967,
+        "y": 0.246473,
+        "width": 0.847775,
+        "height": 0.009959
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p7_99_458",
+      "label": "Заключительный эпикриз — продолжение 16",
+      "semantic_key": "",
+      "page": 7,
+      "box": {
+        "x": 0.081967,
+        "y": 0.259751,
+        "width": 0.847775,
+        "height": 0.009959
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p7_99_481",
+      "label": "Заключительный эпикриз — продолжение 17",
+      "semantic_key": "",
+      "page": 7,
+      "box": {
+        "x": 0.081967,
+        "y": 0.273859,
+        "width": 0.847775,
+        "height": 0.009959
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p7_99_504",
+      "label": "Заключительный эпикриз — продолжение 18",
+      "semantic_key": "",
+      "page": 7,
+      "box": {
+        "x": 0.081967,
+        "y": 0.287137,
+        "width": 0.847775,
+        "height": 0.009959
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p7_99_527",
+      "label": "Заключительный эпикриз — продолжение 19",
+      "semantic_key": "",
+      "page": 7,
+      "box": {
+        "x": 0.081967,
+        "y": 0.301245,
+        "width": 0.847775,
+        "height": 0.009959
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p7_99_550",
+      "label": "Заключительный эпикриз — продолжение 20",
+      "semantic_key": "",
+      "page": 7,
+      "box": {
+        "x": 0.081967,
+        "y": 0.314523,
+        "width": 0.847775,
+        "height": 0.009959
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p7_99_574",
+      "label": "Заключительный эпикриз — продолжение 21",
+      "semantic_key": "",
+      "page": 7,
+      "box": {
+        "x": 0.081967,
+        "y": 0.328631,
+        "width": 0.847775,
+        "height": 0.009959
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p7_99_597",
+      "label": "Заключительный эпикриз — продолжение 22",
+      "semantic_key": "",
+      "page": 7,
+      "box": {
+        "x": 0.081967,
+        "y": 0.341909,
+        "width": 0.847775,
+        "height": 0.009959
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p7_98_620",
+      "label": "Заключительный эпикриз — продолжение 23",
+      "semantic_key": "",
+      "page": 7,
+      "box": {
+        "x": 0.081967,
+        "y": 0.356846,
+        "width": 0.847775,
+        "height": 0.009959
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p7_98_643",
+      "label": "Заключительный эпикриз — продолжение 24",
+      "semantic_key": "",
+      "page": 7,
+      "box": {
+        "x": 0.081967,
+        "y": 0.370124,
+        "width": 0.847775,
+        "height": 0.009959
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p7_98_666",
+      "label": "Заключительный эпикриз — продолжение 25",
+      "semantic_key": "",
+      "page": 7,
+      "box": {
+        "x": 0.081967,
+        "y": 0.384232,
+        "width": 0.847775,
+        "height": 0.009959
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p7_98_689",
+      "label": "Заключительный эпикриз — продолжение 26",
+      "semantic_key": "",
+      "page": 7,
+      "box": {
+        "x": 0.081967,
+        "y": 0.39834,
+        "width": 0.847775,
+        "height": 0.009959
+      },
+      "kind": "text",
+      "font_size": 7.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "cur_p7_69_530",
+      "label": "ФИО и подпись лечащего врача под эпикризом",
+      "semantic_key": "",
+      "page": 7,
+      "box": {
+        "x": 0.080796,
+        "y": 0.409959,
+        "width": 0.847775,
+        "height": 0.029046
+      },
+      "kind": "protected",
+      "font_size": 8.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "cur_p7_116_542",
+      "label": "Дата эпикриза — день",
+      "semantic_key": "",
+      "page": 7,
+      "box": {
+        "x": 0.135831,
+        "y": 0.439834,
+        "width": 0.023419,
+        "height": 0.009129
+      },
+      "kind": "number",
+      "font_size": 7.0,
+      "max_length": 12,
+      "required": false
+    },
+    {
+      "id": "auto_p7_212_758",
+      "label": "Дата эпикриза — месяц",
+      "semantic_key": "",
+      "page": 7,
+      "box": {
+        "x": 0.175644,
+        "y": 0.439834,
+        "width": 0.080796,
+        "height": 0.009129
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 12,
+      "required": false
+    },
+    {
+      "id": "auto_p7_316_758",
+      "label": "Дата эпикриза — год",
+      "semantic_key": "",
+      "page": 7,
+      "box": {
+        "x": 0.263466,
+        "y": 0.439834,
+        "width": 0.030445,
+        "height": 0.009129
+      },
+      "kind": "number",
+      "font_size": 7.0,
+      "max_length": 12,
+      "required": false
+    }
+  ]
+}

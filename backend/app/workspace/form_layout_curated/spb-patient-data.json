@@ -1,0 +1,182 @@
+{
+  "pdf_sha256": "14ebd02bda65ad83a0ca5773ff93b5919a1529970976225c8f014ad7ef368ac2",
+  "revision": 2,
+  "fields": [
+    {
+      "id": "auto_p0_332_329",
+      "label": "ФИО субъекта персональных данных или представителя",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.2798507,
+        "y": 0.1829376,
+        "width": 0.6368159,
+        "height": 0.0114336
+      },
+      "kind": "text",
+      "font_size": 7.1,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p0_117_240",
+      "label": "Год рождения",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.1455224,
+        "y": 0.1996482,
+        "width": 0.0758706,
+        "height": 0.0114336
+      },
+      "kind": "number",
+      "font_size": 7.1,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_173_384",
+      "label": "Адрес регистрации",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.1455224,
+        "y": 0.2154793,
+        "width": 0.7699005,
+        "height": 0.0114336
+      },
+      "kind": "text",
+      "font_size": 7.1,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_173_412",
+      "label": "Реквизиты удостоверения личности",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.1455224,
+        "y": 0.23219,
+        "width": 0.7699005,
+        "height": 0.0114336
+      },
+      "kind": "text",
+      "font_size": 7.1,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p0_388_821",
+      "label": "День оформления согласия",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.4825871,
+        "y": 0.710642,
+        "width": 0.0335821,
+        "height": 0.0114336
+      },
+      "kind": "number",
+      "font_size": 7.1,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p0_426_821",
+      "label": "Месяц оформления согласия",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.5298507,
+        "y": 0.710642,
+        "width": 0.0845771,
+        "height": 0.0114336
+      },
+      "kind": "text",
+      "font_size": 7.1,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p0_513_821",
+      "label": "Год оформления согласия",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.6380597,
+        "y": 0.710642,
+        "width": 0.0360697,
+        "height": 0.0114336
+      },
+      "kind": "number",
+      "font_size": 7.1,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_574_1417",
+      "label": "ФИО законного представителя",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.4825871,
+        "y": 0.8293755,
+        "width": 0.3383085,
+        "height": 0.0114336
+      },
+      "kind": "text",
+      "font_size": 7.1,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_173_1443",
+      "label": "Подпись субъекта персональных данных",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.1442786,
+        "y": 0.8443272,
+        "width": 0.2748756,
+        "height": 0.0114336
+      },
+      "kind": "protected",
+      "font_size": 7.1,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_489_1493",
+      "label": "Должность и ФИО сотрудника",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.4104478,
+        "y": 0.8742304,
+        "width": 0.420398,
+        "height": 0.0114336
+      },
+      "kind": "text",
+      "font_size": 7.1,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_173_1518",
+      "label": "Должность и ФИО сотрудника — продолжение",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.1442786,
+        "y": 0.8900616,
+        "width": 0.3308458,
+        "height": 0.0114336
+      },
+      "kind": "text",
+      "font_size": 7.1,
+      "max_length": 1000,
+      "required": false
+    }
+  ]
+}

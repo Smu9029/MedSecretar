@@ -1,0 +1,806 @@
+{
+  "pdf_sha256": "2678ed8d7d50427d7a0017fe8b9b716bff36b7522036bcf217b2bc9e5c0ab3da",
+  "revision": 2,
+  "fields": [
+    {
+      "id": "p0_widget0",
+      "label": "Зуб 18",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.565743,
+        "y": 0.447202,
+        "width": 0.015561,
+        "height": 0.011004
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "p0_widget1",
+      "label": "Зуб 17",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.58516,
+        "y": 0.446695,
+        "width": 0.015561,
+        "height": 0.011004
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "p0_widget2",
+      "label": "Зуб 16",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.610023,
+        "y": 0.446134,
+        "width": 0.015561,
+        "height": 0.011003
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "p0_widget3",
+      "label": "Зуб 15",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.632258,
+        "y": 0.44676,
+        "width": 0.015562,
+        "height": 0.011003
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "p0_widget4",
+      "label": "Зуб 14",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.65205,
+        "y": 0.446565,
+        "width": 0.015563,
+        "height": 0.011004
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "p0_widget5",
+      "label": "Зуб 13",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.672668,
+        "y": 0.446955,
+        "width": 0.015561,
+        "height": 0.011003
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "p0_widget6",
+      "label": "Зуб 12",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.690994,
+        "y": 0.44744,
+        "width": 0.015561,
+        "height": 0.011004
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "p0_widget7",
+      "label": "Зуб 11",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.709686,
+        "y": 0.447181,
+        "width": 0.015561,
+        "height": 0.011004
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "p0_widget8",
+      "label": "Зуб 21",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.734915,
+        "y": 0.447526,
+        "width": 0.015563,
+        "height": 0.011004
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "p0_widget9",
+      "label": "Зуб 48",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.571632,
+        "y": 0.495119,
+        "width": 0.015563,
+        "height": 0.011003
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "p0_widget10",
+      "label": "Зуб 47",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.591784,
+        "y": 0.496557,
+        "width": 0.015561,
+        "height": 0.011003
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "p0_widget11",
+      "label": "Зуб 46",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.616647,
+        "y": 0.496772,
+        "width": 0.015561,
+        "height": 0.011004
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "p0_widget12",
+      "label": "Зуб 45",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.641081,
+        "y": 0.496491,
+        "width": 0.015563,
+        "height": 0.011004
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "p0_widget13",
+      "label": "Зуб 44",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.660756,
+        "y": 0.497457,
+        "width": 0.015561,
+        "height": 0.011004
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "p0_widget14",
+      "label": "Зуб 43",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.679387,
+        "y": 0.497285,
+        "width": 0.015561,
+        "height": 0.011003
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "p0_widget15",
+      "label": "Зуб 42",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.697285,
+        "y": 0.497371,
+        "width": 0.015563,
+        "height": 0.011003
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "p0_widget16",
+      "label": "Зуб 41",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.712617,
+        "y": 0.497198,
+        "width": 0.015562,
+        "height": 0.011004
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "p0_widget17",
+      "label": "Зуб 31",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.73076,
+        "y": 0.497327,
+        "width": 0.015563,
+        "height": 0.011004
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "p0_widget18",
+      "label": "Зуб 32",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.746338,
+        "y": 0.497198,
+        "width": 0.015562,
+        "height": 0.011004
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "p0_widget19",
+      "label": "Зуб 33",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.763871,
+        "y": 0.497285,
+        "width": 0.015561,
+        "height": 0.011003
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "p0_widget20",
+      "label": "Зуб 34",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.782869,
+        "y": 0.497112,
+        "width": 0.015561,
+        "height": 0.011003
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "p0_widget21",
+      "label": "Зуб 35",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.80205,
+        "y": 0.49681,
+        "width": 0.015561,
+        "height": 0.011003
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "p0_widget22",
+      "label": "Зуб 36",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.826423,
+        "y": 0.497198,
+        "width": 0.015561,
+        "height": 0.011004
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "p0_widget23",
+      "label": "Зуб 37",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.851163,
+        "y": 0.496939,
+        "width": 0.015562,
+        "height": 0.011003
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "p0_widget24",
+      "label": "Зуб 38",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.872726,
+        "y": 0.495579,
+        "width": 0.015562,
+        "height": 0.011003
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "p0_widget25",
+      "label": "Зуб 22",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.753333,
+        "y": 0.448207,
+        "width": 0.015561,
+        "height": 0.011003
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "p0_widget26",
+      "label": "Зуб 23",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.772697,
+        "y": 0.448163,
+        "width": 0.015561,
+        "height": 0.011004
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "p0_widget27",
+      "label": "Зуб 24",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.793345,
+        "y": 0.448379,
+        "width": 0.015561,
+        "height": 0.011004
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "p0_widget28",
+      "label": "Зуб 25",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.813258,
+        "y": 0.447819,
+        "width": 0.015563,
+        "height": 0.011003
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "p0_widget29",
+      "label": "Зуб 26",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.83525,
+        "y": 0.446393,
+        "width": 0.015562,
+        "height": 0.011003
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "p0_widget30",
+      "label": "Зуб 27",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.859257,
+        "y": 0.4473,
+        "width": 0.015562,
+        "height": 0.011004
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "p0_widget31",
+      "label": "Зуб 28",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.879721,
+        "y": 0.446587,
+        "width": 0.015561,
+        "height": 0.011004
+      },
+      "kind": "checkbox",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "p0_widget32",
+      "label": "ФИО врача",
+      "semantic_key": "doctor.name",
+      "page": 0,
+      "box": {
+        "x": 0.174832,
+        "y": 0.168863,
+        "width": 0.326205,
+        "height": 0.013995
+      },
+      "kind": "text",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "p0_widget33",
+      "label": "Контактный телефон",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.215149,
+        "y": 0.189056,
+        "width": 0.28662,
+        "height": 0.013995
+      },
+      "kind": "text",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "p0_widget34",
+      "label": "Электронная почта",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.117776,
+        "y": 0.211429,
+        "width": 0.382283,
+        "height": 0.013995
+      },
+      "kind": "text",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "p0_widget35",
+      "label": "ФИО пациента",
+      "semantic_key": "patient.full_name",
+      "page": 0,
+      "box": {
+        "x": 0.171715,
+        "y": 0.263951,
+        "width": 0.328406,
+        "height": 0.013995
+      },
+      "kind": "text",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "p0_widget36",
+      "label": "ФИО пациента — продолжение",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.068356,
+        "y": 0.285548,
+        "width": 0.431214,
+        "height": 0.013995
+      },
+      "kind": "text",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "p0_widget37",
+      "label": "Предварительная дата операции",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.75789,
+        "y": 0.1684,
+        "width": 0.182823,
+        "height": 0.014617
+      },
+      "kind": "text",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "p0_widget38",
+      "label": "Ортопедическая конструкция",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.426538,
+        "y": 0.343287,
+        "width": 0.513899,
+        "height": 0.015238
+      },
+      "kind": "text",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "p0_widget39",
+      "label": "Ортопедическая конструкция — продолжение",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.066761,
+        "y": 0.364944,
+        "width": 0.87317,
+        "height": 0.015238
+      },
+      "kind": "text",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "p0_widget40",
+      "label": "Система имплантатов",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.371265,
+        "y": 0.573156,
+        "width": 0.568704,
+        "height": 0.015238
+      },
+      "kind": "text",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "p0_widget41",
+      "label": "Планируемые к удалению зубы",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.318152,
+        "y": 0.59851,
+        "width": 0.620126,
+        "height": 0.015238
+      },
+      "kind": "text",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "p0_widget42",
+      "label": "Необходимые хирургические мероприятия",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.686216,
+        "y": 0.622909,
+        "width": 0.254091,
+        "height": 0.015238
+      },
+      "kind": "text",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "p0_widget43",
+      "label": "Хирургические мероприятия — продолжение",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.068828,
+        "y": 0.647538,
+        "width": 0.87317,
+        "height": 0.015238
+      },
+      "kind": "text",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "p0_widget44",
+      "label": "ФИО подтверждающего врача",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.083375,
+        "y": 0.67314,
+        "width": 0.496309,
+        "height": 0.015238
+      },
+      "kind": "text",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "p0_widget45",
+      "label": "Дата подтверждения планирования",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.105364,
+        "y": 0.728157,
+        "width": 0.39685,
+        "height": 0.015238
+      },
+      "kind": "text",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "p0_widget46",
+      "label": "Подпись — планирование",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.653218,
+        "y": 0.727678,
+        "width": 0.287243,
+        "height": 0.015238
+      },
+      "kind": "protected",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "p0_widget47",
+      "label": "ФИО подтверждающего заказ шаблона",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.081345,
+        "y": 0.787956,
+        "width": 0.500369,
+        "height": 0.015238
+      },
+      "kind": "text",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "p0_widget48",
+      "label": "Дата подтверждения заказа шаблона",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.106717,
+        "y": 0.8645,
+        "width": 0.399557,
+        "height": 0.015238
+      },
+      "kind": "text",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p0_signature_guide",
+      "label": "Подпись — заказ хирургического шаблона",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.6524547803617571,
+        "y": 0.8648401826484018,
+        "width": 0.2868217054263566,
+        "height": 0.014611872146118721
+      },
+      "kind": "protected",
+      "font_size": 9.0,
+      "max_length": 1,
+      "required": false
+    }
+  ]
+}

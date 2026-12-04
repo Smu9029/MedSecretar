@@ -1,0 +1,1206 @@
+{
+  "pdf_sha256": "47b33f04818075dea091d671b0a5b41fdbc82fcae0b972edff935077de24fdad",
+  "revision": 2,
+  "fields": [
+    {
+      "id": "number",
+      "label": "Номер направления",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.535152,
+        "y": 0.063056,
+        "width": 0.144806,
+        "height": 0.010386
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "customer_stamp",
+      "label": "Штамп заказчика",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.075551,
+        "y": 0.05638,
+        "width": 0.201469,
+        "height": 0.066024
+      },
+      "kind": "protected",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "unit_code",
+      "label": "Код ЛПУ в системе ОМС",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.116474,
+        "y": 0.136499,
+        "width": 0.118573,
+        "height": 0.02819
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "auto_p0_479_149",
+      "label": "Фамилия пациента",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.402183,
+        "y": 0.074822,
+        "width": 0.233417,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "auto_p0_809_149",
+      "label": "Имя пациента",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.679261,
+        "y": 0.074822,
+        "width": 0.233417,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "auto_p0_480_177",
+      "label": "Отчество пациента",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.403023,
+        "y": 0.091449,
+        "width": 0.233417,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "sex",
+      "label": "Пол пациента",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.677859,
+        "y": 0.09273,
+        "width": 0.016789,
+        "height": 0.011128
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "auto_p0_933_177",
+      "label": "Дата рождения",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.783375,
+        "y": 0.091449,
+        "width": 0.130982,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "auto_p0_565_204",
+      "label": "Отношение к работе",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.474391,
+        "y": 0.107482,
+        "width": 0.442485,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "auto_p0_463_259",
+      "label": "Регион регистрации",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.388749,
+        "y": 0.140143,
+        "width": 0.528967,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "auto_p0_554_287",
+      "label": "Населённый пункт",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.465155,
+        "y": 0.15677,
+        "width": 0.453401,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "auto_p0_457_314",
+      "label": "Улица",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.383711,
+        "y": 0.172803,
+        "width": 0.281276,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "auto_p0_840_314",
+      "label": "Дом",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.70529,
+        "y": 0.172803,
+        "width": 0.0445,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "auto_p0_944_314",
+      "label": "Корпус",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.792611,
+        "y": 0.172803,
+        "width": 0.0445,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "auto_p0_1040_314",
+      "label": "Квартира",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.873216,
+        "y": 0.172803,
+        "width": 0.0445,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "auto_p0_496_369",
+      "label": "Вид полиса ОМС",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.416457,
+        "y": 0.205463,
+        "width": 0.303107,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "auto_p0_921_369",
+      "label": "Серия полиса",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.7733,
+        "y": 0.205463,
+        "width": 0.0445,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "auto_p0_1040_369",
+      "label": "Номер полиса",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.873216,
+        "y": 0.205463,
+        "width": 0.0445,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "auto_p0_503_397",
+      "label": "Регион СМО",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.422334,
+        "y": 0.22209,
+        "width": 0.497061,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "auto_p0_568_424",
+      "label": "Страховая компания",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.47691,
+        "y": 0.238124,
+        "width": 0.442485,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "auto_p0_523_479",
+      "label": "Вид удостоверения личности",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.439127,
+        "y": 0.270784,
+        "width": 0.189757,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "auto_p0_813_479",
+      "label": "Серия удостоверения личности",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.68262,
+        "y": 0.270784,
+        "width": 0.077246,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "auto_p0_970_479",
+      "label": "Номер удостоверения личности",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.814442,
+        "y": 0.270784,
+        "width": 0.104114,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "auto_p0_989_519",
+      "label": "Номер пробирки",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.83106,
+        "y": 0.296736,
+        "width": 0.080797,
+        "height": 0.028932
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "auto_p0_522_574",
+      "label": "Код диагноза",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.438287,
+        "y": 0.330166,
+        "width": 0.168766,
+        "height": 0.010095
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "auto_p0_856_574",
+      "label": "Особые отметки",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.718724,
+        "y": 0.330166,
+        "width": 0.190596,
+        "height": 0.010095
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "auto_p0_474_618",
+      "label": "Диагноз",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.397985,
+        "y": 0.353325,
+        "width": 0.518052,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "auto_p0_506_641",
+      "label": "Диагноз — продолжение",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.33893,
+        "y": 0.367953,
+        "width": 0.389297,
+        "height": 0.010386
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "auto_p0_509_675",
+      "label": "Дата выдачи направления",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.427372,
+        "y": 0.387173,
+        "width": 0.13602,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "auto_p0_509_709",
+      "label": "Дата пробы",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.427372,
+        "y": 0.407363,
+        "width": 0.13602,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "auto_p0_509_743",
+      "label": "Время пробы",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.427372,
+        "y": 0.427553,
+        "width": 0.13602,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "doctor",
+      "label": "Табельный номер и ФИО врача",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.590766,
+        "y": 0.417656,
+        "width": 0.142707,
+        "height": 0.011869
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "doctor_stamp",
+      "label": "Печать врача",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.693599,
+        "y": 0.393917,
+        "width": 0.039874,
+        "height": 0.020772
+      },
+      "kind": "protected",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "barcode",
+      "label": "Зона штрих-этикетки",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.741868,
+        "y": 0.382047,
+        "width": 0.182581,
+        "height": 0.068991
+      },
+      "kind": "protected",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "pregnancy",
+      "label": "Срок беременности, недель",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.678909,
+        "y": 0.308605,
+        "width": 0.020986,
+        "height": 0.017062
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "cycle_other",
+      "label": "Фаза цикла: дополнительная отметка",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.710388,
+        "y": 0.308605,
+        "width": 0.020986,
+        "height": 0.017062
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "cycle0",
+      "label": "Фолликулярная фаза",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.418678,
+        "y": 0.307864,
+        "width": 0.023085,
+        "height": 0.01632
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "cycle1",
+      "label": "Овуляция",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.478489,
+        "y": 0.307864,
+        "width": 0.023085,
+        "height": 0.01632
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "cycle2",
+      "label": "Лютеиновая фаза",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.536201,
+        "y": 0.307864,
+        "width": 0.023085,
+        "height": 0.01632
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "cycle3",
+      "label": "Менопауза",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.609654,
+        "y": 0.307864,
+        "width": 0.023085,
+        "height": 0.01632
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "test_1",
+      "label": "№ 1. Определение РНК вируса гепатита A (Hepatitis A virus) в крови методом ПЦР",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.102833,
+        "y": 0.510386,
+        "width": 0.011542,
+        "height": 0.00816
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "test_3",
+      "label": "№ 3. Определение ДНК вируса гепатита B в крови методом ПЦР с использованием гибридизационно-флюоресцентной детекции",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.102833,
+        "y": 0.533383,
+        "width": 0.011542,
+        "height": 0.00816
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "test_4",
+      "label": "№ 4. Количественное определение ДНК вируса гепатита В методом полимеразной цепной рекции",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.102833,
+        "y": 0.567507,
+        "width": 0.011542,
+        "height": 0.00816
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "test_6",
+      "label": "№ 6. Определение РНК вируса гепатита С в крови методом полимеразной цепной реакции (последующее исследование)",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.102833,
+        "y": 0.601632,
+        "width": 0.011542,
+        "height": 0.00816
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "test_7",
+      "label": "№ 7. Определение генотипа вируса гепатита C (Hepatitis C virus)",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.102833,
+        "y": 0.635757,
+        "width": 0.011542,
+        "height": 0.00816
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "test_9",
+      "label": "№ 9. Количественное определение РНК вируса гепатита С методом полимеразной цепной рекции",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.102833,
+        "y": 0.659496,
+        "width": 0.011542,
+        "height": 0.00816
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "test_10",
+      "label": "№ 10. Определение РНК вируса гепатита D (Hepatitis D virus) в крови методом ПЦР, качественное исследование",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.102833,
+        "y": 0.69362,
+        "width": 0.011542,
+        "height": 0.00816
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "test_11",
+      "label": "№ 11. Определение РНК вируса гепатита G в крови методом ПЦР",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.102833,
+        "y": 0.727745,
+        "width": 0.011542,
+        "height": 0.00816
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "test_20",
+      "label": "№ 20. Определение ДНК микоплазмы (Mycoplasma hominis) в плазме крови методом ПЦР",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.102833,
+        "y": 0.764095,
+        "width": 0.011542,
+        "height": 0.00816
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "test_29",
+      "label": "№ 29. Определение ДНК грибов рода Candida albicans в спинномозговой ждкости методом ПЦР (последующее исследование)",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.102833,
+        "y": 0.800445,
+        "width": 0.011542,
+        "height": 0.00816
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "test_30",
+      "label": "№ 30. Определение ДНК Candida albicans в моче методом ПЦР",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.102833,
+        "y": 0.83457,
+        "width": 0.011542,
+        "height": 0.00816
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "test_31",
+      "label": "№ 31. Определение ДНК вируса простого герпеса 1,2 (Herpes simplex virus 1,2) в крови, методом ПЦР в режиме real time",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.102833,
+        "y": 0.87092,
+        "width": 0.011542,
+        "height": 0.00816
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "test_34",
+      "label": "№ 34. Определение ДНК вируса простого герпеса 1 и 2 типов (Herpes simplex virus types 1, 2) в моче методом ПЦР",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.527807,
+        "y": 0.497033,
+        "width": 0.013641,
+        "height": 0.00816
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "test_37",
+      "label": "№ 37. Определение ДНК вируса герпеса 6 типа (HHV6) методом ПЦР в периферич. и пуповинной крови, качественное исследование",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.527807,
+        "y": 0.531157,
+        "width": 0.013641,
+        "height": 0.00816
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "test_39",
+      "label": "№ 39. Определение ДНК герпеса 6 типа в биологическом материале методом полимеразной цепной реакции (последующее исследование)",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.527807,
+        "y": 0.565282,
+        "width": 0.013641,
+        "height": 0.00816
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "test_40",
+      "label": "№ 40. Определение ДНК Cytomegalovirus методом ПЦР в периферической и пуповинной крови, качественное исследование",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.527807,
+        "y": 0.609792,
+        "width": 0.013641,
+        "height": 0.00816
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "test_41",
+      "label": "№ 41. Определение ДНК цитомегаловируса (Cytomegalovirus) в спинномозговой жидкости методом ПЦР, качественное исследование",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.527807,
+        "y": 0.654303,
+        "width": 0.013641,
+        "height": 0.00816
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "test_42",
+      "label": "№ 42. Определение ДНК цитомегаловируса в биологическом материале методом ПЦР (последующее исследование)",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.527807,
+        "y": 0.688427,
+        "width": 0.013641,
+        "height": 0.00816
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "test_45",
+      "label": "№ 45. Определение ДНК вируса Эпштейна-Барр в плазме крови методом полимеразной цепной реакции (последующее исследование)",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.527807,
+        "y": 0.735905,
+        "width": 0.013641,
+        "height": 0.00816
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "test_51",
+      "label": "№ 51. Молекулярно-биологическое исследование отделяемого из цервикального канала на вирус папилломы человека (Papilloma virus)",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.527807,
+        "y": 0.782641,
+        "width": 0.013641,
+        "height": 0.00816
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "test_54",
+      "label": "№ 54. Определение ДНК нейссерий (N.meningitidis) в спинномозговой жидкости методом ПЦР (последующее исследование)",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.527807,
+        "y": 0.830119,
+        "width": 0.013641,
+        "height": 0.00816
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "test_55",
+      "label": "№ 55. Определение ДНК нейссерий ( Neisseria meningitidis) в крови методом ПЦР (последующее исследование)",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.527807,
+        "y": 0.863501,
+        "width": 0.013641,
+        "height": 0.00816
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "test_56",
+      "label": "№ 56. Определение ДНК пневмококка (Streptococcus pneumoniae) в крови методом ПЦР",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.102833,
+        "y": 0.080861,
+        "width": 0.011542,
+        "height": 0.00816
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "test_57",
+      "label": "№ 57. Определение ДНК пневмококка (Streptococcus pneumoniae) в спинномозговой жидкости методом ПЦР",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.102833,
+        "y": 0.103858,
+        "width": 0.011542,
+        "height": 0.00816
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "test_58",
+      "label": "№ 58. Определение ДНК гемофильной палочки (Haemophilus influenzae) в крови методом ПЦР (последующее исследование)",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.102833,
+        "y": 0.137982,
+        "width": 0.011542,
+        "height": 0.00816
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "test_59",
+      "label": "№ 59. Определение ДНК гемофильной палочки (Haemophilus influenzae) в спинномозговой жидкости методом ПЦР",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.102833,
+        "y": 0.172107,
+        "width": 0.011542,
+        "height": 0.00816
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "test_60",
+      "label": "№ 60. Определение ДНК микоплазмы ( Mycoplasma pneumoniae) в мокроте методом полимеразной цепной реакции",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.102833,
+        "y": 0.218843,
+        "width": 0.011542,
+        "height": 0.00816
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "test_61",
+      "label": "№ 61. Определение микобактерий туберкулеза (Mycobacterium tuberculosis) в биологическом материале методом ПЦР",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.102833,
+        "y": 0.26632,
+        "width": 0.011542,
+        "height": 0.00816
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "test_63",
+      "label": "№ 63. Определение ДНК Helicobacter pylori в биологическом материале методом полимеразной цепной реакции",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.527807,
+        "y": 0.093472,
+        "width": 0.013641,
+        "height": 0.00816
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "test_64",
+      "label": "№ 64. Определение ДНК токсоплазмы (Toxoplasma gondii) в спинномозговой жидкости методом ПЦР",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.527807,
+        "y": 0.14095,
+        "width": 0.013641,
+        "height": 0.00816
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "test_65",
+      "label": "№ 65. Определение ДНК токсоплазмы (Toxoplasma gondii) методом ПЦР в периферической и пуповинной крови",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.527807,
+        "y": 0.174332,
+        "width": 0.013641,
+        "height": 0.00816
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "test_66",
+      "label": "№ 66. Определение РНК бореллий (Borrelia burgdorferi) в крови методом полимеразной цепной реакции",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.527807,
+        "y": 0.22181,
+        "width": 0.013641,
+        "height": 0.00816
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "test_67",
+      "label": "№ 67. Определение РНК бореллий (Borrelia burgdorferi) в спинномозговой жидкости методом полимеразной цепной реакции",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.527807,
+        "y": 0.255935,
+        "width": 0.013641,
+        "height": 0.00816
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "test_68",
+      "label": "№ 68. Определение РНК вируса лихорадки Западного Нила в крови методом полимеразной цепной реакции",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.527807,
+        "y": 0.302671,
+        "width": 0.013641,
+        "height": 0.00816
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "test_69",
+      "label": "№ 69. Определение РНК вируса Западного Нила (West Nile virus) спинномозговой жидкости методом ПЦР",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.527807,
+        "y": 0.336795,
+        "width": 0.013641,
+        "height": 0.00816
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    }
+  ]
+}

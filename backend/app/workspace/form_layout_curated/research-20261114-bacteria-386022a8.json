@@ -1,0 +1,1078 @@
+{
+  "pdf_sha256": "63cfe0b2ffa2af4581e92a68810389812a8831d60686d45b593b91eacbba6642",
+  "revision": 2,
+  "fields": [
+    {
+      "id": "surname",
+      "label": "Фамилия пациента",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.146905,
+        "y": 0.114985,
+        "width": 0.281217,
+        "height": 0.013353
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "auto_p0_691_217",
+      "label": "День рождения",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.579224,
+        "y": 0.114243,
+        "width": 0.027282,
+        "height": 0.013353
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "auto_p0_733_217",
+      "label": "Месяц рождения",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.613851,
+        "y": 0.114243,
+        "width": 0.028332,
+        "height": 0.013353
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "auto_p0_776_217",
+      "label": "Год рождения",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.649528,
+        "y": 0.114243,
+        "width": 0.058762,
+        "height": 0.013353
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "auto_p0_129_280",
+      "label": "Имя пациента",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.10808,
+        "y": 0.152819,
+        "width": 0.278069,
+        "height": 0.012611
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "patronymic",
+      "label": "Отчество пациента",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.151102,
+        "y": 0.19362,
+        "width": 0.281217,
+        "height": 0.013353
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "icd_a",
+      "label": "Код диагноза: первая часть",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.535152,
+        "y": 0.194362,
+        "width": 0.056663,
+        "height": 0.012611
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "icd_b",
+      "label": "Код диагноза: вторая часть",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.594963,
+        "y": 0.195104,
+        "width": 0.028332,
+        "height": 0.013353
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "sample_day",
+      "label": "День взятия крови",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.571878,
+        "y": 0.154303,
+        "width": 0.028332,
+        "height": 0.011869
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "sample_month",
+      "label": "Месяц взятия крови",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.608604,
+        "y": 0.154303,
+        "width": 0.027282,
+        "height": 0.011869
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "sample_year",
+      "label": "Год взятия крови",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.642183,
+        "y": 0.154303,
+        "width": 0.059811,
+        "height": 0.011869
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "sample_hours",
+      "label": "Часы взятия крови",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.751312,
+        "y": 0.154303,
+        "width": 0.035677,
+        "height": 0.011869
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "sample_minutes",
+      "label": "Минуты взятия крови",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.826863,
+        "y": 0.154303,
+        "width": 0.038825,
+        "height": 0.011869
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "auto_p0_126_413",
+      "label": "ФИО врача",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.105793,
+        "y": 0.231591,
+        "width": 0.223342,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "auto_p0_632_413",
+      "label": "Отделение",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.530647,
+        "y": 0.231591,
+        "width": 0.224181,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "auto_p0_229_454",
+      "label": "Номер направления",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.192275,
+        "y": 0.255938,
+        "width": 0.132662,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "auto_p0_579_454",
+      "label": "Дата направления: день",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.486146,
+        "y": 0.255938,
+        "width": 0.041982,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "auto_p0_638_454",
+      "label": "Дата направления: месяц",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.535684,
+        "y": 0.255938,
+        "width": 0.042821,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "auto_p0_698_454",
+      "label": "Дата направления: год",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.586062,
+        "y": 0.255938,
+        "width": 0.041982,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "auto_p0_347_509",
+      "label": "ЛПУ, выдавшее направление",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.291168,
+        "y": 0.288599,
+        "width": 0.641662,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "sex_f",
+      "label": "Пол: женский",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.768101,
+        "y": 0.120178,
+        "width": 0.009444,
+        "height": 0.006677
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "sex_m",
+      "label": "Пол: мужской",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.83001,
+        "y": 0.120178,
+        "width": 0.009444,
+        "height": 0.006677
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "urgent",
+      "label": "Срочно",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.709339,
+        "y": 0.195104,
+        "width": 0.013641,
+        "height": 0.009644
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "swabs_1",
+      "label": "А26.08.001Исследование слизи и пленок с миндалин на",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.071354,
+        "y": 0.39095,
+        "width": 0.012592,
+        "height": 0.008902
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "swabs_2",
+      "label": "A26.08.001.001 Исследование слизи и пленок из",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.071354,
+        "y": 0.441395,
+        "width": 0.012592,
+        "height": 0.008902
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "swabs_3",
+      "label": "А26.08.005 Исследование слизи с миндалин и задней",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.071354,
+        "y": 0.482196,
+        "width": 0.012592,
+        "height": 0.008902
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "swabs_4",
+      "label": "А26.30.004Определение чувствительности к АБ и",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.071354,
+        "y": 0.538576,
+        "width": 0.012592,
+        "height": 0.008902
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "swabs_5",
+      "label": "А26.08.006 Исследование смывов из околоносовых",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.071354,
+        "y": 0.579377,
+        "width": 0.012592,
+        "height": 0.008902
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "swabs_6",
+      "label": "А26.01.001Исследование гнойного отделяемого на",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.071354,
+        "y": 0.635757,
+        "width": 0.012592,
+        "height": 0.008902
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "swabs_7",
+      "label": "А26.09.010Исследование мокроты на аэробные и",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.071354,
+        "y": 0.676558,
+        "width": 0.012592,
+        "height": 0.008902
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "swabs_8",
+      "label": "А26.02.001Исследование раневого отделяемого на",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.071354,
+        "y": 0.717359,
+        "width": 0.012592,
+        "height": 0.008902
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "swabs_9",
+      "label": "А26.04.004 Исследование синовиальной жидкости на робные и факультативно-анаэробные микроорганизмы",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.071354,
+        "y": 0.755193,
+        "width": 0.012592,
+        "height": 0.008902
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "swabs_10",
+      "label": "А26.26.004 Исследование отделяемого кон юнкти вы",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.071354,
+        "y": 0.790059,
+        "width": 0.012592,
+        "height": 0.008902
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "swabs_11",
+      "label": "А26.28.003Исследование мочи на аэробные и",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.071354,
+        "y": 0.846439,
+        "width": 0.012592,
+        "height": 0.008902
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "cultures_1",
+      "label": "А26.19.001 Исследование кала на возбудителя",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.506821,
+        "y": 0.358309,
+        "width": 0.012592,
+        "height": 0.008902
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "cultures_2",
+      "label": "А26.19.002 Исследование кала на тифозно-",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.506821,
+        "y": 0.399852,
+        "width": 0.012592,
+        "height": 0.008902
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "cultures_3",
+      "label": "А26.05.001 Исследование крови на стерильность",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.506821,
+        "y": 0.439911,
+        "width": 0.012592,
+        "height": 0.008902
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "cultures_4",
+      "label": "А26.19.008 Исследование кала на аэробные и",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.506821,
+        "y": 0.465134,
+        "width": 0.012592,
+        "height": 0.008902
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "cultures_5",
+      "label": "А26.08.007.001Исследование на носительство",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.506821,
+        "y": 0.505935,
+        "width": 0.012592,
+        "height": 0.008902
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "cultures_6",
+      "label": "А26.20.008 Исследование отделяемого женских",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.506821,
+        "y": 0.546736,
+        "width": 0.012592,
+        "height": 0.008902
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "cultures_7",
+      "label": "А26.21.006 Исследование отделяемого секрета",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.506821,
+        "y": 0.603116,
+        "width": 0.012592,
+        "height": 0.008902
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "cultures_8",
+      "label": "А26.25.001 Исследование отделяемого из ушей на",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.506821,
+        "y": 0.659496,
+        "width": 0.012592,
+        "height": 0.008902
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "serologyA_1",
+      "label": "РПГА с иерсиниозным диагностикумом 0-3",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.06191,
+        "y": 0.114243,
+        "width": 0.012592,
+        "height": 0.008902
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "serologyA_2",
+      "label": "РПГА с иерсиниозным диагностикумом 0-9",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.06191,
+        "y": 0.136499,
+        "width": 0.012592,
+        "height": 0.008902
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "serologyA_3",
+      "label": "РПГА с псевдотуберкулезным диагностикумом",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.06191,
+        "y": 0.158012,
+        "width": 0.012592,
+        "height": 0.008902
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "serologyA_4",
+      "label": "РПГА с шигеллезным диагностикумом (S. sonnei, flexnerei)",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.06191,
+        "y": 0.180267,
+        "width": 0.012592,
+        "height": 0.008902
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "serologyB_1",
+      "label": "РПГА с сальмонеллезным диагностикумом (о- нтигенным)",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.506821,
+        "y": 0.114243,
+        "width": 0.012592,
+        "height": 0.008902
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "serologyB_2",
+      "label": "РПГА с Vi- диагностикумом (брюшной тиф)",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.506821,
+        "y": 0.149852,
+        "width": 0.012592,
+        "height": 0.008902
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "serologyB_3",
+      "label": "РА с бруцеллезным диагностикумом",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.506821,
+        "y": 0.171365,
+        "width": 0.012592,
+        "height": 0.008902
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "serologyB_4",
+      "label": "РА с паракоклюшным диагностикумом",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.506821,
+        "y": 0.19362,
+        "width": 0.012592,
+        "height": 0.008902
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "ifaA_1",
+      "label": "А26.06.016 Определение антител классов М, G ( IgM,",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.06191,
+        "y": 0.329377,
+        "width": 0.012592,
+        "height": 0.008902
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "ifaA_2",
+      "label": "А26.06.017 Определение антител классов М, G ( IgM,",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.06191,
+        "y": 0.385757,
+        "width": 0.012592,
+        "height": 0.008902
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "ifaA_3",
+      "label": "А26.06.018 Определение антител классов М, G ( IgM,",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.06191,
+        "y": 0.442136,
+        "width": 0.012592,
+        "height": 0.008902
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "ifaA_4",
+      "label": "А26.06.022 Определение антител классов М, G( IgM,",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.06191,
+        "y": 0.498516,
+        "width": 0.012592,
+        "height": 0.008902
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "ifaA_5",
+      "label": "А26.06.028 Определение антител классов М, G( IgM,",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.06191,
+        "y": 0.554896,
+        "width": 0.012592,
+        "height": 0.008902
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "ifaA_6",
+      "label": "А26.06.029 Определение антител к капсидному антигену",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.06191,
+        "y": 0.611276,
+        "width": 0.012592,
+        "height": 0.008902
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "ifaA_7",
+      "label": "А26.06.030 Определение антител к ранним белкам",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.06191,
+        "y": 0.668398,
+        "width": 0.012592,
+        "height": 0.008902
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "ifaA_8",
+      "label": "А26.06.031Определение антител к ядерному антигену",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.06191,
+        "y": 0.725519,
+        "width": 0.012592,
+        "height": 0.008902
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "ifaB_1",
+      "label": "А26.06.032 Определение антител к лямблиям в крови",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.511018,
+        "y": 0.329377,
+        "width": 0.012592,
+        "height": 0.008902
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "ifaB_2",
+      "label": "А26.06.045 Определение антител классов М, G (IgM,",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.511018,
+        "y": 0.353858,
+        "width": 0.012592,
+        "height": 0.008902
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "ifaB_3",
+      "label": "А26.06.057 Определение антител классов М, G (IgM,",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.511018,
+        "y": 0.410979,
+        "width": 0.012592,
+        "height": 0.008902
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "ifaB_4",
+      "label": "А26.06.062 Определение антител к возбудителю",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.511018,
+        "y": 0.467359,
+        "width": 0.012592,
+        "height": 0.008902
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "ifaB_5",
+      "label": "А26.06.062.01Определение антител класса G (IgG) к",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.511018,
+        "y": 0.508902,
+        "width": 0.012592,
+        "height": 0.008902
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "ifaB_6",
+      "label": "А26.06.072 Определение антител класса А,G (IgA, IgG) к",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.511018,
+        "y": 0.548961,
+        "width": 0.012592,
+        "height": 0.008902
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "ifaB_7",
+      "label": "А26.06.080Определение антител к токсокаре собак",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.511018,
+        "y": 0.589763,
+        "width": 0.012592,
+        "height": 0.008902
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "ifaB_8",
+      "label": "А26.06.081Определение антител классов М, G( IgM, IgG)",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.511018,
+        "y": 0.630564,
+        "width": 0.012592,
+        "height": 0.008902
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "ifaB_9",
+      "label": "А26.06.103Определение антител классов А, G ( IgА, IgG)",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.511018,
+        "y": 0.686944,
+        "width": 0.012592,
+        "height": 0.008902
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    }
+  ]
+}

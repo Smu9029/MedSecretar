@@ -1,0 +1,774 @@
+{
+  "pdf_sha256": "ed779a1d5f739570bfd7503386e7b88b4745c49476f9ac3125c3db803fa6cec8",
+  "revision": 2,
+  "fields": [
+    {
+      "id": "auto_p0_883_217",
+      "label": "Заказчик",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.728115,
+        "y": 0.11347,
+        "width": 0.212152,
+        "height": 0.012445
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "barcode",
+      "label": "Зона штрихкода",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.421215,
+        "y": 0.051245,
+        "width": 0.195675,
+        "height": 0.075403
+      },
+      "kind": "protected",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "surname",
+      "label": "Фамилия",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.171988,
+        "y": 0.185944,
+        "width": 0.355304,
+        "height": 0.018302
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "name",
+      "label": "Имя",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.171988,
+        "y": 0.206442,
+        "width": 0.355304,
+        "height": 0.01757
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "patronymic",
+      "label": "Отчество",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.171988,
+        "y": 0.226208,
+        "width": 0.355304,
+        "height": 0.018302
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "birth_day",
+      "label": "День рождения",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.171988,
+        "y": 0.245974,
+        "width": 0.039135,
+        "height": 0.018302
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "birth_month",
+      "label": "Месяц рождения",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.234809,
+        "y": 0.245974,
+        "width": 0.039135,
+        "height": 0.018302
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "birth_year",
+      "label": "Год рождения",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.298661,
+        "y": 0.245974,
+        "width": 0.081359,
+        "height": 0.018302
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "diagnosis",
+      "label": "Диагноз",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.171988,
+        "y": 0.300146,
+        "width": 0.355304,
+        "height": 0.01757
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "weeks",
+      "label": "Неделя беременности",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.170958,
+        "y": 0.339678,
+        "width": 0.040165,
+        "height": 0.01757
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "cycle_day",
+      "label": "День цикла",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.298661,
+        "y": 0.339678,
+        "width": 0.038105,
+        "height": 0.01757
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "weight",
+      "label": "Вес",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.171988,
+        "y": 0.359444,
+        "width": 0.039135,
+        "height": 0.018302
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "height",
+      "label": "Рост",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.256437,
+        "y": 0.359444,
+        "width": 0.060762,
+        "height": 0.018302
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "phone",
+      "label": "Номер телефона пациента",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.649846,
+        "y": 0.199854,
+        "width": 0.291452,
+        "height": 0.01757
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "email",
+      "label": "Электронная почта",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.649846,
+        "y": 0.220351,
+        "width": 0.291452,
+        "height": 0.01757
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "email_more",
+      "label": "Электронная почта — продолжение",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.649846,
+        "y": 0.240117,
+        "width": 0.291452,
+        "height": 0.01757
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "doctor",
+      "label": "ФИО врача",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.649846,
+        "y": 0.259883,
+        "width": 0.291452,
+        "height": 0.01757
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "doctor_phone",
+      "label": "Контактный номер врача",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.649846,
+        "y": 0.279649,
+        "width": 0.291452,
+        "height": 0.018302
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "icd",
+      "label": "Код по МКБ",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.649846,
+        "y": 0.299414,
+        "width": 0.291452,
+        "height": 0.018302
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "medicines",
+      "label": "Принимаемые препараты",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.649846,
+        "y": 0.319912,
+        "width": 0.291452,
+        "height": 0.018302
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "day",
+      "label": "День взятия образца",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.649846,
+        "y": 0.359444,
+        "width": 0.039135,
+        "height": 0.01757
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "month",
+      "label": "Месяц взятия образца",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.712667,
+        "y": 0.359444,
+        "width": 0.039135,
+        "height": 0.01757
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "year",
+      "label": "Год взятия образца",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.775489,
+        "y": 0.359444,
+        "width": 0.038105,
+        "height": 0.01757
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "hour",
+      "label": "Час взятия образца",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.839341,
+        "y": 0.359444,
+        "width": 0.039135,
+        "height": 0.01757
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "minute",
+      "label": "Минута взятия образца",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.903193,
+        "y": 0.359444,
+        "width": 0.038105,
+        "height": 0.01757
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "auto_p0_918_699",
+      "label": "Подпись пациента",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.756178,
+        "y": 0.396016,
+        "width": 0.185338,
+        "height": 0.012888
+      },
+      "kind": "protected",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "biopsy_previous",
+      "label": "Номер и дата первичной биопсии",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.566426,
+        "y": 0.499268,
+        "width": 0.374871,
+        "height": 0.01757
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "auto_p0_74_1057",
+      "label": "Клинические данные",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.058702,
+        "y": 0.604685,
+        "width": 0.882595,
+        "height": 0.100293
+      },
+      "kind": "multiline",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "sms",
+      "label": "Согласие на SMS-оповещение",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.649846,
+        "y": 0.185944,
+        "width": 0.017508,
+        "height": 0.012445
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "menopause",
+      "label": "Менопауза",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.424305,
+        "y": 0.339678,
+        "width": 0.018538,
+        "height": 0.013177
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "cycle_absent",
+      "label": "Отсутствие цикла",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.508754,
+        "y": 0.339678,
+        "width": 0.018538,
+        "height": 0.013177
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "prep",
+      "label": "Предупреждён о правилах подготовки",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.057673,
+        "y": 0.396779,
+        "width": 0.016478,
+        "height": 0.011713
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "labeled",
+      "label": "Пробирки промаркированы в присутствии пациента",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.30999,
+        "y": 0.396779,
+        "width": 0.016478,
+        "height": 0.011713
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "read",
+      "label": "С данными бланка ознакомлен",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.494336,
+        "y": 0.396779,
+        "width": 0.016478,
+        "height": 0.011713
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "biopsy_1",
+      "label": "Биопсия первичная",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.057673,
+        "y": 0.502196,
+        "width": 0.017508,
+        "height": 0.012445
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "biopsy_2",
+      "label": "Биопсия вторичная",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.192585,
+        "y": 0.502196,
+        "width": 0.017508,
+        "height": 0.012445
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "method0",
+      "label": "Эндоскопическая",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.057673,
+        "y": 0.54978,
+        "width": 0.017508,
+        "height": 0.012445
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "method1",
+      "label": "Пункционная",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.192585,
+        "y": 0.54978,
+        "width": 0.017508,
+        "height": 0.012445
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "method2",
+      "label": "Аспирационная",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.326468,
+        "y": 0.54978,
+        "width": 0.017508,
+        "height": 0.012445
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "method3",
+      "label": "Инцизионная",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.46241,
+        "y": 0.54978,
+        "width": 0.017508,
+        "height": 0.012445
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "method4",
+      "label": "Операционная",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.597322,
+        "y": 0.54978,
+        "width": 0.017508,
+        "height": 0.012445
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "method5",
+      "label": "Самопроизвольно отделившиеся фрагменты ткани",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.731205,
+        "y": 0.54978,
+        "width": 0.017508,
+        "height": 0.012445
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "path0",
+      "label": "12-100: биопсийный материал",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.063852,
+        "y": 0.740117,
+        "width": 0.014418,
+        "height": 0.010249
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "path1",
+      "label": "12-560: гинекологический материал",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.063852,
+        "y": 0.77306,
+        "width": 0.014418,
+        "height": 0.010249
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "path2",
+      "label": "12-110: операционный материал",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.063852,
+        "y": 0.806003,
+        "width": 0.014418,
+        "height": 0.010249
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "path3",
+      "label": "12-220: пункционный материал",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.063852,
+        "y": 0.838946,
+        "width": 0.014418,
+        "height": 0.010249
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "path4",
+      "label": "12-570: эндоскопический материал",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.063852,
+        "y": 0.871889,
+        "width": 0.014418,
+        "height": 0.010249
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "path5",
+      "label": "12-580: эндоскопический материал ЖКТ при воспалительных заболеваниях",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.063852,
+        "y": 0.905564,
+        "width": 0.014418,
+        "height": 0.010249
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    }
+  ]
+}

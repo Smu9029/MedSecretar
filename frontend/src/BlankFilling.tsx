@@ -18,6 +18,8 @@ import PDFPreview, { type PDFPreviewHandle } from "./PDFPreview";
 import {
   boxesOverlap,
   isManualField,
+  isToggleField,
+  toggleFormValue,
   upgradeFormTemplate,
   type FormDraft,
   type FormField,
@@ -145,6 +147,7 @@ export default function BlankFilling({
       template: {
         ...previous.template,
         fields,
+        paper_metrics: layoutChanged ? undefined : previous.template.paper_metrics,
         layout_reviewed: layoutChanged
           ? false
           : previous.template.layout_reviewed,
@@ -531,7 +534,7 @@ export default function BlankFilling({
                 <label
                   className={
                     "field studio-entry-field " +
-                    (field.kind === "checkbox" ? "is-checkbox" : "")
+                    (isToggleField(field) ? "is-checkbox" : "")
                   }
                   key={field.id}
                 >
@@ -544,7 +547,7 @@ export default function BlankFilling({
                       </small>
                     ) : null}
                   </span>
-                  {field.kind === "checkbox" ? (
+                  {isToggleField(field) ? (
                     <input
                       id={"entry-" + field.id}
                       type="checkbox"
@@ -553,7 +556,7 @@ export default function BlankFilling({
                       onChange={(event) =>
                         edit(current.current!.template.fields, {
                           ...current.current!.values,
-                          [field.id]: event.target.checked,
+                          ...toggleFormValue(current.current!.template.fields, field, event.target.checked),
                         })
                       }
                     />
@@ -658,7 +661,7 @@ export default function BlankFilling({
                   <L text="Все поля" />
                 </button>
                 <label htmlFor="studio-field-value">{field.label}</label>
-                {field.kind === "checkbox" ? (
+                {isToggleField(field) ? (
                   <input
                     id="studio-field-value"
                     aria-label={field.label}
@@ -668,7 +671,7 @@ export default function BlankFilling({
                     onChange={(e) =>
                       edit(draft.template.fields, {
                         ...draft.values,
-                        [field.id]: e.target.checked,
+                        ...toggleFormValue(draft.template.fields, field, e.target.checked),
                       })
                     }
                   />
@@ -829,6 +832,7 @@ export default function BlankFilling({
           <PDFPreview
             ref={pdf}
             fitPages
+            paperMetrics={draft.template.paper_metrics}
             zoomed={preview ? previewZoom : true}
             onZoom={preview ? () => setPreviewZoom(!previewZoom) : undefined}
             pageScale={pageScale}
@@ -855,12 +859,14 @@ export default function BlankFilling({
             editFields={!preview}
             fieldsDisabled={busy}
             layoutMode={moving}
-            onChangeFieldValue={(id, value) =>
-              edit(current.current!.template.fields, {
-                ...current.current!.values,
-                [id]: value,
-              })
-            }
+            onChangeFieldValue={(id, value) => {
+              const { template, values } = current.current!;
+              const field = template.fields.find((item) => item.id === id);
+              const updates = field && typeof value === "boolean"
+                ? toggleFormValue(template.fields, field, value)
+                : { [id]: value };
+              edit(template.fields, { ...values, ...updates });
+            }}
             onChangeFieldBox={(id, box) => {
               const d = current.current!;
               const f = d.template.fields.find((f) => f.id === id);

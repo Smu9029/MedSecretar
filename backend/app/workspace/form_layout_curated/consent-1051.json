@@ -1,0 +1,326 @@
+{
+  "pdf_sha256": "c5069c146e161d8e7fa9fe112ab3115215440a08a7229a22193e7329328c093d",
+  "revision": 2,
+  "fields": [
+    {
+      "id": "auto_p0_207_203",
+      "label": "Фамилия, имя, отчество гражданина или представителя",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.173804,
+        "y": 0.106888,
+        "width": 0.777498,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 7.9,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_629_257",
+      "label": "Дата рождения гражданина — год",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.453305,
+        "y": 0.13724,
+        "width": 0.104932,
+        "height": 0.014095
+      },
+      "kind": "text",
+      "font_size": 7.9,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_issuer_dob_day",
+      "label": "Дата рождения гражданина — день",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.110178,
+        "y": 0.137982,
+        "width": 0.037775,
+        "height": 0.014095
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_issuer_dob_month",
+      "label": "Дата рождения гражданина — месяц",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.16999,
+        "y": 0.137982,
+        "width": 0.271773,
+        "height": 0.014095
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_116_309",
+      "label": "Адрес регистрации гражданина или представителя",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.097397,
+        "y": 0.169834,
+        "width": 0.853904,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 7.9,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_390_363",
+      "label": "Адрес фактического проживания",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.327456,
+        "y": 0.2019,
+        "width": 0.623846,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 7.9,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_262_416",
+      "label": "Фамилия, имя, отчество пациента",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.219983,
+        "y": 0.233373,
+        "width": 0.731318,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 7.9,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_patient_dob_day",
+      "label": "Дата рождения пациента — день",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.109129,
+        "y": 0.272255,
+        "width": 0.038825,
+        "height": 0.012611
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_patient_dob_month_year",
+      "label": "Дата рождения пациента — месяц и год",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.167891,
+        "y": 0.272255,
+        "width": 0.436516,
+        "height": 0.012611
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_116_546",
+      "label": "Адрес фактического проживания пациента",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.097397,
+        "y": 0.31057,
+        "width": 0.853904,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 7.9,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_139_843",
+      "label": "Полное наименование медицинской организации",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.116709,
+        "y": 0.486936,
+        "width": 0.834593,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 7.9,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_403_897",
+      "label": "Должность и ФИО медицинского работника",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.338371,
+        "y": 0.519002,
+        "width": 0.61293,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 7.9,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_116_1294",
+      "label": "Лицо, которому передаются сведения — ФИО и телефон 1",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.097397,
+        "y": 0.754751,
+        "width": 0.853904,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 7.9,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_116_1348",
+      "label": "Лицо, которому передаются сведения — ФИО и телефон 2",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.097397,
+        "y": 0.786817,
+        "width": 0.853904,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 7.9,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_238_1413",
+      "label": "Подпись гражданина или представителя",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.093389,
+        "y": 0.823442,
+        "width": 0.133263,
+        "height": 0.014095
+      },
+      "kind": "protected",
+      "font_size": 7.9,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_issuer_fio_phone",
+      "label": "ФИО и телефон гражданина или представителя",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.236097,
+        "y": 0.823442,
+        "width": 0.714586,
+        "height": 0.014095
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_238_1465",
+      "label": "Подпись медицинского работника",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.093389,
+        "y": 0.854599,
+        "width": 0.133263,
+        "height": 0.014095
+      },
+      "kind": "protected",
+      "font_size": 7.9,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_995_1465",
+      "label": "Фамилия, имя, отчество медицинского работника",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.236097,
+        "y": 0.854599,
+        "width": 0.714586,
+        "height": 0.014095
+      },
+      "kind": "text",
+      "font_size": 7.9,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_845_1525",
+      "label": "Дата оформления — день",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.709488,
+        "y": 0.891924,
+        "width": 0.030227,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 7.9,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_910_1525",
+      "label": "Дата оформления — месяц и год",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.764064,
+        "y": 0.891924,
+        "width": 0.15869,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 7.9,
+      "max_length": 1000,
+      "required": false
+    }
+  ]
+}

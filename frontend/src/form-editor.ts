@@ -5,12 +5,29 @@ export type FormField = PDFOverlay & {
   max_length: number;
   required: boolean;
 };
+export function isToggleField(field: {kind: string}) {
+  return field.kind === "checkbox" || field.kind === "underline";
+}
+
+export function toggleFormValue(fields: FormField[], field: FormField, checked: boolean) {
+  const values: Record<string, boolean> = { [field.id]: checked };
+  if (checked && field.kind === "underline") {
+    const group = field.id.replace(/_\d+$/, "_");
+    for (const other of fields) {
+      if (other.id !== field.id && other.kind === "underline" && other.id.replace(/_\d+$/, "_") === group)
+        values[other.id] = false;
+    }
+  }
+  return values;
+}
+
 export type FormTemplate = {
   schema_version: string;
   form_id: string;
   pdf_sha256: string;
   template_sha256: string;
   layout_revision?: number;
+  paper_metrics?: Record<string, import("./PaperFieldInk").PaperMetric>;
   pages: { page: number; width: number; height: number; rotation: number }[];
   fields: FormField[];
   layout_reviewed: boolean;
@@ -92,5 +109,6 @@ export function upgradeFormTemplate(
     layout_revision: base.layout_revision,
     layout_reviewed: false,
     coverage: "preset_upgrade",
+    paper_metrics: undefined,
   };
 }

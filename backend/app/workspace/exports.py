@@ -1,16 +1,24 @@
 import re
 from datetime import date
 from io import BytesIO
-from pathlib import Path
+from uuid import uuid4
 from xml.sax.saxutils import escape
 from docx import Document
+from docx.opc.constants import RELATIONSHIP_TYPE as RT
+from docx.opc.packuri import PackURI
+from docx.opc.part import Part
+from docx.oxml import OxmlElement, parse_xml
+from docx.oxml.ns import qn
 from docx.shared import Pt, Cm
+from lxml.etree import tostring
 from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.lib import colors
 from reportlab.lib.styles import getSampleStyleSheet, ParagraphStyle
 from reportlab.lib.enums import TA_CENTER
 from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer
+
+from .paper_font import PAPER_FONT, PAPER_FONT_NAME
 
 TITLES = {'protocol':'Протокол приёма','referral':'Направление на исследование','attendance':'Справка о посещении'}
 FIELD_LABELS = {'complaints':'Жалобы','duration':'Длительность симптомов','history':'Анамнез','allergies':'Аллергии','medications':'Лекарства','research':'Результаты исследований'}
@@ -45,10 +53,42 @@ def sections(snapshot):
     if snapshot.get('notes'): rows.append(('Doctor’s notes' if en else 'Заметки врача',document_notes(snapshot['notes'])))
     return rows
 
+def embed_docx_font(doc):
+    font_table = doc.part.part_related_by(RT.FONT_TABLE)
+    fonts = parse_xml(font_table.blob)
+    key = uuid4()
+    data = PAPER_FONT.read_bytes()
+    # Word's obfuscated font format XORs the first 32 bytes with the reversed key.
+    prefix = bytes(value ^ byte for value, byte in zip(data[:32], key.bytes[::-1] * 2))
+    font_part = Part(
+        PackURI(f"/word/fonts/{key}.odttf"),
+        "application/vnd.openxmlformats-officedocument.obfuscatedFont",
+        prefix + data[32:],
+    )
+    font = OxmlElement("w:font")
+    font.set(qn("w:name"), PAPER_FONT_NAME)
+    regular = OxmlElement("w:embedRegular")
+    regular.set(qn("r:id"), font_table.relate_to(font_part, RT.FONT))
+    regular.set(qn("w:fontKey"), "{" + str(key).upper() + "}")
+    font.append(regular)
+    fonts.append(font)
+    font_table._blob = tostring(fonts)
+    doc.settings.element.insert_element_before(OxmlElement("w:embedTrueTypeFonts"), "w:defaultTabStop")
+
+
 def render_docx(snapshot):
     en=snapshot.get('language')=='en'; doc=Document()
     sec=doc.sections[0]; sec.top_margin=Cm(2); sec.bottom_margin=Cm(2); sec.left_margin=Cm(2.2);sec.right_margin=Cm(2.2)
-    style=doc.styles['Normal'];style.font.name='Arial';style.font.size=Pt(11)
+    for name in ("Normal", "Title", "Subtitle", "Footer"):
+        style = doc.styles[name]
+        style.font.name = PAPER_FONT_NAME
+        fonts = style.element.rPr.rFonts
+        for attribute in ("asciiTheme", "hAnsiTheme", "eastAsiaTheme", "cstheme"):
+            fonts.attrib.pop(qn("w:" + attribute), None)
+        fonts.set(qn("w:eastAsia"), PAPER_FONT_NAME)
+        fonts.set(qn("w:cs"), PAPER_FONT_NAME)
+    doc.styles["Normal"].font.size = Pt(11)
+    embed_docx_font(doc)
     doc.add_paragraph('EDUCATIONAL SAMPLE · NOT AN OFFICIAL DOCUMENT' if en else 'УЧЕБНЫЙ ОБРАЗЕЦ · НЕ ЯВЛЯЕТСЯ ОФИЦИАЛЬНЫМ ДОКУМЕНТОМ','Subtitle')
     doc.add_heading((EN_TITLES if en else TITLES)[snapshot['type']],0)
     for label,value in sections(snapshot):
@@ -59,10 +99,7 @@ def render_docx(snapshot):
 
 def register_font():
     if 'Priem' in pdfmetrics.getRegisteredFontNames():return
-    candidates=[Path(__file__).parent/'fonts'/'DejaVuSans.ttf',Path('/System/Library/Fonts/Supplemental/Arial.ttf'),Path('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf')]
-    font=next((p for p in candidates if p.exists()),None)
-    if not font:raise RuntimeError('Не найден шрифт PDF с поддержкой кириллицы. См. README.')
-    pdfmetrics.registerFont(TTFont('Priem',str(font)))
+    pdfmetrics.registerFont(TTFont("Priem", str(PAPER_FONT)))
 
 def render_pdf(snapshot):
     register_font();en=snapshot.get('language')=='en';out=BytesIO()

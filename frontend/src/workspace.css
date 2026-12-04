@@ -1,4 +1,12 @@
 /* Application surfaces. The public website keeps its own visual system. */
+@font-face {
+  font-family: "Priem Paper";
+  src: url("/workspace/api/fonts/paper-serif-2.1.5.ttf") format("truetype");
+  font-display: block;
+  font-weight: 400;
+  font-style: normal;
+}
+
 html[data-appearance] {
   color-scheme: light;
   --bg: #ffffff;
@@ -720,10 +728,12 @@ html[data-app-open] .app-shell .form-code {
 html[data-app-open] .app-shell .form-print {
   color: var(--ws-accent);
 }
-html[data-app-open] .app-shell .document-paper {
+html[data-app-open] .app-shell .document-paper,
+.document-print-copy .document-paper {
   color: #292a34;
   background: white;
   color-scheme: light;
+  font-family: "Priem Paper", serif;
 }
 html[data-app-open] .app-shell .document-paper :is(h1, h2, h3, strong, p) {
   color: #292a34;
@@ -4255,6 +4265,54 @@ html[data-app-open] .app-shell .form-studio-loading {
   color: #172b35;
   cursor: text;
 }
+.pdf-page-surface :is(.pdf-edit-field, .pdf-overlay) {
+  font-family: "Priem Paper", serif;
+  font-weight: 400;
+  font-kerning: none;
+  font-variant-ligatures: none;
+  letter-spacing: normal;
+}
+
+/* Use PDF-point coordinates, not native input padding, for the resting print view. */
+.paper-field-ink {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: visible;
+  clip-path: inset(-45% 0 -25% 0);
+  font-family: "Priem Paper", serif;
+  font-weight: 400;
+  font-style: normal;
+  font-kerning: none;
+  font-variant-ligatures: none;
+  letter-spacing: normal;
+  word-spacing: normal;
+  fill: var(--paper-ink-color, #000);
+  stroke: var(--paper-ink-color, #000);
+}
+html[data-app-open] .app-shell .pdf-edit-field[data-measured-ink]:not(:focus-within) :is(input:not([type="checkbox"]), textarea),
+html[data-app-open] .app-shell .pdf-edit-field[data-measured-ink]:not(:focus-within) :is(input,textarea)::placeholder {
+  color: transparent !important;
+  -webkit-text-fill-color: transparent;
+}
+.pdf-edit-field[data-measured-ink]:focus-within .paper-field-ink { visibility: hidden; }
+
+/* A printed «underline one» choice is not a blank checkbox. */
+html[data-app-open] .app-shell .pdf-edit-field.is-underline-choice input[type="checkbox"] {
+  opacity: 0;
+  cursor: pointer;
+}
+html[data-app-open] .app-shell .pdf-edit-field.is-underline-choice:has(input:checked)::after,
+html[data-app-open] .app-shell .pdf-overlay[data-underlined="true"]::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  border-bottom: 1.5px solid #263836;
+  pointer-events: none;
+}
+
 .pdf-edit-field:hover {
   background: #66889c20;
   border-color: #527d9370;

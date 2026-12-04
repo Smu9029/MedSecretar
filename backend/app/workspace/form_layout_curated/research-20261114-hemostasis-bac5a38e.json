@@ -1,0 +1,710 @@
+{
+  "pdf_sha256": "2fc76ccd1ca9be599313cd31aecb1a344fb041bf66cebd59f6f2e08e90c2752d",
+  "revision": 2,
+  "fields": [
+    {
+      "id": "surname",
+      "label": "Фамилия",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.580119,
+        "y": 0.102833,
+        "width": 0.396142,
+        "height": 0.017838
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "auto_p0_932_194",
+      "label": "Имя",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.553412,
+        "y": 0.142707,
+        "width": 0.130564,
+        "height": 0.017838
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "auto_p0_1266_194",
+      "label": "Отчество",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.752226,
+        "y": 0.142707,
+        "width": 0.224777,
+        "height": 0.017838
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "auto_p0_1456_236",
+      "label": "День рождения",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.864985,
+        "y": 0.178384,
+        "width": 0.024481,
+        "height": 0.017838
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "auto_p0_1510_236",
+      "label": "Месяц рождения",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.896142,
+        "y": 0.178384,
+        "width": 0.025964,
+        "height": 0.017838
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "birth_year",
+      "label": "Год рождения",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.928042,
+        "y": 0.178384,
+        "width": 0.055638,
+        "height": 0.017838
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "auto_p0_939_315",
+      "label": "Врач",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.557122,
+        "y": 0.244491,
+        "width": 0.425816,
+        "height": 0.016789
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "auto_p0_999_355",
+      "label": "Отделение",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.59273,
+        "y": 0.278069,
+        "width": 0.389466,
+        "height": 0.016789
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "auto_p0_1060_395",
+      "label": "Номер направления",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.62908,
+        "y": 0.311647,
+        "width": 0.068991,
+        "height": 0.018888
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "auto_p0_1264_395",
+      "label": "Дата направления: день",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.750742,
+        "y": 0.310598,
+        "width": 0.025964,
+        "height": 0.018888
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "auto_p0_1318_395",
+      "label": "Дата направления: месяц",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.783383,
+        "y": 0.310598,
+        "width": 0.025964,
+        "height": 0.018888
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "auto_p0_1373_395",
+      "label": "Дата направления: год",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.815282,
+        "y": 0.310598,
+        "width": 0.040801,
+        "height": 0.018888
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "organization",
+      "label": "ЛПУ, выдавшее направление",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.523739,
+        "y": 0.367261,
+        "width": 0.460682,
+        "height": 0.017838
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "icd_main",
+      "label": "Код диагноза: основная часть",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.606083,
+        "y": 0.213012,
+        "width": 0.054896,
+        "height": 0.016789
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "icd_sub",
+      "label": "Код диагноза: дополнительная часть",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.66543,
+        "y": 0.213012,
+        "width": 0.047478,
+        "height": 0.016789
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "sex_f",
+      "label": "Пол: женский",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.555638,
+        "y": 0.185729,
+        "width": 0.006677,
+        "height": 0.009444
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "sex_m",
+      "label": "Пол: мужской",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.598665,
+        "y": 0.185729,
+        "width": 0.006677,
+        "height": 0.009444
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "urgent",
+      "label": "Срочно",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.515579,
+        "y": 0.402938,
+        "width": 0.009644,
+        "height": 0.013641
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "paid",
+      "label": "Платно",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.635757,
+        "y": 0.402938,
+        "width": 0.009644,
+        "height": 0.013641
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "coagulation_1",
+      "label": "A12.05.027.001 АЧТВ □ A12.05.027 Протромбиновое врем",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.014837,
+        "y": 0.330535,
+        "width": 0.005935,
+        "height": 0.008395
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "coagulation_2",
+      "label": "A12.05.027 Протромбиновое врем □ А09.05.050 Общий фибриноген",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.014837,
+        "y": 0.35362,
+        "width": 0.005935,
+        "height": 0.008395
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "coagulation_3",
+      "label": "А09.05.050 Общий фибриноген □ А09.05.051.004 РФМК",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.014837,
+        "y": 0.374607,
+        "width": 0.005935,
+        "height": 0.008395
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "coagulation_4",
+      "label": "А09.05.051.004 РФМК □ А09.05.047 Антитромбин ІІІ",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.014837,
+        "y": 0.396642,
+        "width": 0.005935,
+        "height": 0.008395
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "coagulation_5",
+      "label": "А09.05.047 Антитромбин ІІІ □ А09.20.003.001 Д-димер",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.014837,
+        "y": 0.418678,
+        "width": 0.005935,
+        "height": 0.008395
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "coagulation_6",
+      "label": "А09.20.003.001 Д-димер □ А09.05.188 Активность фактора V",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.014837,
+        "y": 0.440714,
+        "width": 0.005935,
+        "height": 0.008395
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "coagulation_7",
+      "label": "А09.05.188 Активность фактора V □ А09.05.187 Активность фактора І",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.014837,
+        "y": 0.462749,
+        "width": 0.005935,
+        "height": 0.008395
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "coagulation_8",
+      "label": "А09.05.187 Активность фактора І □ А12.05.049 Активность ингибито",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.014837,
+        "y": 0.483736,
+        "width": 0.005935,
+        "height": 0.008395
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "coagulation_9",
+      "label": "А12.05.049 Активность ингибито □ А12.05.050 Активность ингибито",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.014837,
+        "y": 0.505771,
+        "width": 0.005935,
+        "height": 0.008395
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "coagulation_10",
+      "label": "А12.05.050 Активность ингибито □ А09.05.186 Активность фактора Х",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.014837,
+        "y": 0.527807,
+        "width": 0.005935,
+        "height": 0.008395
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "coagulation_11",
+      "label": "А09.05.186 Активность фактора Х □ А09.05.185 Активность фактора Х",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.014837,
+        "y": 0.548793,
+        "width": 0.005935,
+        "height": 0.008395
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "coagulation_12",
+      "label": "А09.05.185 Активность фактора Х □ А09.05.184 Активность фактора Х",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.014837,
+        "y": 0.571878,
+        "width": 0.005935,
+        "height": 0.008395
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "coagulation_13",
+      "label": "А09.05.184 Активность фактора Х □ А09.05.190 Активность фактора V",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.014837,
+        "y": 0.592865,
+        "width": 0.005935,
+        "height": 0.008395
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "coagulation_14",
+      "label": "А09.05.190 Активность фактора V □ А09.05.189 Активность фактора V",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.014837,
+        "y": 0.6149,
+        "width": 0.005935,
+        "height": 0.008395
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "coagulation_15",
+      "label": "А09.05.189 Активность фактора V □ A12.05.035 Активность фактора В",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.014837,
+        "y": 0.634837,
+        "width": 0.005935,
+        "height": 0.008395
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "coagulation_16",
+      "label": "A12.05.035 Активность фактора В □ A09.05.220 Антиген фактора Вил",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.014837,
+        "y": 0.657922,
+        "width": 0.005935,
+        "height": 0.008395
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "coagulation_17",
+      "label": "A09.05.220 Антиген фактора Вил",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.014837,
+        "y": 0.678909,
+        "width": 0.005935,
+        "height": 0.008395
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "hormones_1",
+      "label": "A09.05.065.001 ТТГ □ A09.05.063 свободный Т4",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.521513,
+        "y": 0.827912,
+        "width": 0.005935,
+        "height": 0.008395
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "hormones_2",
+      "label": "A09.05.063 свободный Т4 □ A09.05.135 общий кортизол",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.521513,
+        "y": 0.850997,
+        "width": 0.005935,
+        "height": 0.008395
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "hormones_3",
+      "label": "A09.05.135 общий кортизол",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.521513,
+        "y": 0.871983,
+        "width": 0.005935,
+        "height": 0.008395
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "hormones_4",
+      "label": "A09.05.235 25 (ОН) витамин Д",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.521513,
+        "y": 0.935992,
+        "width": 0.005935,
+        "height": 0.008395
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "aggregation_1",
+      "label": "А12.05.017.004 с АДФ □ А12.05.017.005 с ристомицином",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.76632,
+        "y": 0.850997,
+        "width": 0.005935,
+        "height": 0.008395
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "aggregation_2",
+      "label": "А12.05.017.005 с ристомицином □ А12.05.017.006 с коллагеном",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.76632,
+        "y": 0.871983,
+        "width": 0.005935,
+        "height": 0.008395
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "aggregation_3",
+      "label": "А12.05.017.006 с коллагеном □ А12.05.017.007 с адреналином",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.76632,
+        "y": 0.894019,
+        "width": 0.005935,
+        "height": 0.008395
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "aggregation_4",
+      "label": "А12.05.017.007 с адреналином",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.76632,
+        "y": 0.916055,
+        "width": 0.005935,
+        "height": 0.008395
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    }
+  ]
+}

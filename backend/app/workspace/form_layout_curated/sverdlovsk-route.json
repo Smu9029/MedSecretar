@@ -1,0 +1,150 @@
+{
+  "pdf_sha256": "de78fca714495c7c986121affc51b1a74a16a7f49b8c6bf7146b34257224f3f0",
+  "revision": 2,
+  "fields": [
+    {
+      "id": "man_p0_152_384",
+      "label": "Район",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.1890547,
+        "y": 0.3265845,
+        "width": 0.2773632,
+        "height": 0.0114437
+      },
+      "kind": "text",
+      "font_size": 7.1,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p0_169_403",
+      "label": "ФИО пациента",
+      "semantic_key": "patient.full_name",
+      "page": 0,
+      "box": {
+        "x": 0.210199,
+        "y": 0.3433099,
+        "width": 0.7238806,
+        "height": 0.0114437
+      },
+      "kind": "text",
+      "font_size": 7.1,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_296_630",
+      "label": "Номер карты",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.2462687,
+        "y": 0.3600352,
+        "width": 0.2922886,
+        "height": 0.0114437
+      },
+      "kind": "text",
+      "font_size": 7.1,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p0_104_455",
+      "label": "Номер услуги",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.1293532,
+        "y": 0.3890845,
+        "width": 0.0186567,
+        "height": 0.0114437
+      },
+      "kind": "number",
+      "font_size": 7.1,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p0_123_455",
+      "label": "Услуга",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.1529851,
+        "y": 0.3890845,
+        "width": 0.3855721,
+        "height": 0.0114437
+      },
+      "kind": "text",
+      "font_size": 7.1,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p0_439_455",
+      "label": "Дата оказания услуги",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.5460199,
+        "y": 0.3890845,
+        "width": 0.170398,
+        "height": 0.0114437
+      },
+      "kind": "text",
+      "font_size": 7.1,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p0_580_455",
+      "label": "Время оказания услуги",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.721393,
+        "y": 0.3890845,
+        "width": 0.0845771,
+        "height": 0.0114437
+      },
+      "kind": "text",
+      "font_size": 7.1,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p0_651_455",
+      "label": "Кабинет",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.8097015,
+        "y": 0.3890845,
+        "width": 0.1268657,
+        "height": 0.0114437
+      },
+      "kind": "text",
+      "font_size": 7.1,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_154_746",
+      "label": "Подготовка",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.130597,
+        "y": 0.4304577,
+        "width": 0.8059701,
+        "height": 0.0114437
+      },
+      "kind": "text",
+      "font_size": 7.1,
+      "max_length": 1000,
+      "required": false
+    }
+  ]
+}

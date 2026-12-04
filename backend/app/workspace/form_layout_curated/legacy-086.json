@@ -1,0 +1,758 @@
+{
+  "pdf_sha256": "919e9be7dde8f8939a48f0beaff2b30f2d46c8103a503bca4f0fc8e0c1230602",
+  "revision": 2,
+  "fields": [
+    {
+      "id": "auto_p0_676_201",
+      "label": "Код формы по ОКУД",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.401705,
+        "y": 0.149454,
+        "width": 0.076917,
+        "height": 0.018472
+      },
+      "kind": "text",
+      "font_size": 7.9,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_clinic",
+      "label": "Наименование медицинской организации",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.051929,
+        "y": 0.171039,
+        "width": 0.204006,
+        "height": 0.027282
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_694_223",
+      "label": "Код учреждения по ОКПО",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.412114,
+        "y": 0.172124,
+        "width": 0.066508,
+        "height": 0.014274
+      },
+      "kind": "text",
+      "font_size": 6.1,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_clinic_address",
+      "label": "Адрес медицинской организации",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.051929,
+        "y": 0.224554,
+        "width": 0.206231,
+        "height": 0.041973
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_number",
+      "label": "Номер медицинской справки",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.345697,
+        "y": 0.298006,
+        "width": 0.043027,
+        "height": 0.016789
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_320_461",
+      "label": "Фамилия, имя, отчество",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.190024,
+        "y": 0.367758,
+        "width": 0.29038,
+        "height": 0.018472
+      },
+      "kind": "text",
+      "font_size": 7.9,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_305_501",
+      "label": "Дата рождения — день",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.181116,
+        "y": 0.401343,
+        "width": 0.038599,
+        "height": 0.018472
+      },
+      "kind": "text",
+      "font_size": 7.9,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_441_501",
+      "label": "Дата рождения — месяц",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.261876,
+        "y": 0.401343,
+        "width": 0.112233,
+        "height": 0.018472
+      },
+      "kind": "text",
+      "font_size": 7.9,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_685_501",
+      "label": "Дата рождения — год",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.40677,
+        "y": 0.401343,
+        "width": 0.075416,
+        "height": 0.018472
+      },
+      "kind": "text",
+      "font_size": 7.9,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_369_572",
+      "label": "Регион регистрации",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.219121,
+        "y": 0.460957,
+        "width": 0.261283,
+        "height": 0.018472
+      },
+      "kind": "text",
+      "font_size": 7.9,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_147_601",
+      "label": "Район регистрации",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.087292,
+        "y": 0.485306,
+        "width": 0.125297,
+        "height": 0.018472
+      },
+      "kind": "text",
+      "font_size": 7.9,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_430_601",
+      "label": "Город регистрации",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.255344,
+        "y": 0.485306,
+        "width": 0.226841,
+        "height": 0.018472
+      },
+      "kind": "text",
+      "font_size": 7.9,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_255_627",
+      "label": "Населённый пункт",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.151425,
+        "y": 0.507976,
+        "width": 0.328979,
+        "height": 0.017632
+      },
+      "kind": "text",
+      "font_size": 7.5,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_147_655",
+      "label": "Улица регистрации",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.087292,
+        "y": 0.530647,
+        "width": 0.280285,
+        "height": 0.018472
+      },
+      "kind": "text",
+      "font_size": 7.9,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_680_655",
+      "label": "Дом по месту регистрации",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.4038,
+        "y": 0.530647,
+        "width": 0.078385,
+        "height": 0.018472
+      },
+      "kind": "text",
+      "font_size": 7.9,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_174_681",
+      "label": "Квартира по месту регистрации",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.103325,
+        "y": 0.553317,
+        "width": 0.377078,
+        "height": 0.017632
+      },
+      "kind": "text",
+      "font_size": 7.5,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_302_710",
+      "label": "Место учёбы или работы",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.180267,
+        "y": 0.577125,
+        "width": 0.299703,
+        "height": 0.016789
+      },
+      "kind": "text",
+      "font_size": 7.9,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_work2",
+      "label": "Место работы — продолжение",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.051929,
+        "y": 0.593914,
+        "width": 0.428042,
+        "height": 0.008395
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_350_758",
+      "label": "Перенесённые заболевания",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.208457,
+        "y": 0.618048,
+        "width": 0.271513,
+        "height": 0.016789
+      },
+      "kind": "text",
+      "font_size": 7.9,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_dis2",
+      "label": "Перенесённые заболевания — продолжение 1",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.051929,
+        "y": 0.635887,
+        "width": 0.428042,
+        "height": 0.006296
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_dis3",
+      "label": "Перенесённые заболевания — продолжение 2",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.051929,
+        "y": 0.642183,
+        "width": 0.428042,
+        "height": 0.007345
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_366_801",
+      "label": "Профилактические прививки",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.218101,
+        "y": 0.653725,
+        "width": 0.261869,
+        "height": 0.017838
+      },
+      "kind": "text",
+      "font_size": 7.9,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_vac2",
+      "label": "Прививки — продолжение 1",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.051929,
+        "y": 0.672613,
+        "width": 0.428042,
+        "height": 0.006296
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_vac3",
+      "label": "Прививки — продолжение 2",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.051929,
+        "y": 0.678909,
+        "width": 0.428042,
+        "height": 0.006296
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_1019_173",
+      "label": "Данные врача-терапевта",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.605107,
+        "y": 0.125945,
+        "width": 0.34323,
+        "height": 0.018472
+      },
+      "kind": "text",
+      "font_size": 7.9,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_1001_207",
+      "label": "Данные врача-хирурга",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.594418,
+        "y": 0.154492,
+        "width": 0.353919,
+        "height": 0.018472
+      },
+      "kind": "text",
+      "font_size": 7.9,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_1022_241",
+      "label": "Данные врача-невролога",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.606888,
+        "y": 0.183039,
+        "width": 0.341449,
+        "height": 0.018472
+      },
+      "kind": "text",
+      "font_size": 7.9,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_1118_276",
+      "label": "Данные врача-оториноларинголога",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.663895,
+        "y": 0.212427,
+        "width": 0.284442,
+        "height": 0.018472
+      },
+      "kind": "text",
+      "font_size": 7.9,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_1058_310",
+      "label": "Данные врача-офтальмолога",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.628338,
+        "y": 0.241343,
+        "width": 0.319733,
+        "height": 0.017838
+      },
+      "kind": "text",
+      "font_size": 7.9,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_eyes2",
+      "label": "Данные врача-офтальмолога — продолжение",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.518546,
+        "y": 0.26128,
+        "width": 0.430267,
+        "height": 0.010493
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_1102_358",
+      "label": "Данные флюорографии",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.654394,
+        "y": 0.281276,
+        "width": 0.293943,
+        "height": 0.018472
+      },
+      "kind": "text",
+      "font_size": 7.9,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_1223_393",
+      "label": "Данные лабораторных исследований",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.727003,
+        "y": 0.311647,
+        "width": 0.221068,
+        "height": 0.016789
+      },
+      "kind": "text",
+      "font_size": 7.9,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_lab2",
+      "label": "Данные лабораторных исследований — продолжение 1",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.518546,
+        "y": 0.329486,
+        "width": 0.430267,
+        "height": 0.011542
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_lab3",
+      "label": "Данные лабораторных исследований — продолжение 2",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.518546,
+        "y": 0.341028,
+        "width": 0.430267,
+        "height": 0.011542
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_1329_454",
+      "label": "Заключение о профессиональной пригодности",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.789318,
+        "y": 0.362015,
+        "width": 0.158754,
+        "height": 0.017838
+      },
+      "kind": "text",
+      "font_size": 7.9,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_conclusion2",
+      "label": "Заключение — продолжение 1",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.518546,
+        "y": 0.380902,
+        "width": 0.430267,
+        "height": 0.011542
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_conclusion3",
+      "label": "Заключение — продолжение 2",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.518546,
+        "y": 0.392445,
+        "width": 0.430267,
+        "height": 0.011542
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_946_551",
+      "label": "Дата выдачи — месяц",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.561758,
+        "y": 0.443325,
+        "width": 0.081948,
+        "height": 0.018472
+      },
+      "kind": "text",
+      "font_size": 7.9,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_day",
+      "label": "Дата выдачи — день",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.526706,
+        "y": 0.44596,
+        "width": 0.019288,
+        "height": 0.016789
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_year",
+      "label": "Дата выдачи — год (две цифры)",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.66543,
+        "y": 0.44596,
+        "width": 0.019288,
+        "height": 0.016789
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_1296_599",
+      "label": "Фамилия, имя, отчество врача",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.77003,
+        "y": 0.482686,
+        "width": 0.178042,
+        "height": 0.018888
+      },
+      "kind": "text",
+      "font_size": 7.9,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_doctor2",
+      "label": "ФИО врача — продолжение",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.518546,
+        "y": 0.502623,
+        "width": 0.430267,
+        "height": 0.011542
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_1012_647",
+      "label": "Подпись врача",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.60095,
+        "y": 0.523929,
+        "width": 0.347387,
+        "height": 0.018472
+      },
+      "kind": "protected",
+      "font_size": 7.9,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_1344_681",
+      "label": "Фамилия, имя, отчество главного врача",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.79822,
+        "y": 0.552991,
+        "width": 0.149852,
+        "height": 0.017838
+      },
+      "kind": "text",
+      "font_size": 7.9,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_head2",
+      "label": "ФИО главного врача — продолжение",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.518546,
+        "y": 0.571878,
+        "width": 0.430267,
+        "height": 0.011542
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_964_729",
+      "label": "Подпись главного врача",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.572447,
+        "y": 0.592779,
+        "width": 0.375891,
+        "height": 0.018472
+      },
+      "kind": "protected",
+      "font_size": 7.9,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_stamp",
+      "label": "Место печати",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.51632,
+        "y": 0.620147,
+        "width": 0.060831,
+        "height": 0.045121
+      },
+      "kind": "protected",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    }
+  ]
+}

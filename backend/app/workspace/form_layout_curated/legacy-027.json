@@ -1,0 +1,822 @@
+{
+  "pdf_sha256": "a25e349c1d6b6801c71cea701234b63640b0f29d4203c99518ee596b31527796",
+  "revision": 2,
+  "fields": [
+    {
+      "id": "auto_p0_1110_75",
+      "label": "Анамнез, обследования, лечение и состояние",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.659107,
+        "y": 0.043661,
+        "width": 0.300513,
+        "height": 0.018472
+      },
+      "kind": "text",
+      "font_size": 7.9,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_70_87",
+      "label": "Наименование учреждения",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.041568,
+        "y": 0.053736,
+        "width": 0.211401,
+        "height": 0.018472
+      },
+      "kind": "text",
+      "font_size": 7.9,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_897_113",
+      "label": "Анамнез, обследования, лечение и состояние — строка 2",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.53266,
+        "y": 0.075567,
+        "width": 0.423397,
+        "height": 0.018472
+      },
+      "kind": "text",
+      "font_size": 7.9,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_897_152",
+      "label": "Анамнез, обследования, лечение и состояние — строка 3",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.53266,
+        "y": 0.108312,
+        "width": 0.423397,
+        "height": 0.018472
+      },
+      "kind": "text",
+      "font_size": 7.9,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_897_190",
+      "label": "Анамнез, обследования, лечение и состояние — строка 4",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.53266,
+        "y": 0.140218,
+        "width": 0.423397,
+        "height": 0.018472
+      },
+      "kind": "text",
+      "font_size": 7.9,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_outpatient",
+      "label": "Амбулаторный больной",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.122404,
+        "y": 0.146905,
+        "width": 0.009644,
+        "height": 0.013641
+      },
+      "kind": "checkbox",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_inpatient",
+      "label": "Стационарный больной",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.232196,
+        "y": 0.146905,
+        "width": 0.010386,
+        "height": 0.01469
+      },
+      "kind": "checkbox",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_897_229",
+      "label": "Анамнез, обследования, лечение и состояние — строка 5",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.53266,
+        "y": 0.172964,
+        "width": 0.423397,
+        "height": 0.018472
+      },
+      "kind": "text",
+      "font_size": 7.9,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_83_236",
+      "label": "Название и адрес учреждения — получателя выписки",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.049287,
+        "y": 0.178841,
+        "width": 0.377078,
+        "height": 0.018472
+      },
+      "kind": "text",
+      "font_size": 7.9,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_897_267",
+      "label": "Анамнез, обследования, лечение и состояние — строка 6",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.53266,
+        "y": 0.20487,
+        "width": 0.423397,
+        "height": 0.018472
+      },
+      "kind": "text",
+      "font_size": 7.9,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_70_287",
+      "label": "Адрес учреждения — продолжение 1",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.041568,
+        "y": 0.221662,
+        "width": 0.425178,
+        "height": 0.018472
+      },
+      "kind": "text",
+      "font_size": 7.9,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_897_305",
+      "label": "Анамнез, обследования, лечение и состояние — строка 7",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.53266,
+        "y": 0.236776,
+        "width": 0.423397,
+        "height": 0.018472
+      },
+      "kind": "text",
+      "font_size": 7.9,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_70_343",
+      "label": "Адрес учреждения — продолжение 2",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.041568,
+        "y": 0.268682,
+        "width": 0.425178,
+        "height": 0.018472
+      },
+      "kind": "text",
+      "font_size": 7.9,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_897_344",
+      "label": "Анамнез, обследования, лечение и состояние — строка 8",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.53266,
+        "y": 0.269521,
+        "width": 0.423397,
+        "height": 0.018472
+      },
+      "kind": "text",
+      "font_size": 7.9,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_897_382",
+      "label": "Анамнез, обследования, лечение и состояние — строка 9",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.53266,
+        "y": 0.301427,
+        "width": 0.423397,
+        "height": 0.018472
+      },
+      "kind": "text",
+      "font_size": 7.9,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_897_421",
+      "label": "Анамнез, обследования, лечение и состояние — строка 10",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.53266,
+        "y": 0.334173,
+        "width": 0.423397,
+        "height": 0.018472
+      },
+      "kind": "text",
+      "font_size": 7.9,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_897_459",
+      "label": "Анамнез, обследования, лечение и состояние — строка 11",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.53266,
+        "y": 0.366079,
+        "width": 0.423397,
+        "height": 0.018472
+      },
+      "kind": "text",
+      "font_size": 7.9,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_193_469",
+      "label": "Фамилия, имя, отчество",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.114608,
+        "y": 0.374475,
+        "width": 0.315914,
+        "height": 0.018472
+      },
+      "kind": "text",
+      "font_size": 7.9,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_897_497",
+      "label": "Анамнез, обследования, лечение и состояние — строка 12",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.53266,
+        "y": 0.397985,
+        "width": 0.423397,
+        "height": 0.018472
+      },
+      "kind": "text",
+      "font_size": 7.9,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_191_508",
+      "label": "ФИО — продолжение",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.11342,
+        "y": 0.407221,
+        "width": 0.315914,
+        "height": 0.018472
+      },
+      "kind": "text",
+      "font_size": 7.9,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_897_536",
+      "label": "Анамнез, обследования, лечение и состояние — строка 13",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.53266,
+        "y": 0.43073,
+        "width": 0.423397,
+        "height": 0.018472
+      },
+      "kind": "text",
+      "font_size": 7.9,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_187_569",
+      "label": "Дата рождения",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.111045,
+        "y": 0.458438,
+        "width": 0.361639,
+        "height": 0.018472
+      },
+      "kind": "text",
+      "font_size": 7.9,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_1165_580",
+      "label": "Лечебные и трудовые рекомендации",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.691734,
+        "y": 0.467674,
+        "width": 0.267886,
+        "height": 0.018472
+      },
+      "kind": "text",
+      "font_size": 7.9,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_193_614",
+      "label": "Домашний адрес",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.114608,
+        "y": 0.496222,
+        "width": 0.315914,
+        "height": 0.018472
+      },
+      "kind": "text",
+      "font_size": 7.9,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_897_618",
+      "label": "Лечебные и трудовые рекомендации — строка 2",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.53266,
+        "y": 0.49958,
+        "width": 0.423397,
+        "height": 0.018472
+      },
+      "kind": "text",
+      "font_size": 7.9,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_191_653",
+      "label": "Домашний адрес — продолжение",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.11342,
+        "y": 0.528967,
+        "width": 0.315914,
+        "height": 0.018472
+      },
+      "kind": "text",
+      "font_size": 7.9,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_897_657",
+      "label": "Лечебные и трудовые рекомендации — строка 3",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.53266,
+        "y": 0.532326,
+        "width": 0.423397,
+        "height": 0.018472
+      },
+      "kind": "text",
+      "font_size": 7.9,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_897_695",
+      "label": "Лечебные и трудовые рекомендации — строка 4",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.53266,
+        "y": 0.564232,
+        "width": 0.423397,
+        "height": 0.018472
+      },
+      "kind": "text",
+      "font_size": 7.9,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_191_707",
+      "label": "Место работы и род занятий",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.11342,
+        "y": 0.574307,
+        "width": 0.316508,
+        "height": 0.018472
+      },
+      "kind": "text",
+      "font_size": 7.9,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_897_733",
+      "label": "Лечебные и трудовые рекомендации — строка 5",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.53266,
+        "y": 0.596138,
+        "width": 0.423397,
+        "height": 0.018472
+      },
+      "kind": "text",
+      "font_size": 7.9,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_189_746",
+      "label": "Место работы и род занятий — продолжение",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.112233,
+        "y": 0.607053,
+        "width": 0.316508,
+        "height": 0.018472
+      },
+      "kind": "text",
+      "font_size": 7.9,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_897_772",
+      "label": "Лечебные и трудовые рекомендации — строка 6",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.53266,
+        "y": 0.628883,
+        "width": 0.423397,
+        "height": 0.018472
+      },
+      "kind": "text",
+      "font_size": 7.9,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_466_804",
+      "label": "Дата заболевания (амбулаторно)",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.276722,
+        "y": 0.655751,
+        "width": 0.19715,
+        "height": 0.018472
+      },
+      "kind": "text",
+      "font_size": 7.9,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_897_810",
+      "label": "Лечебные и трудовые рекомендации — строка 7",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.53266,
+        "y": 0.660789,
+        "width": 0.423397,
+        "height": 0.018472
+      },
+      "kind": "text",
+      "font_size": 7.9,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_466_841",
+      "label": "Дата направления в стационар",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.276722,
+        "y": 0.686818,
+        "width": 0.19715,
+        "height": 0.018472
+      },
+      "kind": "text",
+      "font_size": 7.9,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_897_849",
+      "label": "Лечебные и трудовые рекомендации — строка 8",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.53266,
+        "y": 0.693535,
+        "width": 0.423397,
+        "height": 0.018472
+      },
+      "kind": "text",
+      "font_size": 7.9,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_466_878",
+      "label": "Дата поступления в стационар",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.276722,
+        "y": 0.717884,
+        "width": 0.19715,
+        "height": 0.018472
+      },
+      "kind": "text",
+      "font_size": 7.9,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_897_887",
+      "label": "Лечебные и трудовые рекомендации — строка 9",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.53266,
+        "y": 0.725441,
+        "width": 0.423397,
+        "height": 0.018472
+      },
+      "kind": "text",
+      "font_size": 7.9,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_472_916",
+      "label": "Дата выбытия из стационара",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.280285,
+        "y": 0.74979,
+        "width": 0.193587,
+        "height": 0.018472
+      },
+      "kind": "text",
+      "font_size": 7.9,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_897_925",
+      "label": "Лечебные и трудовые рекомендации — строка 10",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.53266,
+        "y": 0.757347,
+        "width": 0.423397,
+        "height": 0.018472
+      },
+      "kind": "text",
+      "font_size": 7.9,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_574_959",
+      "label": "Полный диагноз",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.340703,
+        "y": 0.786734,
+        "width": 0.132575,
+        "height": 0.017632
+      },
+      "kind": "text",
+      "font_size": 7.5,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_897_964",
+      "label": "Лечебные и трудовые рекомендации — строка 11",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.53266,
+        "y": 0.790092,
+        "width": 0.423397,
+        "height": 0.018472
+      },
+      "kind": "text",
+      "font_size": 7.9,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_78_996",
+      "label": "Полный диагноз — строка 2",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.046318,
+        "y": 0.816961,
+        "width": 0.422803,
+        "height": 0.018472
+      },
+      "kind": "text",
+      "font_size": 7.9,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_897_1015",
+      "label": "Дата — день",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.53266,
+        "y": 0.832914,
+        "width": 0.031473,
+        "height": 0.018472
+      },
+      "kind": "text",
+      "font_size": 7.9,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_965_1015",
+      "label": "Дата — месяц",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.57304,
+        "y": 0.832914,
+        "width": 0.145487,
+        "height": 0.018472
+      },
+      "kind": "text",
+      "font_size": 7.9,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_1237_1015",
+      "label": "Дата — год (две цифры)",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.734561,
+        "y": 0.832914,
+        "width": 0.031473,
+        "height": 0.018472
+      },
+      "kind": "text",
+      "font_size": 7.9,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_78_1033",
+      "label": "Полный диагноз — строка 3",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.046318,
+        "y": 0.848027,
+        "width": 0.422803,
+        "height": 0.018472
+      },
+      "kind": "text",
+      "font_size": 7.9,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_physician_signature",
+      "label": "Реквизиты и подпись лечащего врача",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.611276,
+        "y": 0.870934,
+        "width": 0.321217,
+        "height": 0.024134
+      },
+      "kind": "protected",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_78_1070",
+      "label": "Полный диагноз — строка 4",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.046318,
+        "y": 0.879093,
+        "width": 0.422803,
+        "height": 0.018472
+      },
+      "kind": "text",
+      "font_size": 7.9,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_78_1107",
+      "label": "Полный диагноз — строка 5",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.046318,
+        "y": 0.91016,
+        "width": 0.422803,
+        "height": 0.018472
+      },
+      "kind": "text",
+      "font_size": 7.9,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_78_1143",
+      "label": "Полный диагноз — строка 6",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.046318,
+        "y": 0.940386,
+        "width": 0.422803,
+        "height": 0.018472
+      },
+      "kind": "text",
+      "font_size": 7.9,
+      "max_length": 1000,
+      "required": false
+    }
+  ]
+}

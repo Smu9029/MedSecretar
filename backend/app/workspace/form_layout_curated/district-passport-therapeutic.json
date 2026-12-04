@@ -1,0 +1,7862 @@
+{
+  "pdf_sha256": "4f0ced465b85aa9ee4528f6dc17b6b75ba6cc41459b7f7f79c20a63aa4cfe20f",
+  "revision": 2,
+  "fields": [
+    {
+      "id": "man_p0_68_353",
+      "label": "Наименование и адрес медицинской организации — строка 1",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.0846824,
+        "y": 0.2985075,
+        "width": 0.4732254,
+        "height": 0.0114135
+      },
+      "kind": "text",
+      "font_size": 7.1,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p0_68_372",
+      "label": "Наименование и адрес медицинской организации — строка 2",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.0846824,
+        "y": 0.3151888,
+        "width": 0.4732254,
+        "height": 0.0114135
+      },
+      "kind": "text",
+      "font_size": 7.1,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p0_68_391",
+      "label": "ОГРН медицинской организации",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.0846824,
+        "y": 0.3318701,
+        "width": 0.4109589,
+        "height": 0.0114135
+      },
+      "kind": "text",
+      "font_size": 7.1,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p0_315_476",
+      "label": "Начало периода — день",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.392279,
+        "y": 0.4064969,
+        "width": 0.0435866,
+        "height": 0.0114135
+      },
+      "kind": "number",
+      "font_size": 7.1,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p0_359_476",
+      "label": "Начало периода — месяц",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.4470735,
+        "y": 0.4064969,
+        "width": 0.0647572,
+        "height": 0.0114135
+      },
+      "kind": "text",
+      "font_size": 7.1,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p0_420_476",
+      "label": "Начало периода — год",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.5230386,
+        "y": 0.4064969,
+        "width": 0.0435866,
+        "height": 0.0114135
+      },
+      "kind": "number",
+      "font_size": 7.1,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p0_488_476",
+      "label": "Конец периода — день",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.607721,
+        "y": 0.4064969,
+        "width": 0.0423412,
+        "height": 0.0114135
+      },
+      "kind": "number",
+      "font_size": 7.1,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p0_531_476",
+      "label": "Конец периода — месяц",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.6612702,
+        "y": 0.4064969,
+        "width": 0.0660025,
+        "height": 0.0114135
+      },
+      "kind": "text",
+      "font_size": 7.1,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p0_593_476",
+      "label": "Конец периода — год",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.7384807,
+        "y": 0.4064969,
+        "width": 0.0423412,
+        "height": 0.0114135
+      },
+      "kind": "number",
+      "font_size": 7.1,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p0_637_524",
+      "label": "Номер терапевтического участка",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.7932752,
+        "y": 0.4486392,
+        "width": 0.0809465,
+        "height": 0.0114135
+      },
+      "kind": "text",
+      "font_size": 7.1,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p0_645_686",
+      "label": "Численность прикреплённого взрослого населения",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.8032379,
+        "y": 0.5908692,
+        "width": 0.1494396,
+        "height": 0.0114135
+      },
+      "kind": "number",
+      "font_size": 7.1,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p0_74_946",
+      "label": "Адреса прикреплённого взрослого населения — строка 1",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.0921544,
+        "y": 0.8191395961369623,
+        "width": 0.8468244,
+        "height": 0.0114135
+      },
+      "kind": "text",
+      "font_size": 7.1,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p0_74_979",
+      "label": "Адреса прикреплённого взрослого населения — строка 2",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.0921544,
+        "y": 0.8481123792800702,
+        "width": 0.8468244,
+        "height": 0.0114135
+      },
+      "kind": "text",
+      "font_size": 7.1,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p0_74_1010",
+      "label": "Адреса прикреплённого взрослого населения — строка 3",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.0921544,
+        "y": 0.8753292361720808,
+        "width": 0.8468244,
+        "height": 0.0114135
+      },
+      "kind": "text",
+      "font_size": 7.1,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p0_463_747",
+      "label": "Местность — указать код: городская 1, сельская 2",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.5765878,
+        "y": 0.6453029,
+        "width": 0.014944,
+        "height": 0.0105356
+      },
+      "kind": "number",
+      "font_size": 6.6,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p0_225_823",
+      "label": "Транспорт для обслуживания на дому — да",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.2801993,
+        "y": 0.7129061,
+        "width": 0.0336239,
+        "height": 0.0096576
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p0_263_823",
+      "label": "Транспорт для обслуживания на дому — нет",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.3275218,
+        "y": 0.7129061,
+        "width": 0.0348692,
+        "height": 0.0096576
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p1_509_444",
+      "label": "Таблица 1000, строка 1: Всего",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.4468832,
+        "y": 0.5341615,
+        "width": 0.046532,
+        "height": 0.0173913
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p1_566_444",
+      "label": "Таблица 1000, строка 1: Получают федеральные социальные услуги",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.4969271,
+        "y": 0.5341615,
+        "width": 0.0895522,
+        "height": 0.0173913
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p1_672_444",
+      "label": "Таблица 1000, строка 1: Получают региональные социальные услуги",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.5899912,
+        "y": 0.5341615,
+        "width": 0.119403,
+        "height": 0.0173913
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p1_812_444",
+      "label": "Таблица 1000, строка 1: Лица с инвалидностью — всего",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.7129061,
+        "y": 0.5341615,
+        "width": 0.0605795,
+        "height": 0.0173913
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p1_885_444",
+      "label": "Таблица 1000, строка 1: Инвалидность I группы",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.7769974,
+        "y": 0.5341615,
+        "width": 0.0561896,
+        "height": 0.0173913
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p1_953_444",
+      "label": "Таблица 1000, строка 1: Инвалидность II группы",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.8366989,
+        "y": 0.5341615,
+        "width": 0.0649693,
+        "height": 0.0173913
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p1_1031_444",
+      "label": "Таблица 1000, строка 1: Инвалидность III группы",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.90518,
+        "y": 0.5341615,
+        "width": 0.0588235,
+        "height": 0.0173913
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p1_509_462",
+      "label": "Таблица 1000, строка 2: Всего",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.4468832,
+        "y": 0.5565217,
+        "width": 0.046532,
+        "height": 0.0173913
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p1_566_462",
+      "label": "Таблица 1000, строка 2: Получают федеральные социальные услуги",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.4969271,
+        "y": 0.5565217,
+        "width": 0.0895522,
+        "height": 0.0173913
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p1_672_462",
+      "label": "Таблица 1000, строка 2: Получают региональные социальные услуги",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.5899912,
+        "y": 0.5565217,
+        "width": 0.119403,
+        "height": 0.0173913
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p1_812_462",
+      "label": "Таблица 1000, строка 2: Лица с инвалидностью — всего",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.7129061,
+        "y": 0.5565217,
+        "width": 0.0605795,
+        "height": 0.0173913
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p1_885_462",
+      "label": "Таблица 1000, строка 2: Инвалидность I группы",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.7769974,
+        "y": 0.5565217,
+        "width": 0.0561896,
+        "height": 0.0173913
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p1_953_462",
+      "label": "Таблица 1000, строка 2: Инвалидность II группы",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.8366989,
+        "y": 0.5565217,
+        "width": 0.0649693,
+        "height": 0.0173913
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p1_1031_462",
+      "label": "Таблица 1000, строка 2: Инвалидность III группы",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.90518,
+        "y": 0.5565217,
+        "width": 0.0588235,
+        "height": 0.0173913
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p1_509_479",
+      "label": "Таблица 1000, строка 3: Всего",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.4468832,
+        "y": 0.578882,
+        "width": 0.046532,
+        "height": 0.0161491
+      },
+      "kind": "number",
+      "font_size": 7.1,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p1_566_479",
+      "label": "Таблица 1000, строка 3: Получают федеральные социальные услуги",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.4969271,
+        "y": 0.578882,
+        "width": 0.0895522,
+        "height": 0.0161491
+      },
+      "kind": "number",
+      "font_size": 7.1,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p1_672_479",
+      "label": "Таблица 1000, строка 3: Получают региональные социальные услуги",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.5899912,
+        "y": 0.578882,
+        "width": 0.119403,
+        "height": 0.0161491
+      },
+      "kind": "number",
+      "font_size": 7.1,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p1_812_479",
+      "label": "Таблица 1000, строка 3: Лица с инвалидностью — всего",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.7129061,
+        "y": 0.578882,
+        "width": 0.0605795,
+        "height": 0.0161491
+      },
+      "kind": "number",
+      "font_size": 7.1,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p1_885_479",
+      "label": "Таблица 1000, строка 3: Инвалидность I группы",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.7769974,
+        "y": 0.578882,
+        "width": 0.0561896,
+        "height": 0.0161491
+      },
+      "kind": "number",
+      "font_size": 7.1,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p1_953_479",
+      "label": "Таблица 1000, строка 3: Инвалидность II группы",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.8366989,
+        "y": 0.578882,
+        "width": 0.0649693,
+        "height": 0.0161491
+      },
+      "kind": "number",
+      "font_size": 7.1,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p1_1031_479",
+      "label": "Таблица 1000, строка 3: Инвалидность III группы",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.90518,
+        "y": 0.578882,
+        "width": 0.0588235,
+        "height": 0.0161491
+      },
+      "kind": "number",
+      "font_size": 7.1,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p1_509_514",
+      "label": "Таблица 1000, строка 4: Всего",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.4468832,
+        "y": 0.6223602,
+        "width": 0.046532,
+        "height": 0.0161491
+      },
+      "kind": "number",
+      "font_size": 7.1,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p1_566_514",
+      "label": "Таблица 1000, строка 4: Получают федеральные социальные услуги",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.4969271,
+        "y": 0.6223602,
+        "width": 0.0895522,
+        "height": 0.0161491
+      },
+      "kind": "number",
+      "font_size": 7.1,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p1_672_514",
+      "label": "Таблица 1000, строка 4: Получают региональные социальные услуги",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.5899912,
+        "y": 0.6223602,
+        "width": 0.119403,
+        "height": 0.0161491
+      },
+      "kind": "number",
+      "font_size": 7.1,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p1_812_514",
+      "label": "Таблица 1000, строка 4: Лица с инвалидностью — всего",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.7129061,
+        "y": 0.6223602,
+        "width": 0.0605795,
+        "height": 0.0161491
+      },
+      "kind": "number",
+      "font_size": 7.1,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p1_885_514",
+      "label": "Таблица 1000, строка 4: Инвалидность I группы",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.7769974,
+        "y": 0.6223602,
+        "width": 0.0561896,
+        "height": 0.0161491
+      },
+      "kind": "number",
+      "font_size": 7.1,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p1_953_514",
+      "label": "Таблица 1000, строка 4: Инвалидность II группы",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.8366989,
+        "y": 0.6223602,
+        "width": 0.0649693,
+        "height": 0.0161491
+      },
+      "kind": "number",
+      "font_size": 7.1,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p1_1031_514",
+      "label": "Таблица 1000, строка 4: Инвалидность III группы",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.90518,
+        "y": 0.6223602,
+        "width": 0.0588235,
+        "height": 0.0161491
+      },
+      "kind": "number",
+      "font_size": 7.1,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p1_509_532",
+      "label": "Таблица 1000, строка 5: Всего",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.4468832,
+        "y": 0.6434783,
+        "width": 0.046532,
+        "height": 0.0173913
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p1_566_532",
+      "label": "Таблица 1000, строка 5: Получают федеральные социальные услуги",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.4969271,
+        "y": 0.6434783,
+        "width": 0.0895522,
+        "height": 0.0173913
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p1_672_532",
+      "label": "Таблица 1000, строка 5: Получают региональные социальные услуги",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.5899912,
+        "y": 0.6434783,
+        "width": 0.119403,
+        "height": 0.0173913
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p1_812_532",
+      "label": "Таблица 1000, строка 5: Лица с инвалидностью — всего",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.7129061,
+        "y": 0.6434783,
+        "width": 0.0605795,
+        "height": 0.0173913
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p1_885_532",
+      "label": "Таблица 1000, строка 5: Инвалидность I группы",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.7769974,
+        "y": 0.6434783,
+        "width": 0.0561896,
+        "height": 0.0173913
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p1_953_532",
+      "label": "Таблица 1000, строка 5: Инвалидность II группы",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.8366989,
+        "y": 0.6434783,
+        "width": 0.0649693,
+        "height": 0.0173913
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p1_1031_532",
+      "label": "Таблица 1000, строка 5: Инвалидность III группы",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.90518,
+        "y": 0.6434783,
+        "width": 0.0588235,
+        "height": 0.0173913
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p1_509_550",
+      "label": "Таблица 1000, строка 6: Всего",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.4468832,
+        "y": 0.6658385,
+        "width": 0.046532,
+        "height": 0.0173913
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p1_566_550",
+      "label": "Таблица 1000, строка 6: Получают федеральные социальные услуги",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.4969271,
+        "y": 0.6658385,
+        "width": 0.0895522,
+        "height": 0.0173913
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p1_672_550",
+      "label": "Таблица 1000, строка 6: Получают региональные социальные услуги",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.5899912,
+        "y": 0.6658385,
+        "width": 0.119403,
+        "height": 0.0173913
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p1_812_550",
+      "label": "Таблица 1000, строка 6: Лица с инвалидностью — всего",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.7129061,
+        "y": 0.6658385,
+        "width": 0.0605795,
+        "height": 0.0173913
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p1_885_550",
+      "label": "Таблица 1000, строка 6: Инвалидность I группы",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.7769974,
+        "y": 0.6658385,
+        "width": 0.0561896,
+        "height": 0.0173913
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p1_953_550",
+      "label": "Таблица 1000, строка 6: Инвалидность II группы",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.8366989,
+        "y": 0.6658385,
+        "width": 0.0649693,
+        "height": 0.0173913
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p1_1031_550",
+      "label": "Таблица 1000, строка 6: Инвалидность III группы",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.90518,
+        "y": 0.6658385,
+        "width": 0.0588235,
+        "height": 0.0173913
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p1_509_568",
+      "label": "Таблица 1000, строка 7: Всего",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.4468832,
+        "y": 0.6881988,
+        "width": 0.046532,
+        "height": 0.0173913
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p1_566_568",
+      "label": "Таблица 1000, строка 7: Получают федеральные социальные услуги",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.4969271,
+        "y": 0.6881988,
+        "width": 0.0895522,
+        "height": 0.0173913
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p1_672_568",
+      "label": "Таблица 1000, строка 7: Получают региональные социальные услуги",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.5899912,
+        "y": 0.6881988,
+        "width": 0.119403,
+        "height": 0.0173913
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p1_812_568",
+      "label": "Таблица 1000, строка 7: Лица с инвалидностью — всего",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.7129061,
+        "y": 0.6881988,
+        "width": 0.0605795,
+        "height": 0.0173913
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p1_885_568",
+      "label": "Таблица 1000, строка 7: Инвалидность I группы",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.7769974,
+        "y": 0.6881988,
+        "width": 0.0561896,
+        "height": 0.0173913
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p1_953_568",
+      "label": "Таблица 1000, строка 7: Инвалидность II группы",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.8366989,
+        "y": 0.6881988,
+        "width": 0.0649693,
+        "height": 0.0173913
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p1_1031_568",
+      "label": "Таблица 1000, строка 7: Инвалидность III группы",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.90518,
+        "y": 0.6881988,
+        "width": 0.0588235,
+        "height": 0.0173913
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p1_509_586",
+      "label": "Таблица 1000, строка 8: Всего",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.4468832,
+        "y": 0.710559,
+        "width": 0.046532,
+        "height": 0.0173913
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p1_566_586",
+      "label": "Таблица 1000, строка 8: Получают федеральные социальные услуги",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.4969271,
+        "y": 0.710559,
+        "width": 0.0895522,
+        "height": 0.0173913
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p1_672_586",
+      "label": "Таблица 1000, строка 8: Получают региональные социальные услуги",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.5899912,
+        "y": 0.710559,
+        "width": 0.119403,
+        "height": 0.0173913
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p1_812_586",
+      "label": "Таблица 1000, строка 8: Лица с инвалидностью — всего",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.7129061,
+        "y": 0.710559,
+        "width": 0.0605795,
+        "height": 0.0173913
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p1_885_586",
+      "label": "Таблица 1000, строка 8: Инвалидность I группы",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.7769974,
+        "y": 0.710559,
+        "width": 0.0561896,
+        "height": 0.0173913
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p1_953_586",
+      "label": "Таблица 1000, строка 8: Инвалидность II группы",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.8366989,
+        "y": 0.710559,
+        "width": 0.0649693,
+        "height": 0.0173913
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p1_1031_586",
+      "label": "Таблица 1000, строка 8: Инвалидность III группы",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.90518,
+        "y": 0.710559,
+        "width": 0.0588235,
+        "height": 0.0173913
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p1_509_603",
+      "label": "Таблица 1000, строка 9: Всего",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.4468832,
+        "y": 0.7329193,
+        "width": 0.046532,
+        "height": 0.0161491
+      },
+      "kind": "number",
+      "font_size": 7.1,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p1_566_603",
+      "label": "Таблица 1000, строка 9: Получают федеральные социальные услуги",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.4969271,
+        "y": 0.7329193,
+        "width": 0.0895522,
+        "height": 0.0161491
+      },
+      "kind": "number",
+      "font_size": 7.1,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p1_672_603",
+      "label": "Таблица 1000, строка 9: Получают региональные социальные услуги",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.5899912,
+        "y": 0.7329193,
+        "width": 0.119403,
+        "height": 0.0161491
+      },
+      "kind": "number",
+      "font_size": 7.1,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p1_812_603",
+      "label": "Таблица 1000, строка 9: Лица с инвалидностью — всего",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.7129061,
+        "y": 0.7329193,
+        "width": 0.0605795,
+        "height": 0.0161491
+      },
+      "kind": "number",
+      "font_size": 7.1,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p1_885_603",
+      "label": "Таблица 1000, строка 9: Инвалидность I группы",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.7769974,
+        "y": 0.7329193,
+        "width": 0.0561896,
+        "height": 0.0161491
+      },
+      "kind": "number",
+      "font_size": 7.1,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p1_953_603",
+      "label": "Таблица 1000, строка 9: Инвалидность II группы",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.8366989,
+        "y": 0.7329193,
+        "width": 0.0649693,
+        "height": 0.0161491
+      },
+      "kind": "number",
+      "font_size": 7.1,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p1_1031_603",
+      "label": "Таблица 1000, строка 9: Инвалидность III группы",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.90518,
+        "y": 0.7329193,
+        "width": 0.0588235,
+        "height": 0.0161491
+      },
+      "kind": "number",
+      "font_size": 7.1,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p1_509_639",
+      "label": "Таблица 1000, строка 10: Всего",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.4468832,
+        "y": 0.7763975,
+        "width": 0.046532,
+        "height": 0.0173913
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p1_566_639",
+      "label": "Таблица 1000, строка 10: Получают федеральные социальные услуги",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.4969271,
+        "y": 0.7763975,
+        "width": 0.0895522,
+        "height": 0.0173913
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p1_672_639",
+      "label": "Таблица 1000, строка 10: Получают региональные социальные услуги",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.5899912,
+        "y": 0.7763975,
+        "width": 0.119403,
+        "height": 0.0173913
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p1_812_639",
+      "label": "Таблица 1000, строка 10: Лица с инвалидностью — всего",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.7129061,
+        "y": 0.7763975,
+        "width": 0.0605795,
+        "height": 0.0173913
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p1_885_639",
+      "label": "Таблица 1000, строка 10: Инвалидность I группы",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.7769974,
+        "y": 0.7763975,
+        "width": 0.0561896,
+        "height": 0.0173913
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p1_953_639",
+      "label": "Таблица 1000, строка 10: Инвалидность II группы",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.8366989,
+        "y": 0.7763975,
+        "width": 0.0649693,
+        "height": 0.0173913
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p1_1031_639",
+      "label": "Таблица 1000, строка 10: Инвалидность III группы",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.90518,
+        "y": 0.7763975,
+        "width": 0.0588235,
+        "height": 0.0173913
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p1_509_657",
+      "label": "Таблица 1000, строка 11: Всего",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.4468832,
+        "y": 0.7987578,
+        "width": 0.046532,
+        "height": 0.0173913
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p1_566_657",
+      "label": "Таблица 1000, строка 11: Получают федеральные социальные услуги",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.4969271,
+        "y": 0.7987578,
+        "width": 0.0895522,
+        "height": 0.0173913
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p1_672_657",
+      "label": "Таблица 1000, строка 11: Получают региональные социальные услуги",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.5899912,
+        "y": 0.7987578,
+        "width": 0.119403,
+        "height": 0.0173913
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p1_812_657",
+      "label": "Таблица 1000, строка 11: Лица с инвалидностью — всего",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.7129061,
+        "y": 0.7987578,
+        "width": 0.0605795,
+        "height": 0.0173913
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p1_885_657",
+      "label": "Таблица 1000, строка 11: Инвалидность I группы",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.7769974,
+        "y": 0.7987578,
+        "width": 0.0561896,
+        "height": 0.0173913
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p1_953_657",
+      "label": "Таблица 1000, строка 11: Инвалидность II группы",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.8366989,
+        "y": 0.7987578,
+        "width": 0.0649693,
+        "height": 0.0173913
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p1_1031_657",
+      "label": "Таблица 1000, строка 11: Инвалидность III группы",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.90518,
+        "y": 0.7987578,
+        "width": 0.0588235,
+        "height": 0.0173913
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p1_509_674",
+      "label": "Таблица 1000, строка 12: Всего",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.4468832,
+        "y": 0.821118,
+        "width": 0.046532,
+        "height": 0.0161491
+      },
+      "kind": "number",
+      "font_size": 7.1,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p1_566_674",
+      "label": "Таблица 1000, строка 12: Получают федеральные социальные услуги",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.4969271,
+        "y": 0.821118,
+        "width": 0.0895522,
+        "height": 0.0161491
+      },
+      "kind": "number",
+      "font_size": 7.1,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p1_672_674",
+      "label": "Таблица 1000, строка 12: Получают региональные социальные услуги",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.5899912,
+        "y": 0.821118,
+        "width": 0.119403,
+        "height": 0.0161491
+      },
+      "kind": "number",
+      "font_size": 7.1,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p1_812_674",
+      "label": "Таблица 1000, строка 12: Лица с инвалидностью — всего",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.7129061,
+        "y": 0.821118,
+        "width": 0.0605795,
+        "height": 0.0161491
+      },
+      "kind": "number",
+      "font_size": 7.1,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p1_885_674",
+      "label": "Таблица 1000, строка 12: Инвалидность I группы",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.7769974,
+        "y": 0.821118,
+        "width": 0.0561896,
+        "height": 0.0161491
+      },
+      "kind": "number",
+      "font_size": 7.1,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p1_953_674",
+      "label": "Таблица 1000, строка 12: Инвалидность II группы",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.8366989,
+        "y": 0.821118,
+        "width": 0.0649693,
+        "height": 0.0161491
+      },
+      "kind": "number",
+      "font_size": 7.1,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p1_1031_674",
+      "label": "Таблица 1000, строка 12: Инвалидность III группы",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.90518,
+        "y": 0.821118,
+        "width": 0.0588235,
+        "height": 0.0161491
+      },
+      "kind": "number",
+      "font_size": 7.1,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p2_508_408",
+      "label": "Таблица 1000, строка 13: Всего",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.4463972,
+        "y": 0.447205,
+        "width": 0.0474517,
+        "height": 0.0596273
+      },
+      "kind": "number",
+      "font_size": 11.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p2_566_408",
+      "label": "Таблица 1000, строка 13: Получают федеральные социальные услуги",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.4973638,
+        "y": 0.447205,
+        "width": 0.0887522,
+        "height": 0.0596273
+      },
+      "kind": "number",
+      "font_size": 11.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p2_671_408",
+      "label": "Таблица 1000, строка 13: Получают региональные социальные услуги",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.5896309,
+        "y": 0.447205,
+        "width": 0.1195079,
+        "height": 0.0596273
+      },
+      "kind": "number",
+      "font_size": 11.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p2_811_408",
+      "label": "Таблица 1000, строка 13: Лица с инвалидностью — всего",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.7126538,
+        "y": 0.447205,
+        "width": 0.0606327,
+        "height": 0.0596273
+      },
+      "kind": "number",
+      "font_size": 11.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p2_884_408",
+      "label": "Таблица 1000, строка 13: Инвалидность I группы",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.7768014,
+        "y": 0.447205,
+        "width": 0.056239,
+        "height": 0.0596273
+      },
+      "kind": "number",
+      "font_size": 11.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p2_952_408",
+      "label": "Таблица 1000, строка 13: Инвалидность II группы",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.8365554,
+        "y": 0.447205,
+        "width": 0.0650264,
+        "height": 0.0596273
+      },
+      "kind": "number",
+      "font_size": 11.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p2_1030_408",
+      "label": "Таблица 1000, строка 13: Инвалидность III группы",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.9050967,
+        "y": 0.447205,
+        "width": 0.0588752,
+        "height": 0.0596273
+      },
+      "kind": "number",
+      "font_size": 11.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p2_508_425",
+      "label": "Таблица 1000, строка 14: Всего",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.4463972,
+        "y": 0.5118012,
+        "width": 0.0474517,
+        "height": 0.0161491
+      },
+      "kind": "number",
+      "font_size": 7.1,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p2_566_425",
+      "label": "Таблица 1000, строка 14: Получают федеральные социальные услуги",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.4973638,
+        "y": 0.5118012,
+        "width": 0.0887522,
+        "height": 0.0161491
+      },
+      "kind": "number",
+      "font_size": 7.1,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p2_671_425",
+      "label": "Таблица 1000, строка 14: Получают региональные социальные услуги",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.5896309,
+        "y": 0.5118012,
+        "width": 0.1195079,
+        "height": 0.0161491
+      },
+      "kind": "number",
+      "font_size": 7.1,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p2_811_425",
+      "label": "Таблица 1000, строка 14: Лица с инвалидностью — всего",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.7126538,
+        "y": 0.5118012,
+        "width": 0.0606327,
+        "height": 0.0161491
+      },
+      "kind": "number",
+      "font_size": 7.1,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p2_884_425",
+      "label": "Таблица 1000, строка 14: Инвалидность I группы",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.7768014,
+        "y": 0.5118012,
+        "width": 0.056239,
+        "height": 0.0161491
+      },
+      "kind": "number",
+      "font_size": 7.1,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p2_952_425",
+      "label": "Таблица 1000, строка 14: Инвалидность II группы",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.8365554,
+        "y": 0.5118012,
+        "width": 0.0650264,
+        "height": 0.0161491
+      },
+      "kind": "number",
+      "font_size": 7.1,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p2_1030_425",
+      "label": "Таблица 1000, строка 14: Инвалидность III группы",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.9050967,
+        "y": 0.5118012,
+        "width": 0.0588752,
+        "height": 0.0161491
+      },
+      "kind": "number",
+      "font_size": 7.1,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p2_508_443",
+      "label": "Таблица 1000, строка 15: Всего",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.4463972,
+        "y": 0.5329193,
+        "width": 0.0474517,
+        "height": 0.0173913
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p2_566_443",
+      "label": "Таблица 1000, строка 15: Получают федеральные социальные услуги",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.4973638,
+        "y": 0.5329193,
+        "width": 0.0887522,
+        "height": 0.0173913
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p2_671_443",
+      "label": "Таблица 1000, строка 15: Получают региональные социальные услуги",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.5896309,
+        "y": 0.5329193,
+        "width": 0.1195079,
+        "height": 0.0173913
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p2_811_443",
+      "label": "Таблица 1000, строка 15: Лица с инвалидностью — всего",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.7126538,
+        "y": 0.5329193,
+        "width": 0.0606327,
+        "height": 0.0173913
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p2_884_443",
+      "label": "Таблица 1000, строка 15: Инвалидность I группы",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.7768014,
+        "y": 0.5329193,
+        "width": 0.056239,
+        "height": 0.0173913
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p2_952_443",
+      "label": "Таблица 1000, строка 15: Инвалидность II группы",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.8365554,
+        "y": 0.5329193,
+        "width": 0.0650264,
+        "height": 0.0173913
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p2_1030_443",
+      "label": "Таблица 1000, строка 15: Инвалидность III группы",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.9050967,
+        "y": 0.5329193,
+        "width": 0.0588752,
+        "height": 0.0173913
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p2_508_478",
+      "label": "Таблица 1000, строка 16: Всего",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.4463972,
+        "y": 0.5552795,
+        "width": 0.0474517,
+        "height": 0.0385093
+      },
+      "kind": "number",
+      "font_size": 11.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p2_566_478",
+      "label": "Таблица 1000, строка 16: Получают федеральные социальные услуги",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.4973638,
+        "y": 0.5552795,
+        "width": 0.0887522,
+        "height": 0.0385093
+      },
+      "kind": "number",
+      "font_size": 11.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p2_671_478",
+      "label": "Таблица 1000, строка 16: Получают региональные социальные услуги",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.5896309,
+        "y": 0.5552795,
+        "width": 0.1195079,
+        "height": 0.0385093
+      },
+      "kind": "number",
+      "font_size": 11.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p2_811_478",
+      "label": "Таблица 1000, строка 16: Лица с инвалидностью — всего",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.7126538,
+        "y": 0.5552795,
+        "width": 0.0606327,
+        "height": 0.0385093
+      },
+      "kind": "number",
+      "font_size": 11.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p2_884_478",
+      "label": "Таблица 1000, строка 16: Инвалидность I группы",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.7768014,
+        "y": 0.5552795,
+        "width": 0.056239,
+        "height": 0.0385093
+      },
+      "kind": "number",
+      "font_size": 11.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p2_952_478",
+      "label": "Таблица 1000, строка 16: Инвалидность II группы",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.8365554,
+        "y": 0.5552795,
+        "width": 0.0650264,
+        "height": 0.0385093
+      },
+      "kind": "number",
+      "font_size": 11.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p2_1030_478",
+      "label": "Таблица 1000, строка 16: Инвалидность III группы",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.9050967,
+        "y": 0.5552795,
+        "width": 0.0588752,
+        "height": 0.0385093
+      },
+      "kind": "number",
+      "font_size": 11.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p2_508_496",
+      "label": "Таблица 1000, строка 17: Всего",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.4463972,
+        "y": 0.5987578,
+        "width": 0.0474517,
+        "height": 0.0173913
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p2_566_496",
+      "label": "Таблица 1000, строка 17: Получают федеральные социальные услуги",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.4973638,
+        "y": 0.5987578,
+        "width": 0.0887522,
+        "height": 0.0173913
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p2_671_496",
+      "label": "Таблица 1000, строка 17: Получают региональные социальные услуги",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.5896309,
+        "y": 0.5987578,
+        "width": 0.1195079,
+        "height": 0.0173913
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p2_811_496",
+      "label": "Таблица 1000, строка 17: Лица с инвалидностью — всего",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.7126538,
+        "y": 0.5987578,
+        "width": 0.0606327,
+        "height": 0.0173913
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p2_884_496",
+      "label": "Таблица 1000, строка 17: Инвалидность I группы",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.7768014,
+        "y": 0.5987578,
+        "width": 0.056239,
+        "height": 0.0173913
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p2_952_496",
+      "label": "Таблица 1000, строка 17: Инвалидность II группы",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.8365554,
+        "y": 0.5987578,
+        "width": 0.0650264,
+        "height": 0.0173913
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p2_1030_496",
+      "label": "Таблица 1000, строка 17: Инвалидность III группы",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.9050967,
+        "y": 0.5987578,
+        "width": 0.0588752,
+        "height": 0.0173913
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p2_508_513",
+      "label": "Таблица 1000, строка 18: Всего",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.4463972,
+        "y": 0.621118,
+        "width": 0.0474517,
+        "height": 0.0161491
+      },
+      "kind": "number",
+      "font_size": 7.1,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p2_566_513",
+      "label": "Таблица 1000, строка 18: Получают федеральные социальные услуги",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.4973638,
+        "y": 0.621118,
+        "width": 0.0887522,
+        "height": 0.0161491
+      },
+      "kind": "number",
+      "font_size": 7.1,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p2_671_513",
+      "label": "Таблица 1000, строка 18: Получают региональные социальные услуги",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.5896309,
+        "y": 0.621118,
+        "width": 0.1195079,
+        "height": 0.0161491
+      },
+      "kind": "number",
+      "font_size": 7.1,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p2_811_513",
+      "label": "Таблица 1000, строка 18: Лица с инвалидностью — всего",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.7126538,
+        "y": 0.621118,
+        "width": 0.0606327,
+        "height": 0.0161491
+      },
+      "kind": "number",
+      "font_size": 7.1,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p2_884_513",
+      "label": "Таблица 1000, строка 18: Инвалидность I группы",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.7768014,
+        "y": 0.621118,
+        "width": 0.056239,
+        "height": 0.0161491
+      },
+      "kind": "number",
+      "font_size": 7.1,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p2_952_513",
+      "label": "Таблица 1000, строка 18: Инвалидность II группы",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.8365554,
+        "y": 0.621118,
+        "width": 0.0650264,
+        "height": 0.0161491
+      },
+      "kind": "number",
+      "font_size": 7.1,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p2_1030_513",
+      "label": "Таблица 1000, строка 18: Инвалидность III группы",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.9050967,
+        "y": 0.621118,
+        "width": 0.0588752,
+        "height": 0.0161491
+      },
+      "kind": "number",
+      "font_size": 7.1,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p2_508_549",
+      "label": "Таблица 1000, строка 19: Всего",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.4463972,
+        "y": 0.6645963,
+        "width": 0.0474517,
+        "height": 0.0173913
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p2_566_549",
+      "label": "Таблица 1000, строка 19: Получают федеральные социальные услуги",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.4973638,
+        "y": 0.6645963,
+        "width": 0.0887522,
+        "height": 0.0173913
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p2_671_549",
+      "label": "Таблица 1000, строка 19: Получают региональные социальные услуги",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.5896309,
+        "y": 0.6645963,
+        "width": 0.1195079,
+        "height": 0.0173913
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p2_811_549",
+      "label": "Таблица 1000, строка 19: Лица с инвалидностью — всего",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.7126538,
+        "y": 0.6645963,
+        "width": 0.0606327,
+        "height": 0.0173913
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p2_884_549",
+      "label": "Таблица 1000, строка 19: Инвалидность I группы",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.7768014,
+        "y": 0.6645963,
+        "width": 0.056239,
+        "height": 0.0173913
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p2_952_549",
+      "label": "Таблица 1000, строка 19: Инвалидность II группы",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.8365554,
+        "y": 0.6645963,
+        "width": 0.0650264,
+        "height": 0.0173913
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p2_1030_549",
+      "label": "Таблица 1000, строка 19: Инвалидность III группы",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.9050967,
+        "y": 0.6645963,
+        "width": 0.0588752,
+        "height": 0.0173913
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p2_508_567",
+      "label": "Таблица 1000, строка 20: Всего",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.4463972,
+        "y": 0.6869565,
+        "width": 0.0474517,
+        "height": 0.0173913
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p2_566_567",
+      "label": "Таблица 1000, строка 20: Получают федеральные социальные услуги",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.4973638,
+        "y": 0.6869565,
+        "width": 0.0887522,
+        "height": 0.0173913
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p2_671_567",
+      "label": "Таблица 1000, строка 20: Получают региональные социальные услуги",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.5896309,
+        "y": 0.6869565,
+        "width": 0.1195079,
+        "height": 0.0173913
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p2_811_567",
+      "label": "Таблица 1000, строка 20: Лица с инвалидностью — всего",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.7126538,
+        "y": 0.6869565,
+        "width": 0.0606327,
+        "height": 0.0173913
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p2_884_567",
+      "label": "Таблица 1000, строка 20: Инвалидность I группы",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.7768014,
+        "y": 0.6869565,
+        "width": 0.056239,
+        "height": 0.0173913
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p2_952_567",
+      "label": "Таблица 1000, строка 20: Инвалидность II группы",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.8365554,
+        "y": 0.6869565,
+        "width": 0.0650264,
+        "height": 0.0173913
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p2_1030_567",
+      "label": "Таблица 1000, строка 20: Инвалидность III группы",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.9050967,
+        "y": 0.6869565,
+        "width": 0.0588752,
+        "height": 0.0173913
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p2_508_584",
+      "label": "Таблица 1000, строка 21: Всего",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.4463972,
+        "y": 0.7093168,
+        "width": 0.0474517,
+        "height": 0.0161491
+      },
+      "kind": "number",
+      "font_size": 7.1,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p2_566_584",
+      "label": "Таблица 1000, строка 21: Получают федеральные социальные услуги",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.4973638,
+        "y": 0.7093168,
+        "width": 0.0887522,
+        "height": 0.0161491
+      },
+      "kind": "number",
+      "font_size": 7.1,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p2_671_584",
+      "label": "Таблица 1000, строка 21: Получают региональные социальные услуги",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.5896309,
+        "y": 0.7093168,
+        "width": 0.1195079,
+        "height": 0.0161491
+      },
+      "kind": "number",
+      "font_size": 7.1,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p2_811_584",
+      "label": "Таблица 1000, строка 21: Лица с инвалидностью — всего",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.7126538,
+        "y": 0.7093168,
+        "width": 0.0606327,
+        "height": 0.0161491
+      },
+      "kind": "number",
+      "font_size": 7.1,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p2_884_584",
+      "label": "Таблица 1000, строка 21: Инвалидность I группы",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.7768014,
+        "y": 0.7093168,
+        "width": 0.056239,
+        "height": 0.0161491
+      },
+      "kind": "number",
+      "font_size": 7.1,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p2_952_584",
+      "label": "Таблица 1000, строка 21: Инвалидность II группы",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.8365554,
+        "y": 0.7093168,
+        "width": 0.0650264,
+        "height": 0.0161491
+      },
+      "kind": "number",
+      "font_size": 7.1,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p2_1030_584",
+      "label": "Таблица 1000, строка 21: Инвалидность III группы",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.9050967,
+        "y": 0.7093168,
+        "width": 0.0588752,
+        "height": 0.0161491
+      },
+      "kind": "number",
+      "font_size": 7.1,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p2_508_602",
+      "label": "Таблица 1000, строка 22: Всего",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.4463972,
+        "y": 0.7304348,
+        "width": 0.0474517,
+        "height": 0.0173913
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p2_566_602",
+      "label": "Таблица 1000, строка 22: Получают федеральные социальные услуги",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.4973638,
+        "y": 0.7304348,
+        "width": 0.0887522,
+        "height": 0.0173913
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p2_671_602",
+      "label": "Таблица 1000, строка 22: Получают региональные социальные услуги",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.5896309,
+        "y": 0.7304348,
+        "width": 0.1195079,
+        "height": 0.0173913
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p2_811_602",
+      "label": "Таблица 1000, строка 22: Лица с инвалидностью — всего",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.7126538,
+        "y": 0.7304348,
+        "width": 0.0606327,
+        "height": 0.0173913
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p2_884_602",
+      "label": "Таблица 1000, строка 22: Инвалидность I группы",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.7768014,
+        "y": 0.7304348,
+        "width": 0.056239,
+        "height": 0.0173913
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p2_952_602",
+      "label": "Таблица 1000, строка 22: Инвалидность II группы",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.8365554,
+        "y": 0.7304348,
+        "width": 0.0650264,
+        "height": 0.0173913
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p2_1030_602",
+      "label": "Таблица 1000, строка 22: Инвалидность III группы",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.9050967,
+        "y": 0.7304348,
+        "width": 0.0588752,
+        "height": 0.0173913
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p2_508_620",
+      "label": "Таблица 1000, строка 23: Всего",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.4463972,
+        "y": 0.752795,
+        "width": 0.0474517,
+        "height": 0.0173913
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p2_566_620",
+      "label": "Таблица 1000, строка 23: Получают федеральные социальные услуги",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.4973638,
+        "y": 0.752795,
+        "width": 0.0887522,
+        "height": 0.0173913
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p2_671_620",
+      "label": "Таблица 1000, строка 23: Получают региональные социальные услуги",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.5896309,
+        "y": 0.752795,
+        "width": 0.1195079,
+        "height": 0.0173913
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p2_811_620",
+      "label": "Таблица 1000, строка 23: Лица с инвалидностью — всего",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.7126538,
+        "y": 0.752795,
+        "width": 0.0606327,
+        "height": 0.0173913
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p2_884_620",
+      "label": "Таблица 1000, строка 23: Инвалидность I группы",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.7768014,
+        "y": 0.752795,
+        "width": 0.056239,
+        "height": 0.0173913
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p2_952_620",
+      "label": "Таблица 1000, строка 23: Инвалидность II группы",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.8365554,
+        "y": 0.752795,
+        "width": 0.0650264,
+        "height": 0.0173913
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p2_1030_620",
+      "label": "Таблица 1000, строка 23: Инвалидность III группы",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.9050967,
+        "y": 0.752795,
+        "width": 0.0588752,
+        "height": 0.0173913
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p2_508_638",
+      "label": "Таблица 1000, строка 24: Всего",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.4463972,
+        "y": 0.7751553,
+        "width": 0.0474517,
+        "height": 0.0173913
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p2_566_638",
+      "label": "Таблица 1000, строка 24: Получают федеральные социальные услуги",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.4973638,
+        "y": 0.7751553,
+        "width": 0.0887522,
+        "height": 0.0173913
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p2_671_638",
+      "label": "Таблица 1000, строка 24: Получают региональные социальные услуги",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.5896309,
+        "y": 0.7751553,
+        "width": 0.1195079,
+        "height": 0.0173913
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p2_811_638",
+      "label": "Таблица 1000, строка 24: Лица с инвалидностью — всего",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.7126538,
+        "y": 0.7751553,
+        "width": 0.0606327,
+        "height": 0.0173913
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p2_884_638",
+      "label": "Таблица 1000, строка 24: Инвалидность I группы",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.7768014,
+        "y": 0.7751553,
+        "width": 0.056239,
+        "height": 0.0173913
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p2_952_638",
+      "label": "Таблица 1000, строка 24: Инвалидность II группы",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.8365554,
+        "y": 0.7751553,
+        "width": 0.0650264,
+        "height": 0.0173913
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p2_1030_638",
+      "label": "Таблица 1000, строка 24: Инвалидность III группы",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.9050967,
+        "y": 0.7751553,
+        "width": 0.0588752,
+        "height": 0.0173913
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p2_508_656",
+      "label": "Таблица 1000, строка 25: Всего",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.4463972,
+        "y": 0.7975155,
+        "width": 0.0474517,
+        "height": 0.0173913
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p2_566_656",
+      "label": "Таблица 1000, строка 25: Получают федеральные социальные услуги",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.4973638,
+        "y": 0.7975155,
+        "width": 0.0887522,
+        "height": 0.0173913
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p2_671_656",
+      "label": "Таблица 1000, строка 25: Получают региональные социальные услуги",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.5896309,
+        "y": 0.7975155,
+        "width": 0.1195079,
+        "height": 0.0173913
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p2_811_656",
+      "label": "Таблица 1000, строка 25: Лица с инвалидностью — всего",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.7126538,
+        "y": 0.7975155,
+        "width": 0.0606327,
+        "height": 0.0173913
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p2_884_656",
+      "label": "Таблица 1000, строка 25: Инвалидность I группы",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.7768014,
+        "y": 0.7975155,
+        "width": 0.056239,
+        "height": 0.0173913
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p2_952_656",
+      "label": "Таблица 1000, строка 25: Инвалидность II группы",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.8365554,
+        "y": 0.7975155,
+        "width": 0.0650264,
+        "height": 0.0173913
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p2_1030_656",
+      "label": "Таблица 1000, строка 25: Инвалидность III группы",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.9050967,
+        "y": 0.7975155,
+        "width": 0.0588752,
+        "height": 0.0173913
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p2_508_673",
+      "label": "Таблица 1000, строка 26: Всего",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.4463972,
+        "y": 0.8198758,
+        "width": 0.0474517,
+        "height": 0.0161491
+      },
+      "kind": "number",
+      "font_size": 7.1,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p2_566_673",
+      "label": "Таблица 1000, строка 26: Получают федеральные социальные услуги",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.4973638,
+        "y": 0.8198758,
+        "width": 0.0887522,
+        "height": 0.0161491
+      },
+      "kind": "number",
+      "font_size": 7.1,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p2_671_673",
+      "label": "Таблица 1000, строка 26: Получают региональные социальные услуги",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.5896309,
+        "y": 0.8198758,
+        "width": 0.1195079,
+        "height": 0.0161491
+      },
+      "kind": "number",
+      "font_size": 7.1,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p2_811_673",
+      "label": "Таблица 1000, строка 26: Лица с инвалидностью — всего",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.7126538,
+        "y": 0.8198758,
+        "width": 0.0606327,
+        "height": 0.0161491
+      },
+      "kind": "number",
+      "font_size": 7.1,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p2_884_673",
+      "label": "Таблица 1000, строка 26: Инвалидность I группы",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.7768014,
+        "y": 0.8198758,
+        "width": 0.056239,
+        "height": 0.0161491
+      },
+      "kind": "number",
+      "font_size": 7.1,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p2_952_673",
+      "label": "Таблица 1000, строка 26: Инвалидность II группы",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.8365554,
+        "y": 0.8198758,
+        "width": 0.0650264,
+        "height": 0.0161491
+      },
+      "kind": "number",
+      "font_size": 7.1,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p2_1030_673",
+      "label": "Таблица 1000, строка 26: Инвалидность III группы",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.9050967,
+        "y": 0.8198758,
+        "width": 0.0588752,
+        "height": 0.0161491
+      },
+      "kind": "number",
+      "font_size": 7.1,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p2_508_691",
+      "label": "Таблица 1000, строка 27: Всего",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.4463972,
+        "y": 0.8409938,
+        "width": 0.0474517,
+        "height": 0.0173913
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p2_566_691",
+      "label": "Таблица 1000, строка 27: Получают федеральные социальные услуги",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.4973638,
+        "y": 0.8409938,
+        "width": 0.0887522,
+        "height": 0.0173913
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p2_671_691",
+      "label": "Таблица 1000, строка 27: Получают региональные социальные услуги",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.5896309,
+        "y": 0.8409938,
+        "width": 0.1195079,
+        "height": 0.0173913
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p2_811_691",
+      "label": "Таблица 1000, строка 27: Лица с инвалидностью — всего",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.7126538,
+        "y": 0.8409938,
+        "width": 0.0606327,
+        "height": 0.0173913
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p2_884_691",
+      "label": "Таблица 1000, строка 27: Инвалидность I группы",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.7768014,
+        "y": 0.8409938,
+        "width": 0.056239,
+        "height": 0.0173913
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p2_952_691",
+      "label": "Таблица 1000, строка 27: Инвалидность II группы",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.8365554,
+        "y": 0.8409938,
+        "width": 0.0650264,
+        "height": 0.0173913
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p2_1030_691",
+      "label": "Таблица 1000, строка 27: Инвалидность III группы",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.9050967,
+        "y": 0.8409938,
+        "width": 0.0588752,
+        "height": 0.0173913
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p2_508_709",
+      "label": "Таблица 1000, строка 28: Всего",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.4463972,
+        "y": 0.863354,
+        "width": 0.0474517,
+        "height": 0.0173913
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p2_566_709",
+      "label": "Таблица 1000, строка 28: Получают федеральные социальные услуги",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.4973638,
+        "y": 0.863354,
+        "width": 0.0887522,
+        "height": 0.0173913
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p2_671_709",
+      "label": "Таблица 1000, строка 28: Получают региональные социальные услуги",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.5896309,
+        "y": 0.863354,
+        "width": 0.1195079,
+        "height": 0.0173913
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p2_811_709",
+      "label": "Таблица 1000, строка 28: Лица с инвалидностью — всего",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.7126538,
+        "y": 0.863354,
+        "width": 0.0606327,
+        "height": 0.0173913
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p2_884_709",
+      "label": "Таблица 1000, строка 28: Инвалидность I группы",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.7768014,
+        "y": 0.863354,
+        "width": 0.056239,
+        "height": 0.0173913
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p2_952_709",
+      "label": "Таблица 1000, строка 28: Инвалидность II группы",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.8365554,
+        "y": 0.863354,
+        "width": 0.0650264,
+        "height": 0.0173913
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p2_1030_709",
+      "label": "Таблица 1000, строка 28: Инвалидность III группы",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.9050967,
+        "y": 0.863354,
+        "width": 0.0588752,
+        "height": 0.0173913
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p3_507_374",
+      "label": "Таблица 1000, строка 29: Всего",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.4459103,
+        "y": 0.447205,
+        "width": 0.0474934,
+        "height": 0.0173913
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p3_565_374",
+      "label": "Таблица 1000, строка 29: Получают федеральные социальные услуги",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.4969217,
+        "y": 0.447205,
+        "width": 0.0888303,
+        "height": 0.0173913
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p3_670_374",
+      "label": "Таблица 1000, строка 29: Получают региональные социальные услуги",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.58927,
+        "y": 0.447205,
+        "width": 0.1187335,
+        "height": 0.0173913
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p3_809_374",
+      "label": "Таблица 1000, строка 29: Лица с инвалидностью — всего",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.7115215,
+        "y": 0.447205,
+        "width": 0.0615655,
+        "height": 0.0173913
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p3_883_374",
+      "label": "Таблица 1000, строка 29: Инвалидность I группы",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.7766051,
+        "y": 0.447205,
+        "width": 0.055409,
+        "height": 0.0173913
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p3_950_374",
+      "label": "Таблица 1000, строка 29: Инвалидность II группы",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.8355321,
+        "y": 0.447205,
+        "width": 0.0650836,
+        "height": 0.0173913
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p3_1028_374",
+      "label": "Таблица 1000, строка 29: Инвалидность III группы",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.9041337,
+        "y": 0.447205,
+        "width": 0.058927,
+        "height": 0.0173913
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p3_507_391",
+      "label": "Таблица 1000, строка 30: Всего",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.4459103,
+        "y": 0.4695652,
+        "width": 0.0474934,
+        "height": 0.0161491
+      },
+      "kind": "number",
+      "font_size": 7.1,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p3_565_391",
+      "label": "Таблица 1000, строка 30: Получают федеральные социальные услуги",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.4969217,
+        "y": 0.4695652,
+        "width": 0.0888303,
+        "height": 0.0161491
+      },
+      "kind": "number",
+      "font_size": 7.1,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p3_670_391",
+      "label": "Таблица 1000, строка 30: Получают региональные социальные услуги",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.58927,
+        "y": 0.4695652,
+        "width": 0.1187335,
+        "height": 0.0161491
+      },
+      "kind": "number",
+      "font_size": 7.1,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p3_809_391",
+      "label": "Таблица 1000, строка 30: Лица с инвалидностью — всего",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.7115215,
+        "y": 0.4695652,
+        "width": 0.0615655,
+        "height": 0.0161491
+      },
+      "kind": "number",
+      "font_size": 7.1,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p3_883_391",
+      "label": "Таблица 1000, строка 30: Инвалидность I группы",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.7766051,
+        "y": 0.4695652,
+        "width": 0.055409,
+        "height": 0.0161491
+      },
+      "kind": "number",
+      "font_size": 7.1,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p3_950_391",
+      "label": "Таблица 1000, строка 30: Инвалидность II группы",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.8355321,
+        "y": 0.4695652,
+        "width": 0.0650836,
+        "height": 0.0161491
+      },
+      "kind": "number",
+      "font_size": 7.1,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p3_1028_391",
+      "label": "Таблица 1000, строка 30: Инвалидность III группы",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.9041337,
+        "y": 0.4695652,
+        "width": 0.058927,
+        "height": 0.0161491
+      },
+      "kind": "number",
+      "font_size": 7.1,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p3_507_427",
+      "label": "Таблица 1000, строка 31: Всего",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.4459103,
+        "y": 0.5130435,
+        "width": 0.0474934,
+        "height": 0.0173913
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p3_565_427",
+      "label": "Таблица 1000, строка 31: Получают федеральные социальные услуги",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.4969217,
+        "y": 0.5130435,
+        "width": 0.0888303,
+        "height": 0.0173913
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p3_670_427",
+      "label": "Таблица 1000, строка 31: Получают региональные социальные услуги",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.58927,
+        "y": 0.5130435,
+        "width": 0.1187335,
+        "height": 0.0173913
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p3_809_427",
+      "label": "Таблица 1000, строка 31: Лица с инвалидностью — всего",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.7115215,
+        "y": 0.5130435,
+        "width": 0.0615655,
+        "height": 0.0173913
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p3_883_427",
+      "label": "Таблица 1000, строка 31: Инвалидность I группы",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.7766051,
+        "y": 0.5130435,
+        "width": 0.055409,
+        "height": 0.0173913
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p3_950_427",
+      "label": "Таблица 1000, строка 31: Инвалидность II группы",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.8355321,
+        "y": 0.5130435,
+        "width": 0.0650836,
+        "height": 0.0173913
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p3_1028_427",
+      "label": "Таблица 1000, строка 31: Инвалидность III группы",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.9041337,
+        "y": 0.5130435,
+        "width": 0.058927,
+        "height": 0.0173913
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p3_507_445",
+      "label": "Таблица 1000, строка 32: Всего",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.4459103,
+        "y": 0.5354037,
+        "width": 0.0474934,
+        "height": 0.0173913
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p3_565_445",
+      "label": "Таблица 1000, строка 32: Получают федеральные социальные услуги",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.4969217,
+        "y": 0.5354037,
+        "width": 0.0888303,
+        "height": 0.0173913
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p3_670_445",
+      "label": "Таблица 1000, строка 32: Получают региональные социальные услуги",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.58927,
+        "y": 0.5354037,
+        "width": 0.1187335,
+        "height": 0.0173913
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p3_809_445",
+      "label": "Таблица 1000, строка 32: Лица с инвалидностью — всего",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.7115215,
+        "y": 0.5354037,
+        "width": 0.0615655,
+        "height": 0.0173913
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p3_883_445",
+      "label": "Таблица 1000, строка 32: Инвалидность I группы",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.7766051,
+        "y": 0.5354037,
+        "width": 0.055409,
+        "height": 0.0173913
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p3_950_445",
+      "label": "Таблица 1000, строка 32: Инвалидность II группы",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.8355321,
+        "y": 0.5354037,
+        "width": 0.0650836,
+        "height": 0.0173913
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p3_1028_445",
+      "label": "Таблица 1000, строка 32: Инвалидность III группы",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.9041337,
+        "y": 0.5354037,
+        "width": 0.058927,
+        "height": 0.0173913
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p3_507_462",
+      "label": "Таблица 1000, строка 33: Всего",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.4459103,
+        "y": 0.557764,
+        "width": 0.0474934,
+        "height": 0.0161491
+      },
+      "kind": "number",
+      "font_size": 7.1,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p3_565_462",
+      "label": "Таблица 1000, строка 33: Получают федеральные социальные услуги",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.4969217,
+        "y": 0.557764,
+        "width": 0.0888303,
+        "height": 0.0161491
+      },
+      "kind": "number",
+      "font_size": 7.1,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p3_670_462",
+      "label": "Таблица 1000, строка 33: Получают региональные социальные услуги",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.58927,
+        "y": 0.557764,
+        "width": 0.1187335,
+        "height": 0.0161491
+      },
+      "kind": "number",
+      "font_size": 7.1,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p3_809_462",
+      "label": "Таблица 1000, строка 33: Лица с инвалидностью — всего",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.7115215,
+        "y": 0.557764,
+        "width": 0.0615655,
+        "height": 0.0161491
+      },
+      "kind": "number",
+      "font_size": 7.1,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p3_883_462",
+      "label": "Таблица 1000, строка 33: Инвалидность I группы",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.7766051,
+        "y": 0.557764,
+        "width": 0.055409,
+        "height": 0.0161491
+      },
+      "kind": "number",
+      "font_size": 7.1,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p3_950_462",
+      "label": "Таблица 1000, строка 33: Инвалидность II группы",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.8355321,
+        "y": 0.557764,
+        "width": 0.0650836,
+        "height": 0.0161491
+      },
+      "kind": "number",
+      "font_size": 7.1,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p3_1028_462",
+      "label": "Таблица 1000, строка 33: Инвалидность III группы",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.9041337,
+        "y": 0.557764,
+        "width": 0.058927,
+        "height": 0.0161491
+      },
+      "kind": "number",
+      "font_size": 7.1,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p3_507_497",
+      "label": "Таблица 1000, строка 34: Всего",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.4459103,
+        "y": 0.578882,
+        "width": 0.0474934,
+        "height": 0.0385093
+      },
+      "kind": "number",
+      "font_size": 11.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p3_565_497",
+      "label": "Таблица 1000, строка 34: Получают федеральные социальные услуги",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.4969217,
+        "y": 0.578882,
+        "width": 0.0888303,
+        "height": 0.0385093
+      },
+      "kind": "number",
+      "font_size": 11.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p3_670_497",
+      "label": "Таблица 1000, строка 34: Получают региональные социальные услуги",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.58927,
+        "y": 0.578882,
+        "width": 0.1187335,
+        "height": 0.0385093
+      },
+      "kind": "number",
+      "font_size": 11.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p3_809_497",
+      "label": "Таблица 1000, строка 34: Лица с инвалидностью — всего",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.7115215,
+        "y": 0.578882,
+        "width": 0.0615655,
+        "height": 0.0385093
+      },
+      "kind": "number",
+      "font_size": 11.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p3_883_497",
+      "label": "Таблица 1000, строка 34: Инвалидность I группы",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.7766051,
+        "y": 0.578882,
+        "width": 0.055409,
+        "height": 0.0385093
+      },
+      "kind": "number",
+      "font_size": 11.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p3_950_497",
+      "label": "Таблица 1000, строка 34: Инвалидность II группы",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.8355321,
+        "y": 0.578882,
+        "width": 0.0650836,
+        "height": 0.0385093
+      },
+      "kind": "number",
+      "font_size": 11.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p3_1028_497",
+      "label": "Таблица 1000, строка 34: Инвалидность III группы",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.9041337,
+        "y": 0.578882,
+        "width": 0.058927,
+        "height": 0.0385093
+      },
+      "kind": "number",
+      "font_size": 11.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p3_507_515",
+      "label": "Таблица 1000, строка 35: Всего",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.4459103,
+        "y": 0.6223602,
+        "width": 0.0474934,
+        "height": 0.0173913
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p3_565_515",
+      "label": "Таблица 1000, строка 35: Получают федеральные социальные услуги",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.4969217,
+        "y": 0.6223602,
+        "width": 0.0888303,
+        "height": 0.0173913
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p3_670_515",
+      "label": "Таблица 1000, строка 35: Получают региональные социальные услуги",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.58927,
+        "y": 0.6223602,
+        "width": 0.1187335,
+        "height": 0.0173913
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p3_809_515",
+      "label": "Таблица 1000, строка 35: Лица с инвалидностью — всего",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.7115215,
+        "y": 0.6223602,
+        "width": 0.0615655,
+        "height": 0.0173913
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p3_883_515",
+      "label": "Таблица 1000, строка 35: Инвалидность I группы",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.7766051,
+        "y": 0.6223602,
+        "width": 0.055409,
+        "height": 0.0173913
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p3_950_515",
+      "label": "Таблица 1000, строка 35: Инвалидность II группы",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.8355321,
+        "y": 0.6223602,
+        "width": 0.0650836,
+        "height": 0.0173913
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p3_1028_515",
+      "label": "Таблица 1000, строка 35: Инвалидность III группы",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.9041337,
+        "y": 0.6223602,
+        "width": 0.058927,
+        "height": 0.0173913
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p3_507_532",
+      "label": "Таблица 1000, строка 36: Всего",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.4459103,
+        "y": 0.6447205,
+        "width": 0.0474934,
+        "height": 0.0161491
+      },
+      "kind": "number",
+      "font_size": 7.1,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p3_565_532",
+      "label": "Таблица 1000, строка 36: Получают федеральные социальные услуги",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.4969217,
+        "y": 0.6447205,
+        "width": 0.0888303,
+        "height": 0.0161491
+      },
+      "kind": "number",
+      "font_size": 7.1,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p3_670_532",
+      "label": "Таблица 1000, строка 36: Получают региональные социальные услуги",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.58927,
+        "y": 0.6447205,
+        "width": 0.1187335,
+        "height": 0.0161491
+      },
+      "kind": "number",
+      "font_size": 7.1,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p3_809_532",
+      "label": "Таблица 1000, строка 36: Лица с инвалидностью — всего",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.7115215,
+        "y": 0.6447205,
+        "width": 0.0615655,
+        "height": 0.0161491
+      },
+      "kind": "number",
+      "font_size": 7.1,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p3_883_532",
+      "label": "Таблица 1000, строка 36: Инвалидность I группы",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.7766051,
+        "y": 0.6447205,
+        "width": 0.055409,
+        "height": 0.0161491
+      },
+      "kind": "number",
+      "font_size": 7.1,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p3_950_532",
+      "label": "Таблица 1000, строка 36: Инвалидность II группы",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.8355321,
+        "y": 0.6447205,
+        "width": 0.0650836,
+        "height": 0.0161491
+      },
+      "kind": "number",
+      "font_size": 7.1,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p3_1028_532",
+      "label": "Таблица 1000, строка 36: Инвалидность III группы",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.9041337,
+        "y": 0.6447205,
+        "width": 0.058927,
+        "height": 0.0161491
+      },
+      "kind": "number",
+      "font_size": 7.1,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p3_507_601",
+      "label": "Таблица 1000, строка 37: Всего",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.4459103,
+        "y": 0.6881988,
+        "width": 0.0474934,
+        "height": 0.0583851
+      },
+      "kind": "number",
+      "font_size": 11.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p3_565_601",
+      "label": "Таблица 1000, строка 37: Получают федеральные социальные услуги",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.4969217,
+        "y": 0.6881988,
+        "width": 0.0888303,
+        "height": 0.0583851
+      },
+      "kind": "number",
+      "font_size": 11.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p3_670_601",
+      "label": "Таблица 1000, строка 37: Получают региональные социальные услуги",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.58927,
+        "y": 0.6881988,
+        "width": 0.1187335,
+        "height": 0.0583851
+      },
+      "kind": "number",
+      "font_size": 11.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p3_809_601",
+      "label": "Таблица 1000, строка 37: Лица с инвалидностью — всего",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.7115215,
+        "y": 0.6881988,
+        "width": 0.0615655,
+        "height": 0.0583851
+      },
+      "kind": "number",
+      "font_size": 11.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p3_883_601",
+      "label": "Таблица 1000, строка 37: Инвалидность I группы",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.7766051,
+        "y": 0.6881988,
+        "width": 0.055409,
+        "height": 0.0583851
+      },
+      "kind": "number",
+      "font_size": 11.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p3_950_601",
+      "label": "Таблица 1000, строка 37: Инвалидность II группы",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.8355321,
+        "y": 0.6881988,
+        "width": 0.0650836,
+        "height": 0.0583851
+      },
+      "kind": "number",
+      "font_size": 11.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p3_1028_601",
+      "label": "Таблица 1000, строка 37: Инвалидность III группы",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.9041337,
+        "y": 0.6881988,
+        "width": 0.058927,
+        "height": 0.0583851
+      },
+      "kind": "number",
+      "font_size": 11.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p3_507_619",
+      "label": "Таблица 1000, строка 38: Всего",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.4459103,
+        "y": 0.7515528,
+        "width": 0.0474934,
+        "height": 0.0173913
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p3_565_619",
+      "label": "Таблица 1000, строка 38: Получают федеральные социальные услуги",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.4969217,
+        "y": 0.7515528,
+        "width": 0.0888303,
+        "height": 0.0173913
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p3_670_619",
+      "label": "Таблица 1000, строка 38: Получают региональные социальные услуги",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.58927,
+        "y": 0.7515528,
+        "width": 0.1187335,
+        "height": 0.0173913
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p3_809_619",
+      "label": "Таблица 1000, строка 38: Лица с инвалидностью — всего",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.7115215,
+        "y": 0.7515528,
+        "width": 0.0615655,
+        "height": 0.0173913
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p3_883_619",
+      "label": "Таблица 1000, строка 38: Инвалидность I группы",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.7766051,
+        "y": 0.7515528,
+        "width": 0.055409,
+        "height": 0.0173913
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p3_950_619",
+      "label": "Таблица 1000, строка 38: Инвалидность II группы",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.8355321,
+        "y": 0.7515528,
+        "width": 0.0650836,
+        "height": 0.0173913
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p3_1028_619",
+      "label": "Таблица 1000, строка 38: Инвалидность III группы",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.9041337,
+        "y": 0.7515528,
+        "width": 0.058927,
+        "height": 0.0173913
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p3_507_637",
+      "label": "Таблица 1000, строка 39: Всего",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.4459103,
+        "y": 0.773913,
+        "width": 0.0474934,
+        "height": 0.0173913
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p3_565_637",
+      "label": "Таблица 1000, строка 39: Получают федеральные социальные услуги",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.4969217,
+        "y": 0.773913,
+        "width": 0.0888303,
+        "height": 0.0173913
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p3_670_637",
+      "label": "Таблица 1000, строка 39: Получают региональные социальные услуги",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.58927,
+        "y": 0.773913,
+        "width": 0.1187335,
+        "height": 0.0173913
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p3_809_637",
+      "label": "Таблица 1000, строка 39: Лица с инвалидностью — всего",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.7115215,
+        "y": 0.773913,
+        "width": 0.0615655,
+        "height": 0.0173913
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p3_883_637",
+      "label": "Таблица 1000, строка 39: Инвалидность I группы",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.7766051,
+        "y": 0.773913,
+        "width": 0.055409,
+        "height": 0.0173913
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p3_950_637",
+      "label": "Таблица 1000, строка 39: Инвалидность II группы",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.8355321,
+        "y": 0.773913,
+        "width": 0.0650836,
+        "height": 0.0173913
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p3_1028_637",
+      "label": "Таблица 1000, строка 39: Инвалидность III группы",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.9041337,
+        "y": 0.773913,
+        "width": 0.058927,
+        "height": 0.0173913
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p3_507_672",
+      "label": "Таблица 1000, строка 40: Всего",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.4459103,
+        "y": 0.7962733,
+        "width": 0.0474934,
+        "height": 0.0385093
+      },
+      "kind": "number",
+      "font_size": 11.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p3_565_672",
+      "label": "Таблица 1000, строка 40: Получают федеральные социальные услуги",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.4969217,
+        "y": 0.7962733,
+        "width": 0.0888303,
+        "height": 0.0385093
+      },
+      "kind": "number",
+      "font_size": 11.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p3_670_672",
+      "label": "Таблица 1000, строка 40: Получают региональные социальные услуги",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.58927,
+        "y": 0.7962733,
+        "width": 0.1187335,
+        "height": 0.0385093
+      },
+      "kind": "number",
+      "font_size": 11.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p3_809_672",
+      "label": "Таблица 1000, строка 40: Лица с инвалидностью — всего",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.7115215,
+        "y": 0.7962733,
+        "width": 0.0615655,
+        "height": 0.0385093
+      },
+      "kind": "number",
+      "font_size": 11.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p3_883_672",
+      "label": "Таблица 1000, строка 40: Инвалидность I группы",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.7766051,
+        "y": 0.7962733,
+        "width": 0.055409,
+        "height": 0.0385093
+      },
+      "kind": "number",
+      "font_size": 11.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p3_950_672",
+      "label": "Таблица 1000, строка 40: Инвалидность II группы",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.8355321,
+        "y": 0.7962733,
+        "width": 0.0650836,
+        "height": 0.0385093
+      },
+      "kind": "number",
+      "font_size": 11.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p3_1028_672",
+      "label": "Таблица 1000, строка 40: Инвалидность III группы",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.9041337,
+        "y": 0.7962733,
+        "width": 0.058927,
+        "height": 0.0385093
+      },
+      "kind": "number",
+      "font_size": 11.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p3_507_690",
+      "label": "Таблица 1000, строка 41: Всего",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.4459103,
+        "y": 0.8397516,
+        "width": 0.0474934,
+        "height": 0.0173913
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p3_565_690",
+      "label": "Таблица 1000, строка 41: Получают федеральные социальные услуги",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.4969217,
+        "y": 0.8397516,
+        "width": 0.0888303,
+        "height": 0.0173913
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p3_670_690",
+      "label": "Таблица 1000, строка 41: Получают региональные социальные услуги",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.58927,
+        "y": 0.8397516,
+        "width": 0.1187335,
+        "height": 0.0173913
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p3_809_690",
+      "label": "Таблица 1000, строка 41: Лица с инвалидностью — всего",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.7115215,
+        "y": 0.8397516,
+        "width": 0.0615655,
+        "height": 0.0173913
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p3_883_690",
+      "label": "Таблица 1000, строка 41: Инвалидность I группы",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.7766051,
+        "y": 0.8397516,
+        "width": 0.055409,
+        "height": 0.0173913
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p3_950_690",
+      "label": "Таблица 1000, строка 41: Инвалидность II группы",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.8355321,
+        "y": 0.8397516,
+        "width": 0.0650836,
+        "height": 0.0173913
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p3_1028_690",
+      "label": "Таблица 1000, строка 41: Инвалидность III группы",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.9041337,
+        "y": 0.8397516,
+        "width": 0.058927,
+        "height": 0.0173913
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p3_507_708",
+      "label": "Таблица 1000, строка 42: Всего",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.4459103,
+        "y": 0.8621118,
+        "width": 0.0474934,
+        "height": 0.0173913
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p3_565_708",
+      "label": "Таблица 1000, строка 42: Получают федеральные социальные услуги",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.4969217,
+        "y": 0.8621118,
+        "width": 0.0888303,
+        "height": 0.0173913
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p3_670_708",
+      "label": "Таблица 1000, строка 42: Получают региональные социальные услуги",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.58927,
+        "y": 0.8621118,
+        "width": 0.1187335,
+        "height": 0.0173913
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p3_809_708",
+      "label": "Таблица 1000, строка 42: Лица с инвалидностью — всего",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.7115215,
+        "y": 0.8621118,
+        "width": 0.0615655,
+        "height": 0.0173913
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p3_883_708",
+      "label": "Таблица 1000, строка 42: Инвалидность I группы",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.7766051,
+        "y": 0.8621118,
+        "width": 0.055409,
+        "height": 0.0173913
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p3_950_708",
+      "label": "Таблица 1000, строка 42: Инвалидность II группы",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.8355321,
+        "y": 0.8621118,
+        "width": 0.0650836,
+        "height": 0.0173913
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p3_1028_708",
+      "label": "Таблица 1000, строка 42: Инвалидность III группы",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.9041337,
+        "y": 0.8621118,
+        "width": 0.058927,
+        "height": 0.0173913
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p3_507_725",
+      "label": "Таблица 1000, строка 43: Всего",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.4459103,
+        "y": 0.884472,
+        "width": 0.0474934,
+        "height": 0.0161491
+      },
+      "kind": "number",
+      "font_size": 7.1,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p3_565_725",
+      "label": "Таблица 1000, строка 43: Получают федеральные социальные услуги",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.4969217,
+        "y": 0.884472,
+        "width": 0.0888303,
+        "height": 0.0161491
+      },
+      "kind": "number",
+      "font_size": 7.1,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p3_670_725",
+      "label": "Таблица 1000, строка 43: Получают региональные социальные услуги",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.58927,
+        "y": 0.884472,
+        "width": 0.1187335,
+        "height": 0.0161491
+      },
+      "kind": "number",
+      "font_size": 7.1,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p3_809_725",
+      "label": "Таблица 1000, строка 43: Лица с инвалидностью — всего",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.7115215,
+        "y": 0.884472,
+        "width": 0.0615655,
+        "height": 0.0161491
+      },
+      "kind": "number",
+      "font_size": 7.1,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p3_883_725",
+      "label": "Таблица 1000, строка 43: Инвалидность I группы",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.7766051,
+        "y": 0.884472,
+        "width": 0.055409,
+        "height": 0.0161491
+      },
+      "kind": "number",
+      "font_size": 7.1,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p3_950_725",
+      "label": "Таблица 1000, строка 43: Инвалидность II группы",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.8355321,
+        "y": 0.884472,
+        "width": 0.0650836,
+        "height": 0.0161491
+      },
+      "kind": "number",
+      "font_size": 7.1,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p3_1028_725",
+      "label": "Таблица 1000, строка 43: Инвалидность III группы",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.9041337,
+        "y": 0.884472,
+        "width": 0.058927,
+        "height": 0.0161491
+      },
+      "kind": "number",
+      "font_size": 7.1,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p4_505_371",
+      "label": "Таблица 1000, строка 44: Всего",
+      "semantic_key": "",
+      "page": 4,
+      "box": {
+        "x": 0.443761,
+        "y": 0.4445828,
+        "width": 0.0474517,
+        "height": 0.0174346
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p4_563_371",
+      "label": "Таблица 1000, строка 44: Получают федеральные социальные услуги",
+      "semantic_key": "",
+      "page": 4,
+      "box": {
+        "x": 0.4947276,
+        "y": 0.4445828,
+        "width": 0.0896309,
+        "height": 0.0174346
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p4_669_371",
+      "label": "Таблица 1000, строка 44: Получают региональные социальные услуги",
+      "semantic_key": "",
+      "page": 4,
+      "box": {
+        "x": 0.5878735,
+        "y": 0.4445828,
+        "width": 0.1186292,
+        "height": 0.0174346
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p4_808_371",
+      "label": "Таблица 1000, строка 44: Лица с инвалидностью — всего",
+      "semantic_key": "",
+      "page": 4,
+      "box": {
+        "x": 0.7100176,
+        "y": 0.4445828,
+        "width": 0.0615114,
+        "height": 0.0174346
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p4_882_371",
+      "label": "Таблица 1000, строка 44: Инвалидность I группы",
+      "semantic_key": "",
+      "page": 4,
+      "box": {
+        "x": 0.7750439,
+        "y": 0.4445828,
+        "width": 0.0553603,
+        "height": 0.0174346
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p4_949_371",
+      "label": "Таблица 1000, строка 44: Инвалидность II группы",
+      "semantic_key": "",
+      "page": 4,
+      "box": {
+        "x": 0.8339192,
+        "y": 0.4445828,
+        "width": 0.0659051,
+        "height": 0.0174346
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p4_1028_371",
+      "label": "Таблица 1000, строка 44: Инвалидность III группы",
+      "semantic_key": "",
+      "page": 4,
+      "box": {
+        "x": 0.9033392,
+        "y": 0.4445828,
+        "width": 0.0588752,
+        "height": 0.0174346
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p4_505_389",
+      "label": "Таблица 1000, строка 45: Всего",
+      "semantic_key": "",
+      "page": 4,
+      "box": {
+        "x": 0.443761,
+        "y": 0.4669988,
+        "width": 0.0474517,
+        "height": 0.0174346
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p4_563_389",
+      "label": "Таблица 1000, строка 45: Получают федеральные социальные услуги",
+      "semantic_key": "",
+      "page": 4,
+      "box": {
+        "x": 0.4947276,
+        "y": 0.4669988,
+        "width": 0.0896309,
+        "height": 0.0174346
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p4_669_389",
+      "label": "Таблица 1000, строка 45: Получают региональные социальные услуги",
+      "semantic_key": "",
+      "page": 4,
+      "box": {
+        "x": 0.5878735,
+        "y": 0.4669988,
+        "width": 0.1186292,
+        "height": 0.0174346
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p4_808_389",
+      "label": "Таблица 1000, строка 45: Лица с инвалидностью — всего",
+      "semantic_key": "",
+      "page": 4,
+      "box": {
+        "x": 0.7100176,
+        "y": 0.4669988,
+        "width": 0.0615114,
+        "height": 0.0174346
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p4_882_389",
+      "label": "Таблица 1000, строка 45: Инвалидность I группы",
+      "semantic_key": "",
+      "page": 4,
+      "box": {
+        "x": 0.7750439,
+        "y": 0.4669988,
+        "width": 0.0553603,
+        "height": 0.0174346
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p4_949_389",
+      "label": "Таблица 1000, строка 45: Инвалидность II группы",
+      "semantic_key": "",
+      "page": 4,
+      "box": {
+        "x": 0.8339192,
+        "y": 0.4669988,
+        "width": 0.0659051,
+        "height": 0.0174346
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p4_1028_389",
+      "label": "Таблица 1000, строка 45: Инвалидность III группы",
+      "semantic_key": "",
+      "page": 4,
+      "box": {
+        "x": 0.9033392,
+        "y": 0.4669988,
+        "width": 0.0588752,
+        "height": 0.0174346
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p5_260_420",
+      "label": "Таблица 2000, строка 1: Диспансерное наблюдение — всего",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.2282704,
+        "y": 0.4975186,
+        "width": 0.0456541,
+        "height": 0.0235732
+      },
+      "kind": "number",
+      "font_size": 10.4,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p5_316_420",
+      "label": "Таблица 2000, строка 1: Впервые взяты под диспансерное наблюдение",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.2774363,
+        "y": 0.4975186,
+        "width": 0.071993,
+        "height": 0.0235732
+      },
+      "kind": "number",
+      "font_size": 10.4,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p5_402_420",
+      "label": "Таблица 2000, строка 1: Нуждались: амбулаторные условия",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.3529412,
+        "y": 0.4975186,
+        "width": 0.04741,
+        "height": 0.0235732
+      },
+      "kind": "number",
+      "font_size": 10.4,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p5_460_420",
+      "label": "Таблица 2000, строка 1: Нуждались: стационар",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.403863,
+        "y": 0.4975186,
+        "width": 0.0553117,
+        "height": 0.0235732
+      },
+      "kind": "number",
+      "font_size": 10.4,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p5_527_420",
+      "label": "Таблица 2000, строка 1: Нуждались: дневной стационар",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.4626866,
+        "y": 0.4975186,
+        "width": 0.0632133,
+        "height": 0.0235732
+      },
+      "kind": "number",
+      "font_size": 10.4,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p5_603_420",
+      "label": "Таблица 2000, строка 1: Получили помощь: амбулаторные условия",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.5294118,
+        "y": 0.4975186,
+        "width": 0.0553117,
+        "height": 0.0235732
+      },
+      "kind": "number",
+      "font_size": 10.4,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p5_670_420",
+      "label": "Таблица 2000, строка 1: Получили помощь: стационар",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.5882353,
+        "y": 0.4975186,
+        "width": 0.0561896,
+        "height": 0.0235732
+      },
+      "kind": "number",
+      "font_size": 10.4,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p5_738_420",
+      "label": "Таблица 2000, строка 1: Получили помощь: дневной стационар",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.6479368,
+        "y": 0.4975186,
+        "width": 0.0561896,
+        "height": 0.0235732
+      },
+      "kind": "number",
+      "font_size": 10.4,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p5_806_420",
+      "label": "Таблица 2000, строка 1: Нуждались в высокотехнологичной медицинской помощи",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.7076383,
+        "y": 0.4975186,
+        "width": 0.071993,
+        "height": 0.0235732
+      },
+      "kind": "number",
+      "font_size": 10.4,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p5_892_420",
+      "label": "Таблица 2000, строка 1: Нуждались в санаторно-курортном лечении",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.7831431,
+        "y": 0.4975186,
+        "width": 0.0553117,
+        "height": 0.0235732
+      },
+      "kind": "number",
+      "font_size": 10.4,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p5_959_420",
+      "label": "Таблица 2000, строка 1: Получили высокотехнологичную медицинскую помощь",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.8419666,
+        "y": 0.4975186,
+        "width": 0.0658472,
+        "height": 0.0235732
+      },
+      "kind": "number",
+      "font_size": 10.4,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p5_1038_420",
+      "label": "Таблица 2000, строка 1: Получили санаторно-курортное лечение",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.9113257,
+        "y": 0.4975186,
+        "width": 0.0570676,
+        "height": 0.0235732
+      },
+      "kind": "number",
+      "font_size": 10.4,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p5_260_482",
+      "label": "Таблица 2000, строка 2: Диспансерное наблюдение — всего",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.2282704,
+        "y": 0.5545906,
+        "width": 0.0456541,
+        "height": 0.0434243
+      },
+      "kind": "number",
+      "font_size": 11.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p5_316_482",
+      "label": "Таблица 2000, строка 2: Впервые взяты под диспансерное наблюдение",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.2774363,
+        "y": 0.5545906,
+        "width": 0.071993,
+        "height": 0.0434243
+      },
+      "kind": "number",
+      "font_size": 11.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p5_402_482",
+      "label": "Таблица 2000, строка 2: Нуждались: амбулаторные условия",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.3529412,
+        "y": 0.5545906,
+        "width": 0.04741,
+        "height": 0.0434243
+      },
+      "kind": "number",
+      "font_size": 11.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p5_460_482",
+      "label": "Таблица 2000, строка 2: Нуждались: стационар",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.403863,
+        "y": 0.5545906,
+        "width": 0.0553117,
+        "height": 0.0434243
+      },
+      "kind": "number",
+      "font_size": 11.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p5_527_482",
+      "label": "Таблица 2000, строка 2: Нуждались: дневной стационар",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.4626866,
+        "y": 0.5545906,
+        "width": 0.0632133,
+        "height": 0.0434243
+      },
+      "kind": "number",
+      "font_size": 11.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p5_603_482",
+      "label": "Таблица 2000, строка 2: Получили помощь: амбулаторные условия",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.5294118,
+        "y": 0.5545906,
+        "width": 0.0553117,
+        "height": 0.0434243
+      },
+      "kind": "number",
+      "font_size": 11.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p5_670_482",
+      "label": "Таблица 2000, строка 2: Получили помощь: стационар",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.5882353,
+        "y": 0.5545906,
+        "width": 0.0561896,
+        "height": 0.0434243
+      },
+      "kind": "number",
+      "font_size": 11.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p5_738_482",
+      "label": "Таблица 2000, строка 2: Получили помощь: дневной стационар",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.6479368,
+        "y": 0.5545906,
+        "width": 0.0561896,
+        "height": 0.0434243
+      },
+      "kind": "number",
+      "font_size": 11.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p5_806_482",
+      "label": "Таблица 2000, строка 2: Нуждались в высокотехнологичной медицинской помощи",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.7076383,
+        "y": 0.5545906,
+        "width": 0.071993,
+        "height": 0.0434243
+      },
+      "kind": "number",
+      "font_size": 11.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p5_892_482",
+      "label": "Таблица 2000, строка 2: Нуждались в санаторно-курортном лечении",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.7831431,
+        "y": 0.5545906,
+        "width": 0.0553117,
+        "height": 0.0434243
+      },
+      "kind": "number",
+      "font_size": 11.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p5_959_482",
+      "label": "Таблица 2000, строка 2: Получили высокотехнологичную медицинскую помощь",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.8419666,
+        "y": 0.5545906,
+        "width": 0.0658472,
+        "height": 0.0434243
+      },
+      "kind": "number",
+      "font_size": 11.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p5_1038_482",
+      "label": "Таблица 2000, строка 2: Получили санаторно-курортное лечение",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.9113257,
+        "y": 0.5545906,
+        "width": 0.0570676,
+        "height": 0.0434243
+      },
+      "kind": "number",
+      "font_size": 11.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p5_260_500",
+      "label": "Таблица 2000, строка 3: Диспансерное наблюдение — всего",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.2282704,
+        "y": 0.6029777,
+        "width": 0.0456541,
+        "height": 0.0173697
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p5_316_500",
+      "label": "Таблица 2000, строка 3: Впервые взяты под диспансерное наблюдение",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.2774363,
+        "y": 0.6029777,
+        "width": 0.071993,
+        "height": 0.0173697
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p5_402_500",
+      "label": "Таблица 2000, строка 3: Нуждались: амбулаторные условия",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.3529412,
+        "y": 0.6029777,
+        "width": 0.04741,
+        "height": 0.0173697
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p5_460_500",
+      "label": "Таблица 2000, строка 3: Нуждались: стационар",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.403863,
+        "y": 0.6029777,
+        "width": 0.0553117,
+        "height": 0.0173697
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p5_527_500",
+      "label": "Таблица 2000, строка 3: Нуждались: дневной стационар",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.4626866,
+        "y": 0.6029777,
+        "width": 0.0632133,
+        "height": 0.0173697
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p5_603_500",
+      "label": "Таблица 2000, строка 3: Получили помощь: амбулаторные условия",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.5294118,
+        "y": 0.6029777,
+        "width": 0.0553117,
+        "height": 0.0173697
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p5_670_500",
+      "label": "Таблица 2000, строка 3: Получили помощь: стационар",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.5882353,
+        "y": 0.6029777,
+        "width": 0.0561896,
+        "height": 0.0173697
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p5_738_500",
+      "label": "Таблица 2000, строка 3: Получили помощь: дневной стационар",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.6479368,
+        "y": 0.6029777,
+        "width": 0.0561896,
+        "height": 0.0173697
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p5_806_500",
+      "label": "Таблица 2000, строка 3: Нуждались в высокотехнологичной медицинской помощи",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.7076383,
+        "y": 0.6029777,
+        "width": 0.071993,
+        "height": 0.0173697
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p5_892_500",
+      "label": "Таблица 2000, строка 3: Нуждались в санаторно-курортном лечении",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.7831431,
+        "y": 0.6029777,
+        "width": 0.0553117,
+        "height": 0.0173697
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p5_959_500",
+      "label": "Таблица 2000, строка 3: Получили высокотехнологичную медицинскую помощь",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.8419666,
+        "y": 0.6029777,
+        "width": 0.0658472,
+        "height": 0.0173697
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p5_1038_500",
+      "label": "Таблица 2000, строка 3: Получили санаторно-курортное лечение",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.9113257,
+        "y": 0.6029777,
+        "width": 0.0570676,
+        "height": 0.0173697
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p5_260_518",
+      "label": "Таблица 2000, строка 4: Диспансерное наблюдение — всего",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.2282704,
+        "y": 0.6253102,
+        "width": 0.0456541,
+        "height": 0.0173697
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p5_316_518",
+      "label": "Таблица 2000, строка 4: Впервые взяты под диспансерное наблюдение",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.2774363,
+        "y": 0.6253102,
+        "width": 0.071993,
+        "height": 0.0173697
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p5_402_518",
+      "label": "Таблица 2000, строка 4: Нуждались: амбулаторные условия",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.3529412,
+        "y": 0.6253102,
+        "width": 0.04741,
+        "height": 0.0173697
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p5_460_518",
+      "label": "Таблица 2000, строка 4: Нуждались: стационар",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.403863,
+        "y": 0.6253102,
+        "width": 0.0553117,
+        "height": 0.0173697
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p5_527_518",
+      "label": "Таблица 2000, строка 4: Нуждались: дневной стационар",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.4626866,
+        "y": 0.6253102,
+        "width": 0.0632133,
+        "height": 0.0173697
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p5_603_518",
+      "label": "Таблица 2000, строка 4: Получили помощь: амбулаторные условия",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.5294118,
+        "y": 0.6253102,
+        "width": 0.0553117,
+        "height": 0.0173697
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p5_670_518",
+      "label": "Таблица 2000, строка 4: Получили помощь: стационар",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.5882353,
+        "y": 0.6253102,
+        "width": 0.0561896,
+        "height": 0.0173697
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p5_738_518",
+      "label": "Таблица 2000, строка 4: Получили помощь: дневной стационар",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.6479368,
+        "y": 0.6253102,
+        "width": 0.0561896,
+        "height": 0.0173697
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p5_806_518",
+      "label": "Таблица 2000, строка 4: Нуждались в высокотехнологичной медицинской помощи",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.7076383,
+        "y": 0.6253102,
+        "width": 0.071993,
+        "height": 0.0173697
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p5_892_518",
+      "label": "Таблица 2000, строка 4: Нуждались в санаторно-курортном лечении",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.7831431,
+        "y": 0.6253102,
+        "width": 0.0553117,
+        "height": 0.0173697
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p5_959_518",
+      "label": "Таблица 2000, строка 4: Получили высокотехнологичную медицинскую помощь",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.8419666,
+        "y": 0.6253102,
+        "width": 0.0658472,
+        "height": 0.0173697
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p5_1038_518",
+      "label": "Таблица 2000, строка 4: Получили санаторно-курортное лечение",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.9113257,
+        "y": 0.6253102,
+        "width": 0.0570676,
+        "height": 0.0173697
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p5_260_557",
+      "label": "Таблица 2000, строка 5: Диспансерное наблюдение — всего",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.2282704,
+        "y": 0.6476427,
+        "width": 0.0456541,
+        "height": 0.0434243
+      },
+      "kind": "number",
+      "font_size": 11.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p5_316_557",
+      "label": "Таблица 2000, строка 5: Впервые взяты под диспансерное наблюдение",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.2774363,
+        "y": 0.6476427,
+        "width": 0.071993,
+        "height": 0.0434243
+      },
+      "kind": "number",
+      "font_size": 11.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p5_402_557",
+      "label": "Таблица 2000, строка 5: Нуждались: амбулаторные условия",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.3529412,
+        "y": 0.6476427,
+        "width": 0.04741,
+        "height": 0.0434243
+      },
+      "kind": "number",
+      "font_size": 11.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p5_460_557",
+      "label": "Таблица 2000, строка 5: Нуждались: стационар",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.403863,
+        "y": 0.6476427,
+        "width": 0.0553117,
+        "height": 0.0434243
+      },
+      "kind": "number",
+      "font_size": 11.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p5_527_557",
+      "label": "Таблица 2000, строка 5: Нуждались: дневной стационар",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.4626866,
+        "y": 0.6476427,
+        "width": 0.0632133,
+        "height": 0.0434243
+      },
+      "kind": "number",
+      "font_size": 11.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p5_603_557",
+      "label": "Таблица 2000, строка 5: Получили помощь: амбулаторные условия",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.5294118,
+        "y": 0.6476427,
+        "width": 0.0553117,
+        "height": 0.0434243
+      },
+      "kind": "number",
+      "font_size": 11.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p5_670_557",
+      "label": "Таблица 2000, строка 5: Получили помощь: стационар",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.5882353,
+        "y": 0.6476427,
+        "width": 0.0561896,
+        "height": 0.0434243
+      },
+      "kind": "number",
+      "font_size": 11.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p5_738_557",
+      "label": "Таблица 2000, строка 5: Получили помощь: дневной стационар",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.6479368,
+        "y": 0.6476427,
+        "width": 0.0561896,
+        "height": 0.0434243
+      },
+      "kind": "number",
+      "font_size": 11.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p5_806_557",
+      "label": "Таблица 2000, строка 5: Нуждались в высокотехнологичной медицинской помощи",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.7076383,
+        "y": 0.6476427,
+        "width": 0.071993,
+        "height": 0.0434243
+      },
+      "kind": "number",
+      "font_size": 11.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p5_892_557",
+      "label": "Таблица 2000, строка 5: Нуждались в санаторно-курортном лечении",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.7831431,
+        "y": 0.6476427,
+        "width": 0.0553117,
+        "height": 0.0434243
+      },
+      "kind": "number",
+      "font_size": 11.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p5_959_557",
+      "label": "Таблица 2000, строка 5: Получили высокотехнологичную медицинскую помощь",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.8419666,
+        "y": 0.6476427,
+        "width": 0.0658472,
+        "height": 0.0434243
+      },
+      "kind": "number",
+      "font_size": 11.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p5_1038_557",
+      "label": "Таблица 2000, строка 5: Получили санаторно-курортное лечение",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.9113257,
+        "y": 0.6476427,
+        "width": 0.0570676,
+        "height": 0.0434243
+      },
+      "kind": "number",
+      "font_size": 11.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p5_260_575",
+      "label": "Таблица 2000, строка 6: Диспансерное наблюдение — всего",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.2282704,
+        "y": 0.6960298,
+        "width": 0.0456541,
+        "height": 0.0173697
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p5_316_575",
+      "label": "Таблица 2000, строка 6: Впервые взяты под диспансерное наблюдение",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.2774363,
+        "y": 0.6960298,
+        "width": 0.071993,
+        "height": 0.0173697
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p5_402_575",
+      "label": "Таблица 2000, строка 6: Нуждались: амбулаторные условия",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.3529412,
+        "y": 0.6960298,
+        "width": 0.04741,
+        "height": 0.0173697
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p5_460_575",
+      "label": "Таблица 2000, строка 6: Нуждались: стационар",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.403863,
+        "y": 0.6960298,
+        "width": 0.0553117,
+        "height": 0.0173697
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p5_527_575",
+      "label": "Таблица 2000, строка 6: Нуждались: дневной стационар",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.4626866,
+        "y": 0.6960298,
+        "width": 0.0632133,
+        "height": 0.0173697
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p5_603_575",
+      "label": "Таблица 2000, строка 6: Получили помощь: амбулаторные условия",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.5294118,
+        "y": 0.6960298,
+        "width": 0.0553117,
+        "height": 0.0173697
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p5_670_575",
+      "label": "Таблица 2000, строка 6: Получили помощь: стационар",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.5882353,
+        "y": 0.6960298,
+        "width": 0.0561896,
+        "height": 0.0173697
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p5_738_575",
+      "label": "Таблица 2000, строка 6: Получили помощь: дневной стационар",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.6479368,
+        "y": 0.6960298,
+        "width": 0.0561896,
+        "height": 0.0173697
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p5_806_575",
+      "label": "Таблица 2000, строка 6: Нуждались в высокотехнологичной медицинской помощи",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.7076383,
+        "y": 0.6960298,
+        "width": 0.071993,
+        "height": 0.0173697
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p5_892_575",
+      "label": "Таблица 2000, строка 6: Нуждались в санаторно-курортном лечении",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.7831431,
+        "y": 0.6960298,
+        "width": 0.0553117,
+        "height": 0.0173697
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p5_959_575",
+      "label": "Таблица 2000, строка 6: Получили высокотехнологичную медицинскую помощь",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.8419666,
+        "y": 0.6960298,
+        "width": 0.0658472,
+        "height": 0.0173697
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p5_1038_575",
+      "label": "Таблица 2000, строка 6: Получили санаторно-курортное лечение",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.9113257,
+        "y": 0.6960298,
+        "width": 0.0570676,
+        "height": 0.0173697
+      },
+      "kind": "number",
+      "font_size": 7.7,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p5_260_592",
+      "label": "Таблица 2000, строка 7: Диспансерное наблюдение — всего",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.2282704,
+        "y": 0.7183623,
+        "width": 0.0456541,
+        "height": 0.016129
+      },
+      "kind": "number",
+      "font_size": 7.1,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p5_316_592",
+      "label": "Таблица 2000, строка 7: Впервые взяты под диспансерное наблюдение",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.2774363,
+        "y": 0.7183623,
+        "width": 0.071993,
+        "height": 0.016129
+      },
+      "kind": "number",
+      "font_size": 7.1,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p5_402_592",
+      "label": "Таблица 2000, строка 7: Нуждались: амбулаторные условия",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.3529412,
+        "y": 0.7183623,
+        "width": 0.04741,
+        "height": 0.016129
+      },
+      "kind": "number",
+      "font_size": 7.1,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p5_460_592",
+      "label": "Таблица 2000, строка 7: Нуждались: стационар",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.403863,
+        "y": 0.7183623,
+        "width": 0.0553117,
+        "height": 0.016129
+      },
+      "kind": "number",
+      "font_size": 7.1,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p5_527_592",
+      "label": "Таблица 2000, строка 7: Нуждались: дневной стационар",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.4626866,
+        "y": 0.7183623,
+        "width": 0.0632133,
+        "height": 0.016129
+      },
+      "kind": "number",
+      "font_size": 7.1,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p5_603_592",
+      "label": "Таблица 2000, строка 7: Получили помощь: амбулаторные условия",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.5294118,
+        "y": 0.7183623,
+        "width": 0.0553117,
+        "height": 0.016129
+      },
+      "kind": "number",
+      "font_size": 7.1,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p5_670_592",
+      "label": "Таблица 2000, строка 7: Получили помощь: стационар",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.5882353,
+        "y": 0.7183623,
+        "width": 0.0561896,
+        "height": 0.016129
+      },
+      "kind": "number",
+      "font_size": 7.1,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p5_738_592",
+      "label": "Таблица 2000, строка 7: Получили помощь: дневной стационар",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.6479368,
+        "y": 0.7183623,
+        "width": 0.0561896,
+        "height": 0.016129
+      },
+      "kind": "number",
+      "font_size": 7.1,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p5_806_592",
+      "label": "Таблица 2000, строка 7: Нуждались в высокотехнологичной медицинской помощи",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.7076383,
+        "y": 0.7183623,
+        "width": 0.071993,
+        "height": 0.016129
+      },
+      "kind": "number",
+      "font_size": 7.1,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p5_892_592",
+      "label": "Таблица 2000, строка 7: Нуждались в санаторно-курортном лечении",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.7831431,
+        "y": 0.7183623,
+        "width": 0.0553117,
+        "height": 0.016129
+      },
+      "kind": "number",
+      "font_size": 7.1,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p5_959_592",
+      "label": "Таблица 2000, строка 7: Получили высокотехнологичную медицинскую помощь",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.8419666,
+        "y": 0.7183623,
+        "width": 0.0658472,
+        "height": 0.016129
+      },
+      "kind": "number",
+      "font_size": 7.1,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p5_1038_592",
+      "label": "Таблица 2000, строка 7: Получили санаторно-курортное лечение",
+      "semantic_key": "",
+      "page": 5,
+      "box": {
+        "x": 0.9113257,
+        "y": 0.7183623,
+        "width": 0.0570676,
+        "height": 0.016129
+      },
+      "kind": "number",
+      "font_size": 7.1,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p6_250_383",
+      "label": "Таблица 3000, строка 1: Профилактические медосмотры",
+      "semantic_key": "",
+      "page": 6,
+      "box": {
+        "x": 0.2196837,
+        "y": 0.4522924,
+        "width": 0.0553603,
+        "height": 0.0223048
+      },
+      "kind": "number",
+      "font_size": 9.9,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p6_317_383",
+      "label": "Таблица 3000, строка 1: Диспансеризация",
+      "semantic_key": "",
+      "page": 6,
+      "box": {
+        "x": 0.2785589,
+        "y": 0.4522924,
+        "width": 0.0641476,
+        "height": 0.0223048
+      },
+      "kind": "number",
+      "font_size": 9.9,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p6_394_383",
+      "label": "Таблица 3000, строка 1: Профилактические прививки",
+      "semantic_key": "",
+      "page": 6,
+      "box": {
+        "x": 0.3462214,
+        "y": 0.4522924,
+        "width": 0.0553603,
+        "height": 0.0223048
+      },
+      "kind": "number",
+      "font_size": 9.9,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p6_461_383",
+      "label": "Таблица 3000, строка 1: Инструментальные исследования",
+      "semantic_key": "",
+      "page": 6,
+      "box": {
+        "x": 0.4050967,
+        "y": 0.4522924,
+        "width": 0.0553603,
+        "height": 0.0223048
+      },
+      "kind": "number",
+      "font_size": 9.9,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p6_528_383",
+      "label": "Таблица 3000, строка 1: Консультации врачей-специалистов",
+      "semantic_key": "",
+      "page": 6,
+      "box": {
+        "x": 0.4639719,
+        "y": 0.4522924,
+        "width": 0.0641476,
+        "height": 0.0223048
+      },
+      "kind": "number",
+      "font_size": 9.9,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p6_605_383",
+      "label": "Таблица 3000, строка 1: Получили скорую медицинскую помощь",
+      "semantic_key": "",
+      "page": 6,
+      "box": {
+        "x": 0.5316344,
+        "y": 0.4522924,
+        "width": 0.1151142,
+        "height": 0.0223048
+      },
+      "kind": "number",
+      "font_size": 9.9,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p6_740_383",
+      "label": "Таблица 3000, строка 1: Направлены на госпитализацию",
+      "semantic_key": "",
+      "page": 6,
+      "box": {
+        "x": 0.6502636,
+        "y": 0.4522924,
+        "width": 0.0641476,
+        "height": 0.0223048
+      },
+      "kind": "number",
+      "font_size": 9.9,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p6_817_383",
+      "label": "Таблица 3000, строка 1: Впервые установлена инвалидность",
+      "semantic_key": "",
+      "page": 6,
+      "box": {
+        "x": 0.7179262,
+        "y": 0.4522924,
+        "width": 0.0896309,
+        "height": 0.0223048
+      },
+      "kind": "number",
+      "font_size": 9.9,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p6_923_383",
+      "label": "Таблица 3000, строка 1: Умершие — всего",
+      "semantic_key": "",
+      "page": 6,
+      "box": {
+        "x": 0.8110721,
+        "y": 0.4522924,
+        "width": 0.0632689,
+        "height": 0.0223048
+      },
+      "kind": "number",
+      "font_size": 9.9,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p6_999_383",
+      "label": "Таблица 3000, строка 1: Умершие на дому",
+      "semantic_key": "",
+      "page": 6,
+      "box": {
+        "x": 0.8778559,
+        "y": 0.4522924,
+        "width": 0.0738137,
+        "height": 0.0223048
+      },
+      "kind": "number",
+      "font_size": 9.9,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p6_250_444",
+      "label": "Таблица 3000, строка 2: Профилактические медосмотры",
+      "semantic_key": "",
+      "page": 6,
+      "box": {
+        "x": 0.2196837,
+        "y": 0.5043371,
+        "width": 0.0553603,
+        "height": 0.0458488
+      },
+      "kind": "number",
+      "font_size": 11.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p6_317_444",
+      "label": "Таблица 3000, строка 2: Диспансеризация",
+      "semantic_key": "",
+      "page": 6,
+      "box": {
+        "x": 0.2785589,
+        "y": 0.5043371,
+        "width": 0.0641476,
+        "height": 0.0458488
+      },
+      "kind": "number",
+      "font_size": 11.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p6_394_444",
+      "label": "Таблица 3000, строка 2: Профилактические прививки",
+      "semantic_key": "",
+      "page": 6,
+      "box": {
+        "x": 0.3462214,
+        "y": 0.5043371,
+        "width": 0.0553603,
+        "height": 0.0458488
+      },
+      "kind": "number",
+      "font_size": 11.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p6_461_444",
+      "label": "Таблица 3000, строка 2: Инструментальные исследования",
+      "semantic_key": "",
+      "page": 6,
+      "box": {
+        "x": 0.4050967,
+        "y": 0.5043371,
+        "width": 0.0553603,
+        "height": 0.0458488
+      },
+      "kind": "number",
+      "font_size": 11.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p6_528_444",
+      "label": "Таблица 3000, строка 2: Консультации врачей-специалистов",
+      "semantic_key": "",
+      "page": 6,
+      "box": {
+        "x": 0.4639719,
+        "y": 0.5043371,
+        "width": 0.0641476,
+        "height": 0.0458488
+      },
+      "kind": "number",
+      "font_size": 11.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p6_605_444",
+      "label": "Таблица 3000, строка 2: Получили скорую медицинскую помощь",
+      "semantic_key": "",
+      "page": 6,
+      "box": {
+        "x": 0.5316344,
+        "y": 0.5043371,
+        "width": 0.1151142,
+        "height": 0.0458488
+      },
+      "kind": "number",
+      "font_size": 11.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p6_740_444",
+      "label": "Таблица 3000, строка 2: Направлены на госпитализацию",
+      "semantic_key": "",
+      "page": 6,
+      "box": {
+        "x": 0.6502636,
+        "y": 0.5043371,
+        "width": 0.0641476,
+        "height": 0.0458488
+      },
+      "kind": "number",
+      "font_size": 11.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p6_817_444",
+      "label": "Таблица 3000, строка 2: Впервые установлена инвалидность",
+      "semantic_key": "",
+      "page": 6,
+      "box": {
+        "x": 0.7179262,
+        "y": 0.5043371,
+        "width": 0.0896309,
+        "height": 0.0458488
+      },
+      "kind": "number",
+      "font_size": 11.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p6_923_444",
+      "label": "Таблица 3000, строка 2: Умершие — всего",
+      "semantic_key": "",
+      "page": 6,
+      "box": {
+        "x": 0.8110721,
+        "y": 0.5043371,
+        "width": 0.0632689,
+        "height": 0.0458488
+      },
+      "kind": "number",
+      "font_size": 11.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p6_999_444",
+      "label": "Таблица 3000, строка 2: Умершие на дому",
+      "semantic_key": "",
+      "page": 6,
+      "box": {
+        "x": 0.8778559,
+        "y": 0.5043371,
+        "width": 0.0738137,
+        "height": 0.0458488
+      },
+      "kind": "number",
+      "font_size": 11.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p6_250_472",
+      "label": "Таблица 3000, строка 3: Профилактические медосмотры",
+      "semantic_key": "",
+      "page": 6,
+      "box": {
+        "x": 0.2196837,
+        "y": 0.5551425,
+        "width": 0.0553603,
+        "height": 0.0297398
+      },
+      "kind": "number",
+      "font_size": 11.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p6_317_472",
+      "label": "Таблица 3000, строка 3: Диспансеризация",
+      "semantic_key": "",
+      "page": 6,
+      "box": {
+        "x": 0.2785589,
+        "y": 0.5551425,
+        "width": 0.0641476,
+        "height": 0.0297398
+      },
+      "kind": "number",
+      "font_size": 11.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p6_394_472",
+      "label": "Таблица 3000, строка 3: Профилактические прививки",
+      "semantic_key": "",
+      "page": 6,
+      "box": {
+        "x": 0.3462214,
+        "y": 0.5551425,
+        "width": 0.0553603,
+        "height": 0.0297398
+      },
+      "kind": "number",
+      "font_size": 11.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p6_461_472",
+      "label": "Таблица 3000, строка 3: Инструментальные исследования",
+      "semantic_key": "",
+      "page": 6,
+      "box": {
+        "x": 0.4050967,
+        "y": 0.5551425,
+        "width": 0.0553603,
+        "height": 0.0297398
+      },
+      "kind": "number",
+      "font_size": 11.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p6_528_472",
+      "label": "Таблица 3000, строка 3: Консультации врачей-специалистов",
+      "semantic_key": "",
+      "page": 6,
+      "box": {
+        "x": 0.4639719,
+        "y": 0.5551425,
+        "width": 0.0641476,
+        "height": 0.0297398
+      },
+      "kind": "number",
+      "font_size": 11.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p6_605_472",
+      "label": "Таблица 3000, строка 3: Получили скорую медицинскую помощь",
+      "semantic_key": "",
+      "page": 6,
+      "box": {
+        "x": 0.5316344,
+        "y": 0.5551425,
+        "width": 0.1151142,
+        "height": 0.0297398
+      },
+      "kind": "number",
+      "font_size": 11.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p6_740_472",
+      "label": "Таблица 3000, строка 3: Направлены на госпитализацию",
+      "semantic_key": "",
+      "page": 6,
+      "box": {
+        "x": 0.6502636,
+        "y": 0.5551425,
+        "width": 0.0641476,
+        "height": 0.0297398
+      },
+      "kind": "number",
+      "font_size": 11.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p6_817_472",
+      "label": "Таблица 3000, строка 3: Впервые установлена инвалидность",
+      "semantic_key": "",
+      "page": 6,
+      "box": {
+        "x": 0.7179262,
+        "y": 0.5551425,
+        "width": 0.0896309,
+        "height": 0.0297398
+      },
+      "kind": "number",
+      "font_size": 11.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p6_923_472",
+      "label": "Таблица 3000, строка 3: Умершие — всего",
+      "semantic_key": "",
+      "page": 6,
+      "box": {
+        "x": 0.8110721,
+        "y": 0.5551425,
+        "width": 0.0632689,
+        "height": 0.0297398
+      },
+      "kind": "number",
+      "font_size": 11.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p6_999_472",
+      "label": "Таблица 3000, строка 3: Умершие на дому",
+      "semantic_key": "",
+      "page": 6,
+      "box": {
+        "x": 0.8778559,
+        "y": 0.5551425,
+        "width": 0.0738137,
+        "height": 0.0297398
+      },
+      "kind": "number",
+      "font_size": 11.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p6_250_499",
+      "label": "Таблица 3000, строка 4: Профилактические медосмотры",
+      "semantic_key": "",
+      "page": 6,
+      "box": {
+        "x": 0.2196837,
+        "y": 0.5898389,
+        "width": 0.0553603,
+        "height": 0.0285006
+      },
+      "kind": "number",
+      "font_size": 11.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p6_317_499",
+      "label": "Таблица 3000, строка 4: Диспансеризация",
+      "semantic_key": "",
+      "page": 6,
+      "box": {
+        "x": 0.2785589,
+        "y": 0.5898389,
+        "width": 0.0641476,
+        "height": 0.0285006
+      },
+      "kind": "number",
+      "font_size": 11.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p6_394_499",
+      "label": "Таблица 3000, строка 4: Профилактические прививки",
+      "semantic_key": "",
+      "page": 6,
+      "box": {
+        "x": 0.3462214,
+        "y": 0.5898389,
+        "width": 0.0553603,
+        "height": 0.0285006
+      },
+      "kind": "number",
+      "font_size": 11.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p6_461_499",
+      "label": "Таблица 3000, строка 4: Инструментальные исследования",
+      "semantic_key": "",
+      "page": 6,
+      "box": {
+        "x": 0.4050967,
+        "y": 0.5898389,
+        "width": 0.0553603,
+        "height": 0.0285006
+      },
+      "kind": "number",
+      "font_size": 11.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p6_528_499",
+      "label": "Таблица 3000, строка 4: Консультации врачей-специалистов",
+      "semantic_key": "",
+      "page": 6,
+      "box": {
+        "x": 0.4639719,
+        "y": 0.5898389,
+        "width": 0.0641476,
+        "height": 0.0285006
+      },
+      "kind": "number",
+      "font_size": 11.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p6_605_499",
+      "label": "Таблица 3000, строка 4: Получили скорую медицинскую помощь",
+      "semantic_key": "",
+      "page": 6,
+      "box": {
+        "x": 0.5316344,
+        "y": 0.5898389,
+        "width": 0.1151142,
+        "height": 0.0285006
+      },
+      "kind": "number",
+      "font_size": 11.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p6_740_499",
+      "label": "Таблица 3000, строка 4: Направлены на госпитализацию",
+      "semantic_key": "",
+      "page": 6,
+      "box": {
+        "x": 0.6502636,
+        "y": 0.5898389,
+        "width": 0.0641476,
+        "height": 0.0285006
+      },
+      "kind": "number",
+      "font_size": 11.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p6_817_499",
+      "label": "Таблица 3000, строка 4: Впервые установлена инвалидность",
+      "semantic_key": "",
+      "page": 6,
+      "box": {
+        "x": 0.7179262,
+        "y": 0.5898389,
+        "width": 0.0896309,
+        "height": 0.0285006
+      },
+      "kind": "number",
+      "font_size": 11.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p6_923_499",
+      "label": "Таблица 3000, строка 4: Умершие — всего",
+      "semantic_key": "",
+      "page": 6,
+      "box": {
+        "x": 0.8110721,
+        "y": 0.5898389,
+        "width": 0.0632689,
+        "height": 0.0285006
+      },
+      "kind": "number",
+      "font_size": 11.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p6_999_499",
+      "label": "Таблица 3000, строка 4: Умершие на дому",
+      "semantic_key": "",
+      "page": 6,
+      "box": {
+        "x": 0.8778559,
+        "y": 0.5898389,
+        "width": 0.0738137,
+        "height": 0.0285006
+      },
+      "kind": "number",
+      "font_size": 11.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p6_250_540",
+      "label": "Таблица 3000, строка 5: Профилактические медосмотры",
+      "semantic_key": "",
+      "page": 6,
+      "box": {
+        "x": 0.2196837,
+        "y": 0.6232962,
+        "width": 0.0553603,
+        "height": 0.0458488
+      },
+      "kind": "number",
+      "font_size": 11.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p6_317_540",
+      "label": "Таблица 3000, строка 5: Диспансеризация",
+      "semantic_key": "",
+      "page": 6,
+      "box": {
+        "x": 0.2785589,
+        "y": 0.6232962,
+        "width": 0.0641476,
+        "height": 0.0458488
+      },
+      "kind": "number",
+      "font_size": 11.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p6_394_540",
+      "label": "Таблица 3000, строка 5: Профилактические прививки",
+      "semantic_key": "",
+      "page": 6,
+      "box": {
+        "x": 0.3462214,
+        "y": 0.6232962,
+        "width": 0.0553603,
+        "height": 0.0458488
+      },
+      "kind": "number",
+      "font_size": 11.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p6_461_540",
+      "label": "Таблица 3000, строка 5: Инструментальные исследования",
+      "semantic_key": "",
+      "page": 6,
+      "box": {
+        "x": 0.4050967,
+        "y": 0.6232962,
+        "width": 0.0553603,
+        "height": 0.0458488
+      },
+      "kind": "number",
+      "font_size": 11.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p6_528_540",
+      "label": "Таблица 3000, строка 5: Консультации врачей-специалистов",
+      "semantic_key": "",
+      "page": 6,
+      "box": {
+        "x": 0.4639719,
+        "y": 0.6232962,
+        "width": 0.0641476,
+        "height": 0.0458488
+      },
+      "kind": "number",
+      "font_size": 11.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p6_605_540",
+      "label": "Таблица 3000, строка 5: Получили скорую медицинскую помощь",
+      "semantic_key": "",
+      "page": 6,
+      "box": {
+        "x": 0.5316344,
+        "y": 0.6232962,
+        "width": 0.1151142,
+        "height": 0.0458488
+      },
+      "kind": "number",
+      "font_size": 11.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p6_740_540",
+      "label": "Таблица 3000, строка 5: Направлены на госпитализацию",
+      "semantic_key": "",
+      "page": 6,
+      "box": {
+        "x": 0.6502636,
+        "y": 0.6232962,
+        "width": 0.0641476,
+        "height": 0.0458488
+      },
+      "kind": "number",
+      "font_size": 11.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p6_817_540",
+      "label": "Таблица 3000, строка 5: Впервые установлена инвалидность",
+      "semantic_key": "",
+      "page": 6,
+      "box": {
+        "x": 0.7179262,
+        "y": 0.6232962,
+        "width": 0.0896309,
+        "height": 0.0458488
+      },
+      "kind": "number",
+      "font_size": 11.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p6_923_540",
+      "label": "Таблица 3000, строка 5: Умершие — всего",
+      "semantic_key": "",
+      "page": 6,
+      "box": {
+        "x": 0.8110721,
+        "y": 0.6232962,
+        "width": 0.0632689,
+        "height": 0.0458488
+      },
+      "kind": "number",
+      "font_size": 11.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p6_999_540",
+      "label": "Таблица 3000, строка 5: Умершие на дому",
+      "semantic_key": "",
+      "page": 6,
+      "box": {
+        "x": 0.8778559,
+        "y": 0.6232962,
+        "width": 0.0738137,
+        "height": 0.0458488
+      },
+      "kind": "number",
+      "font_size": 11.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p6_250_568",
+      "label": "Таблица 3000, строка 6: Профилактические медосмотры",
+      "semantic_key": "",
+      "page": 6,
+      "box": {
+        "x": 0.2196837,
+        "y": 0.6741016,
+        "width": 0.0553603,
+        "height": 0.0297398
+      },
+      "kind": "number",
+      "font_size": 11.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p6_317_568",
+      "label": "Таблица 3000, строка 6: Диспансеризация",
+      "semantic_key": "",
+      "page": 6,
+      "box": {
+        "x": 0.2785589,
+        "y": 0.6741016,
+        "width": 0.0641476,
+        "height": 0.0297398
+      },
+      "kind": "number",
+      "font_size": 11.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p6_394_568",
+      "label": "Таблица 3000, строка 6: Профилактические прививки",
+      "semantic_key": "",
+      "page": 6,
+      "box": {
+        "x": 0.3462214,
+        "y": 0.6741016,
+        "width": 0.0553603,
+        "height": 0.0297398
+      },
+      "kind": "number",
+      "font_size": 11.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p6_461_568",
+      "label": "Таблица 3000, строка 6: Инструментальные исследования",
+      "semantic_key": "",
+      "page": 6,
+      "box": {
+        "x": 0.4050967,
+        "y": 0.6741016,
+        "width": 0.0553603,
+        "height": 0.0297398
+      },
+      "kind": "number",
+      "font_size": 11.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p6_528_568",
+      "label": "Таблица 3000, строка 6: Консультации врачей-специалистов",
+      "semantic_key": "",
+      "page": 6,
+      "box": {
+        "x": 0.4639719,
+        "y": 0.6741016,
+        "width": 0.0641476,
+        "height": 0.0297398
+      },
+      "kind": "number",
+      "font_size": 11.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p6_605_568",
+      "label": "Таблица 3000, строка 6: Получили скорую медицинскую помощь",
+      "semantic_key": "",
+      "page": 6,
+      "box": {
+        "x": 0.5316344,
+        "y": 0.6741016,
+        "width": 0.1151142,
+        "height": 0.0297398
+      },
+      "kind": "number",
+      "font_size": 11.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p6_740_568",
+      "label": "Таблица 3000, строка 6: Направлены на госпитализацию",
+      "semantic_key": "",
+      "page": 6,
+      "box": {
+        "x": 0.6502636,
+        "y": 0.6741016,
+        "width": 0.0641476,
+        "height": 0.0297398
+      },
+      "kind": "number",
+      "font_size": 11.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p6_817_568",
+      "label": "Таблица 3000, строка 6: Впервые установлена инвалидность",
+      "semantic_key": "",
+      "page": 6,
+      "box": {
+        "x": 0.7179262,
+        "y": 0.6741016,
+        "width": 0.0896309,
+        "height": 0.0297398
+      },
+      "kind": "number",
+      "font_size": 11.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p6_923_568",
+      "label": "Таблица 3000, строка 6: Умершие — всего",
+      "semantic_key": "",
+      "page": 6,
+      "box": {
+        "x": 0.8110721,
+        "y": 0.6741016,
+        "width": 0.0632689,
+        "height": 0.0297398
+      },
+      "kind": "number",
+      "font_size": 11.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p6_999_568",
+      "label": "Таблица 3000, строка 6: Умершие на дому",
+      "semantic_key": "",
+      "page": 6,
+      "box": {
+        "x": 0.8778559,
+        "y": 0.6741016,
+        "width": 0.0738137,
+        "height": 0.0297398
+      },
+      "kind": "number",
+      "font_size": 11.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p6_250_595",
+      "label": "Таблица 3000, строка 7: Профилактические медосмотры",
+      "semantic_key": "",
+      "page": 6,
+      "box": {
+        "x": 0.2196837,
+        "y": 0.708798,
+        "width": 0.0553603,
+        "height": 0.0285006
+      },
+      "kind": "number",
+      "font_size": 11.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p6_317_595",
+      "label": "Таблица 3000, строка 7: Диспансеризация",
+      "semantic_key": "",
+      "page": 6,
+      "box": {
+        "x": 0.2785589,
+        "y": 0.708798,
+        "width": 0.0641476,
+        "height": 0.0285006
+      },
+      "kind": "number",
+      "font_size": 11.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p6_394_595",
+      "label": "Таблица 3000, строка 7: Профилактические прививки",
+      "semantic_key": "",
+      "page": 6,
+      "box": {
+        "x": 0.3462214,
+        "y": 0.708798,
+        "width": 0.0553603,
+        "height": 0.0285006
+      },
+      "kind": "number",
+      "font_size": 11.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p6_461_595",
+      "label": "Таблица 3000, строка 7: Инструментальные исследования",
+      "semantic_key": "",
+      "page": 6,
+      "box": {
+        "x": 0.4050967,
+        "y": 0.708798,
+        "width": 0.0553603,
+        "height": 0.0285006
+      },
+      "kind": "number",
+      "font_size": 11.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p6_528_595",
+      "label": "Таблица 3000, строка 7: Консультации врачей-специалистов",
+      "semantic_key": "",
+      "page": 6,
+      "box": {
+        "x": 0.4639719,
+        "y": 0.708798,
+        "width": 0.0641476,
+        "height": 0.0285006
+      },
+      "kind": "number",
+      "font_size": 11.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p6_605_595",
+      "label": "Таблица 3000, строка 7: Получили скорую медицинскую помощь",
+      "semantic_key": "",
+      "page": 6,
+      "box": {
+        "x": 0.5316344,
+        "y": 0.708798,
+        "width": 0.1151142,
+        "height": 0.0285006
+      },
+      "kind": "number",
+      "font_size": 11.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p6_740_595",
+      "label": "Таблица 3000, строка 7: Направлены на госпитализацию",
+      "semantic_key": "",
+      "page": 6,
+      "box": {
+        "x": 0.6502636,
+        "y": 0.708798,
+        "width": 0.0641476,
+        "height": 0.0285006
+      },
+      "kind": "number",
+      "font_size": 11.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p6_817_595",
+      "label": "Таблица 3000, строка 7: Впервые установлена инвалидность",
+      "semantic_key": "",
+      "page": 6,
+      "box": {
+        "x": 0.7179262,
+        "y": 0.708798,
+        "width": 0.0896309,
+        "height": 0.0285006
+      },
+      "kind": "number",
+      "font_size": 11.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p6_923_595",
+      "label": "Таблица 3000, строка 7: Умершие — всего",
+      "semantic_key": "",
+      "page": 6,
+      "box": {
+        "x": 0.8110721,
+        "y": 0.708798,
+        "width": 0.0632689,
+        "height": 0.0285006
+      },
+      "kind": "number",
+      "font_size": 11.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p6_999_595",
+      "label": "Таблица 3000, строка 7: Умершие на дому",
+      "semantic_key": "",
+      "page": 6,
+      "box": {
+        "x": 0.8778559,
+        "y": 0.708798,
+        "width": 0.0738137,
+        "height": 0.0285006
+      },
+      "kind": "number",
+      "font_size": 11.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p6_618_640",
+      "label": "Подпись врача-терапевта (длинная строка)",
+      "semantic_key": "",
+      "page": 6,
+      "box": {
+        "x": 0.543058,
+        "y": 0.7769517,
+        "width": 0.2908612,
+        "height": 0.016109
+      },
+      "kind": "protected",
+      "font_size": 7.1,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p6_975_641",
+      "label": "Подпись врача-терапевта (крайняя строка)",
+      "semantic_key": "",
+      "page": 6,
+      "box": {
+        "x": 0.8567663,
+        "y": 0.7781908,
+        "width": 0.0808436,
+        "height": 0.016109
+      },
+      "kind": "protected",
+      "font_size": 7.1,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p6_88_701",
+      "label": "День оформления",
+      "semantic_key": "",
+      "page": 6,
+      "box": {
+        "x": 0.0773286,
+        "y": 0.8525403,
+        "width": 0.0465729,
+        "height": 0.016109
+      },
+      "kind": "number",
+      "font_size": 7.1,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p6_158_701",
+      "label": "Месяц оформления",
+      "semantic_key": "",
+      "page": 6,
+      "box": {
+        "x": 0.1388401,
+        "y": 0.8525403,
+        "width": 0.1203866,
+        "height": 0.016109
+      },
+      "kind": "text",
+      "font_size": 7.1,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p6_327_701",
+      "label": "Последние две цифры года оформления",
+      "semantic_key": "",
+      "page": 6,
+      "box": {
+        "x": 0.2873462,
+        "y": 0.8525403,
+        "width": 0.0307557,
+        "height": 0.016109
+      },
+      "kind": "number",
+      "font_size": 7.1,
+      "max_length": 1000,
+      "required": false
+    }
+  ]
+}

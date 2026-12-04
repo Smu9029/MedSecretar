@@ -1,0 +1,278 @@
+{
+  "pdf_sha256": "025a70c48d6b03a5363dd7230a6d638db7fa70d7f4d7be1994006e3a9589565b",
+  "revision": 2,
+  "fields": [
+    {
+      "id": "auto_p0_480_571",
+      "label": "Дата — день",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.403023,
+        "y": 0.325416,
+        "width": 0.029387,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 7.9,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_544_571",
+      "label": "Дата — месяц",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.456759,
+        "y": 0.325416,
+        "width": 0.115869,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 7.9,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_725_571",
+      "label": "Дата — год (две цифры)",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.608732,
+        "y": 0.325416,
+        "width": 0.030227,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 7.9,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_232_635",
+      "label": "Наименование и адрес медицинского учреждения",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.194794,
+        "y": 0.36342,
+        "width": 0.732997,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 7.9,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_624_729",
+      "label": "Наименование и адрес государственного органа",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.523929,
+        "y": 0.41924,
+        "width": 0.403862,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 7.9,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_116_762",
+      "label": "Адрес государственного органа — продолжение 1",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.097397,
+        "y": 0.438836,
+        "width": 0.830395,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 7.9,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_116_795",
+      "label": "Адрес государственного органа — продолжение 2",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.097397,
+        "y": 0.458432,
+        "width": 0.830395,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 7.9,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_400_839",
+      "label": "Фамилия, имя, отчество",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.335852,
+        "y": 0.484561,
+        "width": 0.59194,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 7.9,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_413_951",
+      "label": "Пол",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.346767,
+        "y": 0.551069,
+        "width": 0.581024,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 7.9,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_306_996",
+      "label": "Дата рождения",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.256927,
+        "y": 0.577791,
+        "width": 0.670865,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 7.9,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_400_1041",
+      "label": "Адрес места жительства",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.335852,
+        "y": 0.604513,
+        "width": 0.59194,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 7.9,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_113_1232",
+      "label": "Должность врача",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.095488,
+        "y": 0.718101,
+        "width": 0.373557,
+        "height": 0.013353
+      },
+      "kind": "text",
+      "font_size": 7.9,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_584_1232",
+      "label": "Подпись врача",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.491081,
+        "y": 0.718101,
+        "width": 0.133263,
+        "height": 0.013353
+      },
+      "kind": "protected",
+      "font_size": 7.9,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_771_1232",
+      "label": "Фамилия, имя, отчество врача",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.647429,
+        "y": 0.718101,
+        "width": 0.281217,
+        "height": 0.013353
+      },
+      "kind": "text",
+      "font_size": 7.9,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_584_1303",
+      "label": "Подпись главного врача",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.491081,
+        "y": 0.760386,
+        "width": 0.133263,
+        "height": 0.013353
+      },
+      "kind": "protected",
+      "font_size": 7.9,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_771_1303",
+      "label": "Фамилия, имя, отчество главного врача",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.647429,
+        "y": 0.760386,
+        "width": 0.281217,
+        "height": 0.013353
+      },
+      "kind": "text",
+      "font_size": 7.9,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_stamp",
+      "label": "Место печати",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.094439,
+        "y": 0.796736,
+        "width": 0.121721,
+        "height": 0.034125
+      },
+      "kind": "protected",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    }
+  ]
+}

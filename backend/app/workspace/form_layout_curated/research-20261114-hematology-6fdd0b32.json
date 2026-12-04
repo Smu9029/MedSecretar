@@ -1,0 +1,486 @@
+{
+  "pdf_sha256": "e8d741b012940bc50b19fd4e6481084712bddf1253eec2e189c16b37c31f4cd4",
+  "revision": 2,
+  "fields": [
+    {
+      "id": "auto_p0_407_372",
+      "label": "ФИО пациента",
+      "semantic_key": "patient.full_name",
+      "page": 0,
+      "box": {
+        "x": 0.341443,
+        "y": 0.207122,
+        "width": 0.623322,
+        "height": 0.013056
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "auto_p0_252_423",
+      "label": "Дата рождения",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.211409,
+        "y": 0.237389,
+        "width": 0.196393,
+        "height": 0.013056
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "auto_p0_653_423",
+      "label": "Пол пациента",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.547819,
+        "y": 0.237389,
+        "width": 0.084732,
+        "height": 0.013056
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "auto_p0_185_508",
+      "label": "Биоптат: уточнение",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.155201,
+        "y": 0.287834,
+        "width": 0.154748,
+        "height": 0.013056
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "auto_p0_662_508",
+      "label": "Парафиновый блок: уточнение",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.555369,
+        "y": 0.287834,
+        "width": 0.210705,
+        "height": 0.013056
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "auto_p0_392_542",
+      "label": "Другой биоматериал",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.328859,
+        "y": 0.308012,
+        "width": 0.241611,
+        "height": 0.013056
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "auto_p0_225_700",
+      "label": "Бласты, %",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.188758,
+        "y": 0.40178,
+        "width": 0.25755,
+        "height": 0.013056
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "auto_p0_125_1228",
+      "label": "Комментарий",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.104866,
+        "y": 0.715134,
+        "width": 0.864094,
+        "height": 0.013056
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "auto_p0_125_1253",
+      "label": "Комментарий — продолжение",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.104866,
+        "y": 0.731157,
+        "width": 0.864094,
+        "height": 0.011869
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "auto_p0_371_1287",
+      "label": "Дата забора биоматериала",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.311242,
+        "y": 0.750148,
+        "width": 0.653523,
+        "height": 0.013056
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "auto_p0_384_1381",
+      "label": "Медицинская организация",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.322148,
+        "y": 0.805935,
+        "width": 0.640101,
+        "height": 0.013056
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "auto_p0_386_1412",
+      "label": "ФИО направившего врача",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.323826,
+        "y": 0.824332,
+        "width": 0.643456,
+        "height": 0.013056
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "auto_p0_391_1444",
+      "label": "Контактный телефон врача",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.32802,
+        "y": 0.843323,
+        "width": 0.637584,
+        "height": 0.013056
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "auto_p0_136_1561",
+      "label": "Дата оформления",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.114094,
+        "y": 0.91276,
+        "width": 0.167785,
+        "height": 0.013056
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "auto_p0_844_1561",
+      "label": "Лечащий врач",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.708054,
+        "y": 0.91276,
+        "width": 0.227349,
+        "height": 0.013056
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "diagnosis",
+      "label": "Направительный диагноз",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.312697,
+        "y": 0.337537,
+        "width": 0.520462,
+        "height": 0.013353
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "white_cells",
+      "label": "Количество лейкоцитов",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.298006,
+        "y": 0.369436,
+        "width": 0.287513,
+        "height": 0.013353
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "treatment",
+      "label": "Этап терапии",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.205666,
+        "y": 0.433976,
+        "width": 0.345226,
+        "height": 0.013353
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "auto_p0_109_894",
+      "label": "Код услуги 1",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.091291,
+        "y": 0.512611,
+        "width": 0.280168,
+        "height": 0.017062
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "auto_p0_451_894",
+      "label": "Лабораторное исследование 1",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.377754,
+        "y": 0.512611,
+        "width": 0.578174,
+        "height": 0.017062
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "auto_p0_109_945",
+      "label": "Код услуги 2",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.091291,
+        "y": 0.531157,
+        "width": 0.280168,
+        "height": 0.029674
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "auto_p0_451_945",
+      "label": "Лабораторное исследование 2",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.377754,
+        "y": 0.531157,
+        "width": 0.578174,
+        "height": 0.029674
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "auto_p0_109_997",
+      "label": "Код услуги 3",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.091291,
+        "y": 0.562315,
+        "width": 0.280168,
+        "height": 0.02819
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "auto_p0_451_997",
+      "label": "Лабораторное исследование 3",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.377754,
+        "y": 0.562315,
+        "width": 0.578174,
+        "height": 0.02819
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "auto_p0_109_1049",
+      "label": "Код услуги 4",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.091291,
+        "y": 0.59273,
+        "width": 0.280168,
+        "height": 0.028932
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "auto_p0_451_1049",
+      "label": "Лабораторное исследование 4",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.377754,
+        "y": 0.59273,
+        "width": 0.578174,
+        "height": 0.028932
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "auto_p0_109_1100",
+      "label": "Код услуги 5",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.091291,
+        "y": 0.623887,
+        "width": 0.280168,
+        "height": 0.02819
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "auto_p0_451_1100",
+      "label": "Лабораторное исследование 5",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.377754,
+        "y": 0.623887,
+        "width": 0.578174,
+        "height": 0.02819
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "auto_p0_108_1156",
+      "label": "Код услуги 6",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.091291,
+        "y": 0.653561,
+        "width": 0.280168,
+        "height": 0.031899
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "auto_p0_451_1156",
+      "label": "Лабораторное исследование 6",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.377754,
+        "y": 0.653561,
+        "width": 0.578174,
+        "height": 0.031899
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    }
+  ]
+}

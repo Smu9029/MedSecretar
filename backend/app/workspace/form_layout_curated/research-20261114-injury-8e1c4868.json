@@ -1,0 +1,294 @@
+{
+  "pdf_sha256": "08d344b9744b01fa88ce6dfd16b3f2926c8b87c952f9aed3d7e7ca790968e253",
+  "revision": 2,
+  "fields": [
+    {
+      "id": "auto_p0_110_351",
+      "label": "Наименование и адрес медицинской организации",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.092359,
+        "y": 0.194774,
+        "width": 0.45424,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_110_400",
+      "label": "ОГРН или ОГРНИП",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.092359,
+        "y": 0.223872,
+        "width": 0.45424,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_200_541",
+      "label": "Работодатель / организация",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.166667,
+        "y": 0.307763,
+        "width": 0.682171,
+        "height": 0.012785
+      },
+      "kind": "text",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_584_654",
+      "label": "ФИО пострадавшего",
+      "semantic_key": "patient.full_name",
+      "page": 0,
+      "box": {
+        "x": 0.488372,
+        "y": 0.375342,
+        "width": 0.361757,
+        "height": 0.012785
+      },
+      "kind": "text",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p0_employee_age_role",
+      "label": "Возраст и должность пострадавшего",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.095607,
+        "y": 0.400913,
+        "width": 0.75323,
+        "height": 0.013699
+      },
+      "kind": "text",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_248_745",
+      "label": "Медицинская организация, куда поступил пострадавший",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.20801,
+        "y": 0.429224,
+        "width": 0.642119,
+        "height": 0.012785
+      },
+      "kind": "text",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p0_admission",
+      "label": "Подразделение, дата и время поступления",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.095607,
+        "y": 0.455708,
+        "width": 0.755814,
+        "height": 0.013699
+      },
+      "kind": "text",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_632_903",
+      "label": "Диагноз и код по МКБ",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.531008,
+        "y": 0.523288,
+        "width": 0.319121,
+        "height": 0.012785
+      },
+      "kind": "text",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_116_926",
+      "label": "Характер и локализация повреждения",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.096899,
+        "y": 0.536986,
+        "width": 0.75323,
+        "height": 0.012785
+      },
+      "kind": "text",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_680_1016",
+      "label": "Категория повреждения",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.569767,
+        "y": 0.589954,
+        "width": 0.280362,
+        "height": 0.012785
+      },
+      "kind": "text",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_116_1039",
+      "label": "Степень тяжести повреждения",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.096899,
+        "y": 0.604566,
+        "width": 0.75323,
+        "height": 0.012785
+      },
+      "kind": "text",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_116_1084",
+      "label": "Уточнение степени тяжести",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.096899,
+        "y": 0.630137,
+        "width": 0.75323,
+        "height": 0.012785
+      },
+      "kind": "text",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p0_issue_day",
+      "label": "День выдачи заключения",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.524548,
+        "y": 0.673059,
+        "width": 0.027132,
+        "height": 0.012785
+      },
+      "kind": "text",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_740_1153",
+      "label": "Месяц выдачи заключения",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.621327,
+        "y": 0.671021,
+        "width": 0.127624,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_956_1153",
+      "label": "Год выдачи заключения",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.802687,
+        "y": 0.671021,
+        "width": 0.036944,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_453_1284",
+      "label": "Подпись руководителя",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.380353,
+        "y": 0.748812,
+        "width": 0.186398,
+        "height": 0.013064
+      },
+      "kind": "protected",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_713_1284",
+      "label": "ФИО руководителя медицинской организации",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.598657,
+        "y": 0.748812,
+        "width": 0.24937,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p0_seal",
+      "label": "Печать медицинской организации",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.093023,
+        "y": 0.837443,
+        "width": 0.258398,
+        "height": 0.025571
+      },
+      "kind": "protected",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    }
+  ]
+}

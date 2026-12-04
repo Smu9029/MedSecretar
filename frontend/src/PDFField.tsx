@@ -5,13 +5,16 @@ import {
   type PointerEvent,
   type KeyboardEvent,
 } from "react";
+import { PaperFieldInk, paperText, type PaperMetric } from "./PaperFieldInk";
 import type { PDFOverlay } from "./PDFPreview";
-import { adjustFieldBox, isManualField, type FieldBox } from "./form-editor";
+import { adjustFieldBox, isManualField, isToggleField, type FieldBox } from "./form-editor";
 import { Menu, ArrowUpRight } from "./WorkspaceIcons";
 
 export default function PDFField({
   field,
   pageWidth,
+  pageHeight,
+  paperMetric,
   selected,
   disabled,
   layoutMode,
@@ -21,6 +24,8 @@ export default function PDFField({
 }: {
   field: PDFOverlay;
   pageWidth: number;
+  pageHeight: number;
+  paperMetric?: PaperMetric;
   selected: boolean;
   disabled: boolean;
   layoutMode: boolean;
@@ -106,6 +111,8 @@ export default function PDFField({
       ),
     );
   }
+  const content = paperText(field);
+  const useMeasuredInk = paperMetric && !layoutMode && !isToggleField(field) && content && !/[\r\n]/.test(content);
   const style: CSSProperties = {
     left: `${field.box.x * 100}%`,
     top: `${field.box.y * 100}%`,
@@ -119,10 +126,12 @@ export default function PDFField({
         "pdf-edit-field " +
         (selected ? "is-active " : "") +
         (manual ? "is-manual " : "") +
-        (layoutMode ? "is-moving" : "")
+        (layoutMode ? "is-moving " : "") +
+        (field.kind === "underline" ? "is-underline-choice" : "")
       }
       style={style}
       data-field-id={field.id}
+      data-measured-ink={useMeasuredInk ? true : undefined}
       data-label={field.label}
       title={field.label}
       onClick={(e) => e.stopPropagation()}
@@ -133,7 +142,7 @@ export default function PDFField({
       onPointerUp={(event) => end(event)}
       onPointerCancel={(event) => end(event, false)}
     >
-      {field.kind === "checkbox" ? (
+      {isToggleField(field) ? (
         <input
           type="checkbox"
           aria-label={field.label}
@@ -168,6 +177,8 @@ export default function PDFField({
           autoComplete="off"
         />
       )}
+      {useMeasuredInk && paperMetric &&
+        <PaperFieldInk field={field} width={pageWidth} height={pageHeight} metric={paperMetric}/>}
       {selected && (manual || layoutMode) && !disabled && (
         <>
           <button

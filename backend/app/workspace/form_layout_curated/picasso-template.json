@@ -1,0 +1,438 @@
+{
+  "pdf_sha256": "63a1b2dfef7dc6ae1d165ac608dc2b864d4e7e8bb59c1a592f783c5bc45e01b2",
+  "revision": 2,
+  "fields": [
+    {
+      "id": "p0_widget0",
+      "label": "ФИО заказчика",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.17895060925856468,
+        "y": 0.22472178614808133,
+        "width": 0.3200414549284415,
+        "height": 0.014242971666563015
+      },
+      "kind": "text",
+      "font_size": 10.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "p0_widget1",
+      "label": "Адрес доставки",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.17895060925856468,
+        "y": 0.24507713256204394,
+        "width": 0.3200414549284415,
+        "height": 0.014242971666563015
+      },
+      "kind": "text",
+      "font_size": 10.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "p0_widget2",
+      "label": "Телефон заказчика",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.17895060925856468,
+        "y": 0.2670800635022546,
+        "width": 0.3200414549284415,
+        "height": 0.014242899168783985
+      },
+      "kind": "text",
+      "font_size": 10.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "p0_widget3",
+      "label": "Электронная почта заказчика",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.17895060925856468,
+        "y": 0.2877122064365558,
+        "width": 0.3200414549284415,
+        "height": 0.014242899168783985
+      },
+      "kind": "text",
+      "font_size": 10.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "p0_widget4",
+      "label": "Клиника-заказчик",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.6048891818129434,
+        "y": 0.22501039980640192,
+        "width": 0.33469512258892176,
+        "height": 0.014242971666563015
+      },
+      "kind": "text",
+      "font_size": 10.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "p0_widget5",
+      "label": "ФИО пациента",
+      "semantic_key": "patient.full_name",
+      "page": 0,
+      "box": {
+        "x": 0.17954360616351764,
+        "y": 0.40987303028971706,
+        "width": 0.3200414549284415,
+        "height": 0.014242971666562982
+      },
+      "kind": "text",
+      "font_size": 10.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "p0_widget6",
+      "label": "ФИО пациента — продолжение, строка 2",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.17954360616351764,
+        "y": 0.4302284129525692,
+        "width": 0.3200414549284415,
+        "height": 0.014242971666562982
+      },
+      "kind": "text",
+      "font_size": 10.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "p0_widget7",
+      "label": "ФИО пациента — продолжение, строка 3",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.17954360616351764,
+        "y": 0.4522313076438903,
+        "width": 0.3200414549284415,
+        "height": 0.014242935417673465
+      },
+      "kind": "text",
+      "font_size": 10.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "p0_widget8",
+      "label": "Дата операции",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.17954360616351764,
+        "y": 0.4728634505781915,
+        "width": 0.3200414549284415,
+        "height": 0.014242935417673465
+      },
+      "kind": "date",
+      "font_size": 10.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "p0_widget9",
+      "label": "Номера зубов к удалению",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.6194672573634251,
+        "y": 0.4725451128304684,
+        "width": 0.3200414805615747,
+        "height": 0.014242971666562982
+      },
+      "kind": "text",
+      "font_size": 10.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "p0_widget10",
+      "label": "Номера опор ортопедических конструкций",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.8371931431983711,
+        "y": 0.4919894521531333,
+        "width": 0.10371157516424166,
+        "height": 0.014242971666562982
+      },
+      "kind": "text",
+      "font_size": 10.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "p0_widget11",
+      "label": "Количество имплантатов",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.7157688371231751,
+        "y": 0.5130052533340641,
+        "width": 0.22443876254716233,
+        "height": 0.014242971666562982
+      },
+      "kind": "number",
+      "font_size": 10.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "p0_widget12",
+      "label": "ФИО подтверждающего заказ хирурга",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.08492144521245869,
+        "y": 0.7641580405184287,
+        "width": 0.8545872927125412,
+        "height": 0.014242899168783883
+      },
+      "kind": "text",
+      "font_size": 10.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "p0_widget13",
+      "label": "Длина сверла до стоппера",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.33928462744086385,
+        "y": 0.6319210041000395,
+        "width": 0.1860548629027247,
+        "height": 0.014242971666562914
+      },
+      "kind": "text",
+      "font_size": 10.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "p0_widget14",
+      "label": "Дата подтверждения заказа",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.10585678132743129,
+        "y": 0.8406383400444528,
+        "width": 0.42541442111874883,
+        "height": 0.014242971666562914
+      },
+      "kind": "date",
+      "font_size": 10.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "p0_widget15",
+      "label": "Подпись хирурга",
+      "semantic_key": "protected.signature",
+      "page": 0,
+      "box": {
+        "x": 0.6032798414272856,
+        "y": 0.8398068775163073,
+        "width": 0.33740980469398035,
+        "height": 0.015787116361690258
+      },
+      "kind": "protected",
+      "font_size": 10.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "p0_widget16",
+      "label": "Одномоментная аугментация — да",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.7444580140555698,
+        "y": 0.4359500609198837,
+        "width": 0.017447397221901525,
+        "height": 0.011349491058341427
+      },
+      "kind": "checkbox",
+      "font_size": 10.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "p0_widget17",
+      "label": "Одномоментная аугментация — нет",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.8050937547229048,
+        "y": 0.4356376679900411,
+        "width": 0.017445705435106033,
+        "height": 0.011348294844987424
+      },
+      "kind": "checkbox",
+      "font_size": 10.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "p0_widget18",
+      "label": "Доставка — самовывоз",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.6868981981137705,
+        "y": 0.25216003507732543,
+        "width": 0.017445654168839503,
+        "height": 0.011348294844987424
+      },
+      "kind": "checkbox",
+      "font_size": 10.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "p0_widget19",
+      "label": "Доставка — курьерской службой",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.6878288346500903,
+        "y": 0.27310812333264173,
+        "width": 0.017445705435106033,
+        "height": 0.011349454809451912
+      },
+      "kind": "checkbox",
+      "font_size": 10.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "p0_widget20",
+      "label": "Диаметр втулок — 2,2 мм",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.38867853200481245,
+        "y": 0.6137762019660528,
+        "width": 0.017445679801972768,
+        "height": 0.011348222347208394
+      },
+      "kind": "checkbox",
+      "font_size": 10.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "p0_widget21",
+      "label": "Диаметр втулок — 2 мм",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.2787211311963229,
+        "y": 0.6139269973464363,
+        "width": 0.01744737158876826,
+        "height": 0.011348294844987424
+      },
+      "kind": "checkbox",
+      "font_size": 10.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "p0_widget22",
+      "label": "Тип шаблона — пилотный",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.27890592045403045,
+        "y": 0.589803905107367,
+        "width": 0.017445679801972768,
+        "height": 0.011348258596097909
+      },
+      "kind": "checkbox",
+      "font_size": 10.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "p0_widget23",
+      "label": "Опора шаблона — слизистая",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.27890592045403045,
+        "y": 0.5668246465769521,
+        "width": 0.017445679801972768,
+        "height": 0.011349454809451912
+      },
+      "kind": "checkbox",
+      "font_size": 10.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "p0_widget24",
+      "label": "Опора шаблона — зубы и слизистая",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.3883727799912273,
+        "y": 0.566393466036168,
+        "width": 0.017445705435106033,
+        "height": 0.011348294844987424
+      },
+      "kind": "checkbox",
+      "font_size": 10.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "p0_widget25",
+      "label": "Удаление зубов",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.5367459680619362,
+        "y": 0.47763961876027927,
+        "width": 0.017445705435106033,
+        "height": 0.011348258596097909
+      },
+      "kind": "checkbox",
+      "font_size": 10.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "p0_widget26",
+      "label": "Демонтаж ортопедических конструкций",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.5369038681628487,
+        "y": 0.49812448245647994,
+        "width": 0.017445705435106033,
+        "height": 0.011348258596097909
+      },
+      "kind": "checkbox",
+      "font_size": 10.0,
+      "max_length": 1000,
+      "required": false
+    }
+  ]
+}

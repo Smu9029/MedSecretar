@@ -1,0 +1,390 @@
+{
+  "pdf_sha256": "8c734f7d46dc3b716dda7deb652684a86b0c0ad66eb54d588a3b7cd2ca42ac01",
+  "revision": 2,
+  "fields": [
+    {
+      "id": "auto_p0_221_199",
+      "label": "Наименование учреждения",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.185558,
+        "y": 0.104513,
+        "width": 0.278757,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 7.9,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_629_335",
+      "label": "Фамилия, имя, отчество",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.528128,
+        "y": 0.185273,
+        "width": 0.279597,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 7.9,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_620_358",
+      "label": "ФИО — продолжение",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.18468,
+        "y": 0.201039,
+        "width": 0.622246,
+        "height": 0.011128
+      },
+      "kind": "text",
+      "font_size": 6.4,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_521_381",
+      "label": "Место работы и должность",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.437448,
+        "y": 0.214964,
+        "width": 0.370277,
+        "height": 0.010689
+      },
+      "kind": "text",
+      "font_size": 6.4,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_221_404",
+      "label": "Место работы и должность — продолжение",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.185558,
+        "y": 0.228622,
+        "width": 0.622166,
+        "height": 0.010689
+      },
+      "kind": "text",
+      "font_size": 6.4,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_377_426",
+      "label": "Срок беременности, недель",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.316541,
+        "y": 0.24228,
+        "width": 0.248531,
+        "height": 0.010095
+      },
+      "kind": "text",
+      "font_size": 6.1,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_773_426",
+      "label": "Уточнение срока беременности",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.649034,
+        "y": 0.24228,
+        "width": 0.15869,
+        "height": 0.010095
+      },
+      "kind": "text",
+      "font_size": 6.1,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_497_449",
+      "label": "Основание для перевода",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.417629,
+        "y": 0.255193,
+        "width": 0.389297,
+        "height": 0.009644
+      },
+      "kind": "text",
+      "font_size": 6.4,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_221_472",
+      "label": "Основание — продолжение 1",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.185558,
+        "y": 0.269002,
+        "width": 0.622166,
+        "height": 0.010689
+      },
+      "kind": "text",
+      "font_size": 6.4,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_221_494",
+      "label": "Основание — продолжение 2",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.185558,
+        "y": 0.28266,
+        "width": 0.622166,
+        "height": 0.010095
+      },
+      "kind": "text",
+      "font_size": 6.1,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_473_517",
+      "label": "Рекомендуемая работа",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.397145,
+        "y": 0.295724,
+        "width": 0.410579,
+        "height": 0.010689
+      },
+      "kind": "text",
+      "font_size": 6.4,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_464_540",
+      "label": "Рекомендуемая работа — продолжение",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.18468,
+        "y": 0.309347,
+        "width": 0.622246,
+        "height": 0.011128
+      },
+      "kind": "text",
+      "font_size": 6.4,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_569_562",
+      "label": "Фамилия, имя, отчество врача",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.47775,
+        "y": 0.32304,
+        "width": 0.329975,
+        "height": 0.010095
+      },
+      "kind": "text",
+      "font_size": 6.1,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_689_585",
+      "label": "Подпись врача",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.578505,
+        "y": 0.336105,
+        "width": 0.229219,
+        "height": 0.010689
+      },
+      "kind": "protected",
+      "font_size": 6.4,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_365_608",
+      "label": "Дата выдачи",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.306401,
+        "y": 0.349407,
+        "width": 0.247639,
+        "height": 0.012611
+      },
+      "kind": "text",
+      "font_size": 6.4,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_461_631",
+      "label": "Перевод осуществлён",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.38707,
+        "y": 0.36342,
+        "width": 0.420655,
+        "height": 0.010689
+      },
+      "kind": "text",
+      "font_size": 6.4,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_221_653",
+      "label": "Перевод — продолжение 1",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.185558,
+        "y": 0.377078,
+        "width": 0.622166,
+        "height": 0.010095
+      },
+      "kind": "text",
+      "font_size": 6.1,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_221_676",
+      "label": "Перевод — продолжение 2",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.185558,
+        "y": 0.390143,
+        "width": 0.622166,
+        "height": 0.010689
+      },
+      "kind": "text",
+      "font_size": 6.4,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_497_699",
+      "label": "Должность руководителя",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.417296,
+        "y": 0.4038,
+        "width": 0.390428,
+        "height": 0.010689
+      },
+      "kind": "text",
+      "font_size": 6.4,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_221_721",
+      "label": "Должность руководителя — продолжение 1",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.185558,
+        "y": 0.417458,
+        "width": 0.622166,
+        "height": 0.010095
+      },
+      "kind": "text",
+      "font_size": 6.1,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_221_744",
+      "label": "Должность руководителя — продолжение 2",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.185558,
+        "y": 0.430523,
+        "width": 0.622166,
+        "height": 0.010689
+      },
+      "kind": "text",
+      "font_size": 6.4,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_317_767",
+      "label": "Подпись руководителя",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.266163,
+        "y": 0.444181,
+        "width": 0.278757,
+        "height": 0.010689
+      },
+      "kind": "protected",
+      "font_size": 6.4,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_725_767",
+      "label": "Дата",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.608732,
+        "y": 0.444181,
+        "width": 0.198992,
+        "height": 0.010689
+      },
+      "kind": "text",
+      "font_size": 6.4,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_713_835",
+      "label": "Подпись председателя комитета",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.598657,
+        "y": 0.482185,
+        "width": 0.209068,
+        "height": 0.013064
+      },
+      "kind": "protected",
+      "font_size": 7.9,
+      "max_length": 1000,
+      "required": false
+    }
+  ]
+}

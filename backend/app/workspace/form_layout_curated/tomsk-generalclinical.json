@@ -1,0 +1,854 @@
+{
+  "pdf_sha256": "d36136f800da6868be8728cc753aa5447de3ba16026b9ae852e44763407820f8",
+  "revision": 2,
+  "fields": [
+    {
+      "id": "man_p0_660_95",
+      "label": "Фамилия пациента",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.5804749,
+        "y": 0.10199,
+        "width": 0.3948989,
+        "height": 0.0161692
+      },
+      "kind": "text",
+      "font_size": 7.1,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_932_191",
+      "label": "Имя (отдельно от фамилии и отчества)",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.5540897,
+        "y": 0.1442786,
+        "width": 0.1284081,
+        "height": 0.0161692
+      },
+      "kind": "text",
+      "font_size": 7.1,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_1266_191",
+      "label": "Отчество пациента",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.7510994,
+        "y": 0.1442786,
+        "width": 0.2242744,
+        "height": 0.0161692
+      },
+      "kind": "text",
+      "font_size": 7.1,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p0_632_154",
+      "label": "Пол: женский",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.5558487,
+        "y": 0.1828358,
+        "width": 0.0061566,
+        "height": 0.0087065
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p0_681_154",
+      "label": "Пол: мужской",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.5989446,
+        "y": 0.1828358,
+        "width": 0.0061566,
+        "height": 0.0087065
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_1329_233",
+      "label": "День рождения",
+      "semantic_key": "patient.birth_day",
+      "page": 0,
+      "box": {
+        "x": 0.7906772,
+        "y": 0.1778607,
+        "width": 0.0246262,
+        "height": 0.0161692
+      },
+      "kind": "number",
+      "font_size": 7.1,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_1384_233",
+      "label": "Месяц рождения",
+      "semantic_key": "patient.birth_month",
+      "page": 0,
+      "box": {
+        "x": 0.823219,
+        "y": 0.1778607,
+        "width": 0.0246262,
+        "height": 0.0161692
+      },
+      "kind": "text",
+      "font_size": 7.1,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_1439_233",
+      "label": "Год рождения",
+      "semantic_key": "patient.birth_year",
+      "page": 0,
+      "box": {
+        "x": 0.8557608,
+        "y": 0.1778607,
+        "width": 0.0510114,
+        "height": 0.0161692
+      },
+      "kind": "number",
+      "font_size": 7.1,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p0_689_183",
+      "label": "Код диагноза: основная часть",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.6059807,
+        "y": 0.2114428,
+        "width": 0.0562885,
+        "height": 0.0161692
+      },
+      "kind": "text",
+      "font_size": 7.1,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p0_758_183",
+      "label": "Код диагноза: часть после точки",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.6666667,
+        "y": 0.2114428,
+        "width": 0.0474934,
+        "height": 0.0161692
+      },
+      "kind": "text",
+      "font_size": 7.1,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_939_312",
+      "label": "ФИО врача",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.5584872,
+        "y": 0.2437811,
+        "width": 0.4239226,
+        "height": 0.0161692
+      },
+      "kind": "text",
+      "font_size": 7.1,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_999_352",
+      "label": "Отделение",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.5936675,
+        "y": 0.278607,
+        "width": 0.3887423,
+        "height": 0.0161692
+      },
+      "kind": "text",
+      "font_size": 7.1,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_1264_390",
+      "label": "День направления",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.7510994,
+        "y": 0.3097015,
+        "width": 0.0246262,
+        "height": 0.0161692
+      },
+      "kind": "number",
+      "font_size": 7.1,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_1318_390",
+      "label": "Месяц направления",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.7836412,
+        "y": 0.3097015,
+        "width": 0.0255057,
+        "height": 0.0161692
+      },
+      "kind": "number",
+      "font_size": 7.1,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_1373_390",
+      "label": "Год направления",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.8161829,
+        "y": 0.3097015,
+        "width": 0.0386983,
+        "height": 0.0161692
+      },
+      "kind": "number",
+      "font_size": 7.1,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_1059_392",
+      "label": "Номер направления",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.6306069,
+        "y": 0.3121891,
+        "width": 0.0659631,
+        "height": 0.0161692
+      },
+      "kind": "text",
+      "font_size": 7.1,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p0_595_308",
+      "label": "ЛПУ, выдавшее направление",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.5233069,
+        "y": 0.3669154,
+        "width": 0.4608619,
+        "height": 0.0161692
+      },
+      "kind": "text",
+      "font_size": 7.1,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p0_587_333",
+      "label": "Срочное исследование",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.5162709,
+        "y": 0.4004975,
+        "width": 0.0087951,
+        "height": 0.0136816
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p0_723_333",
+      "label": "Платное исследование",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.6358839,
+        "y": 0.4004975,
+        "width": 0.0087951,
+        "height": 0.0136816
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_252_819",
+      "label": "Суточный диурез, мл",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.1503958,
+        "y": 0.6691542,
+        "width": 0.0492524,
+        "height": 0.0161692
+      },
+      "kind": "number",
+      "font_size": 7.1,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p0_17_569",
+      "label": "Общий анализ мочи",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.0149516,
+        "y": 0.7002488,
+        "width": 0.005277,
+        "height": 0.0074627
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p0_17_588",
+      "label": "Анализ мочи по Нечипоренко",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.0149516,
+        "y": 0.7238806,
+        "width": 0.005277,
+        "height": 0.0074627
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p0_17_607",
+      "label": "Анализ мочи по Зимницкому",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.0149516,
+        "y": 0.7475124,
+        "width": 0.005277,
+        "height": 0.0074627
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p0_17_626",
+      "label": "Анализ мочи по Аддис-Каковскому",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.0149516,
+        "y": 0.7711443,
+        "width": 0.005277,
+        "height": 0.0074627
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p0_17_645",
+      "label": "Трёхстаканная проба",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.0149516,
+        "y": 0.7947761,
+        "width": 0.005277,
+        "height": 0.0074627
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p0_17_662",
+      "label": "Анализ на микроальбуминурию",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.0149516,
+        "y": 0.8159204,
+        "width": 0.005277,
+        "height": 0.0074627
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p0_17_676",
+      "label": "Суточная протеинурия",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.0149516,
+        "y": 0.8333333,
+        "width": 0.005277,
+        "height": 0.0074627
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p0_17_712",
+      "label": "Плевральная жидкость",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.0149516,
+        "y": 0.8781095,
+        "width": 0.005277,
+        "height": 0.0074627
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p0_17_732",
+      "label": "Перикардиальная жидкость",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.0149516,
+        "y": 0.9029851,
+        "width": 0.005277,
+        "height": 0.0074627
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p0_17_768",
+      "label": "Исследование суставной жидкости",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.0149516,
+        "y": 0.9477612,
+        "width": 0.005277,
+        "height": 0.0074627
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p0_17_785",
+      "label": "Риноцитограмма",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.0149516,
+        "y": 0.9689055,
+        "width": 0.005277,
+        "height": 0.0074627
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p0_311_569",
+      "label": "Копрологическое исследование",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.2735268,
+        "y": 0.7002488,
+        "width": 0.005277,
+        "height": 0.0074627
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p0_311_588",
+      "label": "Углеводы в кале",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.2735268,
+        "y": 0.7238806,
+        "width": 0.005277,
+        "height": 0.0074627
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p0_311_607",
+      "label": "Кал на скрытую кровь",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.2735268,
+        "y": 0.7475124,
+        "width": 0.005277,
+        "height": 0.0074627
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p0_311_627",
+      "label": "Простейшие, яйца гельминтов",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.2735268,
+        "y": 0.7723881,
+        "width": 0.005277,
+        "height": 0.0074627
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p0_311_646",
+      "label": "Соскоб на энтеробиоз",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.2735268,
+        "y": 0.7960199,
+        "width": 0.005277,
+        "height": 0.0074627
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p0_311_693",
+      "label": "Общий анализ мокроты",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.2735268,
+        "y": 0.8544776,
+        "width": 0.005277,
+        "height": 0.0074627
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p0_311_732",
+      "label": "Исследование спинномозговой жидкости",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.2735268,
+        "y": 0.9029851,
+        "width": 0.005277,
+        "height": 0.0074627
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p0_311_751",
+      "label": "Глюкоза в спинномозговой жидкости",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.2735268,
+        "y": 0.9266169,
+        "width": 0.005277,
+        "height": 0.0074627
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p0_438_751",
+      "label": "Хлориды в спинномозговой жидкости",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.3852243,
+        "y": 0.9266169,
+        "width": 0.005277,
+        "height": 0.0074627
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p0_311_785",
+      "label": "Исследование отделяемого влагалища",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.2735268,
+        "y": 0.9689055,
+        "width": 0.005277,
+        "height": 0.0074627
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p0_586_646",
+      "label": "Общий анализ крови",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.5153914,
+        "y": 0.7947761,
+        "width": 0.0061566,
+        "height": 0.0087065
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p0_586_663",
+      "label": "Подсчёт ретикулоцитов",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.5153914,
+        "y": 0.8159204,
+        "width": 0.0061566,
+        "height": 0.0087065
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p0_586_678",
+      "label": "СОЭ",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.5153914,
+        "y": 0.8345771,
+        "width": 0.0061566,
+        "height": 0.0087065
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p0_586_694",
+      "label": "Время свертывания крови",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.5153914,
+        "y": 0.8544776,
+        "width": 0.0061566,
+        "height": 0.0087065
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p0_586_710",
+      "label": "Время кровотечения",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.5153914,
+        "y": 0.8743781,
+        "width": 0.0061566,
+        "height": 0.0087065
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p0_586_726",
+      "label": "Фракции гемоглобина",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.5153914,
+        "y": 0.8942786,
+        "width": 0.0061566,
+        "height": 0.0087065
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p0_586_743",
+      "label": "Подсчёт тромбоцитов",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.5153914,
+        "y": 0.9154229,
+        "width": 0.0061566,
+        "height": 0.0087065
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p0_862_646",
+      "label": "Исследование на LE-клетки",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.7581354,
+        "y": 0.7947761,
+        "width": 0.0061566,
+        "height": 0.0087065
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p0_862_663",
+      "label": "Осмотическая резистентность эритроцитов",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.7581354,
+        "y": 0.8159204,
+        "width": 0.0061566,
+        "height": 0.0087065
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p0_862_701",
+      "label": "Фагоцитоз",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.7581354,
+        "y": 0.8631841,
+        "width": 0.0061566,
+        "height": 0.0087065
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p0_862_760",
+      "label": "Определение группы крови",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.7581354,
+        "y": 0.9365672,
+        "width": 0.0061566,
+        "height": 0.0087065
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "man_p0_862_776",
+      "label": "Определение резус-фактора",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.7581354,
+        "y": 0.9564677,
+        "width": 0.0061566,
+        "height": 0.0087065
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1000,
+      "required": false
+    }
+  ]
+}

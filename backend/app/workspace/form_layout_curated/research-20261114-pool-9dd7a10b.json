@@ -1,0 +1,198 @@
+{
+  "pdf_sha256": "f7e776b1bf8db5dd58c650582c54a7744d2b79b82b544b283a96812fcf607d50",
+  "revision": 3,
+  "fields": [
+    {
+      "id": "manual_p0_stamp",
+      "label": "Штамп медицинской организации",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.135659,
+        "y": 0.058447,
+        "width": 0.264858,
+        "height": 0.043836
+      },
+      "kind": "protected",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p0_patient",
+      "label": "ФИО пациента",
+      "semantic_key": "patient.full_name",
+      "page": 0,
+      "box": {
+        "x": 0.22739,
+        "y": 0.147945,
+        "width": 0.518088,
+        "height": 0.014612
+      },
+      "kind": "text",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p0_birth_year",
+      "label": "Год рождения",
+      "semantic_key": "patient.birth_year",
+      "page": 0,
+      "box": {
+        "x": 0.751938,
+        "y": 0.147945,
+        "width": 0.170543,
+        "height": 0.014612
+      },
+      "kind": "text",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_182_347",
+      "label": "Сведения о допуске к плаванию",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.153747,
+        "y": 0.190868,
+        "width": 0.767442,
+        "height": 0.014612
+      },
+      "kind": "text",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_173_413",
+      "label": "Защищённая строка над печатью врача",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.144703,
+        "y": 0.230137,
+        "width": 0.77907,
+        "height": 0.013699
+      },
+      "kind": "protected",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p0_doctor_stamp",
+      "label": "Печать врача",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.748062,
+        "y": 0.251142,
+        "width": 0.180879,
+        "height": 0.022831
+      },
+      "kind": "protected",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p0_therapist",
+      "label": "Терапевт — фамилия и инициалы",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.235142,
+        "y": 0.282192,
+        "width": 0.687339,
+        "height": 0.014612
+      },
+      "kind": "text",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_499_568",
+      "label": "Срок действия — день",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.418605,
+        "y": 0.321461,
+        "width": 0.033592,
+        "height": 0.013699
+      },
+      "kind": "text",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p0_valid_month",
+      "label": "Срок действия — месяц",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.470284,
+        "y": 0.321461,
+        "width": 0.103359,
+        "height": 0.013699
+      },
+      "kind": "text",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p0_valid_year",
+      "label": "Срок действия — год",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.600775,
+        "y": 0.321461,
+        "width": 0.033592,
+        "height": 0.013699
+      },
+      "kind": "text",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p0_organization_seal",
+      "label": "Треугольная печать медицинской организации",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.210594,
+        "y": 0.346119,
+        "width": 0.365633,
+        "height": 0.03653
+      },
+      "kind": "protected",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p0_doctor_sign",
+      "label": "Подпись и печать врача",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.742894,
+        "y": 0.322374,
+        "width": 0.165375,
+        "height": 0.013699
+      },
+      "kind": "protected",
+      "font_size": 9.0,
+      "max_length": 1000,
+      "required": false
+    }
+  ]
+}

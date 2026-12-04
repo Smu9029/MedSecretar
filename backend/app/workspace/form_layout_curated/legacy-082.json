@@ -1,0 +1,646 @@
+{
+  "pdf_sha256": "19b1819728ce5bfd3a262acfd0550c399f90f9f3be4e3555dfdb811abb4658d7",
+  "revision": 2,
+  "fields": [
+    {
+      "id": "auto_p0_865_159",
+      "label": "Код формы по ОКУД",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.72628,
+        "y": 0.08076,
+        "width": 0.107473,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 7.9,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_925_182",
+      "label": "Код учреждения по ОКПО",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.776658,
+        "y": 0.096793,
+        "width": 0.057095,
+        "height": 0.010689
+      },
+      "kind": "text",
+      "font_size": 6.4,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_199_259",
+      "label": "Наименование учреждения",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.167086,
+        "y": 0.140143,
+        "width": 0.278757,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 7.9,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_770_316",
+      "label": "Номер справки",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.646516,
+        "y": 0.17399,
+        "width": 0.062972,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 7.9,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_475_348",
+      "label": "Фамилия, имя, отчество",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.398825,
+        "y": 0.192993,
+        "width": 0.419815,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 7.9,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_199_371",
+      "label": "ФИО — продолжение",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.167086,
+        "y": 0.209026,
+        "width": 0.651553,
+        "height": 0.010689
+      },
+      "kind": "text",
+      "font_size": 6.4,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_295_393",
+      "label": "Возраст, лет",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.247691,
+        "y": 0.222684,
+        "width": 0.188077,
+        "height": 0.010095
+      },
+      "kind": "text",
+      "font_size": 6.1,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_diagnosis_1",
+      "label": "Диагноз и заключение — первая строка",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.344176,
+        "y": 0.247774,
+        "width": 0.471144,
+        "height": 0.011869
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_199_461",
+      "label": "Диагноз и заключение",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.166842,
+        "y": 0.260386,
+        "width": 0.651626,
+        "height": 0.012611
+      },
+      "kind": "text",
+      "font_size": 6.1,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_199_484",
+      "label": "Диагноз — продолжение",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.167086,
+        "y": 0.276128,
+        "width": 0.651553,
+        "height": 0.010689
+      },
+      "kind": "text",
+      "font_size": 6.4,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_391_507",
+      "label": "Страна",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.328296,
+        "y": 0.289786,
+        "width": 0.490344,
+        "height": 0.010689
+      },
+      "kind": "text",
+      "font_size": 6.4,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_415_529",
+      "label": "Срок командировки",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.348447,
+        "y": 0.303444,
+        "width": 0.470193,
+        "height": 0.010095
+      },
+      "kind": "text",
+      "font_size": 6.1,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_547_552",
+      "label": "Домашний адрес",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.459278,
+        "y": 0.316508,
+        "width": 0.359362,
+        "height": 0.010689
+      },
+      "kind": "text",
+      "font_size": 6.4,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_538_575",
+      "label": "Домашний адрес — продолжение 1",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.451637,
+        "y": 0.330166,
+        "width": 0.367002,
+        "height": 0.010689
+      },
+      "kind": "text",
+      "font_size": 6.4,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_199_598",
+      "label": "Домашний адрес — продолжение 2",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.167086,
+        "y": 0.343824,
+        "width": 0.651553,
+        "height": 0.010689
+      },
+      "kind": "text",
+      "font_size": 6.4,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_271_652",
+      "label": "Дата выдачи — месяц",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.22754,
+        "y": 0.373515,
+        "width": 0.167926,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 7.9,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_issue_day",
+      "label": "Дата выдачи корешка — день",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.172088,
+        "y": 0.374629,
+        "width": 0.039874,
+        "height": 0.011869
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_issue_year",
+      "label": "Дата выдачи корешка — год (две цифры)",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.424974,
+        "y": 0.376113,
+        "width": 0.035677,
+        "height": 0.010386
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_head_signature",
+      "label": "Подпись председателя комиссии (корешок)",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.512067,
+        "y": 0.402077,
+        "width": 0.189927,
+        "height": 0.011869
+      },
+      "kind": "protected",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_member_signatures",
+      "label": "Подписи членов комиссии (корешок)",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.451207,
+        "y": 0.41543,
+        "width": 0.250787,
+        "height": 0.011869
+      },
+      "kind": "protected",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_865_797",
+      "label": "Код формы по ОКУД (справка)",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.72628,
+        "y": 0.45962,
+        "width": 0.107473,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 7.9,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_925_820",
+      "label": "Код учреждения по ОКПО (справка)",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.776658,
+        "y": 0.475653,
+        "width": 0.057095,
+        "height": 0.010689
+      },
+      "kind": "text",
+      "font_size": 6.4,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_199_897",
+      "label": "Наименование учреждения (справка)",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.166842,
+        "y": 0.519288,
+        "width": 0.278069,
+        "height": 0.013353
+      },
+      "kind": "text",
+      "font_size": 7.9,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_319_1011",
+      "label": "Фамилия, имя, отчество (справка)",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.267842,
+        "y": 0.586698,
+        "width": 0.550798,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 7.9,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_199_1056",
+      "label": "Возраст, лет (справка)",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.167891,
+        "y": 0.613501,
+        "width": 0.178384,
+        "height": 0.013353
+      },
+      "kind": "text",
+      "font_size": 7.9,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_343_1079",
+      "label": "Наименование и местонахождение поликлиники",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.288562,
+        "y": 0.62908,
+        "width": 0.529906,
+        "height": 0.011869
+      },
+      "kind": "text",
+      "font_size": 6.4,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_487_1147",
+      "label": "Заключение по результатам осмотра",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.4089,
+        "y": 0.669834,
+        "width": 0.40974,
+        "height": 0.010689
+      },
+      "kind": "text",
+      "font_size": 6.4,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_199_1170",
+      "label": "Заключение — продолжение 1",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.167086,
+        "y": 0.683492,
+        "width": 0.651553,
+        "height": 0.010689
+      },
+      "kind": "text",
+      "font_size": 6.4,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_199_1192",
+      "label": "Заключение — продолжение 2",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.167086,
+        "y": 0.69715,
+        "width": 0.651553,
+        "height": 0.010095
+      },
+      "kind": "text",
+      "font_size": 6.1,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_523_1215",
+      "label": "Фамилия, имя, отчество в заключении",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.439127,
+        "y": 0.710214,
+        "width": 0.379513,
+        "height": 0.010689
+      },
+      "kind": "text",
+      "font_size": 6.4,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_775_1238",
+      "label": "Страна назначения",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.650714,
+        "y": 0.723872,
+        "width": 0.167926,
+        "height": 0.010689
+      },
+      "kind": "text",
+      "font_size": 6.4,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_199_1260",
+      "label": "Страна назначения — продолжение",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.166842,
+        "y": 0.735163,
+        "width": 0.651626,
+        "height": 0.012611
+      },
+      "kind": "text",
+      "font_size": 6.1,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_319_1306",
+      "label": "Срок командировки (справка)",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.267842,
+        "y": 0.761876,
+        "width": 0.148531,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 7.9,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_issue_day_main",
+      "label": "Дата выдачи справки — день",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.172088,
+        "y": 0.777448,
+        "width": 0.039874,
+        "height": 0.011869
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_issue_year_main",
+      "label": "Дата выдачи справки — год (две цифры)",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.424974,
+        "y": 0.777448,
+        "width": 0.038825,
+        "height": 0.012611
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_271_1328",
+      "label": "Дата выдачи — месяц (справка)",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.22754,
+        "y": 0.77791,
+        "width": 0.167926,
+        "height": 0.010095
+      },
+      "kind": "text",
+      "font_size": 6.1,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_625_1374",
+      "label": "Подпись председателя комиссии",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.524769,
+        "y": 0.802257,
+        "width": 0.188077,
+        "height": 0.013064
+      },
+      "kind": "protected",
+      "font_size": 7.9,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_stamp",
+      "label": "Место печати",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.163694,
+        "y": 0.802671,
+        "width": 0.126967,
+        "height": 0.040059
+      },
+      "kind": "protected",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_541_1397",
+      "label": "Подписи членов комиссии 1",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.45424,
+        "y": 0.81829,
+        "width": 0.258606,
+        "height": 0.010689
+      },
+      "kind": "protected",
+      "font_size": 6.4,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_361_1419",
+      "label": "Подписи членов комиссии 2",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.303107,
+        "y": 0.831948,
+        "width": 0.40974,
+        "height": 0.010095
+      },
+      "kind": "protected",
+      "font_size": 6.1,
+      "max_length": 1000,
+      "required": false
+    }
+  ]
+}

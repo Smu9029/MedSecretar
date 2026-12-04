@@ -1,0 +1,1590 @@
+{
+  "pdf_sha256": "f5caa2a5bf2e4c4f3c6bbca5d0fc8fed068e578d38bfb34ce5208e65e2dbb40b",
+  "revision": 2,
+  "fields": [
+    {
+      "id": "number",
+      "label": "Номер направления",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.535152,
+        "y": 0.063056,
+        "width": 0.144806,
+        "height": 0.010386
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "customer_stamp",
+      "label": "Штамп заказчика",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.075551,
+        "y": 0.05638,
+        "width": 0.201469,
+        "height": 0.066024
+      },
+      "kind": "protected",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "unit_code",
+      "label": "Код ЛПУ в системе ОМС",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.116474,
+        "y": 0.136499,
+        "width": 0.118573,
+        "height": 0.02819
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "auto_p0_479_149",
+      "label": "Фамилия пациента",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.402183,
+        "y": 0.074822,
+        "width": 0.233417,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "auto_p0_809_149",
+      "label": "Имя пациента",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.679261,
+        "y": 0.074822,
+        "width": 0.233417,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "auto_p0_480_177",
+      "label": "Отчество пациента",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.403023,
+        "y": 0.091449,
+        "width": 0.233417,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "sex",
+      "label": "Пол пациента",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.677859,
+        "y": 0.09273,
+        "width": 0.016789,
+        "height": 0.011128
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "auto_p0_933_177",
+      "label": "Дата рождения",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.783375,
+        "y": 0.091449,
+        "width": 0.130982,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "auto_p0_565_204",
+      "label": "Отношение к работе",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.474391,
+        "y": 0.107482,
+        "width": 0.442485,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "auto_p0_463_259",
+      "label": "Регион регистрации",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.388749,
+        "y": 0.140143,
+        "width": 0.528967,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "auto_p0_554_287",
+      "label": "Населённый пункт",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.465155,
+        "y": 0.15677,
+        "width": 0.453401,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "auto_p0_457_314",
+      "label": "Улица",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.383711,
+        "y": 0.172803,
+        "width": 0.281276,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "auto_p0_840_314",
+      "label": "Дом",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.70529,
+        "y": 0.172803,
+        "width": 0.0445,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "auto_p0_944_314",
+      "label": "Корпус",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.792611,
+        "y": 0.172803,
+        "width": 0.0445,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "auto_p0_1040_314",
+      "label": "Квартира",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.873216,
+        "y": 0.172803,
+        "width": 0.0445,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "auto_p0_496_369",
+      "label": "Вид полиса ОМС",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.416457,
+        "y": 0.205463,
+        "width": 0.303107,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "auto_p0_921_369",
+      "label": "Серия полиса",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.7733,
+        "y": 0.205463,
+        "width": 0.0445,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "auto_p0_1040_369",
+      "label": "Номер полиса",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.873216,
+        "y": 0.205463,
+        "width": 0.0445,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "auto_p0_503_397",
+      "label": "Регион СМО",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.422334,
+        "y": 0.22209,
+        "width": 0.497061,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "auto_p0_568_424",
+      "label": "Страховая компания",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.47691,
+        "y": 0.238124,
+        "width": 0.442485,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "auto_p0_523_479",
+      "label": "Вид удостоверения личности",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.439127,
+        "y": 0.270784,
+        "width": 0.189757,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "auto_p0_813_479",
+      "label": "Серия удостоверения личности",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.68262,
+        "y": 0.270784,
+        "width": 0.077246,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "auto_p0_970_479",
+      "label": "Номер удостоверения личности",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.814442,
+        "y": 0.270784,
+        "width": 0.104114,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "auto_p0_989_519",
+      "label": "Номер пробирки",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.83106,
+        "y": 0.296736,
+        "width": 0.080797,
+        "height": 0.028932
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "auto_p0_522_574",
+      "label": "Код диагноза",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.438287,
+        "y": 0.330166,
+        "width": 0.168766,
+        "height": 0.010095
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "auto_p0_856_574",
+      "label": "Особые отметки",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.718724,
+        "y": 0.330166,
+        "width": 0.190596,
+        "height": 0.010095
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "auto_p0_474_618",
+      "label": "Диагноз",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.397985,
+        "y": 0.353325,
+        "width": 0.518052,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "auto_p0_506_641",
+      "label": "Диагноз — продолжение",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.33893,
+        "y": 0.367953,
+        "width": 0.389297,
+        "height": 0.010386
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "auto_p0_509_675",
+      "label": "Дата выдачи направления",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.427372,
+        "y": 0.387173,
+        "width": 0.13602,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "auto_p0_509_709",
+      "label": "Дата пробы",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.427372,
+        "y": 0.407363,
+        "width": 0.13602,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "auto_p0_509_743",
+      "label": "Время пробы",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.427372,
+        "y": 0.427553,
+        "width": 0.13602,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "doctor",
+      "label": "Табельный номер и ФИО врача",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.590766,
+        "y": 0.417656,
+        "width": 0.142707,
+        "height": 0.011869
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "doctor_stamp",
+      "label": "Печать врача",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.693599,
+        "y": 0.393917,
+        "width": 0.039874,
+        "height": 0.020772
+      },
+      "kind": "protected",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "barcode",
+      "label": "Зона штрих-этикетки",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.741868,
+        "y": 0.382047,
+        "width": 0.182581,
+        "height": 0.068991
+      },
+      "kind": "protected",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "pregnancy",
+      "label": "Срок беременности, недель",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.678909,
+        "y": 0.308605,
+        "width": 0.020986,
+        "height": 0.017062
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "cycle_other",
+      "label": "Фаза цикла: дополнительная отметка",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.710388,
+        "y": 0.308605,
+        "width": 0.020986,
+        "height": 0.017062
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "cycle0",
+      "label": "Фолликулярная фаза",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.418678,
+        "y": 0.307864,
+        "width": 0.023085,
+        "height": 0.01632
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "cycle1",
+      "label": "Овуляция",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.478489,
+        "y": 0.307864,
+        "width": 0.023085,
+        "height": 0.01632
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "cycle2",
+      "label": "Лютеиновая фаза",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.536201,
+        "y": 0.307864,
+        "width": 0.023085,
+        "height": 0.01632
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "cycle3",
+      "label": "Менопауза",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.609654,
+        "y": 0.307864,
+        "width": 0.023085,
+        "height": 0.01632
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "test_1",
+      "label": "№ 1. Общий анализ крови на гематологическом анализаторе типа Аdvia(авт.)",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.102833,
+        "y": 0.509644,
+        "width": 0.011542,
+        "height": 0.00816
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "test_2",
+      "label": "№ 2. Общий анализ крови с дифференцировкой лейкоцитов на гематологическом анализаторе типа Аdvia-120",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.102833,
+        "y": 0.533383,
+        "width": 0.011542,
+        "height": 0.00816
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "test_10",
+      "label": "№ 10. Определение гликозированного гемоглобина в цельной крови на автоматическом анализаторе",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.102833,
+        "y": 0.566766,
+        "width": 0.011542,
+        "height": 0.00816
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "test_13",
+      "label": "№ 13. Определение АЧТВ в крови на автоматическом анализаторе",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.102833,
+        "y": 0.603116,
+        "width": 0.011542,
+        "height": 0.00816
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "test_14",
+      "label": "№ 14. Определение протромбинового времени крови (ПТВ) на автоматическом анализаторе",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.102833,
+        "y": 0.626113,
+        "width": 0.011542,
+        "height": 0.00816
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "test_15",
+      "label": "№ 15. Опред.содержания фибриногена по Клаусу в плазме крови (авт.)",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.102833,
+        "y": 0.649852,
+        "width": 0.011542,
+        "height": 0.00816
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "test_16",
+      "label": "№ 16. Определениемеждунар.нормализованного отношения (МНО) (авт.мет.)",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.102833,
+        "y": 0.672849,
+        "width": 0.011542,
+        "height": 0.00816
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "test_20",
+      "label": "№ 20. Определение общего белка в сыворотке крови на автоматическом анализаторе",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.102833,
+        "y": 0.709199,
+        "width": 0.011542,
+        "height": 0.00816
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "test_23",
+      "label": "№ 23. Определение общего билирубина в сыворотке крови (авт. метод)",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.102833,
+        "y": 0.732196,
+        "width": 0.011542,
+        "height": 0.00816
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "test_24",
+      "label": "№ 24. Определение прямого билирубина в сыворотке крови на автоматическом анализаторе",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.102833,
+        "y": 0.755935,
+        "width": 0.011542,
+        "height": 0.00816
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "test_25",
+      "label": "№ 25. Определение аланин-аминотрансферазы в сыворотке крови (авт.метод)",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.102833,
+        "y": 0.778932,
+        "width": 0.011542,
+        "height": 0.00816
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "test_26",
+      "label": "№ 26. Определение аспартат-аминотрансферазы в сыворотке крови (авт.метод)",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.102833,
+        "y": 0.802671,
+        "width": 0.011542,
+        "height": 0.00816
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "test_27",
+      "label": "№ 27. Определение активности гамма-глутаминтрансферазы в сыворотке крови (авт.)",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.102833,
+        "y": 0.825668,
+        "width": 0.011542,
+        "height": 0.00816
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "test_28",
+      "label": "№ 28. Определение активности щелочной фосфатазы в сыворотке крови на автоматическом анализаторе",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.102833,
+        "y": 0.859792,
+        "width": 0.011542,
+        "height": 0.00816
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "test_29",
+      "label": "№ 29. Определение активности лактатдегидрогеназы в сыворотке крови (автоматический анализатор)",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.533054,
+        "y": 0.497033,
+        "width": 0.011542,
+        "height": 0.00816
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "test_30",
+      "label": "№ 30. Определение холинэстеразы в сыворотке крови на автоматическом анализаторе",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.533054,
+        "y": 0.530415,
+        "width": 0.011542,
+        "height": 0.00816
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "test_31",
+      "label": "№ 31. Определение амилазы в сыворотке крови на автоматическом анализаторе",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.533054,
+        "y": 0.554154,
+        "width": 0.011542,
+        "height": 0.00816
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "test_32",
+      "label": "№ 32. Определение активности липазы в сыворотке крови на автоматическом анализаторе",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.533054,
+        "y": 0.577151,
+        "width": 0.011542,
+        "height": 0.00816
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "test_33",
+      "label": "№ 33. Определение креатинфосфокиназы в сыворотке крови (авт. метод)",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.533054,
+        "y": 0.60089,
+        "width": 0.011542,
+        "height": 0.00816
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "test_35",
+      "label": "№ 35. Определение мочевины в сыворотке крови на автоматическом анализаторе",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.533054,
+        "y": 0.623887,
+        "width": 0.011542,
+        "height": 0.00816
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "test_36",
+      "label": "№ 36. Определение креатинина в сыворотке крови (авт. метод)",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.533054,
+        "y": 0.647626,
+        "width": 0.011542,
+        "height": 0.00816
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "test_37",
+      "label": "№ 37. Определение мочевой кислоты в сыворотке крови (авт. метод)",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.533054,
+        "y": 0.670623,
+        "width": 0.011542,
+        "height": 0.00816
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "test_38",
+      "label": "№ 38. Определение глюкозы в венозной крови на автоматическом анализаторе",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.533054,
+        "y": 0.694362,
+        "width": 0.011542,
+        "height": 0.00816
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "test_39",
+      "label": "№ 39. Определение холестерина в сыворотке крови на автоматическом анализаторе",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.533054,
+        "y": 0.717359,
+        "width": 0.011542,
+        "height": 0.00816
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "test_40",
+      "label": "№ 40. Определение триглицеридов в сыворотке крови на автоматическом анализаторе",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.533054,
+        "y": 0.740356,
+        "width": 0.011542,
+        "height": 0.00816
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "test_41",
+      "label": "№ 41. Определение липопротеидов высокой степени плотности (ЛВСП) в сыворотке крови на автоматическом анализаторе",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.533054,
+        "y": 0.764095,
+        "width": 0.011542,
+        "height": 0.00816
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "test_42",
+      "label": "№ 42. Определение липопротеидов низкой плотности в сыворотке крови на автоматическом анализаторе",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.533054,
+        "y": 0.797478,
+        "width": 0.011542,
+        "height": 0.00816
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "test_45",
+      "label": "№ 45. Определение антистрептолизина-О в сыворотке крови на автоматическом анализаторе",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.533054,
+        "y": 0.831602,
+        "width": 0.011542,
+        "height": 0.00816
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "test_46",
+      "label": "№ 46. Определение железа в сыворотке крови на автоматическом анализаторе",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.533054,
+        "y": 0.854599,
+        "width": 0.011542,
+        "height": 0.00816
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "test_48",
+      "label": "№ 48. Исследование уровня трансферрина сыворотки крови",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.533054,
+        "y": 0.878338,
+        "width": 0.011542,
+        "height": 0.00816
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "test_50",
+      "label": "№ 50. Исследование уровня ионизированного кальция в крови",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.102833,
+        "y": 0.080861,
+        "width": 0.011542,
+        "height": 0.00816
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "test_51",
+      "label": "№ 51. Определение кальция в сыворотке крови на автоматическом анализаторе",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.102833,
+        "y": 0.103858,
+        "width": 0.011542,
+        "height": 0.00816
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "test_52",
+      "label": "№ 52. Определение уровня общего магния в сыворотке крови (автоматический анализатор)",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.102833,
+        "y": 0.127596,
+        "width": 0.011542,
+        "height": 0.00816
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "test_53",
+      "label": "№ 53. Определение неорганического фосфора в сыворотке крови на автоматическом анализаторе",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.102833,
+        "y": 0.151335,
+        "width": 0.011542,
+        "height": 0.00816
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "test_54",
+      "label": "№ 54. Определение уровня сывороточного иммуноглобулина A(Ig A) на автоматическом анализаторе",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.102833,
+        "y": 0.184718,
+        "width": 0.011542,
+        "height": 0.00816
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "test_55",
+      "label": "№ 55. Определение уровня сывороточного иммуноглобулина M(Ig M) на автоматическом анализаторе",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.102833,
+        "y": 0.218843,
+        "width": 0.011542,
+        "height": 0.00816
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "test_56",
+      "label": "№ 56. Определение уровня сывороточного иммуноглобулина G(Ig G) на автоматическом анализаторе",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.102833,
+        "y": 0.252967,
+        "width": 0.011542,
+        "height": 0.00816
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "test_57",
+      "label": "№ 57. Определение концентрации вальпроевой кислоты в крови (автоматический анализатор)",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.102833,
+        "y": 0.287092,
+        "width": 0.011542,
+        "height": 0.00816
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "test_64",
+      "label": "№ 64. Проба Реберга: клиренс креатинина, скор.клубочк.фильтрац. (авт.мет.)",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.102833,
+        "y": 0.323442,
+        "width": 0.011542,
+        "height": 0.00816
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "test_65",
+      "label": "№ 65. Опеределения кальция в моче на автоматическом анализаторе",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.102833,
+        "y": 0.359792,
+        "width": 0.011542,
+        "height": 0.00816
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "test_66",
+      "label": "№ 66. Определение фосфора моче на автоматическом анализаторе",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.102833,
+        "y": 0.383531,
+        "width": 0.011542,
+        "height": 0.00816
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "test_67",
+      "label": "№ 67. Определение мочевины в моче на автоматическом анализаторе",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.102833,
+        "y": 0.406528,
+        "width": 0.011542,
+        "height": 0.00816
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "test_68",
+      "label": "№ 68. Определение креатинина в моче",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.102833,
+        "y": 0.430267,
+        "width": 0.011542,
+        "height": 0.00816
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "test_69",
+      "label": "№ 69. Определение мочевой кислоты в моче на автоматическом анализаторе",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.102833,
+        "y": 0.442878,
+        "width": 0.011542,
+        "height": 0.00816
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "test_71",
+      "label": "№ 71. Определение амилазы в моче на автоматическом анализаторе",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.102833,
+        "y": 0.479228,
+        "width": 0.011542,
+        "height": 0.00816
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "test_98",
+      "label": "№ 98. Определение хорионического гонадотропина в сыворотке крови методом иммунохемилюминисцентного анализа",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.527807,
+        "y": 0.093472,
+        "width": 0.013641,
+        "height": 0.00816
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "test_103",
+      "label": "№ 103. Определение содержания антител к антигенам ядра клетки и ДНК",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.527807,
+        "y": 0.140208,
+        "width": 0.013641,
+        "height": 0.00816
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "test_106",
+      "label": "№ 106. Кол.антител к кардиолипину класса lg M AT-MPL (п/авт.мет.)",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.527807,
+        "y": 0.163947,
+        "width": 0.013641,
+        "height": 0.00816
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "test_107",
+      "label": "№ 107. Колич. антител к кардиолип.класса lg G AT-GPL (п/авт.мет.)",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.527807,
+        "y": 0.187685,
+        "width": 0.013641,
+        "height": 0.00816
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "test_108",
+      "label": "№ 108. Определение содержания антител к кардиолипину в крови",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.527807,
+        "y": 0.210682,
+        "width": 0.013641,
+        "height": 0.00816
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "test_121",
+      "label": "№ 121. Исследование уровня гомоцистеина в крови",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.527807,
+        "y": 0.247033,
+        "width": 0.013641,
+        "height": 0.00816
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "test_127",
+      "label": "№ 127. Определение иммуноглобулина Ig E в сыворотке крови мет. ИХЛ",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.527807,
+        "y": 0.272997,
+        "width": 0.013641,
+        "height": 0.00816
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "test_128",
+      "label": "№ 128. Определение эозинофильного катионного протеина в сыв оротке крови(авт.мет.)",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.527807,
+        "y": 0.296736,
+        "width": 0.013641,
+        "height": 0.00816
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "test_129",
+      "label": "№ 129. Определение альфа-фетопротеина методом иммунохемилюминисцентного анализа",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.527807,
+        "y": 0.333086,
+        "width": 0.013641,
+        "height": 0.00816
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "test_138",
+      "label": "№ 138. Определение ферритина в сыворотке крови методом ИХЛ",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.527807,
+        "y": 0.369436,
+        "width": 0.013641,
+        "height": 0.00816
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "test_142",
+      "label": "№ 142. Определениеантител класса G к хеликобактер пилори (полукол.) - ИХЛ",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.527807,
+        "y": 0.405786,
+        "width": 0.013641,
+        "height": 0.00816
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "test_163",
+      "label": "№ 163. Определение антител к вирусу гепатита C (Hepatitis C virus) в крови",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.527807,
+        "y": 0.442136,
+        "width": 0.013641,
+        "height": 0.00816
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "test_164",
+      "label": "№ 164. Определение HBS-AG в сыворотке крови (ИХЛ)",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.527807,
+        "y": 0.465875,
+        "width": 0.013641,
+        "height": 0.00816
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "test_171",
+      "label": "№ 171. Определение фагоцитарной активности лейкоцитов методом опред.фагоцитоза (пос.)",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.527807,
+        "y": 0.49184,
+        "width": 0.013641,
+        "height": 0.00816
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    }
+  ]
+}

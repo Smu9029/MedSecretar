@@ -1,0 +1,870 @@
+{
+  "pdf_sha256": "6b55e3c216db231e72fed8be01c48f477982d7fda3bdb7550de0a4af63a5c799",
+  "revision": 2,
+  "fields": [
+    {
+      "id": "number",
+      "label": "Номер направления",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.535152,
+        "y": 0.063056,
+        "width": 0.144806,
+        "height": 0.010386
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "customer_stamp",
+      "label": "Штамп заказчика",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.075551,
+        "y": 0.05638,
+        "width": 0.201469,
+        "height": 0.066024
+      },
+      "kind": "protected",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "unit_code",
+      "label": "Код ЛПУ в системе ОМС",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.116474,
+        "y": 0.136499,
+        "width": 0.118573,
+        "height": 0.02819
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "auto_p0_479_149",
+      "label": "Фамилия пациента",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.402183,
+        "y": 0.074822,
+        "width": 0.233417,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "auto_p0_809_149",
+      "label": "Имя пациента",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.679261,
+        "y": 0.074822,
+        "width": 0.233417,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "auto_p0_480_177",
+      "label": "Отчество пациента",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.403023,
+        "y": 0.091449,
+        "width": 0.233417,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "sex",
+      "label": "Пол пациента",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.677859,
+        "y": 0.09273,
+        "width": 0.016789,
+        "height": 0.011128
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "auto_p0_933_177",
+      "label": "Дата рождения",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.783375,
+        "y": 0.091449,
+        "width": 0.130982,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "auto_p0_565_204",
+      "label": "Отношение к работе",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.474391,
+        "y": 0.107482,
+        "width": 0.442485,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "auto_p0_463_259",
+      "label": "Регион регистрации",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.388749,
+        "y": 0.140143,
+        "width": 0.528967,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "auto_p0_554_287",
+      "label": "Населённый пункт",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.465155,
+        "y": 0.15677,
+        "width": 0.453401,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "auto_p0_457_314",
+      "label": "Улица",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.383711,
+        "y": 0.172803,
+        "width": 0.281276,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "auto_p0_840_314",
+      "label": "Дом",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.70529,
+        "y": 0.172803,
+        "width": 0.0445,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "auto_p0_944_314",
+      "label": "Корпус",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.792611,
+        "y": 0.172803,
+        "width": 0.0445,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "auto_p0_1040_314",
+      "label": "Квартира",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.873216,
+        "y": 0.172803,
+        "width": 0.0445,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "auto_p0_496_369",
+      "label": "Вид полиса ОМС",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.416457,
+        "y": 0.205463,
+        "width": 0.303107,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "auto_p0_921_369",
+      "label": "Серия полиса",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.7733,
+        "y": 0.205463,
+        "width": 0.0445,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "auto_p0_1040_369",
+      "label": "Номер полиса",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.873216,
+        "y": 0.205463,
+        "width": 0.0445,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "auto_p0_503_397",
+      "label": "Регион СМО",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.422334,
+        "y": 0.22209,
+        "width": 0.497061,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "auto_p0_568_424",
+      "label": "Страховая компания",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.47691,
+        "y": 0.238124,
+        "width": 0.442485,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "auto_p0_523_479",
+      "label": "Вид удостоверения личности",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.439127,
+        "y": 0.270784,
+        "width": 0.189757,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "auto_p0_813_479",
+      "label": "Серия удостоверения личности",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.68262,
+        "y": 0.270784,
+        "width": 0.077246,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "auto_p0_970_479",
+      "label": "Номер удостоверения личности",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.814442,
+        "y": 0.270784,
+        "width": 0.104114,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "auto_p0_989_519",
+      "label": "Номер пробирки",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.83106,
+        "y": 0.296736,
+        "width": 0.080797,
+        "height": 0.028932
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "auto_p0_522_574",
+      "label": "Код диагноза",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.438287,
+        "y": 0.330166,
+        "width": 0.168766,
+        "height": 0.010095
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "auto_p0_856_574",
+      "label": "Особые отметки",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.718724,
+        "y": 0.330166,
+        "width": 0.190596,
+        "height": 0.010095
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "auto_p0_474_618",
+      "label": "Диагноз",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.397985,
+        "y": 0.353325,
+        "width": 0.518052,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "auto_p0_506_641",
+      "label": "Диагноз — продолжение",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.33893,
+        "y": 0.367953,
+        "width": 0.389297,
+        "height": 0.010386
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "auto_p0_509_675",
+      "label": "Дата выдачи направления",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.427372,
+        "y": 0.387173,
+        "width": 0.13602,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "auto_p0_509_709",
+      "label": "Дата пробы",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.427372,
+        "y": 0.407363,
+        "width": 0.13602,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "auto_p0_509_743",
+      "label": "Время пробы",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.427372,
+        "y": 0.427553,
+        "width": 0.13602,
+        "height": 0.013064
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "doctor",
+      "label": "Табельный номер и ФИО врача",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.590766,
+        "y": 0.417656,
+        "width": 0.142707,
+        "height": 0.011869
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "doctor_stamp",
+      "label": "Печать врача",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.693599,
+        "y": 0.393917,
+        "width": 0.039874,
+        "height": 0.020772
+      },
+      "kind": "protected",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "barcode",
+      "label": "Зона штрих-этикетки",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.741868,
+        "y": 0.382047,
+        "width": 0.182581,
+        "height": 0.068991
+      },
+      "kind": "protected",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "pregnancy",
+      "label": "Срок беременности, недель",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.678909,
+        "y": 0.308605,
+        "width": 0.020986,
+        "height": 0.017062
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "cycle_other",
+      "label": "Фаза цикла: дополнительная отметка",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.710388,
+        "y": 0.308605,
+        "width": 0.020986,
+        "height": 0.017062
+      },
+      "kind": "text",
+      "font_size": 8.0,
+      "max_length": 250,
+      "required": false
+    },
+    {
+      "id": "cycle0",
+      "label": "Фолликулярная фаза",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.418678,
+        "y": 0.307864,
+        "width": 0.023085,
+        "height": 0.01632
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "cycle1",
+      "label": "Овуляция",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.478489,
+        "y": 0.307864,
+        "width": 0.023085,
+        "height": 0.01632
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "cycle2",
+      "label": "Лютеиновая фаза",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.536201,
+        "y": 0.307864,
+        "width": 0.023085,
+        "height": 0.01632
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "cycle3",
+      "label": "Менопауза",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.609654,
+        "y": 0.307864,
+        "width": 0.023085,
+        "height": 0.01632
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "test_1",
+      "label": "№ 1. Микробиологическое исследование крови при отсутствии микроорганизмов",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.102833,
+        "y": 0.508902,
+        "width": 0.011542,
+        "height": 0.00816
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "test_14",
+      "label": "№ 14. Микроб.исслед.СМЖ на аэроб.и факульт.-анаэроб.условно-патог.микроорганизмы при их выделении с изучением морфол.св-в",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.102833,
+        "y": 0.531899,
+        "width": 0.011542,
+        "height": 0.00816
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "test_26",
+      "label": "№ 26. Бактериологическое исследование мокроты на аэробные и факультативно-анаэробные микроорганизмы при количестве микрооргани",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.102833,
+        "y": 0.565282,
+        "width": 0.011542,
+        "height": 0.00816
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "test_39",
+      "label": "№ 39. М/и гноя, отд.ран, инфильтратов, абсцессов, транссудатов, экссудатов и других, при отсутствии микроорганизмов",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.102833,
+        "y": 0.598665,
+        "width": 0.011542,
+        "height": 0.00816
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "test_52",
+      "label": "№ 52. Микробиологическое исследование мочи на аэробные и факультативно-анаэробные условно-патогенные микроорганизмы при отсутс",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.102833,
+        "y": 0.632047,
+        "width": 0.011542,
+        "height": 0.00816
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "test_64",
+      "label": "№ 64. Бак.исслед.отд-го конъюнктивы на аэроб.и факульт.-анаэроб.условно-патоген.микроорганизмы при их выделении с изуч.морф.св",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.102833,
+        "y": 0.675074,
+        "width": 0.011542,
+        "height": 0.00816
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "test_73",
+      "label": "№ 73. Бактериологическое исследование отделяемого",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.530955,
+        "y": 0.496291,
+        "width": 0.013641,
+        "height": 0.005935
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "test_86",
+      "label": "№ 86. Микробиолог.исследование отделяемого",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.530955,
+        "y": 0.529674,
+        "width": 0.013641,
+        "height": 0.005935
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "test_99",
+      "label": "№ 99. Бактериологическое исследование желчи на",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.530955,
+        "y": 0.573442,
+        "width": 0.013641,
+        "height": 0.005935
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "test_112",
+      "label": "№ 112. Исследование микробиоценоза кишечника",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.530955,
+        "y": 0.617211,
+        "width": 0.013641,
+        "height": 0.005935
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "test_127",
+      "label": "№ 127. Бактериологическое исследование",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.530955,
+        "y": 0.639466,
+        "width": 0.013641,
+        "height": 0.005935
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "test_130",
+      "label": "№ 130. Бактериологическое исследование кала на",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.530955,
+        "y": 0.672849,
+        "width": 0.013641,
+        "height": 0.005935
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "test_135",
+      "label": "№ 135. Микробиологическое (культуральное)",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.530955,
+        "y": 0.695846,
+        "width": 0.013641,
+        "height": 0.005935
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "test_137",
+      "label": "№ 137. Бактериологическое исследование кала на",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.530955,
+        "y": 0.729228,
+        "width": 0.013641,
+        "height": 0.005935
+      },
+      "kind": "checkbox",
+      "font_size": 6.0,
+      "max_length": 1,
+      "required": false
+    }
+  ]
+}

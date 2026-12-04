@@ -1,0 +1,8358 @@
+{
+  "pdf_sha256": "659e1251fed8dcd508d45eb23871c970e8442cf0978d8e01f1ad971a8ce9f340",
+  "revision": 3,
+  "fields": [
+    {
+      "id": "auto_p0_409_69",
+      "label": "Наименование медицинского учреждения",
+      "semantic_key": "clinic.name",
+      "page": 0,
+      "box": {
+        "x": 0.047035,
+        "y": 0.05482,
+        "width": 0.45523,
+        "height": 0.026218
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_164_169",
+      "label": "Дата постановки на учёт",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.137745,
+        "y": 0.173993,
+        "width": 0.147824,
+        "height": 0.026218
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_554_203",
+      "label": "Наименование детского учреждения",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.465309,
+        "y": 0.214513,
+        "width": 0.435072,
+        "height": 0.026218
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_278_237",
+      "label": "Фамилия, имя, отчество пациента",
+      "semantic_key": "patient.full_name",
+      "page": 0,
+      "box": {
+        "x": 0.233494,
+        "y": 0.255032,
+        "width": 0.666886,
+        "height": 0.026218
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_203_263",
+      "label": "Дата рождения",
+      "semantic_key": "patient.birth_date",
+      "page": 0,
+      "box": {
+        "x": 0.169661,
+        "y": 0.286017,
+        "width": 0.1831,
+        "height": 0.023835
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_749_263",
+      "label": "Населённый пункт",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.62825,
+        "y": 0.286017,
+        "width": 0.27213,
+        "height": 0.023835
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_113_288",
+      "label": "Улица",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.09407,
+        "y": 0.317002,
+        "width": 0.341002,
+        "height": 0.023835
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_603_288",
+      "label": "Дом",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.505624,
+        "y": 0.317002,
+        "width": 0.083991,
+        "height": 0.023835
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_787_288",
+      "label": "Корпус",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.660167,
+        "y": 0.317002,
+        "width": 0.077271,
+        "height": 0.023835
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_980_288",
+      "label": "Квартира",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.823109,
+        "y": 0.317002,
+        "width": 0.077271,
+        "height": 0.023835
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_57_368",
+      "label": "БЦЖ · Возраст",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.048085,
+        "y": 0.406821,
+        "width": 0.097191,
+        "height": 0.02888
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_181_368",
+      "label": "БЦЖ · Дата",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.149139,
+        "y": 0.406821,
+        "width": 0.097373,
+        "height": 0.02888
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_301_368",
+      "label": "БЦЖ · Доза",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.250376,
+        "y": 0.406821,
+        "width": 0.097429,
+        "height": 0.02888
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_421_368",
+      "label": "БЦЖ · Серия",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.351669,
+        "y": 0.406821,
+        "width": 0.097261,
+        "height": 0.02888
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_542_368",
+      "label": "БЦЖ · Результат",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.452794,
+        "y": 0.406821,
+        "width": 0.097093,
+        "height": 0.02888
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_662_368",
+      "label": "БЦЖ · Подпись",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.553751,
+        "y": 0.406821,
+        "width": 0.097485,
+        "height": 0.02888
+      },
+      "kind": "protected",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_793_367",
+      "label": "Туберкулёзные пробы · Дата",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.666354,
+        "y": 0.406821,
+        "width": 0.10468,
+        "height": 0.02888
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_924_367",
+      "label": "Туберкулёзные пробы · Результат",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.774898,
+        "y": 0.406821,
+        "width": 0.128198,
+        "height": 0.02888
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_57_396",
+      "label": "БЦЖ · Возраст",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.048085,
+        "y": 0.440468,
+        "width": 0.097191,
+        "height": 0.029078
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_181_396",
+      "label": "БЦЖ · Дата",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.149139,
+        "y": 0.440468,
+        "width": 0.097373,
+        "height": 0.029078
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_301_396",
+      "label": "БЦЖ · Доза",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.250376,
+        "y": 0.440468,
+        "width": 0.097429,
+        "height": 0.029078
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_421_396",
+      "label": "БЦЖ · Серия",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.351669,
+        "y": 0.440468,
+        "width": 0.097261,
+        "height": 0.029078
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_542_396",
+      "label": "БЦЖ · Результат",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.452794,
+        "y": 0.440468,
+        "width": 0.097093,
+        "height": 0.029078
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_662_396",
+      "label": "БЦЖ · Подпись",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.553751,
+        "y": 0.440468,
+        "width": 0.097485,
+        "height": 0.029078
+      },
+      "kind": "protected",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_793_396",
+      "label": "Туберкулёзные пробы · Дата",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.666354,
+        "y": 0.440468,
+        "width": 0.10468,
+        "height": 0.029078
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_924_396",
+      "label": "Туберкулёзные пробы · Результат",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.774898,
+        "y": 0.440468,
+        "width": 0.128198,
+        "height": 0.029078
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_57_425",
+      "label": "БЦЖ · Возраст",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.048085,
+        "y": 0.474313,
+        "width": 0.097191,
+        "height": 0.029269
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_181_425",
+      "label": "БЦЖ · Дата",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.149139,
+        "y": 0.474313,
+        "width": 0.097373,
+        "height": 0.029269
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_301_425",
+      "label": "БЦЖ · Доза",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.250376,
+        "y": 0.474313,
+        "width": 0.097429,
+        "height": 0.029269
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_421_425",
+      "label": "БЦЖ · Серия",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.351669,
+        "y": 0.474313,
+        "width": 0.097261,
+        "height": 0.029269
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_542_425",
+      "label": "БЦЖ · Результат",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.452794,
+        "y": 0.474313,
+        "width": 0.097093,
+        "height": 0.029269
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_662_425",
+      "label": "БЦЖ · Подпись",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.553751,
+        "y": 0.474313,
+        "width": 0.097485,
+        "height": 0.029269
+      },
+      "kind": "protected",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_793_424",
+      "label": "Туберкулёзные пробы · Дата",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.666354,
+        "y": 0.474313,
+        "width": 0.10468,
+        "height": 0.029269
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_924_424",
+      "label": "Туберкулёзные пробы · Результат",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.774898,
+        "y": 0.474313,
+        "width": 0.128198,
+        "height": 0.029269
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_102_542",
+      "label": "Реакция Манту · Дата",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.084131,
+        "y": 0.614878,
+        "width": 0.061145,
+        "height": 0.02878
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_180_542",
+      "label": "Реакция Манту · Возраст",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.149139,
+        "y": 0.614878,
+        "width": 0.061929,
+        "height": 0.02878
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_259_542",
+      "label": "Реакция Манту · Серия",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.214932,
+        "y": 0.614878,
+        "width": 0.061649,
+        "height": 0.02878
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_337_542",
+      "label": "Реакция Манту · Доза",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.280445,
+        "y": 0.614878,
+        "width": 0.061817,
+        "height": 0.02878
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_415_542",
+      "label": "Реакция Манту · Результат",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.346126,
+        "y": 0.614878,
+        "width": 0.061649,
+        "height": 0.02878
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_493_542",
+      "label": "Реакция Манту · Подпись",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.411638,
+        "y": 0.614878,
+        "width": 0.061985,
+        "height": 0.02878
+      },
+      "kind": "protected",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_616_542",
+      "label": "Реакция Манту · Дата",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.515115,
+        "y": 0.614878,
+        "width": 0.061313,
+        "height": 0.02878
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_694_542",
+      "label": "Реакция Манту · Возраст",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.580292,
+        "y": 0.614878,
+        "width": 0.061481,
+        "height": 0.02878
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_772_542",
+      "label": "Реакция Манту · Серия",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.645637,
+        "y": 0.614878,
+        "width": 0.061313,
+        "height": 0.02878
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_849_542",
+      "label": "Реакция Манту · Доза",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.710813,
+        "y": 0.614878,
+        "width": 0.060221,
+        "height": 0.02878
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_927_542",
+      "label": "Реакция Манту · Результат",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.774898,
+        "y": 0.614878,
+        "width": 0.062573,
+        "height": 0.02878
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_1005_542",
+      "label": "Реакция Манту · Подпись",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.841335,
+        "y": 0.614878,
+        "width": 0.061761,
+        "height": 0.02878
+      },
+      "kind": "protected",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_102_570",
+      "label": "Реакция Манту · Дата",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.084131,
+        "y": 0.648426,
+        "width": 0.061145,
+        "height": 0.029078
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_180_570",
+      "label": "Реакция Манту · Возраст",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.149139,
+        "y": 0.648426,
+        "width": 0.061929,
+        "height": 0.029078
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_259_570",
+      "label": "Реакция Манту · Серия",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.214932,
+        "y": 0.648426,
+        "width": 0.061649,
+        "height": 0.029078
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_337_570",
+      "label": "Реакция Манту · Доза",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.280445,
+        "y": 0.648426,
+        "width": 0.061817,
+        "height": 0.029078
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_415_570",
+      "label": "Реакция Манту · Результат",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.346126,
+        "y": 0.648426,
+        "width": 0.061649,
+        "height": 0.029078
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_493_570",
+      "label": "Реакция Манту · Подпись",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.411638,
+        "y": 0.648426,
+        "width": 0.061985,
+        "height": 0.029078
+      },
+      "kind": "protected",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_616_570",
+      "label": "Реакция Манту · Дата",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.515115,
+        "y": 0.648426,
+        "width": 0.061313,
+        "height": 0.029078
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_694_570",
+      "label": "Реакция Манту · Возраст",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.580292,
+        "y": 0.648426,
+        "width": 0.061481,
+        "height": 0.029078
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_772_570",
+      "label": "Реакция Манту · Серия",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.645637,
+        "y": 0.648426,
+        "width": 0.061313,
+        "height": 0.029078
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_849_570",
+      "label": "Реакция Манту · Доза",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.710813,
+        "y": 0.648426,
+        "width": 0.060221,
+        "height": 0.029078
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_927_570",
+      "label": "Реакция Манту · Результат",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.774898,
+        "y": 0.648426,
+        "width": 0.062573,
+        "height": 0.029078
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_1005_570",
+      "label": "Реакция Манту · Подпись",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.841335,
+        "y": 0.648426,
+        "width": 0.061761,
+        "height": 0.029078
+      },
+      "kind": "protected",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_102_599",
+      "label": "Реакция Манту · Дата",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.084131,
+        "y": 0.682271,
+        "width": 0.061145,
+        "height": 0.029078
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_180_599",
+      "label": "Реакция Манту · Возраст",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.149139,
+        "y": 0.682271,
+        "width": 0.061929,
+        "height": 0.029078
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_259_599",
+      "label": "Реакция Манту · Серия",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.214932,
+        "y": 0.682271,
+        "width": 0.061649,
+        "height": 0.029078
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_337_599",
+      "label": "Реакция Манту · Доза",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.280445,
+        "y": 0.682271,
+        "width": 0.061817,
+        "height": 0.029078
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_415_599",
+      "label": "Реакция Манту · Результат",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.346126,
+        "y": 0.682271,
+        "width": 0.061649,
+        "height": 0.029078
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_493_599",
+      "label": "Реакция Манту · Подпись",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.411638,
+        "y": 0.682271,
+        "width": 0.061985,
+        "height": 0.029078
+      },
+      "kind": "protected",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_616_599",
+      "label": "Реакция Манту · Дата",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.515115,
+        "y": 0.682271,
+        "width": 0.061313,
+        "height": 0.029078
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_694_599",
+      "label": "Реакция Манту · Возраст",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.580292,
+        "y": 0.682271,
+        "width": 0.061481,
+        "height": 0.029078
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_772_599",
+      "label": "Реакция Манту · Серия",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.645637,
+        "y": 0.682271,
+        "width": 0.061313,
+        "height": 0.029078
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_849_599",
+      "label": "Реакция Манту · Доза",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.710813,
+        "y": 0.682271,
+        "width": 0.060221,
+        "height": 0.029078
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_927_599",
+      "label": "Реакция Манту · Результат",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.774898,
+        "y": 0.682271,
+        "width": 0.062573,
+        "height": 0.029078
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_1005_599",
+      "label": "Реакция Манту · Подпись",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.841335,
+        "y": 0.682271,
+        "width": 0.061761,
+        "height": 0.029078
+      },
+      "kind": "protected",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_102_627",
+      "label": "Реакция Манту · Дата",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.084131,
+        "y": 0.716116,
+        "width": 0.061145,
+        "height": 0.029078
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_180_627",
+      "label": "Реакция Манту · Возраст",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.149139,
+        "y": 0.716116,
+        "width": 0.061929,
+        "height": 0.029078
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_259_627",
+      "label": "Реакция Манту · Серия",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.214932,
+        "y": 0.716116,
+        "width": 0.061649,
+        "height": 0.029078
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_337_627",
+      "label": "Реакция Манту · Доза",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.280445,
+        "y": 0.716116,
+        "width": 0.061817,
+        "height": 0.029078
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_415_627",
+      "label": "Реакция Манту · Результат",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.346126,
+        "y": 0.716116,
+        "width": 0.061649,
+        "height": 0.029078
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_493_627",
+      "label": "Реакция Манту · Подпись",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.411638,
+        "y": 0.716116,
+        "width": 0.061985,
+        "height": 0.029078
+      },
+      "kind": "protected",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_616_627",
+      "label": "Реакция Манту · Дата",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.515115,
+        "y": 0.716116,
+        "width": 0.061313,
+        "height": 0.029078
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_694_627",
+      "label": "Реакция Манту · Возраст",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.580292,
+        "y": 0.716116,
+        "width": 0.061481,
+        "height": 0.029078
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_772_627",
+      "label": "Реакция Манту · Серия",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.645637,
+        "y": 0.716116,
+        "width": 0.061313,
+        "height": 0.029078
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_849_627",
+      "label": "Реакция Манту · Доза",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.710813,
+        "y": 0.716116,
+        "width": 0.060221,
+        "height": 0.029078
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_927_627",
+      "label": "Реакция Манту · Результат",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.774898,
+        "y": 0.716116,
+        "width": 0.062573,
+        "height": 0.029078
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_1005_627",
+      "label": "Реакция Манту · Подпись",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.841335,
+        "y": 0.716116,
+        "width": 0.061761,
+        "height": 0.029078
+      },
+      "kind": "protected",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_102_655",
+      "label": "Реакция Манту · Дата",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.084131,
+        "y": 0.749962,
+        "width": 0.061145,
+        "height": 0.029078
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_180_655",
+      "label": "Реакция Манту · Возраст",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.149139,
+        "y": 0.749962,
+        "width": 0.061929,
+        "height": 0.029078
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_259_655",
+      "label": "Реакция Манту · Серия",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.214932,
+        "y": 0.749962,
+        "width": 0.061649,
+        "height": 0.029078
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_337_655",
+      "label": "Реакция Манту · Доза",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.280445,
+        "y": 0.749962,
+        "width": 0.061817,
+        "height": 0.029078
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_415_655",
+      "label": "Реакция Манту · Результат",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.346126,
+        "y": 0.749962,
+        "width": 0.061649,
+        "height": 0.029078
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_493_655",
+      "label": "Реакция Манту · Подпись",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.411638,
+        "y": 0.749962,
+        "width": 0.061985,
+        "height": 0.029078
+      },
+      "kind": "protected",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_616_655",
+      "label": "Реакция Манту · Дата",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.515115,
+        "y": 0.749962,
+        "width": 0.061313,
+        "height": 0.029078
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_694_655",
+      "label": "Реакция Манту · Возраст",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.580292,
+        "y": 0.749962,
+        "width": 0.061481,
+        "height": 0.029078
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_772_655",
+      "label": "Реакция Манту · Серия",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.645637,
+        "y": 0.749962,
+        "width": 0.061313,
+        "height": 0.029078
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_849_655",
+      "label": "Реакция Манту · Доза",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.710813,
+        "y": 0.749962,
+        "width": 0.060221,
+        "height": 0.029078
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_927_655",
+      "label": "Реакция Манту · Результат",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.774898,
+        "y": 0.749962,
+        "width": 0.062573,
+        "height": 0.029078
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_1005_655",
+      "label": "Реакция Манту · Подпись",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.841335,
+        "y": 0.749962,
+        "width": 0.061761,
+        "height": 0.029078
+      },
+      "kind": "protected",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_102_684",
+      "label": "Реакция Манту · Дата",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.084131,
+        "y": 0.783807,
+        "width": 0.061145,
+        "height": 0.029078
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_180_684",
+      "label": "Реакция Манту · Возраст",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.149139,
+        "y": 0.783807,
+        "width": 0.061929,
+        "height": 0.029078
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_259_684",
+      "label": "Реакция Манту · Серия",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.214932,
+        "y": 0.783807,
+        "width": 0.061649,
+        "height": 0.029078
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_337_684",
+      "label": "Реакция Манту · Доза",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.280445,
+        "y": 0.783807,
+        "width": 0.061817,
+        "height": 0.029078
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_415_684",
+      "label": "Реакция Манту · Результат",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.346126,
+        "y": 0.783807,
+        "width": 0.061649,
+        "height": 0.029078
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_493_684",
+      "label": "Реакция Манту · Подпись",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.411638,
+        "y": 0.783807,
+        "width": 0.061985,
+        "height": 0.029078
+      },
+      "kind": "protected",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_616_684",
+      "label": "Реакция Манту · Дата",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.515115,
+        "y": 0.783807,
+        "width": 0.061313,
+        "height": 0.029078
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_694_684",
+      "label": "Реакция Манту · Возраст",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.580292,
+        "y": 0.783807,
+        "width": 0.061481,
+        "height": 0.029078
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_772_684",
+      "label": "Реакция Манту · Серия",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.645637,
+        "y": 0.783807,
+        "width": 0.061313,
+        "height": 0.029078
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_849_684",
+      "label": "Реакция Манту · Доза",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.710813,
+        "y": 0.783807,
+        "width": 0.060221,
+        "height": 0.029078
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_927_684",
+      "label": "Реакция Манту · Результат",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.774898,
+        "y": 0.783807,
+        "width": 0.062573,
+        "height": 0.029078
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_1005_684",
+      "label": "Реакция Манту · Подпись",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.841335,
+        "y": 0.783807,
+        "width": 0.061761,
+        "height": 0.029078
+      },
+      "kind": "protected",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_102_712",
+      "label": "Реакция Манту · Дата",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.084131,
+        "y": 0.817652,
+        "width": 0.061145,
+        "height": 0.029078
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_180_712",
+      "label": "Реакция Манту · Возраст",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.149139,
+        "y": 0.817652,
+        "width": 0.061929,
+        "height": 0.029078
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_259_712",
+      "label": "Реакция Манту · Серия",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.214932,
+        "y": 0.817652,
+        "width": 0.061649,
+        "height": 0.029078
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_337_712",
+      "label": "Реакция Манту · Доза",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.280445,
+        "y": 0.817652,
+        "width": 0.061817,
+        "height": 0.029078
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_415_712",
+      "label": "Реакция Манту · Результат",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.346126,
+        "y": 0.817652,
+        "width": 0.061649,
+        "height": 0.029078
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_493_712",
+      "label": "Реакция Манту · Подпись",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.411638,
+        "y": 0.817652,
+        "width": 0.061985,
+        "height": 0.029078
+      },
+      "kind": "protected",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_616_712",
+      "label": "Реакция Манту · Дата",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.515115,
+        "y": 0.817652,
+        "width": 0.061313,
+        "height": 0.029078
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_694_712",
+      "label": "Реакция Манту · Возраст",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.580292,
+        "y": 0.817652,
+        "width": 0.061481,
+        "height": 0.029078
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_772_712",
+      "label": "Реакция Манту · Серия",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.645637,
+        "y": 0.817652,
+        "width": 0.061313,
+        "height": 0.029078
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_849_712",
+      "label": "Реакция Манту · Доза",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.710813,
+        "y": 0.817652,
+        "width": 0.060221,
+        "height": 0.029078
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_927_712",
+      "label": "Реакция Манту · Результат",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.774898,
+        "y": 0.817652,
+        "width": 0.062573,
+        "height": 0.029078
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_1005_712",
+      "label": "Реакция Манту · Подпись",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.841335,
+        "y": 0.817652,
+        "width": 0.061761,
+        "height": 0.029078
+      },
+      "kind": "protected",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_102_741",
+      "label": "Реакция Манту · Дата",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.084131,
+        "y": 0.851498,
+        "width": 0.061145,
+        "height": 0.029078
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_180_741",
+      "label": "Реакция Манту · Возраст",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.149139,
+        "y": 0.851498,
+        "width": 0.061929,
+        "height": 0.029078
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_259_741",
+      "label": "Реакция Манту · Серия",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.214932,
+        "y": 0.851498,
+        "width": 0.061649,
+        "height": 0.029078
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_337_741",
+      "label": "Реакция Манту · Доза",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.280445,
+        "y": 0.851498,
+        "width": 0.061817,
+        "height": 0.029078
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_415_741",
+      "label": "Реакция Манту · Результат",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.346126,
+        "y": 0.851498,
+        "width": 0.061649,
+        "height": 0.029078
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_493_741",
+      "label": "Реакция Манту · Подпись",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.411638,
+        "y": 0.851498,
+        "width": 0.061985,
+        "height": 0.029078
+      },
+      "kind": "protected",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_616_741",
+      "label": "Реакция Манту · Дата",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.515115,
+        "y": 0.851498,
+        "width": 0.061313,
+        "height": 0.029078
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_694_741",
+      "label": "Реакция Манту · Возраст",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.580292,
+        "y": 0.851498,
+        "width": 0.061481,
+        "height": 0.029078
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_772_741",
+      "label": "Реакция Манту · Серия",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.645637,
+        "y": 0.851498,
+        "width": 0.061313,
+        "height": 0.029078
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_849_741",
+      "label": "Реакция Манту · Доза",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.710813,
+        "y": 0.851498,
+        "width": 0.060221,
+        "height": 0.029078
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_927_741",
+      "label": "Реакция Манту · Результат",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.774898,
+        "y": 0.851498,
+        "width": 0.062573,
+        "height": 0.029078
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_1005_741",
+      "label": "Реакция Манту · Подпись",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.841335,
+        "y": 0.851498,
+        "width": 0.061761,
+        "height": 0.029078
+      },
+      "kind": "protected",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_102_770",
+      "label": "Реакция Манту · Дата",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.084131,
+        "y": 0.885343,
+        "width": 0.061145,
+        "height": 0.029674
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_180_770",
+      "label": "Реакция Манту · Возраст",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.149139,
+        "y": 0.885343,
+        "width": 0.061929,
+        "height": 0.029674
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_259_770",
+      "label": "Реакция Манту · Серия",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.214932,
+        "y": 0.885343,
+        "width": 0.061649,
+        "height": 0.029674
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_337_770",
+      "label": "Реакция Манту · Доза",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.280445,
+        "y": 0.885343,
+        "width": 0.061817,
+        "height": 0.029674
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_415_770",
+      "label": "Реакция Манту · Результат",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.346126,
+        "y": 0.885343,
+        "width": 0.061649,
+        "height": 0.029674
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_493_770",
+      "label": "Реакция Манту · Подпись",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.411638,
+        "y": 0.885343,
+        "width": 0.061985,
+        "height": 0.029674
+      },
+      "kind": "protected",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_616_770",
+      "label": "Реакция Манту · Дата",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.515115,
+        "y": 0.885343,
+        "width": 0.061313,
+        "height": 0.029674
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_694_770",
+      "label": "Реакция Манту · Возраст",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.580292,
+        "y": 0.885343,
+        "width": 0.061481,
+        "height": 0.029674
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_772_770",
+      "label": "Реакция Манту · Серия",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.645637,
+        "y": 0.885343,
+        "width": 0.061313,
+        "height": 0.029674
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_849_770",
+      "label": "Реакция Манту · Доза",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.710813,
+        "y": 0.885343,
+        "width": 0.060221,
+        "height": 0.029674
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_927_770",
+      "label": "Реакция Манту · Результат",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.774898,
+        "y": 0.885343,
+        "width": 0.062573,
+        "height": 0.029674
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p0_1005_770",
+      "label": "Реакция Манту · Подпись",
+      "semantic_key": "",
+      "page": 0,
+      "box": {
+        "x": 0.841335,
+        "y": 0.885343,
+        "width": 0.061761,
+        "height": 0.029674
+      },
+      "kind": "protected",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_203_115",
+      "label": "Полиомиелит · Вакцинация I · Дата",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.167505,
+        "y": 0.112442,
+        "width": 0.070272,
+        "height": 0.022107
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_291_115",
+      "label": "Полиомиелит · Вакцинация II · Дата",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.241641,
+        "y": 0.112442,
+        "width": 0.06988,
+        "height": 0.022107
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_378_115",
+      "label": "Полиомиелит · Вакцинация III · Дата",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.315385,
+        "y": 0.112442,
+        "width": 0.069712,
+        "height": 0.022107
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_466_115",
+      "label": "Полиомиелит · Плановая ревакцинация I · Дата",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.388961,
+        "y": 0.112442,
+        "width": 0.06988,
+        "height": 0.022107
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_554_115",
+      "label": "Полиомиелит · Плановая ревакцинация II · Дата",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.462705,
+        "y": 0.112442,
+        "width": 0.06988,
+        "height": 0.022107
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_642_115",
+      "label": "Полиомиелит · Плановая ревакцинация III · Дата",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.536449,
+        "y": 0.112442,
+        "width": 0.06988,
+        "height": 0.022107
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_729_115",
+      "label": "Полиомиелит · Туровая ревакцинация I · Дата",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.610192,
+        "y": 0.112442,
+        "width": 0.069712,
+        "height": 0.022107
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_817_115",
+      "label": "Полиомиелит · Туровая ревакцинация II · Дата",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.683768,
+        "y": 0.112442,
+        "width": 0.06988,
+        "height": 0.022107
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_905_115",
+      "label": "Полиомиелит · Туровая ревакцинация III · Дата",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.757512,
+        "y": 0.112442,
+        "width": 0.069712,
+        "height": 0.022107
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_992_115",
+      "label": "Полиомиелит · Туровая ревакцинация IV · Дата",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.831088,
+        "y": 0.112442,
+        "width": 0.070629,
+        "height": 0.022107
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_203_137",
+      "label": "Полиомиелит · Вакцинация I · Возраст",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.167505,
+        "y": 0.139316,
+        "width": 0.070272,
+        "height": 0.022166
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_291_137",
+      "label": "Полиомиелит · Вакцинация II · Возраст",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.241641,
+        "y": 0.139316,
+        "width": 0.06988,
+        "height": 0.022166
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_378_137",
+      "label": "Полиомиелит · Вакцинация III · Возраст",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.315385,
+        "y": 0.139316,
+        "width": 0.069712,
+        "height": 0.022166
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_466_137",
+      "label": "Полиомиелит · Плановая ревакцинация I · Возраст",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.388961,
+        "y": 0.139316,
+        "width": 0.06988,
+        "height": 0.022166
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_554_137",
+      "label": "Полиомиелит · Плановая ревакцинация II · Возраст",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.462705,
+        "y": 0.139316,
+        "width": 0.06988,
+        "height": 0.022166
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_642_137",
+      "label": "Полиомиелит · Плановая ревакцинация III · Возраст",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.536449,
+        "y": 0.139316,
+        "width": 0.06988,
+        "height": 0.022166
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_729_137",
+      "label": "Полиомиелит · Туровая ревакцинация I · Возраст",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.610192,
+        "y": 0.139316,
+        "width": 0.069712,
+        "height": 0.022166
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_817_137",
+      "label": "Полиомиелит · Туровая ревакцинация II · Возраст",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.683768,
+        "y": 0.139316,
+        "width": 0.06988,
+        "height": 0.022166
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_905_137",
+      "label": "Полиомиелит · Туровая ревакцинация III · Возраст",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.757512,
+        "y": 0.139316,
+        "width": 0.069712,
+        "height": 0.022166
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_992_137",
+      "label": "Полиомиелит · Туровая ревакцинация IV · Возраст",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.831088,
+        "y": 0.139316,
+        "width": 0.070629,
+        "height": 0.022166
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_203_160",
+      "label": "Полиомиелит · Вакцинация I · Серия",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.167505,
+        "y": 0.166249,
+        "width": 0.070272,
+        "height": 0.022405
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_291_160",
+      "label": "Полиомиелит · Вакцинация II · Серия",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.241641,
+        "y": 0.166249,
+        "width": 0.06988,
+        "height": 0.022405
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_378_160",
+      "label": "Полиомиелит · Вакцинация III · Серия",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.315385,
+        "y": 0.166249,
+        "width": 0.069712,
+        "height": 0.022405
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_466_160",
+      "label": "Полиомиелит · Плановая ревакцинация I · Серия",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.388961,
+        "y": 0.166249,
+        "width": 0.06988,
+        "height": 0.022405
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_554_160",
+      "label": "Полиомиелит · Плановая ревакцинация II · Серия",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.462705,
+        "y": 0.166249,
+        "width": 0.06988,
+        "height": 0.022405
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_642_160",
+      "label": "Полиомиелит · Плановая ревакцинация III · Серия",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.536449,
+        "y": 0.166249,
+        "width": 0.06988,
+        "height": 0.022405
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_729_160",
+      "label": "Полиомиелит · Туровая ревакцинация I · Серия",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.610192,
+        "y": 0.166249,
+        "width": 0.069712,
+        "height": 0.022405
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_817_160",
+      "label": "Полиомиелит · Туровая ревакцинация II · Серия",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.683768,
+        "y": 0.166249,
+        "width": 0.06988,
+        "height": 0.022405
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_905_160",
+      "label": "Полиомиелит · Туровая ревакцинация III · Серия",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.757512,
+        "y": 0.166249,
+        "width": 0.069712,
+        "height": 0.022405
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_992_160",
+      "label": "Полиомиелит · Туровая ревакцинация IV · Серия",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.831088,
+        "y": 0.166249,
+        "width": 0.070629,
+        "height": 0.022405
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_203_183",
+      "label": "Полиомиелит · Вакцинация I · Доза",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.167505,
+        "y": 0.193421,
+        "width": 0.070272,
+        "height": 0.022166
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_291_183",
+      "label": "Полиомиелит · Вакцинация II · Доза",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.241641,
+        "y": 0.193421,
+        "width": 0.06988,
+        "height": 0.022166
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_378_183",
+      "label": "Полиомиелит · Вакцинация III · Доза",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.315385,
+        "y": 0.193421,
+        "width": 0.069712,
+        "height": 0.022166
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_466_183",
+      "label": "Полиомиелит · Плановая ревакцинация I · Доза",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.388961,
+        "y": 0.193421,
+        "width": 0.06988,
+        "height": 0.022166
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_554_183",
+      "label": "Полиомиелит · Плановая ревакцинация II · Доза",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.462705,
+        "y": 0.193421,
+        "width": 0.06988,
+        "height": 0.022166
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_642_183",
+      "label": "Полиомиелит · Плановая ревакцинация III · Доза",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.536449,
+        "y": 0.193421,
+        "width": 0.06988,
+        "height": 0.022166
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_729_183",
+      "label": "Полиомиелит · Туровая ревакцинация I · Доза",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.610192,
+        "y": 0.193421,
+        "width": 0.069712,
+        "height": 0.022166
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_817_183",
+      "label": "Полиомиелит · Туровая ревакцинация II · Доза",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.683768,
+        "y": 0.193421,
+        "width": 0.06988,
+        "height": 0.022166
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_905_183",
+      "label": "Полиомиелит · Туровая ревакцинация III · Доза",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.757512,
+        "y": 0.193421,
+        "width": 0.069712,
+        "height": 0.022166
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_992_183",
+      "label": "Полиомиелит · Туровая ревакцинация IV · Доза",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.831088,
+        "y": 0.193421,
+        "width": 0.070629,
+        "height": 0.022166
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_203_205",
+      "label": "Полиомиелит · Вакцинация I · Реакция",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.167505,
+        "y": 0.220354,
+        "width": 0.070272,
+        "height": 0.022405
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_291_205",
+      "label": "Полиомиелит · Вакцинация II · Реакция",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.241641,
+        "y": 0.220354,
+        "width": 0.06988,
+        "height": 0.022405
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_378_205",
+      "label": "Полиомиелит · Вакцинация III · Реакция",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.315385,
+        "y": 0.220354,
+        "width": 0.069712,
+        "height": 0.022405
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_466_205",
+      "label": "Полиомиелит · Плановая ревакцинация I · Реакция",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.388961,
+        "y": 0.220354,
+        "width": 0.06988,
+        "height": 0.022405
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_554_205",
+      "label": "Полиомиелит · Плановая ревакцинация II · Реакция",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.462705,
+        "y": 0.220354,
+        "width": 0.06988,
+        "height": 0.022405
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_642_205",
+      "label": "Полиомиелит · Плановая ревакцинация III · Реакция",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.536449,
+        "y": 0.220354,
+        "width": 0.06988,
+        "height": 0.022405
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_729_205",
+      "label": "Полиомиелит · Туровая ревакцинация I · Реакция",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.610192,
+        "y": 0.220354,
+        "width": 0.069712,
+        "height": 0.022405
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_817_205",
+      "label": "Полиомиелит · Туровая ревакцинация II · Реакция",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.683768,
+        "y": 0.220354,
+        "width": 0.06988,
+        "height": 0.022405
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_905_205",
+      "label": "Полиомиелит · Туровая ревакцинация III · Реакция",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.757512,
+        "y": 0.220354,
+        "width": 0.069712,
+        "height": 0.022405
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_992_205",
+      "label": "Полиомиелит · Туровая ревакцинация IV · Реакция",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.831088,
+        "y": 0.220354,
+        "width": 0.070629,
+        "height": 0.022405
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_203_229",
+      "label": "Полиомиелит · Вакцинация I · Подпись",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.167505,
+        "y": 0.247526,
+        "width": 0.070272,
+        "height": 0.022961
+      },
+      "kind": "protected",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_291_229",
+      "label": "Полиомиелит · Вакцинация II · Подпись",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.241641,
+        "y": 0.247526,
+        "width": 0.06988,
+        "height": 0.022961
+      },
+      "kind": "protected",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_378_229",
+      "label": "Полиомиелит · Вакцинация III · Подпись",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.315385,
+        "y": 0.247526,
+        "width": 0.069712,
+        "height": 0.022961
+      },
+      "kind": "protected",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_466_229",
+      "label": "Полиомиелит · Плановая ревакцинация I · Подпись",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.388961,
+        "y": 0.247526,
+        "width": 0.06988,
+        "height": 0.022961
+      },
+      "kind": "protected",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_554_229",
+      "label": "Полиомиелит · Плановая ревакцинация II · Подпись",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.462705,
+        "y": 0.247526,
+        "width": 0.06988,
+        "height": 0.022961
+      },
+      "kind": "protected",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_642_229",
+      "label": "Полиомиелит · Плановая ревакцинация III · Подпись",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.536449,
+        "y": 0.247526,
+        "width": 0.06988,
+        "height": 0.022961
+      },
+      "kind": "protected",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_729_229",
+      "label": "Полиомиелит · Туровая ревакцинация I · Подпись",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.610192,
+        "y": 0.247526,
+        "width": 0.069712,
+        "height": 0.022961
+      },
+      "kind": "protected",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_817_229",
+      "label": "Полиомиелит · Туровая ревакцинация II · Подпись",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.683768,
+        "y": 0.247526,
+        "width": 0.06988,
+        "height": 0.022961
+      },
+      "kind": "protected",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_905_229",
+      "label": "Полиомиелит · Туровая ревакцинация III · Подпись",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.757512,
+        "y": 0.247526,
+        "width": 0.069712,
+        "height": 0.022961
+      },
+      "kind": "protected",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_992_229",
+      "label": "Полиомиелит · Туровая ревакцинация IV · Подпись",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.831088,
+        "y": 0.247526,
+        "width": 0.070629,
+        "height": 0.022961
+      },
+      "kind": "protected",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_202_333",
+      "label": "Дифтерия, коклюш, столбняк · Дата",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.167505,
+        "y": 0.366044,
+        "width": 0.075648,
+        "height": 0.02878
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_297_333",
+      "label": "Дифтерия, коклюш, столбняк · Возраст",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.247017,
+        "y": 0.366044,
+        "width": 0.076432,
+        "height": 0.02878
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_393_333",
+      "label": "Дифтерия, коклюш, столбняк · Серия",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.327312,
+        "y": 0.366044,
+        "width": 0.076096,
+        "height": 0.02878
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_488_333",
+      "label": "Дифтерия, коклюш, столбняк · Доза",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.407271,
+        "y": 0.366044,
+        "width": 0.076264,
+        "height": 0.02878
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_583_333",
+      "label": "Дифтерия, коклюш, столбняк · Наименование препарата *",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.487398,
+        "y": 0.366044,
+        "width": 0.118931,
+        "height": 0.02878
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_729_333",
+      "label": "Дифтерия, коклюш, столбняк · Общая (Т)",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.610192,
+        "y": 0.366044,
+        "width": 0.095917,
+        "height": 0.02878
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_848_333",
+      "label": "Дифтерия, коклюш, столбняк · Местная",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.709973,
+        "y": 0.366044,
+        "width": 0.096253,
+        "height": 0.02878
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_967_333",
+      "label": "Дифтерия, коклюш, столбняк · Подпись",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.81009,
+        "y": 0.366044,
+        "width": 0.091626,
+        "height": 0.02878
+      },
+      "kind": "protected",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_202_361",
+      "label": "Дифтерия, коклюш, столбняк · Дата",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.167505,
+        "y": 0.399591,
+        "width": 0.075648,
+        "height": 0.029078
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_297_361",
+      "label": "Дифтерия, коклюш, столбняк · Возраст",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.247017,
+        "y": 0.399591,
+        "width": 0.076432,
+        "height": 0.029078
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_393_361",
+      "label": "Дифтерия, коклюш, столбняк · Серия",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.327312,
+        "y": 0.399591,
+        "width": 0.076096,
+        "height": 0.029078
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_488_361",
+      "label": "Дифтерия, коклюш, столбняк · Доза",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.407271,
+        "y": 0.399591,
+        "width": 0.076264,
+        "height": 0.029078
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_583_361",
+      "label": "Дифтерия, коклюш, столбняк · Наименование препарата *",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.487398,
+        "y": 0.399591,
+        "width": 0.118931,
+        "height": 0.029078
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_729_361",
+      "label": "Дифтерия, коклюш, столбняк · Общая (Т)",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.610192,
+        "y": 0.399591,
+        "width": 0.095917,
+        "height": 0.029078
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_848_361",
+      "label": "Дифтерия, коклюш, столбняк · Местная",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.709973,
+        "y": 0.399591,
+        "width": 0.096253,
+        "height": 0.029078
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_967_361",
+      "label": "Дифтерия, коклюш, столбняк · Подпись",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.81009,
+        "y": 0.399591,
+        "width": 0.091626,
+        "height": 0.029078
+      },
+      "kind": "protected",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_202_390",
+      "label": "Дифтерия, коклюш, столбняк · Дата",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.167505,
+        "y": 0.433437,
+        "width": 0.075648,
+        "height": 0.029376
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_297_390",
+      "label": "Дифтерия, коклюш, столбняк · Возраст",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.247017,
+        "y": 0.433437,
+        "width": 0.076432,
+        "height": 0.029376
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_393_390",
+      "label": "Дифтерия, коклюш, столбняк · Серия",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.327312,
+        "y": 0.433437,
+        "width": 0.076096,
+        "height": 0.029376
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_488_390",
+      "label": "Дифтерия, коклюш, столбняк · Доза",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.407271,
+        "y": 0.433437,
+        "width": 0.076264,
+        "height": 0.029376
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_583_390",
+      "label": "Дифтерия, коклюш, столбняк · Наименование препарата *",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.487398,
+        "y": 0.433437,
+        "width": 0.118931,
+        "height": 0.029376
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_729_390",
+      "label": "Дифтерия, коклюш, столбняк · Общая (Т)",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.610192,
+        "y": 0.433437,
+        "width": 0.095917,
+        "height": 0.029376
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_848_390",
+      "label": "Дифтерия, коклюш, столбняк · Местная",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.709973,
+        "y": 0.433437,
+        "width": 0.096253,
+        "height": 0.029376
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_967_390",
+      "label": "Дифтерия, коклюш, столбняк · Подпись",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.81009,
+        "y": 0.433437,
+        "width": 0.091626,
+        "height": 0.029376
+      },
+      "kind": "protected",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_202_418",
+      "label": "Дифтерия, коклюш, столбняк · Дата",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.167505,
+        "y": 0.46758,
+        "width": 0.075648,
+        "height": 0.02878
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_297_418",
+      "label": "Дифтерия, коклюш, столбняк · Возраст",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.247017,
+        "y": 0.46758,
+        "width": 0.076432,
+        "height": 0.02878
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_393_418",
+      "label": "Дифтерия, коклюш, столбняк · Серия",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.327312,
+        "y": 0.46758,
+        "width": 0.076096,
+        "height": 0.02878
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_488_418",
+      "label": "Дифтерия, коклюш, столбняк · Доза",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.407271,
+        "y": 0.46758,
+        "width": 0.076264,
+        "height": 0.02878
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_583_418",
+      "label": "Дифтерия, коклюш, столбняк · Наименование препарата *",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.487398,
+        "y": 0.46758,
+        "width": 0.118931,
+        "height": 0.02878
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_729_418",
+      "label": "Дифтерия, коклюш, столбняк · Общая (Т)",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.610192,
+        "y": 0.46758,
+        "width": 0.095917,
+        "height": 0.02878
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_848_418",
+      "label": "Дифтерия, коклюш, столбняк · Местная",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.709973,
+        "y": 0.46758,
+        "width": 0.096253,
+        "height": 0.02878
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_967_418",
+      "label": "Дифтерия, коклюш, столбняк · Подпись",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.81009,
+        "y": 0.46758,
+        "width": 0.091626,
+        "height": 0.02878
+      },
+      "kind": "protected",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_202_447",
+      "label": "Дифтерия, коклюш, столбняк · Дата",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.167505,
+        "y": 0.501127,
+        "width": 0.075648,
+        "height": 0.029078
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_297_447",
+      "label": "Дифтерия, коклюш, столбняк · Возраст",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.247017,
+        "y": 0.501127,
+        "width": 0.076432,
+        "height": 0.029078
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_393_447",
+      "label": "Дифтерия, коклюш, столбняк · Серия",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.327312,
+        "y": 0.501127,
+        "width": 0.076096,
+        "height": 0.029078
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_488_447",
+      "label": "Дифтерия, коклюш, столбняк · Доза",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.407271,
+        "y": 0.501127,
+        "width": 0.076264,
+        "height": 0.029078
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_583_447",
+      "label": "Дифтерия, коклюш, столбняк · Наименование препарата *",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.487398,
+        "y": 0.501127,
+        "width": 0.118931,
+        "height": 0.029078
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_729_447",
+      "label": "Дифтерия, коклюш, столбняк · Общая (Т)",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.610192,
+        "y": 0.501127,
+        "width": 0.095917,
+        "height": 0.029078
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_848_447",
+      "label": "Дифтерия, коклюш, столбняк · Местная",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.709973,
+        "y": 0.501127,
+        "width": 0.096253,
+        "height": 0.029078
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_967_447",
+      "label": "Дифтерия, коклюш, столбняк · Подпись",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.81009,
+        "y": 0.501127,
+        "width": 0.091626,
+        "height": 0.029078
+      },
+      "kind": "protected",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_202_475",
+      "label": "Дифтерия, коклюш, столбняк · Дата",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.167505,
+        "y": 0.534973,
+        "width": 0.075648,
+        "height": 0.029078
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_297_475",
+      "label": "Дифтерия, коклюш, столбняк · Возраст",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.247017,
+        "y": 0.534973,
+        "width": 0.076432,
+        "height": 0.029078
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_393_475",
+      "label": "Дифтерия, коклюш, столбняк · Серия",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.327312,
+        "y": 0.534973,
+        "width": 0.076096,
+        "height": 0.029078
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_488_475",
+      "label": "Дифтерия, коклюш, столбняк · Доза",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.407271,
+        "y": 0.534973,
+        "width": 0.076264,
+        "height": 0.029078
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_583_475",
+      "label": "Дифтерия, коклюш, столбняк · Наименование препарата *",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.487398,
+        "y": 0.534973,
+        "width": 0.118931,
+        "height": 0.029078
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_729_475",
+      "label": "Дифтерия, коклюш, столбняк · Общая (Т)",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.610192,
+        "y": 0.534973,
+        "width": 0.095917,
+        "height": 0.029078
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_848_475",
+      "label": "Дифтерия, коклюш, столбняк · Местная",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.709973,
+        "y": 0.534973,
+        "width": 0.096253,
+        "height": 0.029078
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_967_475",
+      "label": "Дифтерия, коклюш, столбняк · Подпись",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.81009,
+        "y": 0.534973,
+        "width": 0.091626,
+        "height": 0.029078
+      },
+      "kind": "protected",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_202_503",
+      "label": "Дифтерия, коклюш, столбняк · Дата",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.167505,
+        "y": 0.568818,
+        "width": 0.075648,
+        "height": 0.029078
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_297_503",
+      "label": "Дифтерия, коклюш, столбняк · Возраст",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.247017,
+        "y": 0.568818,
+        "width": 0.076432,
+        "height": 0.029078
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_393_503",
+      "label": "Дифтерия, коклюш, столбняк · Серия",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.327312,
+        "y": 0.568818,
+        "width": 0.076096,
+        "height": 0.029078
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_488_503",
+      "label": "Дифтерия, коклюш, столбняк · Доза",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.407271,
+        "y": 0.568818,
+        "width": 0.076264,
+        "height": 0.029078
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_583_503",
+      "label": "Дифтерия, коклюш, столбняк · Наименование препарата *",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.487398,
+        "y": 0.568818,
+        "width": 0.118931,
+        "height": 0.029078
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_729_503",
+      "label": "Дифтерия, коклюш, столбняк · Общая (Т)",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.610192,
+        "y": 0.568818,
+        "width": 0.095917,
+        "height": 0.029078
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_848_503",
+      "label": "Дифтерия, коклюш, столбняк · Местная",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.709973,
+        "y": 0.568818,
+        "width": 0.096253,
+        "height": 0.029078
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_967_503",
+      "label": "Дифтерия, коклюш, столбняк · Подпись",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.81009,
+        "y": 0.568818,
+        "width": 0.091626,
+        "height": 0.029078
+      },
+      "kind": "protected",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_202_532",
+      "label": "Дифтерия, коклюш, столбняк · Дата",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.167505,
+        "y": 0.602663,
+        "width": 0.075648,
+        "height": 0.029873
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_297_532",
+      "label": "Дифтерия, коклюш, столбняк · Возраст",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.247017,
+        "y": 0.602663,
+        "width": 0.076432,
+        "height": 0.029873
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_393_532",
+      "label": "Дифтерия, коклюш, столбняк · Серия",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.327312,
+        "y": 0.602663,
+        "width": 0.076096,
+        "height": 0.029873
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_488_532",
+      "label": "Дифтерия, коклюш, столбняк · Доза",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.407271,
+        "y": 0.602663,
+        "width": 0.076264,
+        "height": 0.029873
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_583_532",
+      "label": "Дифтерия, коклюш, столбняк · Наименование препарата *",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.487398,
+        "y": 0.602663,
+        "width": 0.118931,
+        "height": 0.029873
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_729_532",
+      "label": "Дифтерия, коклюш, столбняк · Общая (Т)",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.610192,
+        "y": 0.602663,
+        "width": 0.095917,
+        "height": 0.029873
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_848_532",
+      "label": "Дифтерия, коклюш, столбняк · Местная",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.709973,
+        "y": 0.602663,
+        "width": 0.096253,
+        "height": 0.029873
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_967_532",
+      "label": "Дифтерия, коклюш, столбняк · Подпись",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.81009,
+        "y": 0.602663,
+        "width": 0.091626,
+        "height": 0.029873
+      },
+      "kind": "protected",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_203_640",
+      "label": "Паротит · Дата",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.167505,
+        "y": 0.731967,
+        "width": 0.086398,
+        "height": 0.028483
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_310_640",
+      "label": "Паротит · Возраст",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.257767,
+        "y": 0.731967,
+        "width": 0.086006,
+        "height": 0.028483
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_417_640",
+      "label": "Паротит · Серия",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.347638,
+        "y": 0.731967,
+        "width": 0.086006,
+        "height": 0.028483
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_524_640",
+      "label": "Паротит · Доза",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.437508,
+        "y": 0.731967,
+        "width": 0.086342,
+        "height": 0.028483
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_631_640",
+      "label": "Паротит · Общая (Т)",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.527714,
+        "y": 0.731967,
+        "width": 0.137073,
+        "height": 0.028483
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_799_640",
+      "label": "Паротит · Местная",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.66865,
+        "y": 0.731967,
+        "width": 0.137577,
+        "height": 0.028483
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_967_640",
+      "label": "Паротит · Подпись",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.81009,
+        "y": 0.731967,
+        "width": 0.091626,
+        "height": 0.028483
+      },
+      "kind": "protected",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_203_669",
+      "label": "Паротит · Дата",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.167505,
+        "y": 0.765216,
+        "width": 0.086398,
+        "height": 0.03027
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_310_669",
+      "label": "Паротит · Возраст",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.257767,
+        "y": 0.765216,
+        "width": 0.086006,
+        "height": 0.03027
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_417_669",
+      "label": "Паротит · Серия",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.347638,
+        "y": 0.765216,
+        "width": 0.086006,
+        "height": 0.03027
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_524_669",
+      "label": "Паротит · Доза",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.437508,
+        "y": 0.765216,
+        "width": 0.086342,
+        "height": 0.03027
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_631_669",
+      "label": "Паротит · Общая (Т)",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.527714,
+        "y": 0.765216,
+        "width": 0.137073,
+        "height": 0.03027
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_799_669",
+      "label": "Паротит · Местная",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.66865,
+        "y": 0.765216,
+        "width": 0.137577,
+        "height": 0.03027
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p1_967_669",
+      "label": "Паротит · Подпись",
+      "semantic_key": "",
+      "page": 1,
+      "box": {
+        "x": 0.81009,
+        "y": 0.765216,
+        "width": 0.091626,
+        "height": 0.03027
+      },
+      "kind": "protected",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p2_284_127",
+      "label": "Корь · Дата",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.236098,
+        "y": 0.121083,
+        "width": 0.091886,
+        "height": 0.028483
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p2_398_127",
+      "label": "Корь · Возраст",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.331847,
+        "y": 0.121083,
+        "width": 0.091886,
+        "height": 0.028483
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p2_512_127",
+      "label": "Корь · Серия",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.427597,
+        "y": 0.121083,
+        "width": 0.091886,
+        "height": 0.028483
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p2_626_127",
+      "label": "Корь · Доза",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.523346,
+        "y": 0.121083,
+        "width": 0.091382,
+        "height": 0.028483
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p2_739_127",
+      "label": "Корь · Общая (Т)",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.618592,
+        "y": 0.121083,
+        "width": 0.091382,
+        "height": 0.028483
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p2_853_127",
+      "label": "Корь · Местная",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.713837,
+        "y": 0.121083,
+        "width": 0.091382,
+        "height": 0.028483
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p2_966_127",
+      "label": "Корь · Подпись",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.809082,
+        "y": 0.121083,
+        "width": 0.091626,
+        "height": 0.028483
+      },
+      "kind": "protected",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p2_284_156",
+      "label": "Корь · Дата",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.236098,
+        "y": 0.154332,
+        "width": 0.091886,
+        "height": 0.029674
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p2_398_156",
+      "label": "Корь · Возраст",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.331847,
+        "y": 0.154332,
+        "width": 0.091886,
+        "height": 0.029674
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p2_512_156",
+      "label": "Корь · Серия",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.427597,
+        "y": 0.154332,
+        "width": 0.091886,
+        "height": 0.029674
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p2_626_156",
+      "label": "Корь · Доза",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.523346,
+        "y": 0.154332,
+        "width": 0.091382,
+        "height": 0.029674
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p2_739_156",
+      "label": "Корь · Общая (Т)",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.618592,
+        "y": 0.154332,
+        "width": 0.091382,
+        "height": 0.029674
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p2_853_156",
+      "label": "Корь · Местная",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.713837,
+        "y": 0.154332,
+        "width": 0.091382,
+        "height": 0.029674
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p2_966_156",
+      "label": "Корь · Подпись",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.809082,
+        "y": 0.154332,
+        "width": 0.091626,
+        "height": 0.029674
+      },
+      "kind": "protected",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p2_56_261",
+      "label": "Гепатит B · Вид иммунизации",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.04721,
+        "y": 0.28006,
+        "width": 0.185024,
+        "height": 0.028482
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p2_284_261",
+      "label": "Гепатит B · Дата",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.236098,
+        "y": 0.28006,
+        "width": 0.091886,
+        "height": 0.028482
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p2_398_261",
+      "label": "Гепатит B · Возраст",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.331847,
+        "y": 0.28006,
+        "width": 0.091886,
+        "height": 0.028482
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p2_512_261",
+      "label": "Гепатит B · Серия",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.427597,
+        "y": 0.28006,
+        "width": 0.091886,
+        "height": 0.028482
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p2_626_261",
+      "label": "Гепатит B · Доза",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.523346,
+        "y": 0.28006,
+        "width": 0.091382,
+        "height": 0.028482
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p2_739_261",
+      "label": "Гепатит B · Общая",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.618592,
+        "y": 0.28006,
+        "width": 0.091382,
+        "height": 0.028482
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p2_853_261",
+      "label": "Гепатит B · Местная",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.713837,
+        "y": 0.28006,
+        "width": 0.091382,
+        "height": 0.028482
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p2_966_261",
+      "label": "Гепатит B · Подпись",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.809082,
+        "y": 0.28006,
+        "width": 0.091626,
+        "height": 0.028482
+      },
+      "kind": "protected",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p2_56_289",
+      "label": "Гепатит B · Вид иммунизации",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.04721,
+        "y": 0.31331,
+        "width": 0.185024,
+        "height": 0.029078
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p2_284_289",
+      "label": "Гепатит B · Дата",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.236098,
+        "y": 0.31331,
+        "width": 0.091886,
+        "height": 0.029078
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p2_398_289",
+      "label": "Гепатит B · Возраст",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.331847,
+        "y": 0.31331,
+        "width": 0.091886,
+        "height": 0.029078
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p2_512_289",
+      "label": "Гепатит B · Серия",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.427597,
+        "y": 0.31331,
+        "width": 0.091886,
+        "height": 0.029078
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p2_626_289",
+      "label": "Гепатит B · Доза",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.523346,
+        "y": 0.31331,
+        "width": 0.091382,
+        "height": 0.029078
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p2_739_289",
+      "label": "Гепатит B · Общая",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.618592,
+        "y": 0.31331,
+        "width": 0.091382,
+        "height": 0.029078
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p2_853_289",
+      "label": "Гепатит B · Местная",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.713837,
+        "y": 0.31331,
+        "width": 0.091382,
+        "height": 0.029078
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p2_966_289",
+      "label": "Гепатит B · Подпись",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.809082,
+        "y": 0.31331,
+        "width": 0.091626,
+        "height": 0.029078
+      },
+      "kind": "protected",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p2_56_317",
+      "label": "Гепатит B · Вид иммунизации",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.04721,
+        "y": 0.347155,
+        "width": 0.185024,
+        "height": 0.029078
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p2_284_317",
+      "label": "Гепатит B · Дата",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.236098,
+        "y": 0.347155,
+        "width": 0.091886,
+        "height": 0.029078
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p2_398_317",
+      "label": "Гепатит B · Возраст",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.331847,
+        "y": 0.347155,
+        "width": 0.091886,
+        "height": 0.029078
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p2_512_317",
+      "label": "Гепатит B · Серия",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.427597,
+        "y": 0.347155,
+        "width": 0.091886,
+        "height": 0.029078
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p2_626_317",
+      "label": "Гепатит B · Доза",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.523346,
+        "y": 0.347155,
+        "width": 0.091382,
+        "height": 0.029078
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p2_739_317",
+      "label": "Гепатит B · Общая",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.618592,
+        "y": 0.347155,
+        "width": 0.091382,
+        "height": 0.029078
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p2_853_317",
+      "label": "Гепатит B · Местная",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.713837,
+        "y": 0.347155,
+        "width": 0.091382,
+        "height": 0.029078
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p2_966_317",
+      "label": "Гепатит B · Подпись",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.809082,
+        "y": 0.347155,
+        "width": 0.091626,
+        "height": 0.029078
+      },
+      "kind": "protected",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p2_56_346",
+      "label": "Гепатит B · Вид иммунизации",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.04721,
+        "y": 0.381,
+        "width": 0.185024,
+        "height": 0.03027
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p2_284_346",
+      "label": "Гепатит B · Дата",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.236098,
+        "y": 0.381,
+        "width": 0.091886,
+        "height": 0.03027
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p2_398_346",
+      "label": "Гепатит B · Возраст",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.331847,
+        "y": 0.381,
+        "width": 0.091886,
+        "height": 0.03027
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p2_512_346",
+      "label": "Гепатит B · Серия",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.427597,
+        "y": 0.381,
+        "width": 0.091886,
+        "height": 0.03027
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p2_626_346",
+      "label": "Гепатит B · Доза",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.523346,
+        "y": 0.381,
+        "width": 0.091382,
+        "height": 0.03027
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p2_739_346",
+      "label": "Гепатит B · Общая",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.618592,
+        "y": 0.381,
+        "width": 0.091382,
+        "height": 0.03027
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p2_853_346",
+      "label": "Гепатит B · Местная",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.713837,
+        "y": 0.381,
+        "width": 0.091382,
+        "height": 0.03027
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p2_966_346",
+      "label": "Гепатит B · Подпись",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.809082,
+        "y": 0.381,
+        "width": 0.091626,
+        "height": 0.03027
+      },
+      "kind": "protected",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p2_56_456",
+      "label": "Краснуха · Вид иммунизации",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.04721,
+        "y": 0.510304,
+        "width": 0.185024,
+        "height": 0.030866
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p2_284_456",
+      "label": "Краснуха · Дата",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.236098,
+        "y": 0.510304,
+        "width": 0.091886,
+        "height": 0.030866
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p2_398_456",
+      "label": "Краснуха · Возраст",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.331847,
+        "y": 0.510304,
+        "width": 0.091886,
+        "height": 0.030866
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p2_512_456",
+      "label": "Краснуха · Серия",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.427597,
+        "y": 0.510304,
+        "width": 0.091886,
+        "height": 0.030866
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p2_626_456",
+      "label": "Краснуха · Доза",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.523346,
+        "y": 0.510304,
+        "width": 0.091382,
+        "height": 0.030866
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p2_739_456",
+      "label": "Краснуха · Общая",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.618592,
+        "y": 0.510304,
+        "width": 0.091382,
+        "height": 0.030866
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p2_853_456",
+      "label": "Краснуха · Местная",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.713837,
+        "y": 0.510304,
+        "width": 0.091382,
+        "height": 0.030866
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p2_966_456",
+      "label": "Краснуха · Подпись",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.809082,
+        "y": 0.510304,
+        "width": 0.091626,
+        "height": 0.030866
+      },
+      "kind": "protected",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p2_56_486",
+      "label": "Краснуха · Вид иммунизации",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.04721,
+        "y": 0.545937,
+        "width": 0.185024,
+        "height": 0.031462
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p2_284_486",
+      "label": "Краснуха · Дата",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.236098,
+        "y": 0.545937,
+        "width": 0.091886,
+        "height": 0.031462
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p2_398_486",
+      "label": "Краснуха · Возраст",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.331847,
+        "y": 0.545937,
+        "width": 0.091886,
+        "height": 0.031462
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p2_512_486",
+      "label": "Краснуха · Серия",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.427597,
+        "y": 0.545937,
+        "width": 0.091886,
+        "height": 0.031462
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p2_626_486",
+      "label": "Краснуха · Доза",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.523346,
+        "y": 0.545937,
+        "width": 0.091382,
+        "height": 0.031462
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p2_739_486",
+      "label": "Краснуха · Общая",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.618592,
+        "y": 0.545937,
+        "width": 0.091382,
+        "height": 0.031462
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p2_853_486",
+      "label": "Краснуха · Местная",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.713837,
+        "y": 0.545937,
+        "width": 0.091382,
+        "height": 0.031462
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p2_966_486",
+      "label": "Краснуха · Подпись",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.809082,
+        "y": 0.545937,
+        "width": 0.091626,
+        "height": 0.031462
+      },
+      "kind": "protected",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p2_56_570",
+      "label": "Гаммаглобулин · Дата",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.04721,
+        "y": 0.648545,
+        "width": 0.077012,
+        "height": 0.028483
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p2_155_570",
+      "label": "Гаммаглобулин · Причина",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.128086,
+        "y": 0.648545,
+        "width": 0.391397,
+        "height": 0.028483
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p2_626_570",
+      "label": "Гаммаглобулин · Серия",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.523346,
+        "y": 0.648545,
+        "width": 0.091382,
+        "height": 0.028483
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p2_739_570",
+      "label": "Гаммаглобулин · Доза",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.618592,
+        "y": 0.648545,
+        "width": 0.091382,
+        "height": 0.028483
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p2_853_570",
+      "label": "Гаммаглобулин · Реакция",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.713837,
+        "y": 0.648545,
+        "width": 0.091382,
+        "height": 0.028483
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p2_966_570",
+      "label": "Гаммаглобулин · Подпись",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.809082,
+        "y": 0.648545,
+        "width": 0.091626,
+        "height": 0.028483
+      },
+      "kind": "protected",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p2_56_598",
+      "label": "Гаммаглобулин · Дата",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.04721,
+        "y": 0.681794,
+        "width": 0.077012,
+        "height": 0.029078
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p2_155_598",
+      "label": "Гаммаглобулин · Причина",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.128086,
+        "y": 0.681794,
+        "width": 0.391397,
+        "height": 0.029078
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p2_626_598",
+      "label": "Гаммаглобулин · Серия",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.523346,
+        "y": 0.681794,
+        "width": 0.091382,
+        "height": 0.029078
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p2_739_598",
+      "label": "Гаммаглобулин · Доза",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.618592,
+        "y": 0.681794,
+        "width": 0.091382,
+        "height": 0.029078
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p2_853_598",
+      "label": "Гаммаглобулин · Реакция",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.713837,
+        "y": 0.681794,
+        "width": 0.091382,
+        "height": 0.029078
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p2_966_598",
+      "label": "Гаммаглобулин · Подпись",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.809082,
+        "y": 0.681794,
+        "width": 0.091626,
+        "height": 0.029078
+      },
+      "kind": "protected",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p2_56_627",
+      "label": "Гаммаглобулин · Дата",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.04721,
+        "y": 0.71564,
+        "width": 0.077012,
+        "height": 0.029078
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p2_155_627",
+      "label": "Гаммаглобулин · Причина",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.128086,
+        "y": 0.71564,
+        "width": 0.391397,
+        "height": 0.029078
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p2_626_627",
+      "label": "Гаммаглобулин · Серия",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.523346,
+        "y": 0.71564,
+        "width": 0.091382,
+        "height": 0.029078
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p2_739_627",
+      "label": "Гаммаглобулин · Доза",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.618592,
+        "y": 0.71564,
+        "width": 0.091382,
+        "height": 0.029078
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p2_853_627",
+      "label": "Гаммаглобулин · Реакция",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.713837,
+        "y": 0.71564,
+        "width": 0.091382,
+        "height": 0.029078
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p2_966_627",
+      "label": "Гаммаглобулин · Подпись",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.809082,
+        "y": 0.71564,
+        "width": 0.091626,
+        "height": 0.029078
+      },
+      "kind": "protected",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p2_56_655",
+      "label": "Гаммаглобулин · Дата",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.04721,
+        "y": 0.749485,
+        "width": 0.077012,
+        "height": 0.029078
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p2_155_655",
+      "label": "Гаммаглобулин · Причина",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.128086,
+        "y": 0.749485,
+        "width": 0.391397,
+        "height": 0.029078
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p2_626_655",
+      "label": "Гаммаглобулин · Серия",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.523346,
+        "y": 0.749485,
+        "width": 0.091382,
+        "height": 0.029078
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p2_739_655",
+      "label": "Гаммаглобулин · Доза",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.618592,
+        "y": 0.749485,
+        "width": 0.091382,
+        "height": 0.029078
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p2_853_655",
+      "label": "Гаммаглобулин · Реакция",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.713837,
+        "y": 0.749485,
+        "width": 0.091382,
+        "height": 0.029078
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p2_966_655",
+      "label": "Гаммаглобулин · Подпись",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.809082,
+        "y": 0.749485,
+        "width": 0.091626,
+        "height": 0.029078
+      },
+      "kind": "protected",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p2_56_683",
+      "label": "Гаммаглобулин · Дата",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.04721,
+        "y": 0.78333,
+        "width": 0.077012,
+        "height": 0.029078
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p2_155_683",
+      "label": "Гаммаглобулин · Причина",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.128086,
+        "y": 0.78333,
+        "width": 0.391397,
+        "height": 0.029078
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p2_626_683",
+      "label": "Гаммаглобулин · Серия",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.523346,
+        "y": 0.78333,
+        "width": 0.091382,
+        "height": 0.029078
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p2_739_683",
+      "label": "Гаммаглобулин · Доза",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.618592,
+        "y": 0.78333,
+        "width": 0.091382,
+        "height": 0.029078
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p2_853_683",
+      "label": "Гаммаглобулин · Реакция",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.713837,
+        "y": 0.78333,
+        "width": 0.091382,
+        "height": 0.029078
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p2_966_683",
+      "label": "Гаммаглобулин · Подпись",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.809082,
+        "y": 0.78333,
+        "width": 0.091626,
+        "height": 0.029078
+      },
+      "kind": "protected",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p2_56_712",
+      "label": "Гаммаглобулин · Дата",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.04721,
+        "y": 0.817176,
+        "width": 0.077012,
+        "height": 0.029078
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p2_155_712",
+      "label": "Гаммаглобулин · Причина",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.128086,
+        "y": 0.817176,
+        "width": 0.391397,
+        "height": 0.029078
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p2_626_712",
+      "label": "Гаммаглобулин · Серия",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.523346,
+        "y": 0.817176,
+        "width": 0.091382,
+        "height": 0.029078
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p2_739_712",
+      "label": "Гаммаглобулин · Доза",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.618592,
+        "y": 0.817176,
+        "width": 0.091382,
+        "height": 0.029078
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p2_853_712",
+      "label": "Гаммаглобулин · Реакция",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.713837,
+        "y": 0.817176,
+        "width": 0.091382,
+        "height": 0.029078
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p2_966_712",
+      "label": "Гаммаглобулин · Подпись",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.809082,
+        "y": 0.817176,
+        "width": 0.091626,
+        "height": 0.029078
+      },
+      "kind": "protected",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p2_56_741",
+      "label": "Гаммаглобулин · Дата",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.04721,
+        "y": 0.851021,
+        "width": 0.077012,
+        "height": 0.03027
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p2_155_741",
+      "label": "Гаммаглобулин · Причина",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.128086,
+        "y": 0.851021,
+        "width": 0.391397,
+        "height": 0.03027
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p2_626_741",
+      "label": "Гаммаглобулин · Серия",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.523346,
+        "y": 0.851021,
+        "width": 0.091382,
+        "height": 0.03027
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p2_739_741",
+      "label": "Гаммаглобулин · Доза",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.618592,
+        "y": 0.851021,
+        "width": 0.091382,
+        "height": 0.03027
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p2_853_741",
+      "label": "Гаммаглобулин · Реакция",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.713837,
+        "y": 0.851021,
+        "width": 0.091382,
+        "height": 0.03027
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p2_966_741",
+      "label": "Гаммаглобулин · Подпись",
+      "semantic_key": "",
+      "page": 2,
+      "box": {
+        "x": 0.809082,
+        "y": 0.851021,
+        "width": 0.091626,
+        "height": 0.03027
+      },
+      "kind": "protected",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_227_81",
+      "label": "Прочие прививки · Название",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.188055,
+        "y": 0.066203,
+        "width": 0.116411,
+        "height": 0.02878
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_370_81",
+      "label": "Прочие прививки · Название",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.30833,
+        "y": 0.066203,
+        "width": 0.115907,
+        "height": 0.02878
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_513_81",
+      "label": "Прочие прививки · Название",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.428101,
+        "y": 0.066203,
+        "width": 0.116075,
+        "height": 0.02878
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_655_81",
+      "label": "Прочие прививки · Название",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.548039,
+        "y": 0.066203,
+        "width": 0.116075,
+        "height": 0.02878
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_798_81",
+      "label": "Прочие прививки · Название",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.667978,
+        "y": 0.066203,
+        "width": 0.117083,
+        "height": 0.02878
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_942_81",
+      "label": "Прочие прививки · Название",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.788925,
+        "y": 0.066203,
+        "width": 0.116579,
+        "height": 0.02878
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_227_110",
+      "label": "Прочие прививки · Дата",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.188055,
+        "y": 0.099751,
+        "width": 0.116411,
+        "height": 0.029078
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_370_110",
+      "label": "Прочие прививки · Дата",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.30833,
+        "y": 0.099751,
+        "width": 0.115907,
+        "height": 0.029078
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_513_110",
+      "label": "Прочие прививки · Дата",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.428101,
+        "y": 0.099751,
+        "width": 0.116075,
+        "height": 0.029078
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_655_110",
+      "label": "Прочие прививки · Дата",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.548039,
+        "y": 0.099751,
+        "width": 0.116075,
+        "height": 0.029078
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_798_110",
+      "label": "Прочие прививки · Дата",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.667978,
+        "y": 0.099751,
+        "width": 0.117083,
+        "height": 0.029078
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_942_110",
+      "label": "Прочие прививки · Дата",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.788925,
+        "y": 0.099751,
+        "width": 0.116579,
+        "height": 0.029078
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_227_138",
+      "label": "Прочие прививки · Возраст",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.188055,
+        "y": 0.133596,
+        "width": 0.116411,
+        "height": 0.029078
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_370_138",
+      "label": "Прочие прививки · Возраст",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.30833,
+        "y": 0.133596,
+        "width": 0.115907,
+        "height": 0.029078
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_513_138",
+      "label": "Прочие прививки · Возраст",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.428101,
+        "y": 0.133596,
+        "width": 0.116075,
+        "height": 0.029078
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_655_138",
+      "label": "Прочие прививки · Возраст",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.548039,
+        "y": 0.133596,
+        "width": 0.116075,
+        "height": 0.029078
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_798_138",
+      "label": "Прочие прививки · Возраст",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.667978,
+        "y": 0.133596,
+        "width": 0.117083,
+        "height": 0.029078
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_942_138",
+      "label": "Прочие прививки · Возраст",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.788925,
+        "y": 0.133596,
+        "width": 0.116579,
+        "height": 0.029078
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_227_167",
+      "label": "Прочие прививки · Серия",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.188055,
+        "y": 0.167441,
+        "width": 0.116411,
+        "height": 0.029078
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_370_167",
+      "label": "Прочие прививки · Серия",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.30833,
+        "y": 0.167441,
+        "width": 0.115907,
+        "height": 0.029078
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_513_167",
+      "label": "Прочие прививки · Серия",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.428101,
+        "y": 0.167441,
+        "width": 0.116075,
+        "height": 0.029078
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_655_167",
+      "label": "Прочие прививки · Серия",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.548039,
+        "y": 0.167441,
+        "width": 0.116075,
+        "height": 0.029078
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_798_167",
+      "label": "Прочие прививки · Серия",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.667978,
+        "y": 0.167441,
+        "width": 0.117083,
+        "height": 0.029078
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_942_167",
+      "label": "Прочие прививки · Серия",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.788925,
+        "y": 0.167441,
+        "width": 0.116579,
+        "height": 0.029078
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_227_195",
+      "label": "Прочие прививки · Доза",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.188055,
+        "y": 0.201286,
+        "width": 0.116411,
+        "height": 0.029078
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_370_195",
+      "label": "Прочие прививки · Доза",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.30833,
+        "y": 0.201286,
+        "width": 0.115907,
+        "height": 0.029078
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_513_195",
+      "label": "Прочие прививки · Доза",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.428101,
+        "y": 0.201286,
+        "width": 0.116075,
+        "height": 0.029078
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_655_195",
+      "label": "Прочие прививки · Доза",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.548039,
+        "y": 0.201286,
+        "width": 0.116075,
+        "height": 0.029078
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_798_195",
+      "label": "Прочие прививки · Доза",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.667978,
+        "y": 0.201286,
+        "width": 0.117083,
+        "height": 0.029078
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_942_195",
+      "label": "Прочие прививки · Доза",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.788925,
+        "y": 0.201286,
+        "width": 0.116579,
+        "height": 0.029078
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_227_223",
+      "label": "Прочие прививки · Способ введения",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.188055,
+        "y": 0.235132,
+        "width": 0.116411,
+        "height": 0.029078
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_370_223",
+      "label": "Прочие прививки · Способ введения",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.30833,
+        "y": 0.235132,
+        "width": 0.115907,
+        "height": 0.029078
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_513_223",
+      "label": "Прочие прививки · Способ введения",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.428101,
+        "y": 0.235132,
+        "width": 0.116075,
+        "height": 0.029078
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_655_223",
+      "label": "Прочие прививки · Способ введения",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.548039,
+        "y": 0.235132,
+        "width": 0.116075,
+        "height": 0.029078
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_798_223",
+      "label": "Прочие прививки · Способ введения",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.667978,
+        "y": 0.235132,
+        "width": 0.117083,
+        "height": 0.029078
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_942_223",
+      "label": "Прочие прививки · Способ введения",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.788925,
+        "y": 0.235132,
+        "width": 0.116579,
+        "height": 0.029078
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_227_252",
+      "label": "Прочие прививки · Реакция",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.188055,
+        "y": 0.268977,
+        "width": 0.116411,
+        "height": 0.029078
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_370_252",
+      "label": "Прочие прививки · Реакция",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.30833,
+        "y": 0.268977,
+        "width": 0.115907,
+        "height": 0.029078
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_513_252",
+      "label": "Прочие прививки · Реакция",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.428101,
+        "y": 0.268977,
+        "width": 0.116075,
+        "height": 0.029078
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_655_252",
+      "label": "Прочие прививки · Реакция",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.548039,
+        "y": 0.268977,
+        "width": 0.116075,
+        "height": 0.029078
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_798_252",
+      "label": "Прочие прививки · Реакция",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.667978,
+        "y": 0.268977,
+        "width": 0.117083,
+        "height": 0.029078
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_942_252",
+      "label": "Прочие прививки · Реакция",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.788925,
+        "y": 0.268977,
+        "width": 0.116579,
+        "height": 0.029078
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_227_281",
+      "label": "Прочие прививки · Подпись",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.188055,
+        "y": 0.302822,
+        "width": 0.116411,
+        "height": 0.031581
+      },
+      "kind": "protected",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_370_281",
+      "label": "Прочие прививки · Подпись",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.30833,
+        "y": 0.302822,
+        "width": 0.115907,
+        "height": 0.031581
+      },
+      "kind": "protected",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_513_281",
+      "label": "Прочие прививки · Подпись",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.428101,
+        "y": 0.302822,
+        "width": 0.116075,
+        "height": 0.031581
+      },
+      "kind": "protected",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_655_281",
+      "label": "Прочие прививки · Подпись",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.548039,
+        "y": 0.302822,
+        "width": 0.116075,
+        "height": 0.031581
+      },
+      "kind": "protected",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_798_281",
+      "label": "Прочие прививки · Подпись",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.667978,
+        "y": 0.302822,
+        "width": 0.117083,
+        "height": 0.031581
+      },
+      "kind": "protected",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_942_281",
+      "label": "Прочие прививки · Подпись",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.788925,
+        "y": 0.302822,
+        "width": 0.116579,
+        "height": 0.031581
+      },
+      "kind": "protected",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_57_347",
+      "label": "Отводы от прививок · Название прививки",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.048085,
+        "y": 0.390415,
+        "width": 0.136107,
+        "height": 0.02157
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_227_347",
+      "label": "Отводы от прививок · Дата",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.188055,
+        "y": 0.390415,
+        "width": 0.116411,
+        "height": 0.02157
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_370_347",
+      "label": "Отводы от прививок · Причина",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.30833,
+        "y": 0.390415,
+        "width": 0.355785,
+        "height": 0.02157
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_798_347",
+      "label": "Отводы от прививок · Срок отвода",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.667978,
+        "y": 0.390415,
+        "width": 0.117083,
+        "height": 0.02157
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_942_347",
+      "label": "Отводы от прививок · Подпись",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.788925,
+        "y": 0.390415,
+        "width": 0.116579,
+        "height": 0.02157
+      },
+      "kind": "protected",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_57_370",
+      "label": "Отводы от прививок · Название прививки",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.048085,
+        "y": 0.416752,
+        "width": 0.136107,
+        "height": 0.022405
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_227_370",
+      "label": "Отводы от прививок · Дата",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.188055,
+        "y": 0.416752,
+        "width": 0.116411,
+        "height": 0.022405
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_370_370",
+      "label": "Отводы от прививок · Причина",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.30833,
+        "y": 0.416752,
+        "width": 0.355785,
+        "height": 0.022405
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_798_370",
+      "label": "Отводы от прививок · Срок отвода",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.667978,
+        "y": 0.416752,
+        "width": 0.117083,
+        "height": 0.022405
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_942_370",
+      "label": "Отводы от прививок · Подпись",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.788925,
+        "y": 0.416752,
+        "width": 0.116579,
+        "height": 0.022405
+      },
+      "kind": "protected",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_57_393",
+      "label": "Отводы от прививок · Название прививки",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.048085,
+        "y": 0.443924,
+        "width": 0.136107,
+        "height": 0.022166
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_227_393",
+      "label": "Отводы от прививок · Дата",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.188055,
+        "y": 0.443924,
+        "width": 0.116411,
+        "height": 0.022166
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_370_393",
+      "label": "Отводы от прививок · Причина",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.30833,
+        "y": 0.443924,
+        "width": 0.355785,
+        "height": 0.022166
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_798_393",
+      "label": "Отводы от прививок · Срок отвода",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.667978,
+        "y": 0.443924,
+        "width": 0.117083,
+        "height": 0.022166
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_942_393",
+      "label": "Отводы от прививок · Подпись",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.788925,
+        "y": 0.443924,
+        "width": 0.116579,
+        "height": 0.022166
+      },
+      "kind": "protected",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_57_416",
+      "label": "Отводы от прививок · Название прививки",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.048085,
+        "y": 0.470857,
+        "width": 0.136107,
+        "height": 0.022405
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_227_416",
+      "label": "Отводы от прививок · Дата",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.188055,
+        "y": 0.470857,
+        "width": 0.116411,
+        "height": 0.022405
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_370_416",
+      "label": "Отводы от прививок · Причина",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.30833,
+        "y": 0.470857,
+        "width": 0.355785,
+        "height": 0.022405
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_798_416",
+      "label": "Отводы от прививок · Срок отвода",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.667978,
+        "y": 0.470857,
+        "width": 0.117083,
+        "height": 0.022405
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_942_416",
+      "label": "Отводы от прививок · Подпись",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.788925,
+        "y": 0.470857,
+        "width": 0.116579,
+        "height": 0.022405
+      },
+      "kind": "protected",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_57_438",
+      "label": "Отводы от прививок · Название прививки",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.048085,
+        "y": 0.498029,
+        "width": 0.136107,
+        "height": 0.022166
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_227_438",
+      "label": "Отводы от прививок · Дата",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.188055,
+        "y": 0.498029,
+        "width": 0.116411,
+        "height": 0.022166
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_370_438",
+      "label": "Отводы от прививок · Причина",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.30833,
+        "y": 0.498029,
+        "width": 0.355785,
+        "height": 0.022166
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_798_438",
+      "label": "Отводы от прививок · Срок отвода",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.667978,
+        "y": 0.498029,
+        "width": 0.117083,
+        "height": 0.022166
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_942_438",
+      "label": "Отводы от прививок · Подпись",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.788925,
+        "y": 0.498029,
+        "width": 0.116579,
+        "height": 0.022166
+      },
+      "kind": "protected",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_57_461",
+      "label": "Отводы от прививок · Название прививки",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.048085,
+        "y": 0.524962,
+        "width": 0.136107,
+        "height": 0.022405
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_227_461",
+      "label": "Отводы от прививок · Дата",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.188055,
+        "y": 0.524962,
+        "width": 0.116411,
+        "height": 0.022405
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_370_461",
+      "label": "Отводы от прививок · Причина",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.30833,
+        "y": 0.524962,
+        "width": 0.355785,
+        "height": 0.022405
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_798_461",
+      "label": "Отводы от прививок · Срок отвода",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.667978,
+        "y": 0.524962,
+        "width": 0.117083,
+        "height": 0.022405
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_942_461",
+      "label": "Отводы от прививок · Подпись",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.788925,
+        "y": 0.524962,
+        "width": 0.116579,
+        "height": 0.022405
+      },
+      "kind": "protected",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_57_484",
+      "label": "Отводы от прививок · Название прививки",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.048085,
+        "y": 0.552134,
+        "width": 0.136107,
+        "height": 0.022166
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_227_484",
+      "label": "Отводы от прививок · Дата",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.188055,
+        "y": 0.552134,
+        "width": 0.116411,
+        "height": 0.022166
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_370_484",
+      "label": "Отводы от прививок · Причина",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.30833,
+        "y": 0.552134,
+        "width": 0.355785,
+        "height": 0.022166
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_798_484",
+      "label": "Отводы от прививок · Срок отвода",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.667978,
+        "y": 0.552134,
+        "width": 0.117083,
+        "height": 0.022166
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_942_484",
+      "label": "Отводы от прививок · Подпись",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.788925,
+        "y": 0.552134,
+        "width": 0.116579,
+        "height": 0.022166
+      },
+      "kind": "protected",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_57_506",
+      "label": "Отводы от прививок · Название прививки",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.048085,
+        "y": 0.579067,
+        "width": 0.136107,
+        "height": 0.022405
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_227_506",
+      "label": "Отводы от прививок · Дата",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.188055,
+        "y": 0.579067,
+        "width": 0.116411,
+        "height": 0.022405
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_370_506",
+      "label": "Отводы от прививок · Причина",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.30833,
+        "y": 0.579067,
+        "width": 0.355785,
+        "height": 0.022405
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_798_506",
+      "label": "Отводы от прививок · Срок отвода",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.667978,
+        "y": 0.579067,
+        "width": 0.117083,
+        "height": 0.022405
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_942_506",
+      "label": "Отводы от прививок · Подпись",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.788925,
+        "y": 0.579067,
+        "width": 0.116579,
+        "height": 0.022405
+      },
+      "kind": "protected",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_57_529",
+      "label": "Отводы от прививок · Название прививки",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.048085,
+        "y": 0.606238,
+        "width": 0.136107,
+        "height": 0.022166
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_227_529",
+      "label": "Отводы от прививок · Дата",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.188055,
+        "y": 0.606238,
+        "width": 0.116411,
+        "height": 0.022166
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_370_529",
+      "label": "Отводы от прививок · Причина",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.30833,
+        "y": 0.606238,
+        "width": 0.355785,
+        "height": 0.022166
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_798_529",
+      "label": "Отводы от прививок · Срок отвода",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.667978,
+        "y": 0.606238,
+        "width": 0.117083,
+        "height": 0.022166
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_942_529",
+      "label": "Отводы от прививок · Подпись",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.788925,
+        "y": 0.606238,
+        "width": 0.116579,
+        "height": 0.022166
+      },
+      "kind": "protected",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_57_552",
+      "label": "Отводы от прививок · Название прививки",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.048085,
+        "y": 0.633172,
+        "width": 0.136107,
+        "height": 0.022405
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_227_552",
+      "label": "Отводы от прививок · Дата",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.188055,
+        "y": 0.633172,
+        "width": 0.116411,
+        "height": 0.022405
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_370_552",
+      "label": "Отводы от прививок · Причина",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.30833,
+        "y": 0.633172,
+        "width": 0.355785,
+        "height": 0.022405
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_798_552",
+      "label": "Отводы от прививок · Срок отвода",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.667978,
+        "y": 0.633172,
+        "width": 0.117083,
+        "height": 0.022405
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_942_552",
+      "label": "Отводы от прививок · Подпись",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.788925,
+        "y": 0.633172,
+        "width": 0.116579,
+        "height": 0.022405
+      },
+      "kind": "protected",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_57_574",
+      "label": "Отводы от прививок · Название прививки",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.048085,
+        "y": 0.660343,
+        "width": 0.136107,
+        "height": 0.022166
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_227_574",
+      "label": "Отводы от прививок · Дата",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.188055,
+        "y": 0.660343,
+        "width": 0.116411,
+        "height": 0.022166
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_370_574",
+      "label": "Отводы от прививок · Причина",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.30833,
+        "y": 0.660343,
+        "width": 0.355785,
+        "height": 0.022166
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_798_574",
+      "label": "Отводы от прививок · Срок отвода",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.667978,
+        "y": 0.660343,
+        "width": 0.117083,
+        "height": 0.022166
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_942_574",
+      "label": "Отводы от прививок · Подпись",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.788925,
+        "y": 0.660343,
+        "width": 0.116579,
+        "height": 0.022166
+      },
+      "kind": "protected",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_57_597",
+      "label": "Отводы от прививок · Название прививки",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.048085,
+        "y": 0.687276,
+        "width": 0.136107,
+        "height": 0.022405
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_227_597",
+      "label": "Отводы от прививок · Дата",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.188055,
+        "y": 0.687276,
+        "width": 0.116411,
+        "height": 0.022405
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_370_597",
+      "label": "Отводы от прививок · Причина",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.30833,
+        "y": 0.687276,
+        "width": 0.355785,
+        "height": 0.022405
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_798_597",
+      "label": "Отводы от прививок · Срок отвода",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.667978,
+        "y": 0.687276,
+        "width": 0.117083,
+        "height": 0.022405
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_942_597",
+      "label": "Отводы от прививок · Подпись",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.788925,
+        "y": 0.687276,
+        "width": 0.116579,
+        "height": 0.022405
+      },
+      "kind": "protected",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_57_620",
+      "label": "Отводы от прививок · Название прививки",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.048085,
+        "y": 0.714448,
+        "width": 0.136107,
+        "height": 0.022166
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_227_620",
+      "label": "Отводы от прививок · Дата",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.188055,
+        "y": 0.714448,
+        "width": 0.116411,
+        "height": 0.022166
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_370_620",
+      "label": "Отводы от прививок · Причина",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.30833,
+        "y": 0.714448,
+        "width": 0.355785,
+        "height": 0.022166
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_798_620",
+      "label": "Отводы от прививок · Срок отвода",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.667978,
+        "y": 0.714448,
+        "width": 0.117083,
+        "height": 0.022166
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_942_620",
+      "label": "Отводы от прививок · Подпись",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.788925,
+        "y": 0.714448,
+        "width": 0.116579,
+        "height": 0.022166
+      },
+      "kind": "protected",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_57_643",
+      "label": "Отводы от прививок · Название прививки",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.048085,
+        "y": 0.741381,
+        "width": 0.136107,
+        "height": 0.022405
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_227_643",
+      "label": "Отводы от прививок · Дата",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.188055,
+        "y": 0.741381,
+        "width": 0.116411,
+        "height": 0.022405
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_370_643",
+      "label": "Отводы от прививок · Причина",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.30833,
+        "y": 0.741381,
+        "width": 0.355785,
+        "height": 0.022405
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_798_643",
+      "label": "Отводы от прививок · Срок отвода",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.667978,
+        "y": 0.741381,
+        "width": 0.117083,
+        "height": 0.022405
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_942_643",
+      "label": "Отводы от прививок · Подпись",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.788925,
+        "y": 0.741381,
+        "width": 0.116579,
+        "height": 0.022405
+      },
+      "kind": "protected",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_57_665",
+      "label": "Отводы от прививок · Название прививки",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.048085,
+        "y": 0.768553,
+        "width": 0.136107,
+        "height": 0.022166
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_227_665",
+      "label": "Отводы от прививок · Дата",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.188055,
+        "y": 0.768553,
+        "width": 0.116411,
+        "height": 0.022166
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_370_665",
+      "label": "Отводы от прививок · Причина",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.30833,
+        "y": 0.768553,
+        "width": 0.355785,
+        "height": 0.022166
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_798_665",
+      "label": "Отводы от прививок · Срок отвода",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.667978,
+        "y": 0.768553,
+        "width": 0.117083,
+        "height": 0.022166
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_942_665",
+      "label": "Отводы от прививок · Подпись",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.788925,
+        "y": 0.768553,
+        "width": 0.116579,
+        "height": 0.022166
+      },
+      "kind": "protected",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_57_688",
+      "label": "Отводы от прививок · Название прививки",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.048085,
+        "y": 0.795486,
+        "width": 0.136107,
+        "height": 0.022405
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_227_688",
+      "label": "Отводы от прививок · Дата",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.188055,
+        "y": 0.795486,
+        "width": 0.116411,
+        "height": 0.022405
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_370_688",
+      "label": "Отводы от прививок · Причина",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.30833,
+        "y": 0.795486,
+        "width": 0.355785,
+        "height": 0.022405
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_798_688",
+      "label": "Отводы от прививок · Срок отвода",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.667978,
+        "y": 0.795486,
+        "width": 0.117083,
+        "height": 0.022405
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_942_688",
+      "label": "Отводы от прививок · Подпись",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.788925,
+        "y": 0.795486,
+        "width": 0.116579,
+        "height": 0.022405
+      },
+      "kind": "protected",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_57_711",
+      "label": "Отводы от прививок · Название прививки",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.048085,
+        "y": 0.822658,
+        "width": 0.136107,
+        "height": 0.022166
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_227_711",
+      "label": "Отводы от прививок · Дата",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.188055,
+        "y": 0.822658,
+        "width": 0.116411,
+        "height": 0.022166
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_370_711",
+      "label": "Отводы от прививок · Причина",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.30833,
+        "y": 0.822658,
+        "width": 0.355785,
+        "height": 0.022166
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_798_711",
+      "label": "Отводы от прививок · Срок отвода",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.667978,
+        "y": 0.822658,
+        "width": 0.117083,
+        "height": 0.022166
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_942_711",
+      "label": "Отводы от прививок · Подпись",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.788925,
+        "y": 0.822658,
+        "width": 0.116579,
+        "height": 0.022166
+      },
+      "kind": "protected",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_57_734",
+      "label": "Отводы от прививок · Название прививки",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.048085,
+        "y": 0.849591,
+        "width": 0.136107,
+        "height": 0.023596
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_227_734",
+      "label": "Отводы от прививок · Дата",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.188055,
+        "y": 0.849591,
+        "width": 0.116411,
+        "height": 0.023596
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_370_734",
+      "label": "Отводы от прививок · Причина",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.30833,
+        "y": 0.849591,
+        "width": 0.355785,
+        "height": 0.023596
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_798_734",
+      "label": "Отводы от прививок · Срок отвода",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.667978,
+        "y": 0.849591,
+        "width": 0.117083,
+        "height": 0.023596
+      },
+      "kind": "text",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "auto_p3_942_734",
+      "label": "Отводы от прививок · Подпись",
+      "semantic_key": "",
+      "page": 3,
+      "box": {
+        "x": 0.788925,
+        "y": 0.849591,
+        "width": 0.116579,
+        "height": 0.023596
+      },
+      "kind": "protected",
+      "font_size": 7.0,
+      "max_length": 1000,
+      "required": false
+    }
+  ]
+}
