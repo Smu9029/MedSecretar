@@ -198,7 +198,6 @@
   "Отменить": "Undo",
   "Добавить поле": "Add field",
   "Разметка": "Layout",
-  "← К заполнению": "← Back to editing",
   "Уместить лист": "Fit page",
   "Увеличить": "Zoom in",
   "Сохраняем…": "Saving…",
@@ -801,13 +800,6 @@
   "Введённые данные пациента будут потеряны.": "The patient details you entered will be lost.",
   "Продолжить заполнение": "Keep editing",
   "Не сохранять": "Discard changes",
-  "Режим заполнения": "Entry mode",
-  "Заполнение": "Fill in",
-  "Лист и разметка": "Sheet and layout",
-  "Название поля": "Field name",
-  "Поля не найдены": "No fields found",
   "Проверить лист": "Review sheet",
-  "Заполните поля. Изменения сохраняются автоматически. Перед завершением проверьте готовый лист.": "Fill in the fields. Changes save automatically. Review the sheet before finishing.",
-  "Заполнение бланка": "Fill in form",
   "Назад": "Previous"
 }

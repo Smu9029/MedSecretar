@@ -22,6 +22,7 @@ import {
   Check,
   CheckCheck,
   ChevronRight,
+  Files,
   FileText,
   Globe,
   Loader2,
@@ -55,9 +56,7 @@ import {
   preserveTranscriptPosition,
 } from "./visit-reading-transition";
 import type { MedicalField, MedicalLink } from "./medical";
-import { DocumentPaperContents } from "./DocumentPaperContents";
-import InlineVisitSheet from "./InlineVisitSheet";
-import VisitBlankSheet from "./VisitBlankSheet";
+import { useVisitSheets, VisitSheets } from "./VisitSheets";
 import VisitDocumentPicker, { type VisitDocumentChoice } from "./VisitDocumentPicker";
 import "./visit-document-flow.css";
 import type { BlankEditorHandle } from "./BlankFilling";
@@ -107,17 +106,17 @@ export function VisitWorkspace({
     [translation, setTranslation] = useState(false),
     [focusSource, setFocusSource] = useState<number | null>(null);
   const [documentPickerOpen, setDocumentPickerOpen] = useState(false);
-  const [inlineDocument, setInlineDocument] = useState<
-    { choice: Extract<VisitDocumentChoice, { type: "blank" }>; inputVersion: number; doc?: never } |
-    { doc: Doc; choice?: never }
-  >();
-  const [blankBusy, setBlankBusy] = useState(false);
+  const [tabChosen, setTabChosen] = useState(false);
+  const documents = useVisitSheets(e);
+  const blankBusy = documents.sheets.some(sheet => sheet.dirty);
   const reviewEditor = useRef<BlankEditorHandle>(null);
   const [blankReviewOpen, setBlankReviewOpen] = useState(false);
   const [blankReviewBusy, setBlankReviewBusy] = useState(false);
   const [fullText, setFullText] = useState(
     () => visitRoute(location.hash)?.fullText ?? false,
   );
+  const sheetsVisible = tab === "record" && !fullText && !documents.minimized;
+  const inlineDocument = sheetsVisible ? documents.active : undefined;
   const [voicePanelHost, setVoicePanelHost] = useState<HTMLDivElement | null>(
     null,
   );
@@ -425,31 +424,30 @@ export function VisitWorkspace({
   ).length;
   const filled = Object.values(card).filter((f) => f.value.trim()).length;
   const formSearchLabel = t("Найти бланк или протокол", "Find a form or protocol");
-  const cannotOpenDocuments = !!busy || applyingAudio || speechDirty || blankBusy || [
+  const cannotOpenDocuments = !!busy || applyingAudio || speechDirty || [
     "requesting", "recording", "transcribing", "saving",
   ].includes(voiceActivity.phase);
   async function showSavedDocument(id: string) {
     const doc = await api<Doc>("/documents/" + id);
     setTab("record");
-    setInlineDocument({ doc });
+    documents.open([{ doc }]);
   }
-  function leaveSheet(nextTab = "record") {
-    if (blankBusy || blankReviewBusy) return;
-    setInlineDocument(undefined);
+  function selectTab(nextTab: string) {
+    setTabChosen(true);
     setTab(nextTab);
+    if (nextTab === "record") documents.setMinimized(false);
   }
-  function chooseVisitDocument(choice: VisitDocumentChoice) {
+  function chooseVisitDocument(choice: VisitDocumentChoice | Extract<VisitDocumentChoice, { type: "blank" }>[]) {
     void action("visitDocument", async () => {
       if (patientDirty) throw new Error(t("Сохраните сведения пациента перед заполнением.", "Save patient details before filling a form."));
       const savedText = await saveText();
       const savedCard = cardDirty ? await saveCard() : savedText;
-      if (choice.type === "blank") {
-        setBlankBusy(false);
-        setInlineDocument({ choice, inputVersion: savedCard.input_version });
+      if (Array.isArray(choice) || choice.type === "blank") {
+        documents.open((Array.isArray(choice) ? choice : [choice]).map(item => ({ choice: item })));
       } else {
         const previous = savedCard.documents.find((d) => d.type === choice.template);
         const existing = previous ? await api<Doc>("/documents/" + previous.id) : undefined;
-        if (existing?.snapshot?.input_version === savedCard.input_version) setInlineDocument({ doc: existing! });
+        if (existing?.snapshot?.input_version === savedCard.input_version) documents.open([{ doc: existing! }]);
         else {
           const d = await api<{id: string}>("/encounters/" + e.id + "/documents", "POST", {
             type: choice.template, language: lang === "en" ? "en" : "ru",
@@ -458,7 +456,7 @@ export function VisitWorkspace({
           const [doc, latest] = await Promise.all([
             api<Doc>("/documents/" + d.id), api<Encounter>("/encounters/" + e.id),
           ]);
-          setInlineDocument({ doc });
+          documents.open([{ doc }]);
           setEncounter(latest);
           void refresh().catch(() => {});
         }
@@ -469,6 +467,13 @@ export function VisitWorkspace({
   }
   const visitActions = (
     <div className="button-row visit-actions">
+      {!fullText && documents.active && !inlineDocument && (
+        <button type="button" className="icon-button visit-restore-sheets"
+          title={t("Вернуть листы", "Restore sheets")} onClick={() => selectTab("record")}>
+          <Files size={18} aria-hidden="true" />
+          <span>{documents.sheets.length}</span>
+        </button>
+      )}
       {!fullText && <button
         type="button" className="icon-button visit-document-trigger"
         title={formSearchLabel} aria-label={formSearchLabel}
@@ -493,7 +498,7 @@ export function VisitWorkspace({
           <MoreHorizontal size={20} aria-hidden="true" />
         </summary>
         <div className="visit-action-options">
-          {inlineDocument?.choice && <button type="button" disabled={blankBusy}
+          {inlineDocument?.choice && <button type="button" disabled={inlineDocument.dirty || !inlineDocument.draftId}
             onClick={() => {
               actionMenuRef.current?.removeAttribute("open");
               setBlankReviewOpen(true);
@@ -701,8 +706,8 @@ export function VisitWorkspace({
           <div className="library-editor">
             <Suspense fallback={<p role="status">{t("Открываем бланк…", "Opening form…")}</p>}>
               <BlankFilling ref={reviewEditor} formId={inlineDocument.choice.form.id}
-                encounterId={e.id} inputVersion={inlineDocument.inputVersion}
-                initialDraftId={inlineDocument.choice.draft?.id} notify={notify}
+                encounterId={e.id} inputVersion={e.input_version}
+                initialDraftId={inlineDocument.draftId} notify={notify}
                 onDirtyChange={setBlankReviewBusy} onFinish={() => {
                   setBlankReviewBusy(false);
                   setBlankReviewOpen(false);
@@ -758,8 +763,8 @@ export function VisitWorkspace({
                   role="tab"
                   aria-selected={tab === key}
                   tabIndex={tab === key ? 0 : -1}
-                  className={tab === key ? "active" : ""}
-                  onClick={() => leaveSheet(key as string)}
+                  className={tabChosen && tab === key ? "active" : ""}
+                  onClick={() => selectTab(key as string)}
                   onKeyDown={(event) => {
                     if (
                       ![
@@ -884,33 +889,16 @@ export function VisitWorkspace({
           <div className="visit-timeline-toolbar">
             {inlineDocument ? (
               <button type="button" className="text-button inline-visit-back"
-                disabled={blankBusy || blankReviewBusy}
-                onClick={() => leaveSheet()}>{t("← К тексту", "← Back to transcript")}</button>
+                onClick={() => documents.setMinimized(true)}>{t("← К тексту", "← Back to transcript")}</button>
             ) : tab === "record" && transcriptTools}
             {visitActions}
           </div>
-          {inlineDocument ? (
-            <InlineVisitSheet lang={lang} code={inlineDocument.choice?.form.code}
-              dismissDisabled={blankBusy || blankReviewBusy || blankReviewOpen}
-              onDismiss={() => {
-                leaveSheet();
-                requestAnimationFrame(() => {
-                  const target = document.querySelector<HTMLElement>(".visit-document-trigger:not(:disabled)") ??
-                    document.querySelector<HTMLElement>(".visit-text-back, .transcript-expand");
-                  target?.focus({ preventScroll: true });
-                });
-              }}
-              key={inlineDocument.choice ? inlineDocument.choice.draft?.id || inlineDocument.choice.form.id : inlineDocument.doc.id}
-              title={inlineDocument.choice?.form.title ?? inlineDocument.doc!.title}>
-              {inlineDocument.choice ? (!blankReviewOpen && (
-                <VisitBlankSheet encounterId={e.id} version={e.input_version}
-                  formId={inlineDocument.choice.form.id} formTitle={inlineDocument.choice.form.title}
-                  lang={lang} draftId={inlineDocument.choice.draft?.id} onDirtyChange={setBlankBusy} />
-              )) : <article className="document-paper inline-visit-protocol">
-                <DocumentPaperContents doc={inlineDocument.doc!} />
-              </article>}
-            </InlineVisitSheet>
-          ) : (<>
+          {documents.active && (
+            <VisitSheets state={documents} encounter={e} lang={lang} reviewing={blankReviewOpen}
+              visible={sheetsVisible} onAdd={() => setDocumentPickerOpen(true)} disabled={cannotOpenDocuments}
+              onReview={() => setBlankReviewOpen(true)} />
+          )}
+          {!inlineDocument && (<>
           <div hidden={tab !== "record" && tab !== "overview"}>
             {e.analysis_stale && (
               <p className="sheet-warning" role="status">

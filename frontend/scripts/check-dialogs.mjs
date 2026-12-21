@@ -211,7 +211,10 @@ try {
     await escape();
     await expect(more).toBeFocused();
     await expect(more).toHaveAttribute("aria-expanded", "false");
-    const field = page.locator(".studio-entry textarea").first();
+    const studio = page.locator(".form-studio");
+    await expect(studio.locator(".studio-entry-tabs, .studio-entry, .studio-fields")).toHaveCount(0);
+    const field = studio.locator('.pdf-edit-field :is(input[type="text"], textarea)').first();
+    await expect(field).toBeVisible();
     let writes = 0;
     await page.route("**/workspace/api/form-drafts/*", async (route) => {
       if (route.request().method() !== "PUT") return route.continue();
@@ -224,11 +227,18 @@ try {
       await new Promise((resolve) => setTimeout(resolve, 300));
       await route.continue();
     });
-    await field.fill("Учебный пример " + width);
+    if (mobile) await field.tap();
+    const editor = mobile ? studio.locator("#studio-field-value") : field;
+    if (mobile) await expect(editor).toBeFocused();
+    await editor.fill("Учебный пример " + width);
     await outside();
     await expect(page.locator(".studio-error")).toBeVisible();
     await expect(field).toHaveValue("Учебный пример " + width);
-    await field.fill("Проверка " + width);
+    await editor.fill("Проверка " + width);
+    if (mobile) {
+      await escape();
+      await expect(studio.locator(".studio-fields")).toHaveCount(0);
+    }
     await escape();
     await expect(modal).toHaveCount(0);
     assert.equal(writes, 2);

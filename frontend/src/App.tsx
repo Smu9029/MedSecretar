@@ -48,6 +48,7 @@ import {
   CompactSearch,
 } from "./ui";
 import { VisitTable } from "./VisitTable";
+import { VisitSheetSession } from "./visit-sheet-session";
 import { VisitWorkspace } from "./VisitWorkspace";
 const Account = lazy(() => import("./Account"));
 import Library from "./Library";
@@ -96,6 +97,7 @@ export default function App() {
     [filter, setFilter] = useState("all"),
     [dirty, setDirty] = useState(false),
     [deferredInstall, setDeferredInstall] = useState<any>(null);
+  useEffect(() => { if (!loading && !user) VisitSheetSession.clearAll(); }, [loading, user]);
   useEffect(() => setPatientPage(0), [search, patientList]);
   const [smallScreen, setSmallScreen] = useState(
     () => window.matchMedia("(max-width: 1023px)").matches,

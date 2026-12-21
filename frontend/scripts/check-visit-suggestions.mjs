@@ -20,7 +20,7 @@ try {
   await api("/encounters/"+v.id+"/transcript",{expected_version:v.input_version,
     segments:[{speaker:"Пациент",text:"Болит горло."}]},"PUT");
   await page.goto(new URL("/app#visit/"+v.id,base).href);
-  const sheet=page.locator(".inline-visit-sheet");
+  const sheet=page.locator(".inline-visit-sheet[data-active=true]");
   async function open(query,id){
     await page.getByRole("button",{name:"Найти бланк или протокол"}).click();
     await page.getByRole("searchbox",{name:"Название или номер бланка"}).fill(query);
@@ -49,5 +49,27 @@ try {
   await sheet.getByRole("button",{name:"Законный представитель",exact:true}).click();
   await sheet.locator("details.inline-private-review summary").click();
   await expect(sheet.locator("details.inline-private-review")).toContainText("Тестова Алёна");
-  console.log("PASS: clinical review, grouped SNILS, checkbox, consent signer");
+  const review = await api("/encounters",{patient_id:p.id});
+  await page.goto(new URL("/app#visit/"+review.id,base).href);
+  await open("088/у","088-2022");
+  await page.getByTitle("Проверить PDF").click();
+  const studio = page.locator(".form-studio");
+  const check = studio.getByRole("button",{name:"Проверить лист"});
+  await check.click({timeout:30000});
+  const hint = studio.locator(".review-hint");
+  await expect(hint).toBeVisible();
+  const jump = studio.getByRole("button",{name:/Поля на проверку/});
+  for (let i=0; i<10 && await jump.count(); i++) {
+    await jump.click();
+    await expect(hint).toBeVisible();
+    const group = (await hint.textContent()).includes("000 000 000 00");
+    await hint.locator(group ? ".review-accept" : ".review-reject").click();
+    await expect(hint).toHaveCount(0);
+  }
+  await expect(jump).toHaveCount(0);
+  const [item] = await api("/encounters/"+review.id+"/form-drafts");
+  const checked = await api("/form-drafts/"+item.id);
+  assert.equal(checked.values.manual_p2_2184_6383,"00");
+  assert.ok(!checked.values.manual_p1_3054_4075);
+  console.log("PASS: clinical review, grouped SNILS, checkbox, consent signer, review on PDF");
 } finally { await browser.close(); }

@@ -1,9 +1,26 @@
 import { useLayoutEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent, type ReactNode } from "react";
-import { adjustSheet, constrainSheet, defaultSheet, type SheetBounds, type SheetGesture, type SheetRect } from "./inline-sheet-geometry";
+import { adjustSheet, arrangeSheet, constrainSheet, edges, type SheetBounds, type SheetGesture, type SheetRect } from "./inline-sheet-geometry";
+import type { SheetView } from "./visit-sheet-session";
 import { ArrowLeft, ArrowUpRight, Plus, X } from "./WorkspaceIcons";
 import { readerDocumentLabel, smoothReaderWheel } from "./visit-reader";
 
-export default function InlineVisitSheet({ title, code, lang, children, onDismiss, dismissDisabled }: {
+const edgeLabels = {
+  n: ["верхняя граница", "top"], ne: ["правый верхний угол", "top right"],
+  e: ["правая граница", "right"], s: ["нижняя граница", "bottom"],
+  sw: ["левый нижний угол", "bottom left"], w: ["левая граница", "left"],
+  nw: ["левый верхний угол", "top left"],
+};
+
+export default function InlineVisitSheet({ title, code, lang, children, onDismiss, dismissDisabled,
+  id, index, count, layer, layout, view, saving, onActivate }: {
+  view: SheetView;
+  saving: boolean;
+  id: number;
+  index: number;
+  count: number;
+  layer: number;
+  layout: number;
+  onActivate: () => void;
   title: string;
   code?: string;
   lang: string;
@@ -11,27 +28,29 @@ export default function InlineVisitSheet({ title, code, lang, children, onDismis
   onDismiss: () => void;
   dismissDisabled?: boolean;
 }) {
-  const host = useRef<HTMLElement>(null);
+  const initial = useRef<SheetRect | undefined>(undefined);
+  const lastLayout = useRef(layout);
   const sheet = useRef<HTMLDialogElement>(null);
   const expandButton = useRef<HTMLButtonElement>(null);
   const backButton = useRef<HTMLButtonElement>(null);
-  const inlineScroll = useRef(0);
-  const expandedScroll = useRef(0);
+  const inlineScroll = useRef(view.scroll ?? 0);
+  const expandedScroll = useRef(view.expandedScroll ?? 0);
   const zoomAnchor = useRef<{ x: number; y: number; atTop: boolean } | null>(null);
   const paperViewport = useRef<HTMLDivElement>(null);
   const wheelScroll = useRef<ReturnType<typeof smoothReaderWheel> | null>(null);
   const bounds = useRef<SheetBounds>({ width: 0, height: 0 });
-  const current = useRef<SheetRect | undefined>(undefined);
-  const placed = useRef(false);
-  const [rect, setRect] = useState<SheetRect>();
+  const current = useRef<SheetRect | undefined>(view.rect);
+  const placed = useRef(!!view.rect);
+  const [rect, setRect] = useState<SheetRect | undefined>(view.rect);
   const [paper, setPaper] = useState({ height: 0, scale: 1 });
   const drag = useRef<{ id: number; kind: SheetGesture; x: number; y: number; rect: SheetRect } | undefined>(undefined);
   const [gesture, setGesture] = useState<SheetGesture>();
   const [reading, setReading] = useState(false);
-  const [zoom, setZoom] = useState(100);
+  const [zoom, setZoom] = useState(view.zoom ?? 100);
   const [readingWidth, setReadingWidth] = useState(800);
   const english = lang === "en";
   function update(next: SheetRect) {
+    view.rect = placed.current ? next : undefined;
     const last = current.current;
     if (last && last.x === next.x && last.y === next.y && last.width === next.width && last.height === next.height) return;
     current.current = next;
@@ -83,38 +102,26 @@ export default function InlineVisitSheet({ title, code, lang, children, onDismis
     node.scrollTop = anchor.atTop ? 0 : anchor.y * node.scrollHeight - node.clientHeight / 2;
   }, [zoom, reading]);
   useLayoutEffect(() => {
-    const node = host.current;
-    if (!node) return;
-    const toolbar = node.previousElementSibling;
-    function measure() {
-      if (!node) return;
-      const view = node.ownerDocument.defaultView;
-      const top = node.getBoundingClientRect().top + (view?.scrollY ?? 0);
-      // The toolbar wraps at small widths. Fit under its actual bottom edge,
-      // not under a fixed estimate that can leave the bottom off-screen.
-      const screen = view?.visualViewport?.height ?? view?.innerHeight ?? 800;
-      const available = Math.max(220, Math.min(940, Math.floor(screen - top - 12)));
-      node.style.setProperty("--inline-sheet-space", available + "px");
+    const node = sheet.current?.parentElement;
+    const toolbar = document.querySelector(".visit-timeline-toolbar");
+    if (!node || !toolbar) return;
+    if (lastLayout.current !== layout) {
+      placed.current = false;
+      lastLayout.current = layout;
+    }
+    const measure = () => {
       const width = node.clientWidth, height = node.clientHeight;
       if (!width || !height) return;
       bounds.current = { width, height };
-      update(placed.current && current.current ? constrainSheet(current.current, bounds.current) : defaultSheet(bounds.current));
-    }
+      initial.current = arrangeSheet(bounds.current, toolbar.getBoundingClientRect(), index, count);
+      update(placed.current && current.current ? constrainSheet(current.current, bounds.current) : initial.current);
+    };
     measure();
     const observer = new ResizeObserver(measure);
     observer.observe(node);
-    if (toolbar) observer.observe(toolbar);
-    window.addEventListener("resize", measure);
-    window.visualViewport?.addEventListener("resize", measure);
-    // Let a closing native picker restore focus before moving it to the sheet.
-    const frame = requestAnimationFrame(() => sheet.current?.focus({ preventScroll: true }));
-    return () => {
-      observer.disconnect();
-      window.removeEventListener("resize", measure);
-      window.visualViewport?.removeEventListener("resize", measure);
-      cancelAnimationFrame(frame);
-    };
-  }, []);
+    observer.observe(toolbar);
+    return () => observer.disconnect();
+  }, [index, count, layout]);
   useLayoutEffect(() => {
     const pane = paperViewport.current;
     if (!pane || reading) return;
@@ -136,13 +143,34 @@ export default function InlineVisitSheet({ title, code, lang, children, onDismis
     if (protocol) observer.observe(protocol);
     return () => observer.disconnect();
   }, [reading]);
+  // A restored PDF receives its actual dimensions after its draft and page metrics arrive.
+  useLayoutEffect(() => {
+    const pane = paperViewport.current;
+    const pages = pane?.firstElementChild;
+    const top = view.scroll;
+    if (!pane || !pages || !top || reading) return;
+    const observer = new ResizeObserver(() => {
+      if (pane.scrollHeight - pane.clientHeight < top - 1) return;
+      pane.scrollTop = top;
+      observer.disconnect();
+    });
+    observer.observe(pages);
+    const cancel = () => observer.disconnect();
+    pane.addEventListener("pointerdown", cancel);
+    pane.addEventListener("wheel", cancel);
+    return () => {
+      observer.disconnect();
+      pane.removeEventListener("pointerdown", cancel);
+      pane.removeEventListener("wheel", cancel);
+    };
+  }, [view, reading]);
   function openReading() {
-    inlineScroll.current = paperViewport.current?.scrollTop ?? 0;
+    view.scroll = inlineScroll.current = paperViewport.current?.scrollTop ?? 0;
     setReading(true);
   }
   function closeReading() {
     if (sheet.current) sheet.current.dataset.wasExpanded = "true";
-    expandedScroll.current = paperViewport.current?.scrollTop ?? 0;
+    view.expandedScroll = expandedScroll.current = paperViewport.current?.scrollTop ?? 0;
     setReading(false);
   }
   function changeZoom(next: number) {
@@ -155,6 +183,7 @@ export default function InlineVisitSheet({ title, code, lang, children, onDismis
       y: (node.scrollTop + node.clientHeight / 2) / Math.max(1, node.scrollHeight),
       atTop: node.scrollTop <= 1,
     };
+    view.zoom = value;
     setZoom(value);
   }
   function readingKeys(event: KeyboardEvent<HTMLDialogElement>) {
@@ -180,7 +209,7 @@ export default function InlineVisitSheet({ title, code, lang, children, onDismis
   }
   function reset() {
     placed.current = false;
-    update(defaultSheet(bounds.current));
+    if (initial.current) update(initial.current);
   }
   function begin(event: PointerEvent<HTMLButtonElement>, kind: SheetGesture) {
     if (!current.current || drag.current || event.button !== 0) return;
@@ -220,7 +249,7 @@ export default function InlineVisitSheet({ title, code, lang, children, onDismis
     update(adjustSheet(current.current, bounds.current, kind, direction[0] * step, direction[1] * step));
   }
   function dismissKey(event: KeyboardEvent<HTMLDialogElement>) {
-    if (event.defaultPrevented || event.nativeEvent.isComposing || event.altKey || event.ctrlKey || event.metaKey ||
+    if (event.defaultPrevented || event.repeat || event.nativeEvent.isComposing || event.altKey || event.ctrlKey || event.metaKey ||
         !["Escape", "Delete", "Backspace"].includes(event.key) || dismissDisabled || drag.current) return;
     const target = event.target as HTMLElement;
     const selection = target.ownerDocument.getSelection();
@@ -231,10 +260,9 @@ export default function InlineVisitSheet({ title, code, lang, children, onDismis
     onDismiss();
   }
   return (
-    <section ref={host} className="inline-visit-sheet-area"
-      aria-label={english ? "Document workspace" : "Лист в приёме"}>
       <dialog ref={sheet} className={"inline-visit-sheet" + (gesture ? " is-adjusting" : "")}
-        style={!reading && rect ? { left: rect.x, top: rect.y, width: rect.width, height: rect.height } : undefined}
+        style={!reading && rect ? { left: rect.x, top: rect.y, width: rect.width, height: rect.height, zIndex: layer } : undefined}
+        data-sheet-id={id} aria-busy={saving} data-active={layer === count} onPointerDownCapture={onActivate} onFocusCapture={onActivate}
         data-reading={reading} aria-label={title} tabIndex={0}
         onCancel={(event) => { event.preventDefault(); if (reading) closeReading(); }}
         onKeyDown={reading ? readingKeys : dismissKey}
@@ -272,7 +300,7 @@ export default function InlineVisitSheet({ title, code, lang, children, onDismis
             onPointerDown={(e) => begin(e, "move")} onPointerMove={move}
             onPointerUp={end} onPointerCancel={end} onLostPointerCapture={end}
             onKeyDown={(e) => key(e, "move")} onDoubleClick={reset}>
-            <span aria-hidden="true" />
+            <span aria-hidden="true">{readerDocumentLabel(title, code)}</span>
           </button>
           <button type="button" ref={expandButton} className="inline-visit-sheet-zoom"
             aria-label={english ? "Open full-page document" : "Открыть документ на всю страницу"}
@@ -289,6 +317,10 @@ export default function InlineVisitSheet({ title, code, lang, children, onDismis
         </>)}
         </div>
         <div className="inline-visit-sheet-scroll" ref={paperViewport}
+          onScroll={event => {
+            if (reading) view.expandedScroll = event.currentTarget.scrollTop;
+            else view.scroll = event.currentTarget.scrollTop;
+          }}
           tabIndex={reading ? 0 : undefined}
           aria-label={reading ? (english ? "Document pages" : "Страницы документа") : undefined}
           style={{ "--inline-paper-height": paper.height ? Math.max(1, paper.height - 2) + "px" : "300px",
@@ -297,15 +329,16 @@ export default function InlineVisitSheet({ title, code, lang, children, onDismis
             "--reading-paper-scale": readingWidth * zoom / 57000 } as CSSProperties}>
           <div className="inline-visit-sheet-pages">{children}</div>
         </div>
-        {!reading && <button type="button" className="inline-visit-sheet-resize"
-          aria-label={english ? "Resize sheet" : "Изменить размер листа"}
-          title={english ? "Drag the corner to resize" : "Потяните за угол, чтобы изменить размер"}
-          onPointerDown={(e) => begin(e, "resize")} onPointerMove={move}
-          onPointerUp={end} onPointerCancel={end} onLostPointerCapture={end}
-          onKeyDown={(e) => key(e, "resize")} onDoubleClick={reset}>
-          <span aria-hidden="true" />
-        </button>}
+        {!reading && edges.map(edge => (
+          <button key={edge} type="button" className={"inline-visit-sheet-resize" + (edge.length === 2 ? " is-corner" : "")}
+            data-edge={edge} data-dragging={gesture === edge}
+            tabIndex={edge === "se" ? 0 : -1}
+            aria-label={edge === "se" ? (english ? "Resize sheet" : "Изменить размер листа") :
+              (english ? "Resize from " : "Изменить размер, ") + edgeLabels[edge][english ? 1 : 0]}
+            onPointerDown={(e) => begin(e, edge)} onPointerMove={move}
+            onPointerUp={end} onPointerCancel={end} onLostPointerCapture={end}
+            onKeyDown={(e) => key(e, edge)} onDoubleClick={reset} />
+        ))}
       </dialog>
-    </section>
   );
 }

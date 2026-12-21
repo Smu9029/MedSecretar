@@ -3,7 +3,7 @@ import { api } from "./api";
 import { TEMPLATES, type Encounter } from "./domain";
 import { loadForms, cachedForms, type Form } from "./library-data";
 import { Dialog } from "./ui";
-import { Search, X } from "./WorkspaceIcons";
+import { Check, Plus, Search, X } from "./WorkspaceIcons";
 import {
   documentRank,
   suggestedVisitForms,
@@ -13,6 +13,7 @@ import {
 export type VisitDocumentChoice =
   | { type: "template"; template: string }
   | { type: "blank"; form: Form; draft?: VisitFormDraft };
+type Blank = Extract<VisitDocumentChoice, { type: "blank" }>;
 type Row = {
   id: string;
   title: string;
@@ -30,10 +31,11 @@ export default function VisitDocumentPicker({
   encounter: Encounter;
   lang: string;
   close: () => void;
-  select: (choice: VisitDocumentChoice) => void;
+  select: (choice: VisitDocumentChoice | Blank[]) => void;
   disabled: boolean;
 }) {
   const t = (ru: string, en: string) => (lang === "en" ? en : ru);
+  const [selection, setSelection] = useState<Blank[]>([]);
   const [query, setQuery] = useState("");
   const [forms, setForms] = useState<Form[]>(cachedForms() || []);
   const [drafts, setDrafts] = useState<VisitFormDraft[]>([]);
@@ -147,42 +149,93 @@ export default function VisitDocumentPicker({
   function buttons() {
     return Array.from(
       list.current?.querySelectorAll<HTMLButtonElement>(
-        "[data-document-result]",
+        "[data-document-result]:enabled",
       ) ?? [],
     );
   }
+  function toggle(blank: Blank) {
+    setSelection((previous) => {
+      const match = previous.find((item) => item.form.id === blank.form.id);
+      if (!match) return [...previous, blank];
+      if (match.draft?.id === blank.draft?.id)
+        return previous.filter((item) => item !== match);
+      return previous.map((item) => (item === match ? blank : item));
+    });
+  }
   const render = (rows: Row[]) =>
-    rows.map((row) => (
-      <button
-        key={row.id}
-        type="button"
-        className="visit-document-result"
-        data-document-result
-        data-form-id={
-          row.choice.type === "blank" ? row.choice.form.id : undefined
-        }
-        disabled={disabled}
-        onClick={() => select(row.choice)}
-        onKeyDown={(event) => {
-          if (!["ArrowUp", "ArrowDown", "Home", "End"].includes(event.key))
-            return;
-          event.preventDefault();
-          const all = buttons();
-          const n = all.indexOf(event.currentTarget);
-          const next =
-            event.key === "Home"
-              ? 0
-              : event.key === "End"
-                ? all.length - 1
-                : n + (event.key === "ArrowUp" ? -1 : 1);
-          if (next < 0) input.current?.focus();
-          else all[Math.min(next, all.length - 1)]?.focus();
-        }}
-      >
-        <span>{row.title}</span>
-        {row.meta && <small>{row.meta}</small>}
-      </button>
-    ));
+    rows.map((row) => {
+      const blank = row.choice.type === "blank" ? row.choice : null;
+      const selected =
+        !!blank &&
+        selection.some(
+          (item) =>
+            item.form.id === blank.form.id &&
+            item.draft?.id === blank.draft?.id,
+        );
+      return (
+        <div
+          key={row.id}
+          className="visit-document-row"
+          data-selected={selected}
+        >
+          <button
+            type="button"
+            className="visit-document-result"
+            data-document-result
+            data-form-id={
+              row.choice.type === "blank" ? row.choice.form.id : undefined
+            }
+            disabled={disabled || (!blank && selection.length > 0)}
+            onClick={() =>
+              blank && selection.length ? toggle(blank) : select(row.choice)
+            }
+            onKeyDown={(event) => {
+              if (!["ArrowUp", "ArrowDown", "Home", "End"].includes(event.key))
+                return;
+              event.preventDefault();
+              const all = buttons();
+              const n = all.indexOf(event.currentTarget);
+              const next =
+                event.key === "Home"
+                  ? 0
+                  : event.key === "End"
+                    ? all.length - 1
+                    : n + (event.key === "ArrowUp" ? -1 : 1);
+              if (next < 0) input.current?.focus();
+              else all[Math.min(next, all.length - 1)]?.focus();
+            }}
+          >
+            <span>{row.title}</span>
+            {row.meta && <small>{row.meta}</small>}
+          </button>
+          {blank && (
+            <button
+              type="button"
+              className="visit-document-add"
+              role="checkbox"
+              aria-checked={selected}
+              aria-label={row.title}
+              disabled={disabled}
+              title={
+                selected
+                  ? t("Снять выбор", "Deselect")
+                  : t("Выбрать несколько", "Select multiple")
+              }
+              onClick={() => {
+                toggle(blank);
+                input.current?.select();
+              }}
+            >
+              {selected ? (
+                <Check size={16} aria-hidden="true" />
+              ) : (
+                <Plus size={16} aria-hidden="true" />
+              )}
+            </button>
+          )}
+        </div>
+      );
+    });
   const label = t("Найти бланк или протокол", "Find a form or protocol");
   return (
     <Dialog
@@ -257,6 +310,34 @@ export default function VisitDocumentPicker({
                 ),
             )}
       </div>
+      {!!selection.length && (
+        <div className="visit-document-selection">
+          <div className="visit-sheet-tabs">
+            {selection.map((item) => (
+              <button
+                type="button"
+                key={item.form.id}
+                title={item.form.title}
+                onClick={() => toggle(item)}
+                disabled={disabled}
+              >
+                <span>
+                  {item.form.code || item.form.short_title || item.form.title}
+                </span>
+                <X size={12} aria-hidden="true" />
+              </button>
+            ))}
+          </div>
+          <button
+            type="button"
+            className="visit-document-open"
+            disabled={disabled}
+            onClick={() => select(selection)}
+          >
+            {t("Открыть", "Open")} · {selection.length}
+          </button>
+        </div>
+      )}
     </Dialog>
   );
 }

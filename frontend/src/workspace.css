@@ -1453,9 +1453,11 @@ html[data-app-open] .app-shell .visit-list > li {
   align-items: center;
   gap: 17px;
   padding-inline-end: 6px;
-  border-top: 1px solid var(--line);
   border-radius: 8px;
   transition: background-color 0.15s ease;
+}
+html[data-app-open] .app-shell .visit-list > li + li {
+  border-top: 1px solid var(--line);
 }
 html[data-app-open] .app-shell .visit-list > li:is(:hover, :focus-within, :has(.visit-menu-trigger > button[aria-expanded="true"])) {
   --visit-avatar-background: var(--ws-hover);
@@ -3997,7 +3999,8 @@ html[data-app-open] .app-shell .studio-field-search button {
   padding: 6px;
 }
 html[data-app-open] .app-shell .studio-field-value {
-  flex: 0 0 auto;
+  flex: 0 1 auto;
+  overflow: auto;
   min-width: 0;
   padding: 16px 4px;
 }
@@ -4076,19 +4079,9 @@ html[data-app-open]
   color: var(--ink);
   background: var(--ws-hover);
 }
-html[data-app-open] .app-shell .studio-proposals {
-  flex: 0 0 auto;
-  max-height: 220px;
-  overflow: auto;
-  font-size: 12px;
-  padding: 12px 4px;
-}
-html[data-app-open] .app-shell .studio-proposals p {
-  margin: 10px 0;
-}
-html[data-app-open] .app-shell .studio-proposals button {
-  margin-right: 8px;
-  font-size: 12px;
+html[data-app-open] .app-shell .studio-field-value .review-hint-actions {
+  opacity: 1;
+  pointer-events: auto;
 }
 html[data-app-open] .app-shell .form-studio-finish {
   display: flex;
@@ -9019,30 +9012,6 @@ html[data-app-open] .app-shell .visit-record-settings > summary,
   html[data-app-open] .app-shell .visit-focus-aside .workspace-tabs > button > svg { display: none; }
   .clinical-suggestion { flex-wrap: wrap; }
   .clinical-suggestion > div { flex-basis: 100%; }
-}
-html[data-app-open] .app-shell .studio-entry-tabs { display: flex; flex-wrap: wrap; gap: 4px; padding: 4px; border-radius: 12px; background: var(--ws-soft); }
-html[data-app-open] .app-shell .studio-entry-tabs > button { padding: 8px 12px; min-height: 44px; border: 0; border-radius: 9px; background: transparent; color: var(--muted); font: inherit; font-size: 13px; cursor: pointer; }
-html[data-app-open] .app-shell .studio-entry-tabs > button[aria-pressed="true"] { background: var(--paper); color: var(--ink); box-shadow: 0 1px 4px #0000000b; }
-html[data-app-open] .app-shell .studio-entry { display: flex; flex-direction: column; min-height: 0; min-width: 0; width: 100%; }
-html[data-app-open] .app-shell .studio-entry-navigation { display: grid; grid-template-columns: minmax(100px, 1fr) minmax(0, 2fr); gap: 16px; padding: 12px 24px 16px; border-bottom: 1px solid var(--line); }
-html[data-app-open] .app-shell .studio-entry-navigation .field { margin: 0; min-width: 0; }
-html[data-app-open] .app-shell .studio-entry :is(input:not([type="checkbox"]), select, textarea) { box-sizing: border-box; width: 100%; min-width: 0; min-height: 48px; padding: 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--ws-soft); color: var(--ink); font: inherit; font-size: 16px; line-height: 1.5; }
-html[data-app-open] .app-shell .studio-entry :is(input, select, textarea):focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
-html[data-app-open] .app-shell .studio-entry-fields { min-height: 0; overflow: auto; overscroll-behavior: contain; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-content: start; gap: 18px 24px; padding: 20px 24px 28px; scroll-padding: 20px; }
-html[data-app-open] .app-shell .studio-entry-hint { grid-column: 1 / -1; font-size: 13px; color: var(--muted); line-height: 1.6; margin: 0; }
-html[data-app-open] .app-shell .studio-entry-field { display: flex; flex-direction: column; gap: 8px; min-width: 0; margin: 0; }
-html[data-app-open] .app-shell .studio-entry-field > span { font-size: 14px; line-height: 1.5; }
-html[data-app-open] .app-shell .studio-entry-field small { display: block; color: var(--muted); font-size: 12px; }
-html[data-app-open] .app-shell .studio-entry-field textarea { resize: vertical; min-height: 76px; }
-html[data-app-open] .app-shell .studio-entry-field.is-checkbox { flex-direction: row-reverse; align-items: center; justify-content: start; min-height: 48px; }
-html[data-app-open] .app-shell .studio-entry-field input[type="checkbox"] { width: 22px; height: 22px; accent-color: var(--ink); }
-html[data-app-open] .app-shell .studio-entry-paging { grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
-@media (max-width: 600px) {
-  html[data-app-open] .app-shell .form-studio.is-entry .form-studio-tools { flex-wrap: wrap; }
-  html[data-app-open] .app-shell .form-studio.is-entry .studio-save-state { display: flex; margin-left: 4px; }
-  html[data-app-open] .app-shell .studio-entry-navigation { gap: 8px; padding: 8px 12px 12px; }
-  html[data-app-open] .app-shell .studio-entry-fields { grid-template-columns: minmax(0, 1fr); padding: 16px 12px 24px; gap: 18px; }
-  html[data-app-open] .app-shell .studio-entry-tabs > button { padding-inline: 8px; }
 }
 @media (max-width: 600px) {
   html[data-app-open] .app-shell .form-studio-tools { flex-wrap: wrap; }

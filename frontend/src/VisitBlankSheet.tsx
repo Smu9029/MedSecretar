@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { memo, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { api, ApiError } from "./api";
 import { reconcileInlineEdits, type InlineEdits } from "./form-autosave";
 import { toggleFormValue, type FormDraft } from "./form-editor";
@@ -9,11 +9,12 @@ type DraftOption = { id: string };
 
 const errorText = (e: unknown) => e instanceof Error ? e.message : String(e);
 
-export default function VisitBlankSheet({
-  encounterId, version, formId, formTitle, lang, draftId, onDirtyChange,
+function VisitBlankSheet({
+  encounterId, version, formId, formTitle, lang, draftId, sheetId, flush, onDirtyChange,
 }: {
   encounterId: string; version: number; formId: string; formTitle: string;
-  lang: string; draftId?: string; onDirtyChange: (dirty: boolean) => void;
+  lang: string; draftId?: string; sheetId: number; flush: boolean;
+  onDirtyChange: (id: number, dirty: boolean, draftId?: string, failed?: boolean) => void;
 }) {
   const english = lang === "en";
   const scope = `/library/${formId}/drafts?encounter_id=${encodeURIComponent(encounterId)}`;
@@ -54,7 +55,8 @@ export default function VisitBlankSheet({
     (async () => {
       const list = await api<DraftOption[]>(scope);
       if (!alive.current) return;
-      const have = list.find((entry) => entry.id === draftId) || list[0];
+      const have = draftId ? list.find(entry => entry.id === draftId) : list[0];
+      if (draftId && !have) throw new Error(english ? "Draft unavailable." : "Черновик недоступен.");
       const data = have
         ? await api<FormDraft>("/form-drafts/" + have.id + "/refresh-visit", "POST")
         : await api<FormDraft>(scope + "&expected_input_version=" + version, "POST");
@@ -67,15 +69,17 @@ export default function VisitBlankSheet({
   }, [scope, draftId, retry, version]);
 
   const dirty = Object.keys(edits).length > 0;
-  useEffect(() => {
-    onDirtyChange(dirty || busy);
-    return () => onDirtyChange(false);
-  }, [dirty, busy, onDirtyChange]);
+  useLayoutEffect(() => {
+    onDirtyChange(sheetId, dirty || busy, draft?.id, !!problem);
+  }, [sheetId, dirty, busy, draft?.id, problem, onDirtyChange]);
 
   useEffect(() => {
     if (!draft || !dirty || busy || problem) return;
     const saved = edits;
-    const timeout = window.setTimeout(async () => {
+    let started = false;
+    const save = async () => {
+      if (started) return;
+      started = true;
       setBusy(true);
       try {
         const values = { ...draft.values, ...saved };
@@ -122,9 +126,15 @@ export default function VisitBlankSheet({
       } finally {
         if (alive.current) setBusy(false);
       }
-    }, 440);
-    return () => window.clearTimeout(timeout);
-  }, [draft, edits, dirty, busy, problem, english]);
+    };
+    const timeout = window.setTimeout(save, flush || document.hidden ? 0 : 440);
+    const onVisibility = () => { if (document.hidden) void save(); };
+    document.addEventListener("visibilitychange", onVisibility);
+    return () => {
+      window.clearTimeout(timeout);
+      document.removeEventListener("visibilitychange", onVisibility);
+    };
+  }, [draft, edits, dirty, busy, problem, english, flush]);
 
   // Wait for local edits to save before refreshing after a transcript change.
   const refreshing = useRef(false);
@@ -282,3 +292,5 @@ export default function VisitBlankSheet({
     </>
   );
 }
+
+export default memo(VisitBlankSheet);

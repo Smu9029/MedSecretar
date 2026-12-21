@@ -35,6 +35,10 @@ export const LayoutDashboard = icon(
     d="m4 10 8-6 8 6v9a2 2 0 0 1-2 2h-3v-7H9v7H6a2 2 0 0 1-2-2Z"
   />,
 );
+export const ArrangeSheets = icon(
+  "ArrangeSheets",
+  <><rect x="3" y="4" width="7" height="16" rx="1.5" /><rect x="14" y="4" width="7" height="16" rx="1.5" /></>,
+);
 export const Scissors = icon(
   "Scissors",
   <><circle cx="6" cy="6" r="3" /><circle cx="6" cy="18" r="3" /><path d="M8 8l12 12M8 16l12-12" /></>,

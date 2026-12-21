@@ -507,6 +507,41 @@ test("visit document search ranks codes and titles and avoids unrelated results"
   assert.deepEqual(suggestedVisitForms(catalog, "Справка в лагерь не нужна."), []);
 });
 
+test("visit sessions isolate windows, omit patient data and forget closed sheets", async context => {
+  const { VisitSheetSession } = await loadModule("visit-sheet-session");
+  const previous = Object.getOwnPropertyDescriptor(globalThis, "sessionStorage");
+  const store = {
+    getItem(key) { return this[key] ?? null; },
+    setItem(key, value) { this[key] = value; },
+    removeItem(key) { delete this[key]; },
+  };
+  Object.defineProperty(globalThis, "sessionStorage", { value: store, configurable: true });
+  context.after(() => {
+    if (previous) Object.defineProperty(globalThis, "sessionStorage", previous);
+    else delete globalThis.sessionStorage;
+  });
+  const a = new VisitSheetSession("first"), b = new VisitSheetSession("second");
+  const rect = { x: 15, y: 30, width: 320, height: 480 };
+  a.save([
+    { id: 2, draftId: "draft", values: { name: "private" }, view: { scroll: 90, rect } },
+    { id: 1, doc: { id: "doc", snapshot: "private" }, view: { zoom: 140, text: "private" } },
+  ], true);
+  assert.ok(!JSON.stringify(store).includes("private"));
+  assert.deepEqual(a.read(), { minimized: true, entries: [
+    { id: 2, source: "draft", kind: "draft", view: { scroll: 90, rect } },
+    { id: 1, source: "doc", kind: "document", view: { zoom: 140 } },
+  ] });
+  assert.deepEqual(b.read().entries, []);
+  a.save([], false);
+  assert.deepEqual(a.read().entries, []);
+  store.setItem("priem:visit-sheets:first", "invalid");
+  assert.deepEqual(a.read().entries, []);
+  store.setItem("other", "unrelated");
+  VisitSheetSession.clearAll();
+  assert.equal(store.getItem("priem:visit-sheets:first"), null);
+  assert.equal(store.getItem("other"), "unrelated");
+});
+
 test("inline visit paper drag and resize are bounded and do not jump across edges", async () => {
   const { defaultSheet, constrainSheet, adjustSheet } = await loadModule("inline-sheet-geometry");
   const layout = { width: 720, height: 540 };
@@ -521,6 +556,39 @@ test("inline visit paper drag and resize are bounded and do not jump across edge
   assert.ok(shrunk.y >= 0 && shrunk.y + shrunk.height <= 450);
   const min = adjustSheet(shrunk, { width: 350, height: 450 }, "resize", -900, -600);
   assert.ok(min.width >= 240 && min.height >= 210);
+});
+
+test("resizing from each edge anchors the opposite side and respects the viewport", async () => {
+  const { adjustSheet, edges } = await loadModule("inline-sheet-geometry");
+  const size = { width: 900, height: 720 };
+  const rect = { x: 120, y: 130, width: 420, height: 440 };
+  for (const edge of edges) {
+    for (const delta of [30, -30, 2000, -2000]) {
+      const after = adjustSheet(rect, size, edge, delta, delta);
+      assert.ok(after.x >= 0 && after.y >= 0 && after.width >= 240 && after.height >= 210);
+      assert.ok(after.x + after.width <= size.width && after.y + after.height <= size.height);
+      if (!edge.includes("w")) assert.equal(after.x, rect.x);
+      if (!edge.includes("n")) assert.equal(after.y, rect.y);
+      if (!edge.includes("e")) assert.equal(after.x + after.width, rect.x + rect.width);
+      if (!edge.includes("s")) assert.equal(after.y + after.height, rect.y + rect.height);
+    }
+  }
+});
+
+test("automatic sheet layout fits the toolbar column when possible and stacks on narrow screens", async () => {
+  const { arrangeSheet } = await loadModule("inline-sheet-geometry");
+  const toolbar = { left: 260, width: 760, bottom: 185 };
+  const desktop = { width: 1360, height: 820 };
+  const a = arrangeSheet(desktop, toolbar, 0, 2), b = arrangeSheet(desktop, toolbar, 1, 2);
+  assert.ok(a.x >= toolbar.left && a.x + a.width < b.x && b.x + b.width <= toolbar.left + toolbar.width);
+  for (const width of [220, 390, 820, 1360]) {
+    const size = { width, height: 618 };
+    for (let i = 0; i < 6; i++) {
+      const r = arrangeSheet(size, { ...toolbar, width: width - 32, left: 16 }, i, 6);
+      assert.ok(r.y >= toolbar.bottom && r.y + r.height <= size.height);
+      assert.ok(r.x >= 0 && r.x + r.width <= width);
+    }
+  }
 });
 
 test("the visit sheet opens at a calmer portrait-fit zoom without limiting manual zoom", async () => {

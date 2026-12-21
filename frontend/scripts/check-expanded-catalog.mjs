@@ -27,7 +27,7 @@ try {
   assert.equal(files.filter(url=>url.includes("VisitFormGuide-")||url.endsWith("/file")).length,0,"guide/PDF loaded before request");
   await input.fill("448/у");
   await page.getByRole("button",{name:/Количество донаций/}).first().click();
-  const sheet=page.locator(".inline-visit-sheet");
+  const sheet=page.locator(".inline-visit-sheet[data-active=true]");
   await expect(sheet.locator(".pdf-page-surface img")).toHaveAttribute("src",/^blob:/);
   await expect(sheet.locator('[data-field-id="m_p0_002"] input')).toHaveValue(patient.name);
   assert.equal(files.filter(url=>url.endsWith("/file") && !url.includes("448-donations-2026")).length,0);
