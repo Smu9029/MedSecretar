@@ -1,0 +1,374 @@
+{
+  "pdf_sha256": "3f8a881278e99fe392e66a1c3e1f32af6129e73fb6dfb952bd35303a3607fb5e",
+  "revision": 1,
+  "fields": [
+    {
+      "id": "m_p0_000",
+      "label": "Код формы по ОКУД",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "text",
+      "box": {
+        "x": 0.7435897,
+        "y": 0.2502242,
+        "width": 0.1730769,
+        "height": 0.0170404
+      },
+      "font_size": 10.0,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_001",
+      "label": "Код учреждения по ОКПО",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "text",
+      "box": {
+        "x": 0.7871795,
+        "y": 0.2672646,
+        "width": 0.1282051,
+        "height": 0.0179372
+      },
+      "font_size": 10.6,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_002",
+      "label": "Штамп медицинской организации или предпринимателя",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "protected",
+      "box": {
+        "x": 0.1423077,
+        "y": 0.335426,
+        "width": 0.4051282,
+        "height": 0.0179372
+      },
+      "font_size": 10.6,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "choice_p0_age_1",
+      "label": "Группа пациента: взрослый",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "underline",
+      "box": {
+        "x": 0.3666667,
+        "y": 0.4825112,
+        "width": 0.0782051,
+        "height": 0.0152466
+      },
+      "font_size": 9.0,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "choice_p0_age_2",
+      "label": "Группа пациента: детский",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "underline",
+      "box": {
+        "x": 0.45,
+        "y": 0.4825112,
+        "width": 0.0653846,
+        "height": 0.0152466
+      },
+      "font_size": 9.0,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_005",
+      "label": "День оформления",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "text",
+      "box": {
+        "x": 0.4166667,
+        "y": 0.4986547,
+        "width": 0.0358974,
+        "height": 0.0143498
+      },
+      "font_size": 8.5,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_006",
+      "label": "Месяц оформления",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "text",
+      "box": {
+        "x": 0.4692308,
+        "y": 0.4986547,
+        "width": 0.1269231,
+        "height": 0.0143498
+      },
+      "font_size": 8.5,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_007",
+      "label": "Год (две цифры)",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "text",
+      "box": {
+        "x": 0.624359,
+        "y": 0.4986547,
+        "width": 0.0205128,
+        "height": 0.0143498
+      },
+      "font_size": 8.5,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_008",
+      "label": "Фамилия и инициалы пациента",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "text",
+      "box": {
+        "x": 0.2141026,
+        "y": 0.541704,
+        "width": 0.5871795,
+        "height": 0.0152466
+      },
+      "font_size": 9.0,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_009",
+      "label": "Дата рождения",
+      "semantic_key": "patient.birth_date",
+      "page": 0,
+      "kind": "date",
+      "box": {
+        "x": 0.2679487,
+        "y": 0.5578475,
+        "width": 0.5333333,
+        "height": 0.0143498
+      },
+      "font_size": 8.5,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_010",
+      "label": "Фамилия и инициалы медицинского работника",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "text",
+      "box": {
+        "x": 0.4551282,
+        "y": 0.5865471,
+        "width": 0.3410256,
+        "height": 0.0152466
+      },
+      "font_size": 9.0,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_011",
+      "label": "Rp.: назначение 1",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "multiline",
+      "box": {
+        "x": 0.1423077,
+        "y": 0.6278027,
+        "width": 0.3179487,
+        "height": 0.038565
+      },
+      "font_size": 11,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "m_p0_012",
+      "label": "Rp.: назначение 2",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "multiline",
+      "box": {
+        "x": 0.1423077,
+        "y": 0.6843049,
+        "width": 0.3179487,
+        "height": 0.038565
+      },
+      "font_size": 11,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "m_p0_013",
+      "label": "Rp.: назначение 3",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "multiline",
+      "box": {
+        "x": 0.1423077,
+        "y": 0.7399103,
+        "width": 0.3179487,
+        "height": 0.038565
+      },
+      "font_size": 11,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "m_p0_014",
+      "label": "Подпись и личная печать медицинского работника",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "protected",
+      "box": {
+        "x": 0.3897436,
+        "y": 0.7820628,
+        "width": 0.2435897,
+        "height": 0.0475336
+      },
+      "font_size": 11,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_015",
+      "label": "Печать медицинской организации",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "protected",
+      "box": {
+        "x": 0.6589744,
+        "y": 0.7829596,
+        "width": 0.125641,
+        "height": 0.0475336
+      },
+      "font_size": 11,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "choice_p0_valid_1",
+      "label": "Срок: 60 дней",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "underline",
+      "box": {
+        "x": 0.4833333,
+        "y": 0.8412556,
+        "width": 0.0628205,
+        "height": 0.0152466
+      },
+      "font_size": 9.0,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "choice_p0_valid_2",
+      "label": "Срок: до года",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "underline",
+      "box": {
+        "x": 0.5551282,
+        "y": 0.8412556,
+        "width": 0.0692308,
+        "height": 0.0152466
+      },
+      "font_size": 9.0,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_018",
+      "label": "Число дней",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "number",
+      "box": {
+        "x": 0.6487179,
+        "y": 0.8412556,
+        "width": 0.1807692,
+        "height": 0.0143498
+      },
+      "font_size": 8.5,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p1_000",
+      "label": "Отметка врачебной комиссии (вносит уполномоченная комиссия)",
+      "semantic_key": "",
+      "page": 1,
+      "kind": "protected",
+      "box": {
+        "x": 0.5397436,
+        "y": 0.1314848,
+        "width": 0.375641,
+        "height": 0.0500894
+      },
+      "font_size": 11,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p1_001",
+      "label": "Приготовил (отметка аптеки)",
+      "semantic_key": "",
+      "page": 1,
+      "kind": "protected",
+      "box": {
+        "x": 0.1448718,
+        "y": 0.2155635,
+        "width": 0.2512821,
+        "height": 0.0250447
+      },
+      "font_size": 11,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p1_002",
+      "label": "Проверил (отметка аптеки)",
+      "semantic_key": "",
+      "page": 1,
+      "kind": "protected",
+      "box": {
+        "x": 0.4051282,
+        "y": 0.216458,
+        "width": 0.2769231,
+        "height": 0.0232558
+      },
+      "font_size": 11,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p1_003",
+      "label": "Отпустил (отметка аптеки)",
+      "semantic_key": "",
+      "page": 1,
+      "kind": "protected",
+      "box": {
+        "x": 0.6923077,
+        "y": 0.2155635,
+        "width": 0.224359,
+        "height": 0.0250447
+      },
+      "font_size": 11,
+      "max_length": 240,
+      "required": false
+    }
+  ]
+}

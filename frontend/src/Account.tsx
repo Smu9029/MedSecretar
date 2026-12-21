@@ -4,7 +4,8 @@ import {
   UserRound,
   ShieldCheck,
   Palette,
-  KeyRound,
+  KeyAsterisk,
+  LockKeyhole,
   Monitor,
   Check,
   Download,
@@ -234,6 +235,7 @@ export default function Account({
                       ["email", tr("Рабочая почта"), false],
                       ["phone", tr("Телефон"), false],
                       ["clinic_address", tr("Адрес клиники"), false],
+                      ["clinic_ogrn", tr("ОГРН / ОГРНИП клиники"), false],
                       [
                         "signature_text",
                         tr("Строка подписи в документах"),
@@ -270,8 +272,10 @@ export default function Account({
                               ? 300
                               : key === "specialty" || key === "position"
                                 ? 150
-                                : key === "phone"
-                                  ? 50
+                                : key === "clinic_ogrn"
+                                  ? 15
+                                  : key === "phone"
+                                    ? 50
                                   : 200
                           }
                         />
@@ -351,7 +355,7 @@ export default function Account({
                   }}
                 >
                   <summary>
-                    <KeyRound size={20} />
+                    <LockKeyhole size={20} />
                     <span>
                       <L text="Логин и пароль" />
                       <small>{sec.username}</small>
@@ -599,7 +603,7 @@ export default function Account({
                     }}
                   >
                     <summary>
-                      <KeyRound size={20} />
+                      <KeyAsterisk size={20} />
                       <span>
                         <L text="Резервные коды" />
                         <small>

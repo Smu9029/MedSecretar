@@ -9,8 +9,17 @@ export function isToggleField(field: {kind: string}) {
   return field.kind === "checkbox" || field.kind === "underline";
 }
 
+function sexChoice(field: FormField) {
+  return field.kind === "checkbox" &&
+    /^(?:(?:8\.[12]\. )?(?:Мужской|Женский)(?: пол)?$|Пол: (?:мужской|женский|неизвестен)$|Отметка: (?:жен,|муж\.))/.test(field.label);
+}
+
 export function toggleFormValue(fields: FormField[], field: FormField, checked: boolean) {
   const values: Record<string, boolean> = { [field.id]: checked };
+  if (checked && sexChoice(field)) {
+    for (const other of fields)
+      if (other.id !== field.id && sexChoice(other)) values[other.id] = false;
+  }
   if (checked && field.kind === "underline") {
     const group = field.id.replace(/_\d+$/, "_");
     for (const other of fields) {
@@ -34,6 +43,7 @@ export type FormTemplate = {
   coverage: string;
 };
 export type FormDraft = {
+  signer?: "patient" | "representative";
   id: string;
   version: number;
   updated: string;
@@ -47,6 +57,9 @@ export type FormDraft = {
       confidence: number;
       evidence: string[];
       model_id: string;
+      requires_shortening?: boolean;
+      source_text?: string;
+      review_group?: string[];
     }
   >;
   reviewed: boolean;
@@ -109,6 +122,5 @@ export function upgradeFormTemplate(
     layout_revision: base.layout_revision,
     layout_reviewed: false,
     coverage: "preset_upgrade",
-    paper_metrics: undefined,
   };
 }

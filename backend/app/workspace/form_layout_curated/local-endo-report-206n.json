@@ -1,0 +1,246 @@
+{
+  "pdf_sha256": "ceef9faef70400d36a44626b3f78603eebba30db55f92c55551f9a6cd6a7e210",
+  "revision": 1,
+  "fields": [
+    {
+      "id": "s_p0_00",
+      "label": "Медицинская организация и её адрес",
+      "semantic_key": "clinic.contact",
+      "page": 0,
+      "kind": "text",
+      "box": {
+        "x": 0.0638655,
+        "y": 0.1199525,
+        "width": 0.8722689,
+        "height": 0.0748219
+      },
+      "font_size": 11,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "s_p0_01",
+      "label": "ФИО пациента",
+      "semantic_key": "patient.full_name",
+      "page": 0,
+      "kind": "text",
+      "box": {
+        "x": 0.0638655,
+        "y": 0.2149644,
+        "width": 0.8722689,
+        "height": 0.0748219
+      },
+      "font_size": 11,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "s_p0_02",
+      "label": "Дата рождения",
+      "semantic_key": "patient.birth_date",
+      "page": 0,
+      "kind": "date",
+      "box": {
+        "x": 0.0638655,
+        "y": 0.3099762,
+        "width": 0.8722689,
+        "height": 0.0748219
+      },
+      "font_size": 11,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "s_p0_03",
+      "label": "Дата и время исследования",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "multiline",
+      "box": {
+        "x": 0.0638655,
+        "y": 0.4049881,
+        "width": 0.8722689,
+        "height": 0.0748219
+      },
+      "font_size": 11,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "s_p0_04",
+      "label": "Наименование проведённого исследования",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "multiline",
+      "box": {
+        "x": 0.0638655,
+        "y": 0.5,
+        "width": 0.8722689,
+        "height": 0.0748219
+      },
+      "font_size": 11,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "s_p0_05",
+      "label": "Организация, выдавшая направление (если отличается)",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "multiline",
+      "box": {
+        "x": 0.0638655,
+        "y": 0.5950119,
+        "width": 0.8722689,
+        "height": 0.0748219
+      },
+      "font_size": 11,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "s_p0_06",
+      "label": "Характер выявленных изменений органов и тканей",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "multiline",
+      "box": {
+        "x": 0.0638655,
+        "y": 0.6900238,
+        "width": 0.8722689,
+        "height": 0.0748219
+      },
+      "font_size": 11,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "s_p0_07",
+      "label": "Выявленные патологические процессы (заболевания)",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "multiline",
+      "box": {
+        "x": 0.0638655,
+        "y": 0.7850356,
+        "width": 0.8722689,
+        "height": 0.0748219
+      },
+      "font_size": 11,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "s_p1_00",
+      "label": "Заключение по результатам эндоскопии",
+      "semantic_key": "",
+      "page": 1,
+      "kind": "multiline",
+      "box": {
+        "x": 0.0638655,
+        "y": 0.1199525,
+        "width": 0.8722689,
+        "height": 0.0748219
+      },
+      "font_size": 11,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "s_p1_01",
+      "label": "Сведения об изменении объёма исследования или невозможности выполнения",
+      "semantic_key": "",
+      "page": 1,
+      "kind": "multiline",
+      "box": {
+        "x": 0.0638655,
+        "y": 0.2149644,
+        "width": 0.8722689,
+        "height": 0.0748219
+      },
+      "font_size": 11,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "s_p1_02",
+      "label": "Приложения: эндоскопические изображения",
+      "semantic_key": "",
+      "page": 1,
+      "kind": "multiline",
+      "box": {
+        "x": 0.0638655,
+        "y": 0.3099762,
+        "width": 0.8722689,
+        "height": 0.0748219
+      },
+      "font_size": 11,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "s_p1_03",
+      "label": "ФИО эндоскописта; телефон и электронная почта при наличии",
+      "semantic_key": "",
+      "page": 1,
+      "kind": "multiline",
+      "box": {
+        "x": 0.0638655,
+        "y": 0.4049881,
+        "width": 0.8722689,
+        "height": 0.0748219
+      },
+      "font_size": 11,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "s_p1_04",
+      "label": "ФИО консультанта; телефон и электронная почта при наличии",
+      "semantic_key": "",
+      "page": 1,
+      "kind": "multiline",
+      "box": {
+        "x": 0.0638655,
+        "y": 0.5,
+        "width": 0.8722689,
+        "height": 0.0748219
+      },
+      "font_size": 11,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "s_p1_05",
+      "label": "Подпись врача",
+      "semantic_key": "",
+      "page": 1,
+      "kind": "protected",
+      "box": {
+        "x": 0.0638655,
+        "y": 0.5950119,
+        "width": 0.8722689,
+        "height": 0.0748219
+      },
+      "font_size": 11,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "s_p1_06",
+      "label": "Подпись консультанта (при наличии)",
+      "semantic_key": "",
+      "page": 1,
+      "kind": "protected",
+      "box": {
+        "x": 0.0638655,
+        "y": 0.6900238,
+        "width": 0.8722689,
+        "height": 0.0748219
+      },
+      "font_size": 11,
+      "max_length": 240,
+      "required": false
+    }
+  ]
+}

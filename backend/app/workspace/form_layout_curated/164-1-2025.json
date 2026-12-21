@@ -1,0 +1,326 @@
+{
+  "pdf_sha256": "e35d2b9b455dcc8dac6ed162dc7dae27e5bd59d2e5982f83da0efd54407d0f7b",
+  "revision": 1,
+  "fields": [
+    {
+      "id": "m_p0_000",
+      "label": "Название медицинской организации и адрес",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "text",
+      "box": {
+        "x": 0.1346154,
+        "y": 0.2885845,
+        "width": 0.3307692,
+        "height": 0.0146119
+      },
+      "font_size": 8.6,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_001",
+      "label": "ОГРН / ОГРНИП",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "text",
+      "box": {
+        "x": 0.1346154,
+        "y": 0.3077626,
+        "width": 0.3320513,
+        "height": 0.0127854
+      },
+      "font_size": 7.5,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_002",
+      "label": "Код формы по ОКУД",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "text",
+      "box": {
+        "x": 0.8141026,
+        "y": 0.1954338,
+        "width": 0.0820513,
+        "height": 0.0127854
+      },
+      "font_size": 7.5,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_003",
+      "label": "День выдачи",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "text",
+      "box": {
+        "x": 0.4012821,
+        "y": 0.4584475,
+        "width": 0.025641,
+        "height": 0.0118721
+      },
+      "font_size": 7.0,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_004",
+      "label": "Месяц выдачи",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "text",
+      "box": {
+        "x": 0.4474359,
+        "y": 0.4575342,
+        "width": 0.1461538,
+        "height": 0.0127854
+      },
+      "font_size": 7.5,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_005",
+      "label": "Год выдачи, две цифры",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "text",
+      "box": {
+        "x": 0.625641,
+        "y": 0.4575342,
+        "width": 0.0179487,
+        "height": 0.0136986
+      },
+      "font_size": 8.1,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_006",
+      "label": "Орган, куда представляется заключение",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "text",
+      "box": {
+        "x": 0.1397436,
+        "y": 0.5105023,
+        "width": 0.7961538,
+        "height": 0.0173516
+      },
+      "font_size": 10.2,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_007",
+      "label": "ФИО обследованного",
+      "semantic_key": "patient.full_name",
+      "page": 0,
+      "kind": "text",
+      "box": {
+        "x": 0.1397436,
+        "y": 0.5497717,
+        "width": 0.7961538,
+        "height": 0.0155251
+      },
+      "font_size": 9.2,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_008",
+      "label": "Пол",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "text",
+      "box": {
+        "x": 0.2115385,
+        "y": 0.5716895,
+        "width": 0.7269231,
+        "height": 0.0146119
+      },
+      "font_size": 8.6,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_009",
+      "label": "Дата рождения",
+      "semantic_key": "patient.birth_date",
+      "page": 0,
+      "kind": "date",
+      "box": {
+        "x": 0.3179487,
+        "y": 0.5908676,
+        "width": 0.6205128,
+        "height": 0.0146119
+      },
+      "font_size": 8.6,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_010",
+      "label": "Адрес регистрации или пребывания",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "text",
+      "box": {
+        "x": 0.1397436,
+        "y": 0.6255708,
+        "width": 0.7987179,
+        "height": 0.0182648
+      },
+      "font_size": 10.8,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "choice_p0_strike_1",
+      "label": "Зачеркнуть «наличие»",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "underline",
+      "box": {
+        "x": 0.3217949,
+        "y": 0.683105,
+        "width": 0.0871795,
+        "height": 0.0127854
+      },
+      "font_size": 7.5,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "choice_p0_strike_2",
+      "label": "Зачеркнуть «отсутствие»",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "underline",
+      "box": {
+        "x": 0.4346154,
+        "y": 0.683105,
+        "width": 0.1051282,
+        "height": 0.0127854
+      },
+      "font_size": 7.5,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_013",
+      "label": "ФИО председателя комиссии",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "text",
+      "box": {
+        "x": 0.2615385,
+        "y": 0.7981735,
+        "width": 0.3307692,
+        "height": 0.0173516
+      },
+      "font_size": 10.2,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_014",
+      "label": "Подпись председателя",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "protected",
+      "box": {
+        "x": 0.6051282,
+        "y": 0.7990868,
+        "width": 0.225641,
+        "height": 0.0164384
+      },
+      "font_size": 9.7,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_015",
+      "label": "Дата председателя",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "date",
+      "box": {
+        "x": 0.8423077,
+        "y": 0.7990868,
+        "width": 0.0987179,
+        "height": 0.0182648
+      },
+      "font_size": 10.8,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_016",
+      "label": "ФИО секретаря комиссии",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "text",
+      "box": {
+        "x": 0.4705128,
+        "y": 0.83379,
+        "width": 0.3115385,
+        "height": 0.0155251
+      },
+      "font_size": 9.2,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_017",
+      "label": "Подпись секретаря",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "protected",
+      "box": {
+        "x": 0.7923077,
+        "y": 0.8328767,
+        "width": 0.075641,
+        "height": 0.0164384
+      },
+      "font_size": 9.7,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_018",
+      "label": "Дата секретаря",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "date",
+      "box": {
+        "x": 0.874359,
+        "y": 0.8328767,
+        "width": 0.0653846,
+        "height": 0.0164384
+      },
+      "font_size": 9.7,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_019",
+      "label": "Печать медицинской организации",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "protected",
+      "box": {
+        "x": 0.7064103,
+        "y": 0.8621005,
+        "width": 0.2358974,
+        "height": 0.0538813
+      },
+      "font_size": 11,
+      "max_length": 240,
+      "required": false
+    }
+  ]
+}

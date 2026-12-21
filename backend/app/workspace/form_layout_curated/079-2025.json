@@ -1,6 +1,6 @@
 {
   "pdf_sha256": "363c93697d53733f8ed2f172b22b260a59d70b9e3c0bc0d87a59b7a00957621d",
-  "revision": 3,
+  "revision": 4,
   "fields": [
     {
       "id": "auto_p0_133_430",
@@ -1204,7 +1204,7 @@
     },
     {
       "id": "auto_p1_101_1010",
-      "label": "Подпись и реквизиты врача",
+      "label": "Должность, специальность и ФИО врача",
       "semantic_key": "",
       "page": 1,
       "box": {
@@ -1213,9 +1213,9 @@
         "width": 0.815217,
         "height": 0.013056
       },
-      "kind": "protected",
+      "kind": "text",
       "font_size": 7.9,
-      "max_length": 1000,
+      "max_length": 160,
       "required": false
     },
     {
@@ -1236,7 +1236,7 @@
     },
     {
       "id": "auto_p1_100_1170",
-      "label": "Подпись и реквизиты руководителя",
+      "label": "ФИО руководителя медицинской организации",
       "semantic_key": "",
       "page": 1,
       "box": {
@@ -1245,9 +1245,9 @@
         "width": 0.814381,
         "height": 0.013056
       },
-      "kind": "protected",
+      "kind": "text",
       "font_size": 7.9,
-      "max_length": 1000,
+      "max_length": 160,
       "required": false
     },
     {

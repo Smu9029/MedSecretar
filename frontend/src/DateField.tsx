@@ -62,7 +62,13 @@ export function DateField({
       if (!root.current?.contains(e.target as Node)) setOpen(false);
     };
     document.addEventListener("pointerdown", outside);
-    return () => document.removeEventListener("pointerdown", outside);
+    const frame = requestAnimationFrame(() => {
+      root.current?.querySelector(".date-calendar")?.scrollIntoView({ block: "nearest" });
+    });
+    return () => {
+      cancelAnimationFrame(frame);
+      document.removeEventListener("pointerdown", outside);
+    };
   }, [open]);
   const choose = (v: string) => {
     setText(display(v));
@@ -78,6 +84,7 @@ export function DateField({
   return (
     <div
       className="field date-field"
+      data-popover-open={open}
       ref={root}
       onKeyDown={(e) => {
         if (e.key === "Escape" && open) {

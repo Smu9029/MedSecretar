@@ -17,6 +17,7 @@ from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 from . import account
+from .patient_details import PatientDetails, attach_details, save_details
 from .scenarios import SCENARIOS, FIELDS
 from .exports import render_docx, render_pdf, TITLES
 
@@ -61,6 +62,7 @@ def init():
             c.execute('INSERT INTO users VALUES(?,?,?,?)',(uid(),'doctor',salt,encode_password(password,salt)))
         c.execute("CREATE TABLE IF NOT EXISTS patient_flags(patient_id TEXT PRIMARY KEY REFERENCES patients(id) ON DELETE CASCADE, archived INTEGER NOT NULL DEFAULT 0, tracked INTEGER NOT NULL DEFAULT 0)")
         c.execute('CREATE TABLE IF NOT EXISTS encounter_patient_drafts(patient_id TEXT PRIMARY KEY REFERENCES patients(id) ON DELETE CASCADE)')
+        c.execute("CREATE TABLE IF NOT EXISTS patient_document_details(patient_id TEXT PRIMARY KEY REFERENCES patients(id) ON DELETE CASCADE, payload TEXT NOT NULL)")
         account.migrate(c)
         # Normalize only the unchanged note supplied with older example records.
         c.execute("UPDATE patients SET note=? WHERE demo=1 AND note=?", ('Вымышленный пациент', 'Вымышленный пациент · демо'))
@@ -138,23 +140,28 @@ def password_change(body:PasswordChange,request:Request,response:Response,user=D
     return {'ok':True}
 
 def get_patient(c,id):
-    row=c.execute('SELECT p.*, coalesce(f.archived,0) AS archived, coalesce(f.tracked,0) AS tracked FROM patients p LEFT JOIN patient_flags f ON f.patient_id=p.id WHERE p.id=?',(id,)).fetchone()
+    row=c.execute('SELECT p.*, pd.payload AS details_json, coalesce(f.archived,0) AS archived, coalesce(f.tracked,0) AS tracked FROM patients p LEFT JOIN patient_flags f ON f.patient_id=p.id LEFT JOIN patient_document_details pd ON pd.patient_id=p.id WHERE p.id=?',(id,)).fetchone()
     if not row:raise HTTPException(404,'Пациент не найден')
     patient = dict(row)
     patient['provisional'] = bool(c.execute('SELECT 1 FROM encounter_patient_drafts WHERE patient_id=?', (id,)).fetchone())
-    return patient
+    return attach_details(patient)
 def get_encounter(c,id):
     row=c.execute('SELECT * FROM encounters WHERE id=?',(id,)).fetchone()
     if not row:raise HTTPException(404,'Приём не найден')
     e=dict(row)
     for key in ['transcript','card','analysis']:e[key]=json.loads(e[key]) if e[key] else None
+    e['card']={**empty_card(), **(e['card'] or {})}
     return e
 def empty_card():return {k:{'value':'','status':'missing','source':None} for k in FIELDS}
 def encounter_detail(c,id):
     e=get_encounter(c,id);e['patient']=get_patient(c,e['patient_id']);e['attachments']=[dict(r) for r in c.execute('SELECT * FROM attachments WHERE encounter_id=? ORDER BY created DESC',(id,))]
     e['documents']=[{k:r[k] for k in ['id','encounter_id','type','title','version','status','created']} for r in c.execute('SELECT * FROM documents WHERE encounter_id=? ORDER BY created DESC',(id,))]
     e['analysis_stale']=bool(e['analysis'] and e['analysis']['input_version']!=e['input_version']);return e
-class PatientBody(BaseModel):name:str=Field(min_length=1,max_length=150);birth_date:str=Field(default='',max_length=10);note:str=Field(default='',max_length=2000)
+class PatientBody(BaseModel):
+    name: str = Field(min_length=1,max_length=150)
+    birth_date: str = Field(default='',max_length=10)
+    note: str = Field(default='',max_length=2000)
+    document_details: PatientDetails | None = None
 def validate_patient(body):
     if not body.name.strip():raise HTTPException(422,'Укажите имя пациента')
     if body.birth_date:
@@ -162,15 +169,19 @@ def validate_patient(body):
         except ValueError:raise HTTPException(422,'Некорректная дата рождения')
 @app.get('/api/patients')
 def patients(user=Depends(require_user)):
+    # Do not put identifiers or addresses into the general search/list response.
     with db() as c:return [dict(r) for r in c.execute('SELECT p.*, coalesce(f.archived,0) AS archived, coalesce(f.tracked,0) AS tracked, (SELECT count(*) FROM encounters e WHERE e.patient_id=p.id) as encounters_count FROM patients p LEFT JOIN patient_flags f ON f.patient_id=p.id WHERE NOT EXISTS (SELECT 1 FROM encounter_patient_drafts d WHERE d.patient_id=p.id) ORDER BY p.created DESC')]
+@app.get('/api/patients/{id}/document-details')
+def patient_doc_details(id:str,user=Depends(require_user)):
+    with db() as c:return get_patient(c,id)['document_details']
 @app.post('/api/patients')
 def create_patient(body:PatientBody,user=Depends(require_user)):
     validate_patient(body);id=uid()
-    with db() as c:c.execute('INSERT INTO patients VALUES(?,?,?,?,?,?)',(id,body.name.strip(),body.birth_date,body.note,0,now()));audit(c,'patient_created',id);return get_patient(c,id)
+    with db() as c:c.execute('INSERT INTO patients VALUES(?,?,?,?,?,?)',(id,body.name.strip(),body.birth_date,body.note,0,now()));save_details(c,id,body.document_details);audit(c,'patient_created',id);return get_patient(c,id)
 @app.put('/api/patients/{id}')
 def update_patient(id:str,body:PatientBody,user=Depends(require_user)):
     validate_patient(body)
-    with db() as c:get_patient(c,id);c.execute('UPDATE patients SET name=?,birth_date=?,note=? WHERE id=?',(body.name.strip(),body.birth_date,body.note,id));c.execute('DELETE FROM encounter_patient_drafts WHERE patient_id=?',(id,));audit(c,'patient_updated',id);return get_patient(c,id)
+    with db() as c:get_patient(c,id);c.execute('UPDATE patients SET name=?,birth_date=?,note=? WHERE id=?',(body.name.strip(),body.birth_date,body.note,id));c.execute('DELETE FROM encounter_patient_drafts WHERE patient_id=?',(id,));save_details(c,id,body.document_details);audit(c,'patient_updated',id);return get_patient(c,id)
 class PatientFlags(BaseModel):
     archived: bool | None = None
     tracked: bool | None = None
@@ -221,11 +232,13 @@ def create_encounter(body:EncounterBody,user=Depends(require_user)):
                 p = body.patient
                 c.execute('UPDATE patients SET name=?,birth_date=?,note=? WHERE id=?', (p.name.strip(),p.birth_date,p.note,patient_id))
                 c.execute('DELETE FROM encounter_patient_drafts WHERE patient_id=?', (patient_id,))
+                save_details(c,patient_id,p.document_details)
                 audit(c,'patient_updated',patient_id)
         else:
             p = body.patient
             patient_id = uid()
             c.execute('INSERT INTO patients VALUES(?,?,?,?,?,?)',(patient_id,p.name.strip(),p.birth_date,p.note,0,now()))
+            save_details(c,patient_id,p.document_details)
             if body.new_patient:
                 c.execute('INSERT INTO encounter_patient_drafts VALUES(?)', (patient_id,))
             audit(c,'patient_created',patient_id)
@@ -242,6 +255,11 @@ def set_encounter_patient(id:str,body:EncounterPatientBody,user=Depends(require_
         target = get_patient(c,body.patient_id)
         if target['provisional']:
             raise HTTPException(422, 'Сначала заполните сведения пациента')
+        if old['id']!=target['id']:
+            # Preserve the original subject for old drafts before reassignment.
+            c.execute('''UPDATE form_drafts SET payload=json_set(payload,'$.patient_id',?)
+                         WHERE encounter_id=? AND json_extract(payload,'$.patient_id') IS NULL''',
+                      (old['id'],id))
         c.execute('UPDATE encounters SET patient_id=? WHERE id=?', (body.patient_id,id))
         if old['provisional'] and not c.execute('SELECT 1 FROM encounters WHERE patient_id=?', (old['id'],)).fetchone():
             c.execute('DELETE FROM patients WHERE id=?', (old['id'],))
@@ -349,7 +367,7 @@ def job_status(id:str,user=Depends(require_user)):
                 s=next(s for s in SCENARIOS if s['id']==j['scenario_id']);e=get_encounter(c,j['encounter_id'])
                 result={'mode':'mock','provider':'prepared-scenarios-v1','input_version':j['input_version'],'summary':s['summary'],'suggestions':s['suggestions'],'missing':s['missing'],'translation':s['translation'],'card':{k:{'value':v,'status':'conflict' if 'Противоречие' in v else 'mock','source':source} for k,v,source in zip(FIELDS,s['values'],s['sources'])}}
                 # Preserve every manually edited/confirmed field; keep raw result independently.
-                merged={k:(e['card'][k] if e['card'][k]['status'] in ['manual','confirmed'] else result['card'][k]) for k in FIELDS}
+                merged={k:(e['card'][k] if e['card'][k]['status'] in ['manual','confirmed'] else result['card'].get(k,e['card'][k])) for k in FIELDS}
                 c.execute('UPDATE encounters SET analysis=?,card=? WHERE id=?',(dump(result),dump(merged),j['encounter_id']));j['result']=dump(result);audit(c,'processing_completed',id)
             c.execute('UPDATE jobs SET status=?,result=? WHERE id=?',(j['status'],j['result'],id))
         j['result']=json.loads(j['result']) if j['result'] else None;return j
@@ -382,14 +400,32 @@ def attachment_delete(id:str,user=Depends(require_user)):
         c.execute('DELETE FROM attachments WHERE id=?',(id,));audit(c,'attachment_deleted',id)
     (FILES/id).unlink(missing_ok=True);return {'ok':True}
 
-class DocumentBody(BaseModel):type:str;language:str='ru';study:str=Field(default='',max_length=2000);reason:str=Field(default='',max_length=4000);notes:str=Field(default='',max_length=10000)
+class DocumentBody(BaseModel):
+    type:str
+    language:str='ru'
+    study:str=Field(default='',max_length=2000)
+    reason:str=Field(default='',max_length=4000)
+    notes:str=Field(default='',max_length=10000)
+    from_conversation:bool=False
+    expected_input_version:int|None=Field(default=None,ge=1)
 @app.post('/api/encounters/{id}/documents')
 def create_document(id:str,body:DocumentBody,user=Depends(require_user)):
     if body.type not in TITLES or body.language not in ['ru','en']:raise HTTPException(422,'Неизвестный шаблон или язык')
     with db() as c:
         e=get_encounter(c,id);p=get_patient(c,e['patient_id']);profile=json.loads(c.execute("SELECT value FROM settings WHERE key='profile'").fetchone()['value'])
         version=c.execute('SELECT COALESCE(MAX(version),0)+1 FROM documents WHERE encounter_id=? AND type=?',(id,body.type)).fetchone()[0]
-        docid=uid();snapshot={'patient':p,'profile':profile,'fields':e['card'],'date':e['date'],'type':body.type,'language':body.language,'study':body.study,'reason':body.reason,'notes':'\n\n'.join(part for part in [e['notes'],body.notes] if part),'version_label':f'v{version} · {docid[:8]}','input_version':e['input_version']}
+        fields=e['card']
+        if body.from_conversation:
+            if body.expected_input_version!=e['input_version']:
+                raise HTTPException(409,'Приём изменился. Обновите документ.')
+            if body.type=='protocol':
+                from .visit_form_fill import pending_clinical
+                fields={**fields}
+                for key,value in pending_clinical(e).items():
+                    if key not in FIELDS or len(value['value'])>10000:continue
+                    fields[key]={'value':value['value'],'status':'proposed','source':None,'evidence':value['evidence']}
+        p.pop('document_details',None)  # Administrative identifiers are not part of a visit protocol.
+        docid=uid();snapshot={'patient':p,'profile':profile,'fields':fields,'date':e['date'],'type':body.type,'language':body.language,'study':body.study,'reason':body.reason,'notes':'\n\n'.join(part for part in [e['notes'],body.notes] if part),'version_label':f'v{version} · {docid[:8]}','input_version':e['input_version']}
         c.execute('INSERT INTO documents VALUES(?,?,?,?,?,?,?,?)',(docid,id,body.type,TITLES[body.type],version,'draft',dump(snapshot),now()));audit(c,'document_created',docid)
         return {'id':docid}
 def get_document(c,id):
@@ -432,6 +468,7 @@ class ProfileBody(BaseModel):
     email:str=Field(default='',max_length=200)
     phone:str=Field(default='',max_length=50)
     clinic_address:str=Field(default='',max_length=300)
+    clinic_ogrn:str=Field(default='',pattern=r'^(?:[0-9]{13}|[0-9]{15})?$')
     signature_text:str=Field(default='',max_length=300)
     about:str=Field(default='',max_length=1500)
 @app.get('/api/profile')
@@ -488,5 +525,5 @@ from . import proposals
 proposals.install(app,db,require_user,get_encounter,get_patient,get_document,audit,uid,now)
 
 from . import form_filling
-form_filling.install(app,db,require_user,audit,uid,now)
+form_filling.install(app,db,require_user,audit,uid,now,get_encounter,get_patient)
 

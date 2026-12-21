@@ -1,0 +1,502 @@
+{
+  "pdf_sha256": "4c8f7e9627bb900b712a18e034239e7dd203a6fa59c15b5d6c5da3c8f833c258",
+  "revision": 1,
+  "fields": [
+    {
+      "id": "m_p0_000",
+      "label": "Наименование организации и адрес",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "text",
+      "box": {
+        "x": 0.1051282,
+        "y": 0.2894737,
+        "width": 0.4102564,
+        "height": 0.0117967
+      },
+      "font_size": 7.0,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_001",
+      "label": "ОГРН или ОГРНИП",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "text",
+      "box": {
+        "x": 0.1051282,
+        "y": 0.3049002,
+        "width": 0.4115385,
+        "height": 0.0108893
+      },
+      "font_size": 6.4,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_002",
+      "label": "Регистрационный номер лицензии",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "text",
+      "box": {
+        "x": 0.1038462,
+        "y": 0.3448276,
+        "width": 0.4141026,
+        "height": 0.0117967
+      },
+      "font_size": 7.0,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_003",
+      "label": "Дата лицензии",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "date",
+      "box": {
+        "x": 0.1038462,
+        "y": 0.3602541,
+        "width": 0.4141026,
+        "height": 0.0108893
+      },
+      "font_size": 6.4,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_004",
+      "label": "Серия",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "text",
+      "box": {
+        "x": 0.5461538,
+        "y": 0.4056261,
+        "width": 0.0987179,
+        "height": 0.0117967
+      },
+      "font_size": 7.0,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_005",
+      "label": "Номер",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "text",
+      "box": {
+        "x": 0.6846154,
+        "y": 0.4065336,
+        "width": 0.1794872,
+        "height": 0.0136116
+      },
+      "font_size": 8.0,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_006",
+      "label": "ФИО освидетельствуемого",
+      "semantic_key": "patient.full_name",
+      "page": 0,
+      "kind": "text",
+      "box": {
+        "x": 0.7487179,
+        "y": 0.5027223,
+        "width": 0.1974359,
+        "height": 0.0172414
+      },
+      "font_size": 10.2,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_007",
+      "label": "ФИО (продолжение)",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "text",
+      "box": {
+        "x": 0.1051282,
+        "y": 0.5208711,
+        "width": 0.8423077,
+        "height": 0.0145191
+      },
+      "font_size": 8.6,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_008",
+      "label": "День рождения",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "text",
+      "box": {
+        "x": 0.5205128,
+        "y": 0.5462795,
+        "width": 0.0589744,
+        "height": 0.0108893
+      },
+      "font_size": 6.4,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_009",
+      "label": "Месяц рождения",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "text",
+      "box": {
+        "x": 0.6012821,
+        "y": 0.5453721,
+        "width": 0.2205128,
+        "height": 0.0136116
+      },
+      "font_size": 8.0,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_010",
+      "label": "Год рождения",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "text",
+      "box": {
+        "x": 0.8294872,
+        "y": 0.5453721,
+        "width": 0.1,
+        "height": 0.0145191
+      },
+      "font_size": 8.6,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_011",
+      "label": "СНИЛС",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "text",
+      "box": {
+        "x": 0.1064103,
+        "y": 0.5798548,
+        "width": 0.8410256,
+        "height": 0.0145191
+      },
+      "font_size": 8.6,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_012",
+      "label": "Регион регистрации",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "text",
+      "box": {
+        "x": 0.7,
+        "y": 0.6215971,
+        "width": 0.2474359,
+        "height": 0.0145191
+      },
+      "font_size": 8.6,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_013",
+      "label": "Район регистрации",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "text",
+      "box": {
+        "x": 0.1782051,
+        "y": 0.637931,
+        "width": 0.7679487,
+        "height": 0.0136116
+      },
+      "font_size": 8.0,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_014",
+      "label": "Населённый пункт",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "text",
+      "box": {
+        "x": 0.3653846,
+        "y": 0.6569873,
+        "width": 0.5820513,
+        "height": 0.0145191
+      },
+      "font_size": 8.6,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_015",
+      "label": "Улица",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "text",
+      "box": {
+        "x": 0.1679487,
+        "y": 0.6760436,
+        "width": 0.475641,
+        "height": 0.0145191
+      },
+      "font_size": 8.6,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_016",
+      "label": "Дом",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "text",
+      "box": {
+        "x": 0.7076923,
+        "y": 0.6760436,
+        "width": 0.2397436,
+        "height": 0.0163339
+      },
+      "font_size": 9.6,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_017",
+      "label": "Корпус",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "text",
+      "box": {
+        "x": 0.2923077,
+        "y": 0.6960073,
+        "width": 0.2064103,
+        "height": 0.0136116
+      },
+      "font_size": 8.0,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_018",
+      "label": "Квартира",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "text",
+      "box": {
+        "x": 0.6192308,
+        "y": 0.6960073,
+        "width": 0.3282051,
+        "height": 0.0163339
+      },
+      "font_size": 9.6,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "choice_p0_contra_1",
+      "label": "Наличие противопоказаний",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "underline",
+      "box": {
+        "x": 0.1602564,
+        "y": 0.7332123,
+        "width": 0.0833333,
+        "height": 0.0154265
+      },
+      "font_size": 9.1,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "choice_p0_contra_2",
+      "label": "Отсутствие противопоказаний",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "underline",
+      "box": {
+        "x": 0.2589744,
+        "y": 0.7341198,
+        "width": 0.1141026,
+        "height": 0.0154265
+      },
+      "font_size": 9.1,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "choice_p0_limits_1",
+      "label": "Наличие ограничений",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "underline",
+      "box": {
+        "x": 0.1615385,
+        "y": 0.7722323,
+        "width": 0.0782051,
+        "height": 0.0145191
+      },
+      "font_size": 8.6,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "choice_p0_limits_2",
+      "label": "Отсутствие ограничений",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "underline",
+      "box": {
+        "x": 0.2692308,
+        "y": 0.7722323,
+        "width": 0.1128205,
+        "height": 0.0154265
+      },
+      "font_size": 9.1,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "choice_p1_return_1",
+      "label": "Возврат удостоверения: да",
+      "semantic_key": "",
+      "page": 1,
+      "kind": "underline",
+      "box": {
+        "x": 0.3346154,
+        "y": 0.0825023,
+        "width": 0.0192308,
+        "height": 0.0135993
+      },
+      "font_size": 8.0,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "choice_p1_return_2",
+      "label": "Возврат удостоверения: нет",
+      "semantic_key": "",
+      "page": 1,
+      "kind": "underline",
+      "box": {
+        "x": 0.3679487,
+        "y": 0.0825023,
+        "width": 0.0294872,
+        "height": 0.0135993
+      },
+      "font_size": 8.0,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p1_002",
+      "label": "День выдачи",
+      "semantic_key": "",
+      "page": 1,
+      "kind": "text",
+      "box": {
+        "x": 0.5576923,
+        "y": 0.1006346,
+        "width": 0.0538462,
+        "height": 0.0154125
+      },
+      "font_size": 9.1,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p1_003",
+      "label": "Месяц выдачи",
+      "semantic_key": "",
+      "page": 1,
+      "kind": "text",
+      "box": {
+        "x": 0.6358974,
+        "y": 0.1015413,
+        "width": 0.2051282,
+        "height": 0.0154125
+      },
+      "font_size": 9.1,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p1_004",
+      "label": "Год выдачи",
+      "semantic_key": "",
+      "page": 1,
+      "kind": "text",
+      "box": {
+        "x": 0.8525641,
+        "y": 0.1015413,
+        "width": 0.0910256,
+        "height": 0.0163191
+      },
+      "font_size": 9.6,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p1_005",
+      "label": "ФИО врача",
+      "semantic_key": "doctor.name",
+      "page": 1,
+      "kind": "text",
+      "box": {
+        "x": 0.2397436,
+        "y": 0.1350861,
+        "width": 0.4448718,
+        "height": 0.0181324
+      },
+      "font_size": 10.7,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p1_006",
+      "label": "Подпись врача",
+      "semantic_key": "",
+      "page": 1,
+      "kind": "protected",
+      "box": {
+        "x": 0.6987179,
+        "y": 0.1359927,
+        "width": 0.2487179,
+        "height": 0.0208522
+      },
+      "font_size": 11,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p1_007",
+      "label": "Печать медицинской организации",
+      "semantic_key": "",
+      "page": 1,
+      "kind": "protected",
+      "box": {
+        "x": 0.1089744,
+        "y": 0.2121487,
+        "width": 0.2846154,
+        "height": 0.0897552
+      },
+      "font_size": 11,
+      "max_length": 240,
+      "required": false
+    }
+  ]
+}

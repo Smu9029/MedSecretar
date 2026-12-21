@@ -4,7 +4,7 @@ import type { PDFOverlay } from "./PDFPreview";
 export type PaperMetric = [baselinePoints: number, fontPoints: number, xPoints?: number | null, strokeEm?: number, minWidthScale?: number];
 
 export function paperText(field: PDFOverlay) {
-  const value = String(field.value ?? "");
+  const value = String(field.value ?? field.suggestedValue ?? "");
   return field.kind === "date" && /^\d{4}-\d{2}-\d{2}$/.test(value)
     ? value.split("-").reverse().join(".")
     : value;

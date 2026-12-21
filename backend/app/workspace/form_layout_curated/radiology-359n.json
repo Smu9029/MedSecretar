@@ -1,0 +1,374 @@
+{
+  "pdf_sha256": "65dfd3cdafbecc22d3abae4583cc246a867a16ef172cc0db8b061c2c0d91f36c",
+  "revision": 1,
+  "fields": [
+    {
+      "id": "m_p0_000",
+      "label": "Медицинская организация: наименование и адрес",
+      "semantic_key": "clinic.contact",
+      "page": 0,
+      "kind": "text",
+      "box": {
+        "x": 0.0884615,
+        "y": 0.3925657,
+        "width": 0.8564103,
+        "height": 0.0163191
+      },
+      "font_size": 9.6,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_001",
+      "label": "Дата и время проведения",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "text",
+      "box": {
+        "x": 0.3782051,
+        "y": 0.4415231,
+        "width": 0.5666667,
+        "height": 0.0417044
+      },
+      "font_size": 11,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_002",
+      "label": "Фамилия пациента",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "text",
+      "box": {
+        "x": 0.3782051,
+        "y": 0.5158658,
+        "width": 0.5666667,
+        "height": 0.0244787
+      },
+      "font_size": 11,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_003",
+      "label": "Имя пациента",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "text",
+      "box": {
+        "x": 0.3782051,
+        "y": 0.5448776,
+        "width": 0.5666667,
+        "height": 0.0244787
+      },
+      "font_size": 11,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_004",
+      "label": "Отчество пациента (при наличии)",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "text",
+      "box": {
+        "x": 0.3782051,
+        "y": 0.574796,
+        "width": 0.5666667,
+        "height": 0.0398912
+      },
+      "font_size": 11,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_005",
+      "label": "Пол пациента (М/Ж)",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "text",
+      "box": {
+        "x": 0.3782051,
+        "y": 0.6201269,
+        "width": 0.5666667,
+        "height": 0.0235721
+      },
+      "font_size": 11,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_006",
+      "label": "Дата рождения (ДД/ММ/ГГГГ)",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "text",
+      "box": {
+        "x": 0.3782051,
+        "y": 0.6491387,
+        "width": 0.5666667,
+        "height": 0.0398912
+      },
+      "font_size": 11,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_007",
+      "label": "Номер медицинской карты",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "text",
+      "box": {
+        "x": 0.3782051,
+        "y": 0.6944696,
+        "width": 0.5666667,
+        "height": 0.0398912
+      },
+      "font_size": 11,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_008",
+      "label": "Цель исследования",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "text",
+      "box": {
+        "x": 0.3782051,
+        "y": 0.7688123,
+        "width": 0.5666667,
+        "height": 0.0244787
+      },
+      "font_size": 11,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_009",
+      "label": "Причина обращения или диагноз (МКБ)",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "multiline",
+      "box": {
+        "x": 0.3782051,
+        "y": 0.7987307,
+        "width": 0.5666667,
+        "height": 0.1214869
+      },
+      "font_size": 11,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "m_p1_000",
+      "label": "Вид исследования",
+      "semantic_key": "",
+      "page": 1,
+      "kind": "multiline",
+      "box": {
+        "x": 0.3948718,
+        "y": 0.0950226,
+        "width": 0.5423077,
+        "height": 0.039819
+      },
+      "font_size": 11,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "m_p1_001",
+      "label": "Анатомическая область",
+      "semantic_key": "",
+      "page": 1,
+      "kind": "multiline",
+      "box": {
+        "x": 0.3948718,
+        "y": 0.1393665,
+        "width": 0.5423077,
+        "height": 0.038914
+      },
+      "font_size": 11,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "m_p1_002",
+      "label": "Оборудование",
+      "semantic_key": "",
+      "page": 1,
+      "kind": "multiline",
+      "box": {
+        "x": 0.3948718,
+        "y": 0.2108597,
+        "width": 0.5423077,
+        "height": 0.038914
+      },
+      "font_size": 11,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "m_p1_003",
+      "label": "Технические особенности и ограничения",
+      "semantic_key": "",
+      "page": 1,
+      "kind": "multiline",
+      "box": {
+        "x": 0.3948718,
+        "y": 0.2552036,
+        "width": 0.5423077,
+        "height": 0.0542986
+      },
+      "font_size": 11,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "m_p1_004",
+      "label": "Доза облучения, мЗв",
+      "semantic_key": "",
+      "page": 1,
+      "kind": "multiline",
+      "box": {
+        "x": 0.3948718,
+        "y": 0.3149321,
+        "width": 0.5423077,
+        "height": 0.1004525
+      },
+      "font_size": 11,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "m_p1_005",
+      "label": "Контрастный препарат, дозировка и способ введения",
+      "semantic_key": "",
+      "page": 1,
+      "kind": "multiline",
+      "box": {
+        "x": 0.3948718,
+        "y": 0.4226244,
+        "width": 0.5423077,
+        "height": 0.0687783
+      },
+      "font_size": 11,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "m_p1_006",
+      "label": "Препарат для фармакологической нагрузки, дозировка и способ введения",
+      "semantic_key": "",
+      "page": 1,
+      "kind": "multiline",
+      "box": {
+        "x": 0.3948718,
+        "y": 0.4977376,
+        "width": 0.5423077,
+        "height": 0.0832579
+      },
+      "font_size": 11,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "m_p1_007",
+      "label": "Описание результатов",
+      "semantic_key": "",
+      "page": 1,
+      "kind": "multiline",
+      "box": {
+        "x": 0.1153846,
+        "y": 0.6144796,
+        "width": 0.8205128,
+        "height": 0.0226244
+      },
+      "font_size": 11,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "m_p1_008",
+      "label": "Заключение рентгенолога",
+      "semantic_key": "",
+      "page": 1,
+      "kind": "multiline",
+      "box": {
+        "x": 0.1153846,
+        "y": 0.6723982,
+        "width": 0.8205128,
+        "height": 0.0208145
+      },
+      "font_size": 11,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "m_p1_009",
+      "label": "Рекомендации по обследованию",
+      "semantic_key": "",
+      "page": 1,
+      "kind": "multiline",
+      "box": {
+        "x": 0.1153846,
+        "y": 0.7294118,
+        "width": 0.8205128,
+        "height": 0.0199095
+      },
+      "font_size": 11,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "m_p1_010",
+      "label": "Дата и время оформления",
+      "semantic_key": "",
+      "page": 1,
+      "kind": "text",
+      "box": {
+        "x": 0.1166667,
+        "y": 0.8289593,
+        "width": 0.2641026,
+        "height": 0.0226244
+      },
+      "font_size": 11,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p1_011",
+      "label": "ФИО медицинского работника",
+      "semantic_key": "",
+      "page": 1,
+      "kind": "text",
+      "box": {
+        "x": 0.3923077,
+        "y": 0.8298643,
+        "width": 0.2692308,
+        "height": 0.0217195
+      },
+      "font_size": 11,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p1_012",
+      "label": "Подпись медицинского работника",
+      "semantic_key": "",
+      "page": 1,
+      "kind": "protected",
+      "box": {
+        "x": 0.6730769,
+        "y": 0.8307692,
+        "width": 0.2602564,
+        "height": 0.0208145
+      },
+      "font_size": 11,
+      "max_length": 240,
+      "required": false
+    }
+  ]
+}

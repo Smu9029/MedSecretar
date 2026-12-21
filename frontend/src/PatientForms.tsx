@@ -1,9 +1,11 @@
+import { api } from "./api";
 import { DateField, localDate } from "./DateField";
 import { L, tr } from "./i18n";
 import { Users } from "./WorkspaceIcons";
 import { matchesPatient } from "./patient-search";
 import { useEffect, useId, useRef, useState } from "react";
 
+import { PatientDocumentDetails, type PatientDocDetails } from "./PatientDocumentDetails";
 import type { Patient } from "./domain";
 import { Button, Modal } from "./ui";
 export type PatientDestination = "active" | "tracked" | "archive";
@@ -30,6 +32,17 @@ export function PatientModal({
   const [name, setName] = useState(patient?.name || ""),
     [birth, setBirth] = useState(patient?.birth_date || ""),
     [note, setNote] = useState(patient?.note || "");
+  const [savedDetails, setSavedDetails] = useState<PatientDocDetails | undefined>(patient ? patient.document_details : {});
+  const [details, setDetails] = useState<PatientDocDetails>(patient?.document_details || {});
+  const [detailsError, setDetailsError] = useState("");
+  useEffect(() => {
+    if (!patient?.id || patient.document_details) return;
+    let live = true;
+    api<PatientDocDetails>(`/patients/${patient.id}/document-details`)
+      .then(data => { if (live) { setSavedDetails(data); setDetails(data); } })
+      .catch(error => { if (live) setDetailsError(String(error.message || error)); });
+    return () => { live = false; };
+  }, [patient?.id, patient?.document_details]);
   const [birthText, setBirthText] = useState(
     (patient?.birth_date || "").split("-").reverse().join("."),
   );
@@ -53,6 +66,7 @@ export function PatientModal({
     birth !== (patient?.birth_date || "") ||
     birthText !== (patient?.birth_date || "").split("-").reverse().join(".") ||
     note !== (patient?.note || "") ||
+    JSON.stringify(details) !== JSON.stringify(savedDetails || {}) ||
     !!selected;
   function requestClose() {
     if (busy) return;
@@ -60,8 +74,10 @@ export function PatientModal({
     else if (dirty) setConfirmClose(true);
     else close();
   }
+  const lastField = useRef<HTMLElement | null>(null);
   useEffect(() => {
     if (confirmClose) keepEditing.current?.focus();
+    else lastField.current?.focus();
   }, [confirmClose]);
   useEffect(() => {
     if (!dirty) return;
@@ -77,6 +93,7 @@ export function PatientModal({
       title={patient ? tr("Редактировать пациента") : tr("Добавить пациента")}
       onClose={requestClose}
       className="patient-modal"
+      dismissDisabled={busy}
     >
       {confirmClose && (
         <section
@@ -102,15 +119,19 @@ export function PatientModal({
       )}
       <form
         key="patient-form"
+        onFocus={(event) => {
+          if (event.target.matches("input,textarea,select,summary")) lastField.current = event.target;
+        }}
         hidden={confirmClose}
         inert={confirmClose}
         onSubmit={(e) => {
           e.preventDefault();
           if (existingOpen && select) {
             if (selected) void select(selected);
-          } else void save({ name, birth_date: birth, note });
+          } else void save({ name, birth_date: birth, note, ...(savedDetails ? { document_details: details } : {}) });
         }}
       >
+        <div className="patient-form-scroll">
         {!patient && destination && onDestination && (
           <fieldset className="patient-destination">
             <legend>{tr("Добавить в список")}</legend>
@@ -262,7 +283,7 @@ export function PatientModal({
                 <input
                   required
                   maxLength={150}
-                  autoFocus
+                  data-initial-focus
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   placeholder={tr("Фамилия и имя")}
@@ -286,8 +307,11 @@ export function PatientModal({
                   placeholder={tr("Необязательные сведения")}
                 />
               </label>
+              {savedDetails && <PatientDocumentDetails name={name} birth={birth} value={details} onChange={setDetails} />}
+              {detailsError && <p role="alert">{detailsError}</p>}
             </fieldset>
           </div>
+        </div>
         </div>
         <div className="modal-actions">
           <Button onClick={requestClose} disabled={busy}>

@@ -1,3 +1,4 @@
+import { createPortal } from "react-dom";
 import { matchesPatient } from "./patient-search";
 import { PatientActions } from "./PatientActions";
 import { Count } from "./Count";
@@ -82,7 +83,7 @@ export default function App() {
     [modal, setModal] = useState<"patient" | "demo" | null>(null),
     [patientEdit, setPatientEdit] = useState<Patient | null>(null),
     [docOpen, setDocOpen] = useState<Doc | null>(null);
-  const [toast, setToast] = useState<{ text: string; error: boolean } | null>(
+  const [toast, setToast] = useState<{ text: string; error: boolean; dialog?: Element } | null>(
       null,
     ),
     [busy, setBusy] = useState(""),
@@ -101,7 +102,9 @@ export default function App() {
   );
   const t = (ru: string, en: string) => (lang === "ru" ? ru : en);
   function notify(text: string, error = false) {
-    setToast({ text, error });
+    // A native modal makes notifications outside it inert and obscures them.
+    const dialog = error ? Array.from(document.querySelectorAll("dialog:modal")).at(-1) : undefined;
+    setToast({ text, error, dialog });
   }
   useEffect(() => {
     if (toast) {
@@ -202,8 +205,7 @@ export default function App() {
     });
     const escape = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
-        setMenu(false);
-        document.querySelector<HTMLButtonElement>(".mobile-menu")?.focus();
+        closeNavigation();
       }
     };
     window.addEventListener("keydown", escape);
@@ -213,6 +215,10 @@ export default function App() {
       window.removeEventListener("keydown", escape);
     };
   }, [menu, smallScreen, page]);
+  function closeNavigation() {
+    setMenu(false);
+    requestAnimationFrame(() => document.querySelector<HTMLButtonElement>(".mobile-menu")?.focus());
+  }
   async function refresh() {
     const [p, v, d, pr, s] = await Promise.all([
       api<Patient[]>("/patients"),
@@ -521,7 +527,7 @@ export default function App() {
           aria-label={tr("Закрыть меню")}
           aria-hidden={!menu}
           tabIndex={menu ? 0 : -1}
-          onClick={() => setMenu(false)}
+          onClick={closeNavigation}
         />
         <main
           className={"main" + (page === "settings" ? " main-settings" : "")}
@@ -713,6 +719,7 @@ export default function App() {
                                               { patient_id: p.id },
                                             );
                                             setVisit(e);
+                                            history.pushState(null, "", "/app#visit/" + encodeURIComponent(e.id));
                                             setPage("visit");
                                             await refresh();
                                           })
@@ -976,9 +983,6 @@ export default function App() {
                   busy={busy}
                   notify={notify}
                   setDirty={setDirty}
-                  openDoc={async (id) =>
-                    setDocOpen(await api("/documents/" + id))
-                  }
                   lang={lang}
                   back={() => go("encounters")}
                   patientDeleted={() => {
@@ -1143,6 +1147,7 @@ export default function App() {
                       );
                       setVisit(e);
                       setDirty(false);
+                      history.pushState(null, "", "/app#visit/" + encodeURIComponent(e.id));
                       setPage("visit");
                       setModal(null);
                       await refresh();
@@ -1215,10 +1220,10 @@ export default function App() {
           />
         )}
         {confirm && (
-          <Modal title={confirm.title} onClose={() => setConfirm(null)}>
+          <Modal dismissDisabled={busy === "confirm"} title={confirm.title} onClose={() => setConfirm(null)}>
             <p className="modal-intro">{confirm.text}</p>
             <div className="modal-actions">
-              <Button onClick={() => setConfirm(null)}>
+              <Button disabled={busy === "confirm"} onClick={() => setConfirm(null)}>
                 <L text="Отмена" />
               </Button>
               <Button
@@ -1241,7 +1246,7 @@ export default function App() {
             </div>
           </Modal>
         )}
-        {toastNode}
+        {toast?.dialog?.isConnected ? createPortal(toastNode, toast.dialog) : toastNode}
       </div>
     );
   }

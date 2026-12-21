@@ -1,0 +1,262 @@
+{
+  "pdf_sha256": "acaac2dbbc5a20c8123f1ccf6e53c43ce1bcc5f2e1bfdf0935b12d3a1634bc3a",
+  "revision": 1,
+  "fields": [
+    {
+      "id": "orgstamp",
+      "label": "Штамп медицинской организации",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "protected",
+      "box": {
+        "x": 0.0638655,
+        "y": 0.0570071,
+        "width": 0.2806723,
+        "height": 0.0771971
+      },
+      "font_size": 11,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "clinic",
+      "label": "Медицинская организация",
+      "semantic_key": "clinic.name",
+      "page": 0,
+      "kind": "text",
+      "box": {
+        "x": 0.3865546,
+        "y": 0.0570071,
+        "width": 0.5512605,
+        "height": 0.0332542
+      },
+      "font_size": 11,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "clinicaddress",
+      "label": "Адрес медицинской организации",
+      "semantic_key": "clinic.address",
+      "page": 0,
+      "kind": "text",
+      "box": {
+        "x": 0.3865546,
+        "y": 0.1175772,
+        "width": 0.5512605,
+        "height": 0.0225653
+      },
+      "font_size": 11,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "number",
+      "label": "Номер справки",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "text",
+      "box": {
+        "x": 0.0638655,
+        "y": 0.2304038,
+        "width": 0.3058824,
+        "height": 0.0225653
+      },
+      "font_size": 11,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "issued",
+      "label": "Дата выдачи",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "date",
+      "box": {
+        "x": 0.4201681,
+        "y": 0.2304038,
+        "width": 0.5176471,
+        "height": 0.0225653
+      },
+      "font_size": 11,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "patient",
+      "label": "Фамилия, имя, отчество пациента (при наличии)",
+      "semantic_key": "patient.full_name",
+      "page": 0,
+      "kind": "text",
+      "box": {
+        "x": 0.0638655,
+        "y": 0.2897862,
+        "width": 0.8739496,
+        "height": 0.0308789
+      },
+      "font_size": 11,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "birth",
+      "label": "Дата рождения",
+      "semantic_key": "patient.birth_date",
+      "page": 0,
+      "kind": "date",
+      "box": {
+        "x": 0.0638655,
+        "y": 0.3562945,
+        "width": 0.3058824,
+        "height": 0.0213777
+      },
+      "font_size": 11,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "recipient",
+      "label": "Куда представляется (при необходимости)",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "text",
+      "box": {
+        "x": 0.4201681,
+        "y": 0.3562945,
+        "width": 0.5176471,
+        "height": 0.0213777
+      },
+      "font_size": 11,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "content0",
+      "label": "Дата связанного обследования или сдачи крови и её компонентов",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "multiline",
+      "box": {
+        "x": 0.0638655,
+        "y": 0.4204276,
+        "width": 0.8739496,
+        "height": 0.0700713
+      },
+      "font_size": 11,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "content1",
+      "label": "Основание и подтверждённый период освобождения от работы",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "multiline",
+      "box": {
+        "x": 0.0638655,
+        "y": 0.5166271,
+        "width": 0.8739496,
+        "height": 0.0700713
+      },
+      "font_size": 11,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "content2",
+      "label": "Дополнительные сведения по медицинской документации",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "multiline",
+      "box": {
+        "x": 0.0638655,
+        "y": 0.6128266,
+        "width": 0.8739496,
+        "height": 0.0700713
+      },
+      "font_size": 11,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "role",
+      "label": "Должность медицинского работника",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "text",
+      "box": {
+        "x": 0.0638655,
+        "y": 0.7458432,
+        "width": 0.3058824,
+        "height": 0.0213777
+      },
+      "font_size": 11,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "practitioner",
+      "label": "Фамилия, имя, отчество медицинского работника",
+      "semantic_key": "doctor.name",
+      "page": 0,
+      "kind": "text",
+      "box": {
+        "x": 0.4201681,
+        "y": 0.7458432,
+        "width": 0.5176471,
+        "height": 0.0213777
+      },
+      "font_size": 11,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "sign",
+      "label": "Подпись",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "protected",
+      "box": {
+        "x": 0.0638655,
+        "y": 0.8230404,
+        "width": 0.2420168,
+        "height": 0.0760095
+      },
+      "font_size": 11,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "personalseal",
+      "label": "Личная печать врача",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "protected",
+      "box": {
+        "x": 0.3680672,
+        "y": 0.8230404,
+        "width": 0.2285714,
+        "height": 0.0760095
+      },
+      "font_size": 11,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "orgseal",
+      "label": "Печать медицинской организации (при наличии)",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "protected",
+      "box": {
+        "x": 0.6151261,
+        "y": 0.8230404,
+        "width": 0.3260504,
+        "height": 0.0760095
+      },
+      "font_size": 11,
+      "max_length": 240,
+      "required": false
+    }
+  ]
+}

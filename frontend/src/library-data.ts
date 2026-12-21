@@ -3,6 +3,7 @@ export type Form = {
   id: string;
   code: string;
   title: string;
+  short_title?: string;
   category: string;
   description: string;
   aliases: string[];

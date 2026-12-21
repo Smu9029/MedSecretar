@@ -1,6 +1,5 @@
 import { VisitActions } from "./VisitActions";
 import { tr } from "./i18n";
-import { FileText } from "./WorkspaceIcons";
 import type { Visit } from "./domain";
 import { date, initials } from "./domain";
 
@@ -51,16 +50,6 @@ export function VisitTable({
                 : lang === "ru"
                   ? tr("В работе")
                   : "In progress"}
-            </span>
-            <span
-              className="visit-list-docs"
-              aria-label={
-                (lang === "ru" ? tr("Документы: ") : "Documents: ") +
-                visit.documents_count
-              }
-            >
-              <FileText size={15} />
-              {visit.documents_count}
             </span>
           </button>
           <VisitActions

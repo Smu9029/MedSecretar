@@ -48,7 +48,9 @@ def test_main_record_to_card_and_pdf(monkeypatch):
         assert result.status_code == 200, result.text
         card = result.json()
         assert "боль в горле" in card["card"]["complaints"]["value"]
-        assert "38" in card["notes"]
+        assert "38" in card["card"]["temperature"]["value"]
+        assert card["card"]["temperature"]["status"] == "confirmed"
+        assert "[MedSecretar]" not in card["notes"]
         assert card["card"]["complaints"]["status"] == "confirmed"
         document = client.post(base + "/documents", json={"type": "protocol", "language": "ru"}).json()
         assert client.post(f"/workspace/api/documents/{document['id']}/review").status_code == 200
@@ -188,7 +190,13 @@ def test_every_bundled_form_and_original_is_available():
         forms = client.get("/workspace/api/library").json()
         if isinstance(forms, dict):
             forms = forms["forms"]
-        assert len(forms) == 56
+        from pathlib import Path
+        import json
+        root = Path(__file__).resolve().parents[1]
+        original = set(json.loads((root / "app/workspace/form_catalog_meta.json").read_text()))
+        additions = {row["id"] for row in json.loads((root / "scripts/medical_supplement.json").read_text())}
+        assert len(original) == 56 and additions and not original & additions
+        assert {form["id"] for form in forms} == original | additions and len(forms) == len(original) + len(additions)
         for form in forms:
             prefix = f"/workspace/api/library/{form['id']}"
             pdf = client.get(prefix + "/file")

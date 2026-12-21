@@ -7,7 +7,7 @@ import pymupdf as fitz
 from fastapi import Depends, HTTPException
 from fastapi.responses import FileResponse, Response
 from pydantic import BaseModel, Field, ConfigDict
-from . import form_library
+from . import form_library, visit_form_fill
 from .paper_font import PAPER_FONT
 
 FORBIDDEN = re.compile(r'подпис|печать|штамп|факсим|signature|stamp|seal|barcode|qr.?код|электронн.*ключ', re.I)
@@ -37,6 +37,7 @@ class DraftBody(Strict):
     values: dict[str, str | bool] = Field(default_factory=dict, max_length=3000)
     layout_reviewed: bool = False
     reviewed: bool = False
+    replaced_suggestions: list[str] = Field(default_factory=list, max_length=3000)
 class Candidate(Strict):
     field_id: str = Field(max_length=100)
     value: str | bool
@@ -88,8 +89,8 @@ def validate_values(fields, values):
         if is_protected(f):raise HTTPException(422,'Защищённые области не заполняются')
         if f['kind'] in ('checkbox','underline'):
             if type(value) is not bool:raise HTTPException(422,'Отметка должна иметь значение true/false')
-            if f['kind']=='underline' and value:
-                group=key.rsplit('_',1)[0]
+            if value and (f['kind']=='underline' or visit_form_fill.sex_option(f)):
+                group='patient.sex' if visit_form_fill.sex_option(f) else key.rsplit('_',1)[0]
                 if group in selected_groups:raise HTTPException(422,'Для группы выберите только один вариант')
                 selected_groups.add(group)
         else:
@@ -159,15 +160,28 @@ def paper_calibration(t):
         return {}
     return measured["fields"]
 
+def calibrated_fields(t):
+    return paper_calibration(t)
 
-def template(form_id):
+
+@lru_cache(maxsize=160)
+def _immutable_pdf_digest(path, mtime_ns, ctime_ns, size):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def _pdf_digest(path):
+    stat=path.stat()
+    return _immutable_pdf_digest(path, stat.st_mtime_ns, stat.st_ctime_ns, stat.st_size)
+
+
+def template(form_id, *, baseline=False):
     f=form_library.form_by_id(form_id)
     path=form_library.LIBRARY/'files'/(f['id']+'.pdf')
-    actual=hashlib.sha256(path.read_bytes()).hexdigest()
+    actual=_pdf_digest(path)
     if actual!=f['sha256']:raise HTTPException(409,'PDF изменился: сначала обновите каталог и разметку')
     native,pages=native_layout(form_id,actual)
-    presets=predefined_layouts()
-    curated=curated_layout(form_id)
+    curated=None if baseline else curated_layout(form_id)
+    presets={} if curated else predefined_layouts()
     preset=curated or presets['forms'].get(form_id)
     fields=list(native)
     if preset:
@@ -182,6 +196,53 @@ def template(form_id):
                 layout_reviewed=False,coverage='curated' if curated else 'predefined' if preset else 'native_widgets_only' if fields else 'unmapped')
     result['paper_metrics']=paper_calibration(result)
     return result
+
+
+def refresh_unedited_visit_layout(payload):
+    """Project a verified layout over generated visit drafts without rewriting their stored values."""
+    prior=payload['template']
+    if not payload.get('encounter_id') or payload.get('reviewed') or prior.get('layout_reviewed'):
+        return payload
+    form_id=prior['form_id']
+    curated=curated_layout(form_id)
+    if not curated or prior['pdf_sha256']!=curated['pdf_sha256'] or prior.get('layout_revision',0)>=curated['revision']:
+        return payload
+    baseline=template(form_id,baseline=True)
+    ordered=lambda fields: sorted(fields,key=lambda f:f['id'])
+    if ordered(prior['fields'])!=ordered(baseline['fields']):
+        return payload
+    current=template(form_id)
+    first={f['id']:f for f in prior['fields']}
+    latest={f['id']:f for f in current['fields']}
+    original_values=payload.get('values',{})
+    known=visit_form_fill.PINNED_FIELDS.get(form_id,{})
+    def compatible(identity):
+        old=first.get(identity)
+        new=latest.get(identity)
+        if not old or not new or is_protected(old) or is_protected(new) or old['kind']!=new['kind'] or old['page']!=new['page']:
+            return False
+        key=known.get(identity)
+        from_key=key or visit_form_fill.field_key(old)
+        to_key=visit_form_fill.field_key(new)
+        a,b=old['box'],new['box']
+        # Never move entered clinical content under a different label by coincidence.
+        overlap=min(a['x']+a['width'],b['x']+b['width'])>max(a['x'],b['x']) and min(a['y']+a['height'],b['y']+b['height'])>max(a['y'],b['y'])
+        return (bool(from_key) and from_key==to_key) or (overlap and old['label']==new['label'])
+    for identity,val in original_values.items():
+        if val not in ('',False,None) and not compatible(identity):
+            return payload
+    if any(not compatible(identity) for identity in payload.get('proposals',{})):
+        return payload
+    # Empty input placeholders on removed automatic boxes are not recorded medical content.
+    projected={key:val for key,val in original_values.items() if key in latest and not is_protected(latest[key])}
+    try:
+        validate_values(current['fields'],projected)
+        for identity,proposal in payload.get('proposals',{}).items():
+            validate_suggestion(current['fields'],proposal)
+    except HTTPException:
+        return payload
+    return {**payload,'template':current,'values':projected,
+            'provenance':{key:val for key,val in payload.get('provenance',{}).items() if key in projected or key in payload.get('proposals',{})}}
 
 
 def field_rect(field, page):
@@ -231,6 +292,30 @@ def paper_typeface():
     return fitz.Font(fontfile=str(PAPER_FONT))
 
 
+def validate_suggestion(fields, candidate):
+    validate_values(fields, {candidate['field_id']:candidate['value']})
+
+
+def seed_visit_draft(t, visit, patient, profile, signer=None, locked=frozenset()):
+    # Blank scratch pages, no rasterization and no intermediate copies written to disk.
+    measured=calibrated_fields(t)
+    with fitz.open() as scratch:
+        dimensions={}
+        def fits(field,value):
+            nominal=t['pages'][field['page']]
+            key=(nominal['width'],nominal['height'])
+            if key not in dimensions:
+                page=scratch.new_page(width=key[0],height=key[1])
+                page.insert_font(fontname='priem',fontfile=str(PAPER_FONT))
+                dimensions[key]=page.number
+            metric = measured.get(field['id'])
+            paper = scratch[dimensions[key]]
+            return place_form_text(paper, field, value, metric=metric, stroke=paper_stroke(metric))
+        original={f['id']:f for f in template(t['form_id'])['fields']}
+        def unavailable(field):
+            return is_protected(field) or field != original.get(field['id'])
+        return visit_form_fill.seeded_values(t,visit,patient,profile,unavailable,fits,signer,locked)
+
 @lru_cache(maxsize=1)
 def equivalent_pdf_glyphs():
     font = paper_typeface()
@@ -266,9 +351,9 @@ def render(draft, preview=False):
     if not preview and not draft['reviewed']:raise HTTPException(409,'Перед экспортом врач должен проверить заполнение')
     t=draft['template']; validate_fields(t['fields'],len(t['pages']));validate_values(t['fields'],draft['values'])
     path=form_library.LIBRARY/'files'/(t['form_id']+'.pdf')
-    if hashlib.sha256(path.read_bytes()).hexdigest()!=t['pdf_sha256']:raise HTTPException(409,'Изменился исходный бланк')
-    calibrated = paper_calibration(t)
-    measured = draft.get("print_metrics", calibrated) if draft["reviewed"] else calibrated
+    if _pdf_digest(path)!=t['pdf_sha256']:raise HTTPException(409,'Изменился исходный бланк')
+    calibrated = calibrated_fields(t)
+    measured=(draft.get("print_metrics") or {}) if draft.get("encounter_id") and draft["reviewed"] else calibrated
     original=fitz.open(path); out=fitz.open(); mapped=set()
     for i,src in enumerate(original):
         page=out.new_page(width=src.rect.width,height=src.rect.height)
@@ -304,61 +389,214 @@ def render(draft, preview=False):
     out.subset_fonts()
     data=out.tobytes(garbage=4,deflate=True);out.close();original.close();return data
 
-def install(app, db, require_user, audit, uid, now):
+def install(app, db, require_user, audit, uid, now, get_encounter, get_patient):
     @app.get("/api/fonts/paper-serif-2.1.5.ttf", include_in_schema=False)
     def document_font():
         return FileResponse(PAPER_FONT, media_type="font/ttf")
 
     with db() as c:
         c.execute('CREATE TABLE IF NOT EXISTS form_drafts(id TEXT PRIMARY KEY,user_id TEXT REFERENCES users(id),form_id TEXT NOT NULL,version INTEGER NOT NULL,payload TEXT NOT NULL,updated TEXT NOT NULL)')
+        if 'encounter_id' not in {row['name'] for row in c.execute('PRAGMA table_info(form_drafts)')}:
+            c.execute('ALTER TABLE form_drafts ADD COLUMN encounter_id TEXT REFERENCES encounters(id) ON DELETE CASCADE')
+        c.execute('CREATE INDEX IF NOT EXISTS form_drafts_visit ON form_drafts(user_id,encounter_id,form_id)')
     def read(c,id,user):
         row=c.execute('SELECT * FROM form_drafts WHERE id=? AND user_id=?',(id,user)).fetchone()
         if not row:raise HTTPException(404,'Черновик не найден')
         payload=json.loads(row['payload'])
+        if row['encounter_id'] and payload.get('patient_id'):
+            current=c.execute('SELECT patient_id FROM encounters WHERE id=?',(row['encounter_id'],)).fetchone()
+            if not current or payload['patient_id']!=current['patient_id']:
+                raise HTTPException(404,'Черновик не относится к текущему пациенту')
+        payload=refresh_unedited_visit_layout(payload)
         t=payload['template']
-        t.pop('paper_fonts', None)
+        t.pop('paper_fonts', None)  # Older drafts stored the per-page system font names.
         t['paper_metrics']=paper_calibration(t)
+        if payload.get('encounter_id') and not payload.get('reviewed'):
+            prior=payload.get('provenance',{})
+            for field in payload['template']['fields']:
+                key=field['id']
+                if (prior.get(key,{}).get('source')=='visit_record'
+                    and visit_form_fill.sensitive_field(field)
+                    and key in payload.get('values',{})):
+                    payload['values'].pop(key)
+                    prior.pop(key,None)
+                    # Refresh recomputes from the current patient, never from old stored digits.
+                    payload.pop('visit_sources',None)
         return dict(id=row['id'],version=row['version'],updated=row['updated'],**payload)
-    def save(c,d,user,expected,action):
-        if d['version']!=expected:raise HTTPException(409,'Черновик изменён. Обновите страницу перед сохранением.')
-        d['version']+=1;d['updated']=now()
+    def check_version(d,expected):
+        if d['version']!=expected:raise HTTPException(409,'Черновик изменён в другом окне.')
+    def visit_sources(visit,patient,profile):
+        data=[visit['patient_id'],visit['input_version'],visit['card'],visit['date'],
+              patient.get('name'),patient.get('birth_date'),patient.get('provisional'),
+              patient.get('document_details') or {},
+              profile.get('doctor_name'),profile.get('clinic_name'),
+              profile.get('clinic_address'),profile.get('clinic_ogrn'), profile.get('position'), 'visit-bindings-v3']
+        return hashlib.sha256(json.dumps(data,ensure_ascii=False,sort_keys=True).encode()).hexdigest()
+    def write_payload(d):
         payload={k:v for k,v in d.items() if k not in ['id','version','updated']}
-        c.execute('UPDATE form_drafts SET version=?,payload=?,updated=? WHERE id=? AND user_id=?',(d['version'],json.dumps(payload,ensure_ascii=False),d['updated'],d['id'],user));audit(c,action,d['id']);return d
+        payload['template']={k:v for k,v in payload['template'].items() if k!='paper_metrics'}
+        return json.dumps(payload,ensure_ascii=False)
+
+    def save(c,d,user,expected,action):
+        check_version(d,expected)
+        d['version']+=1;d['updated']=now()
+        c.execute('UPDATE form_drafts SET version=?,payload=?,updated=? WHERE id=? AND user_id=?',(d['version'],write_payload(d),d['updated'],d['id'],user));audit(c,action,d['id']);return d
     def reusable(form_id,user):
         base=template(form_id)
         with db() as c:
-            rows=c.execute('SELECT payload FROM form_drafts WHERE form_id=? AND user_id=? ORDER BY updated DESC',(form_id,user)).fetchall()
+            rows=c.execute('SELECT payload FROM form_drafts WHERE form_id=? AND user_id=? AND encounter_id IS NULL ORDER BY updated DESC',(form_id,user)).fetchall()
         for row in rows:
             t=json.loads(row['payload'])['template']
             if t['layout_reviewed'] and t['pdf_sha256']==base['pdf_sha256'] and t.get('layout_revision',0)>=base.get('layout_revision',0):
-                t['paper_metrics']=paper_calibration(t)
                 return t
         return base
     @app.get('/api/library/{form_id}/template')
     def get_template(form_id:str,user=Depends(require_user)):return reusable(form_id,user)
+    @app.get('/api/encounters/{encounter_id}/form-drafts')
+    def visit_drafts(encounter_id:str,user=Depends(require_user)):
+        with db() as c:
+            patient_id=get_encounter(c,encounter_id)['patient_id']
+            return [dict(r) for r in c.execute(
+                '''SELECT id,form_id,updated,version,json_extract(payload,'$.reviewed') AS reviewed
+                   FROM form_drafts WHERE user_id=? AND encounter_id=?
+                     AND COALESCE(json_extract(payload,'$.patient_id'),?)=?
+                   ORDER BY updated DESC''',
+                (user,encounter_id,patient_id,patient_id))]
     @app.get('/api/library/{form_id}/drafts')
-    def list_drafts(form_id:str,user=Depends(require_user)):
+    def list_drafts(form_id:str,encounter_id:str|None=None,user=Depends(require_user)):
         form_library.form_by_id(form_id)
-        with db() as c:return [dict(r) for r in c.execute('SELECT id,version,updated FROM form_drafts WHERE form_id=? AND user_id=? ORDER BY updated DESC',(form_id,user))]
+        with db() as c:
+            patient_id=get_encounter(c,encounter_id)['patient_id'] if encounter_id else None
+            return [dict(r) for r in c.execute(
+                '''SELECT id,version,updated FROM form_drafts
+                   WHERE form_id=? AND user_id=? AND encounter_id IS ?
+                     AND COALESCE(json_extract(payload,'$.patient_id'),?) IS ?
+                   ORDER BY updated DESC''',
+                (form_id,user,encounter_id,patient_id,patient_id))]
     @app.post('/api/library/{form_id}/drafts')
-    def create(form_id:str,user=Depends(require_user)):
-        t=reusable(form_id,user);payload=dict(template=t,values={},proposals={},provenance={},reviewed=False)
+    def create(form_id:str,encounter_id:str|None=None,expected_input_version:int|None=None,user=Depends(require_user)):
+        t=template(form_id) if encounter_id else reusable(form_id,user)
+        payload=dict(template=t,values={},proposals={},provenance={},reviewed=False)
         id=uid();time=now()
-        with db() as c:c.execute('INSERT INTO form_drafts VALUES(?,?,?,?,?,?)',(id,user,form_id,1,json.dumps(payload,ensure_ascii=False),time));audit(c,'blank_draft_created',id)
+        with db() as c:
+            if encounter_id:
+                visit=get_encounter(c,encounter_id)
+                if visit['input_version']!=expected_input_version:
+                    raise HTTPException(409,'Приём изменился. Обновите сведения перед заполнением бланка.')
+                patient=get_patient(c,visit['patient_id'])
+                profile=json.loads(c.execute("SELECT value FROM settings WHERE key='profile'").fetchone()['value'])
+                values,proposals,provenance=seed_visit_draft(t,visit,patient,profile)
+                validate_values(t['fields'],values)
+                for candidate in proposals.values():
+                    validate_suggestion(t['fields'],candidate)
+                payload.update(values=values,proposals=proposals,provenance=provenance,encounter_id=encounter_id,
+                               patient_id=visit['patient_id'],visit_sources=visit_sources(visit,patient,profile))
+            c.execute('INSERT INTO form_drafts(id,user_id,form_id,version,payload,updated,encounter_id) VALUES(?,?,?,?,?,?,?)',
+                      (id,user,form_id,1,write_payload(payload),time,encounter_id))
+            audit(c,'visit_form_created' if encounter_id else 'blank_draft_created',id)
         return dict(id=id,version=1,updated=time,**payload)
     @app.get('/api/form-drafts/{id}')
     def get(id:str,user=Depends(require_user)):
         with db() as c:return read(c,id,user)
+    @app.post('/api/form-drafts/{id}/refresh-visit')
+    def refresh_visit(id:str, signer:Literal['patient','representative']|None=None,
+                      expected_version:int|None=None, user=Depends(require_user)):
+        with db() as c:
+            d=read(c,id,user)
+            if not d.get('encounter_id') or d['reviewed']:
+                return d
+            visit=get_encounter(c,d['encounter_id'])
+            patient=get_patient(c,visit['patient_id'])
+            profile=json.loads(c.execute("SELECT value FROM settings WHERE key='profile'").fetchone()['value'])
+            sources=visit_sources(visit,patient,profile)
+            role_changed=signer is not None and signer!=d.get('signer')
+            if role_changed:
+                check_version(d,expected_version)
+                roles=visit_form_fill.SIGNER_FIELDS.get(d['template']['form_id'],{})
+                if not roles.get(signer):
+                    raise HTTPException(422,'Выбор подписанта для этого бланка недоступен')
+                affected=set().union(*roles.values())
+                if any(d['values'].get(i) for i in affected):
+                    raise HTTPException(409,'Перед сменой подписанта очистите заполненные данные подписанта и пациента.')
+                d['signer']=signer
+                d['rejected_visit_fields']=[i for i in d.get('rejected_visit_fields',[]) if i not in affected]
+                for i in affected:
+                    d['values'].pop(i,None)
+            if not role_changed and sources==d.get('visit_sources'):
+                return d
+            fields=d['template']['fields']
+            # Never replace typed/cleared values or accepted/rejected suggestions.
+            # Only earlier automatic values and unreviewed visit suggestions are replaceable.
+            old_values=d['values']; old_provenance=d.get('provenance',{})
+            own={'visit_record','visit_confirmed'}
+            locked_manual={k for k in old_values if old_provenance.get(k,{}).get('source') not in own|{'patient_record_reviewed'}}
+            locked_manual.update(d.get('rejected_visit_fields',[]))
+            locked_manual.update(k for k,p in d['proposals'].items() if p.get('model_id') not in ('visit_review','patient_record_review'))
+            sex_ids={f['id'] for f in fields if visit_form_fill.sex_option(f)}
+            if sex_ids & locked_manual:
+                locked_manual.update(sex_ids)
+            # If one line was edited, preserve the rest of the paragraph as well.
+            for group in visit_form_fill.WRITING_LINES.get(d['template']['form_id'],[]):
+                if locked_manual.intersection(group):
+                    locked_manual.update(group)
+            groups=visit_form_fill.REVIEW_GROUPS.get(d['template']['form_id'],[])
+            for group in groups:
+                if locked_manual.intersection(group):
+                    locked_manual.update(group)
+            values,proposals,provenance=seed_visit_draft(d['template'],visit,patient,profile,d.get('signer'),locked_manual)
+            changed_parts=set()
+            for group in groups:
+                if any(old_values.get(i) != proposals.get(i,{}).get('value') for i in group):
+                    changed_parts.update(group)
+            def still_current(key,value):
+                if key in locked_manual:
+                    return True
+                source=old_provenance.get(key,{}).get('source')
+                if source=='patient_record_reviewed':
+                    # A different registry/record value goes back to review.
+                    # Never silently replace a confirmed number or address.
+                    return key not in changed_parts and proposals.get(key,{}).get('value')==value
+                return source not in own
+            keep={k:v for k,v in old_values.items() if still_current(k,v)}
+            keep_proposals={k:p for k,p in d['proposals'].items() if p.get('model_id') not in ('visit_review','patient_record_review')}
+            locked=set(keep)|set(keep_proposals)|set(d.get('rejected_visit_fields',[]))
+            synced={k:v for k,v in values.items() if k not in locked}
+            suggestions={k:p for k,p in proposals.items() if k not in locked}
+            merged={**synced,**keep}
+            validate_values(fields,merged)
+            for identity,p in suggestions.items():
+                validate_suggestion(fields,p)
+            d.update(values=merged,proposals={**suggestions,**keep_proposals},
+                     provenance={**{k:provenance[k] for k in synced},
+                                 **{k:old_provenance[k] for k in keep if k in old_provenance}},
+                     visit_sources=sources)
+            return save(c,d,user,d['version'],'visit_form_refreshed')
     @app.put('/api/form-drafts/{id}')
     def update(id:str,body:DraftBody,user=Depends(require_user)):
         with db() as c:
-            d=read(c,id,user);fields=[f.model_dump() for f in body.fields]
+            d=read(c,id,user);check_version(d,body.expected_version);fields=[f.model_dump() for f in body.fields]
+            if d['template'].get('coverage')=='curated' and sorted(fields,key=lambda f:f['id'])!=sorted(d['template']['fields'],key=lambda f:f['id']):
+                old=template(d['template']['form_id'],baseline=True)
+                if sorted(fields,key=lambda f:f['id'])==sorted(old['fields'],key=lambda f:f['id']):
+                    raise HTTPException(409,'Разметка бланка обновилась. Откройте его заново, чтобы увидеть исправленные поля.')
             trusted=source_protected_fields(d['template']['form_id'])
             trusted_ids={f['id'] for f in trusted}
             fields=[f for f in fields if f['id'] not in trusted_ids]+trusted
             validate_fields(fields,len(d['template']['pages']));validate_values(fields,body.values)
-            changed=paper_fields_hash(fields)!=paper_fields_hash(d['template']['fields'])
+            changed=sorted(fields,key=lambda f:f['id'])!=sorted(d['template']['fields'],key=lambda f:f['id'])
+            if changed and d.get('encounter_id') and d['proposals']:
+                raise HTTPException(422,'Примите или отклоните подсказки перед изменением разметки')
             if changed:d['proposals']={};d['provenance']={}
+            replaced=set(body.replaced_suggestions)
+            for key in replaced:
+                if not d.get('encounter_id') or key not in d['proposals'] or key not in body.values or (isinstance(body.values[key],str) and not body.values[key].strip()):
+                    raise HTTPException(422,'Для замены подсказки введите значение поля')
+            for key in review_keys(d,replaced):
+                d['proposals'].pop(key,None)
+            if any(body.values.get(f['id']) for f in fields if visit_form_fill.sex_option(f)):
+                for f in fields:
+                    if visit_form_fill.sex_option(f) and d['proposals'].get(f['id'],{}).get('model_id')=='patient_record_review':
+                        del d['proposals'][f['id']]
             if body.reviewed:
                 if not body.layout_reviewed:raise HTTPException(422,'Сначала проверьте разметку и защищённые области')
                 for f in fields:
@@ -367,11 +605,11 @@ def install(app, db, require_user, audit, uid, now):
             for key,value in body.values.items():
                 if d['values'].get(key)!=value:d['provenance'][key]={'source':'human','updated':now()}
             d['provenance']={k:v for k,v in d['provenance'].items() if k in body.values}
-            d['template'].update(fields=fields,template_sha256=schema_hash(fields),layout_reviewed=body.layout_reviewed,coverage='human_reviewed' if body.layout_reviewed else 'draft',layout_revision=template(d['template']['form_id'])['layout_revision'])
-            d.update(values=body.values,reviewed=body.reviewed)
+            d['template'].update(fields=fields,template_sha256=schema_hash(fields),layout_reviewed=body.layout_reviewed,coverage='human_reviewed' if body.layout_reviewed else 'draft',layout_revision=d['template'].get('layout_revision',0))
             d['template']['paper_metrics']=paper_calibration(d['template'])
+            d.update(values=body.values,reviewed=body.reviewed)
             if body.reviewed:
-                d['print_metrics']=d['template']['paper_metrics']
+                d['print_metrics']=paper_calibration(d['template'])
                 render(d,preview=True)
             else:
                 d.pop('print_metrics',None)
@@ -379,30 +617,68 @@ def install(app, db, require_user, audit, uid, now):
     @app.post('/api/form-drafts/{id}/proposals')
     def propose(id:str,body:ProposalBody,user=Depends(require_user)):
         with db() as c:
-            d=read(c,id,user);t=d['template']
+            d=read(c,id,user);check_version(d,body.expected_version);t=d['template']
             if not t['layout_reviewed'] or body.template_sha256!=t['template_sha256'] or body.pdf_sha256!=t['pdf_sha256']:raise HTTPException(409,'Разметка не проверена или версии не совпадают')
             seen=set()
             for p in body.candidates:
                 if p.field_id in seen:raise HTTPException(422,'Повтор предложения')
                 seen.add(p.field_id);validate_values(t['fields'],{p.field_id:p.value})
+                field=next(f for f in t['fields'] if f['id']==p.field_id)
+                form=t['form_id']
+                private=visit_form_fill.sensitive_key(visit_form_fill.PINNED_FIELDS.get(form,{}).get(p.field_id))
+                if private or visit_form_fill.sensitive_field(field) or any(
+                    p.field_id in group for group in visit_form_fill.SIGNER_FIELDS.get(form,{}).values()
+                ):
+                    raise HTTPException(422,'Реквизиты пациента нельзя получать из подсказок модели')
                 if any(len(x)>1000 or not x.strip() for x in p.evidence):raise HTTPException(422,'Некорректные ссылки на источники')
                 d['proposals'][p.field_id]={**p.model_dump(), 'model_id':body.model_id,'created':now()}
             d['reviewed']=False
             return save(c,d,user,body.expected_version,'blank_ml_proposed')
+    def review_keys(d, ids):
+        keys = set(ids)
+        for key in ids:
+            keys.update(d['proposals'].get(key,{}).get('review_group',[]))
+        return sorted(keys)
+
     @app.post('/api/form-drafts/{id}/accept')
     def accept(id:str,body:AcceptBody,user=Depends(require_user)):
         with db() as c:
-            d=read(c,id,user)
-            for key in body.field_ids:
+            d=read(c,id,user);check_version(d,body.expected_version)
+            visit=get_encounter(c,d['encounter_id']) if d.get('encounter_id') else None
+            current_sources=None
+            if visit and d.get('visit_sources'):
+                patient=get_patient(c,visit['patient_id'])
+                profile=json.loads(c.execute("SELECT value FROM settings WHERE key='profile'").fetchone()['value'])
+                current_sources=visit_sources(visit,patient,profile)
+            for key in review_keys(d,body.field_ids):
                 if key not in d['proposals']:raise HTTPException(422,'Предложение отсутствует')
-                p=d['proposals'].pop(key);d['values'][key]=p['value'];d['provenance'][key]={'source':'ml_accepted_by_human',**p,'accepted':now()}
+                p=d['proposals'][key]
+                if visit and p.get('input_version') is not None and (
+                    p['input_version']!=visit['input_version'] or
+                    (current_sources is not None and current_sources!=d['visit_sources'])
+                ):
+                    raise HTTPException(409,'Данные приёма изменились. Отклоните устаревшую подсказку или создайте бланк заново.')
+                if d.get('encounter_id') and d['values'].get(key) not in (None,'',False):
+                    raise HTTPException(409,'В поле уже есть запись. Отклоните подсказку или очистите поле.')
+                if p.get('requires_shortening'):
+                    raise HTTPException(422,'Значение не помещается. Сократите его вручную.')
+                del d['proposals'][key]
+                d['values'][key]=p['value']
+                d['provenance'][key]=(
+                    {'source':'patient_record_reviewed','accepted':now()}
+                    if p.get('model_id')=='patient_record_review'
+                    else {'source':'ml_accepted_by_human',**p,'accepted':now()}
+                )
+            validate_values(d['template']['fields'],d['values'])
             d['reviewed']=False;return save(c,d,user,body.expected_version,'blank_ml_accepted')
     @app.post('/api/form-drafts/{id}/reject')
     def reject(id:str,body:AcceptBody,user=Depends(require_user)):
         with db() as c:
-            d=read(c,id,user)
-            for key in body.field_ids:
+            d=read(c,id,user);check_version(d,body.expected_version)
+            for key in review_keys(d,body.field_ids):
                 if key not in d['proposals']:raise HTTPException(422,'Предложение отсутствует')
+                if d.get('encounter_id') and d['proposals'][key].get('model_id') in ('visit_review','patient_record_review'):
+                    d['rejected_visit_fields']=sorted(set(d.get('rejected_visit_fields',[]))|{key})
                 del d['proposals'][key]
             return save(c,d,user,body.expected_version,'blank_ml_rejected')
     @app.get('/api/form-drafts/{id}/pdf')

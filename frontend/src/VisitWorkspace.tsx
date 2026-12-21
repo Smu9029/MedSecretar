@@ -30,27 +30,50 @@ import {
   Plus,
   RotateCcw,
   ShieldCheck,
+  Search,
   Trash2,
   X,
 } from "./WorkspaceIcons";
 import {
+  useCallback,
   useEffect,
-  useLayoutEffect,
+  lazy,
+  Suspense,
   useRef,
   useState,
   type Dispatch,
   type SetStateAction,
 } from "react";
 import { flushSync } from "react-dom";
-import { api } from "./api";
-import { caretAtPoint, textEntryFocused, textOffset } from "./inline-caret";
+import { api, ApiError } from "./api";
+import VisitSpeakerName from "./VisitSpeakerName";
+import { useTranscriptAutosave } from "./useTranscriptAutosave";
+import { caretAtPoint, textOffset } from "./inline-caret";
 import { transcriptMarks } from "./transcript-highlights";
+import {
+  animateReadingMode,
+  preserveTranscriptPosition,
+} from "./visit-reading-transition";
 import type { MedicalField, MedicalLink } from "./medical";
-import DocumentSuggestions from "./DocumentSuggestions";
+import { DocumentPaperContents } from "./DocumentPaperContents";
+import InlineVisitSheet from "./InlineVisitSheet";
+import VisitBlankSheet from "./VisitBlankSheet";
+import VisitDocumentPicker, { type VisitDocumentChoice } from "./VisitDocumentPicker";
+import "./visit-document-flow.css";
+import type { BlankEditorHandle } from "./BlankFilling";
+const BlankFilling = lazy(() => import("./BlankFilling"));
 
-import type { Encounter, Segment } from "./domain";
+import type { Doc, Encounter } from "./domain";
 import { date, FIELD_LABELS, STATUS, TEMPLATES, visitRoute } from "./domain";
-import { Button, Empty, Modal } from "./ui";
+import { Button, Empty, Modal, usePopover } from "./ui";
+function completeCard(card: Encounter["card"]) {
+  const next = { ...card };
+  for (const key of Object.keys(FIELD_LABELS)) {
+    next[key] ??= { value: "", source: null, status: "missing" };
+  }
+  return next;
+}
+
 export function VisitWorkspace({
   encounter: e,
   setEncounter,
@@ -59,7 +82,6 @@ export function VisitWorkspace({
   busy,
   notify,
   setDirty,
-  openDoc,
   lang,
   back,
   patientDeleted,
@@ -72,7 +94,6 @@ export function VisitWorkspace({
   busy: string;
   notify: (s: string, err?: boolean) => void;
   setDirty: (b: boolean) => void;
-  openDoc: (id: string) => Promise<void>;
   lang: string;
   back: () => void;
   patientDeleted: () => void;
@@ -80,19 +101,20 @@ export function VisitWorkspace({
 }) {
   const t = (ru: string, en: string) => (lang === "ru" ? ru : en);
   const [tab, setTab] = useState("record"),
-    [segments, setSegments] = useState<Segment[]>(e.transcript),
-    [card, setCard] = useState(e.card),
+    [card, setCard] = useState(() => completeCard(e.card)),
     [notes, setNotes] = useState(e.notes),
-    [textDirty, setTextDirty] = useState(false),
     [cardDirty, setCardDirty] = useState(false),
     [translation, setTranslation] = useState(false),
-    [docType, setDocType] = useState(""),
-    [study, setStudy] = useState(""),
-    [reason, setReason] = useState(""),
-    [docNotes, setDocNotes] = useState(""),
-    [docLang, setDocLang] = useState("ru"),
-    [focusSource, setFocusSource] = useState<number | null>(null),
-    [suggestionsOpen, setSuggestionsOpen] = useState(false);
+    [focusSource, setFocusSource] = useState<number | null>(null);
+  const [documentPickerOpen, setDocumentPickerOpen] = useState(false);
+  const [inlineDocument, setInlineDocument] = useState<
+    { choice: Extract<VisitDocumentChoice, { type: "blank" }>; inputVersion: number; doc?: never } |
+    { doc: Doc; choice?: never }
+  >();
+  const [blankBusy, setBlankBusy] = useState(false);
+  const reviewEditor = useRef<BlankEditorHandle>(null);
+  const [blankReviewOpen, setBlankReviewOpen] = useState(false);
+  const [blankReviewBusy, setBlankReviewBusy] = useState(false);
   const [fullText, setFullText] = useState(
     () => visitRoute(location.hash)?.fullText ?? false,
   );
@@ -104,6 +126,9 @@ export function VisitWorkspace({
     () => matchMedia("(max-width: 900px)").matches,
   );
   const [recordSettingsOpen, setRecordSettingsOpen] = useState(false);
+  const recordSettings = usePopover<HTMLDetailsElement>(
+    compactVisit && recordSettingsOpen, () => setRecordSettingsOpen(false),
+  );
   useEffect(() => {
     const query = matchMedia("(max-width: 900px)");
     const change = () => {
@@ -132,6 +157,8 @@ export function VisitWorkspace({
     start: number;
     category: SemanticCategory;
   } | null>(null);
+  const { segments, editTranscript, textDirty, saveText, error: transcriptSaveError } =
+    useTranscriptAutosave(e, setEncounter, !!busy || applyingAudio || speechDirty || !!voiceActivity.pending);
   const [arrivalFrom, setArrivalFrom] = useState<number | null>(null);
   const previousCount = useRef(e.transcript.length);
   const [medicalLink, setMedicalLink] = useState<MedicalLink | null>(null);
@@ -153,46 +180,47 @@ export function VisitWorkspace({
       ? null
       : medicalLink,
   );
-  const readingPosition = useRef<{
-    id: string;
-    top: number;
-    fraction: number;
-  } | null>(null);
   const transcriptPanelRef = useRef<HTMLElement>(null);
-  function rememberReadingPosition() {
-    const visible = Array.from(
-      transcriptPanelRef.current?.querySelectorAll<HTMLElement>(
-        ".transcript-segment",
-      ) ?? [],
-    ).find((element) => element.getBoundingClientRect().bottom > 100);
-    const rect = visible?.getBoundingClientRect();
-    readingPosition.current =
-      visible && rect
-        ? {
-            id: visible.id,
-            top: Math.max(96, rect.top),
-            fraction: Math.max(0, (96 - rect.top) / Math.max(1, rect.height)),
-          }
-        : null;
-  }
-  useLayoutEffect(() => {
-    const position = readingPosition.current;
-    if (!position) return;
-    const element = document.getElementById(position.id);
-    if (element)
-      window.scrollBy({
-        top:
-          element.getBoundingClientRect().top +
-          element.getBoundingClientRect().height * position.fraction -
-          position.top,
-        behavior: "instant",
+  const readingTransition = useRef<{
+    expand: boolean;
+    controller: AbortController;
+  } | null>(null);
+  const switchReadingMode = useCallback((expand: boolean) => {
+    const current = readingTransition.current;
+    if (current?.expand === expand && !current.controller.signal.aborted) return;
+    current?.controller.abort();
+    const transition = { expand, controller: new AbortController() };
+    readingTransition.current = transition;
+
+    function update() {
+      preserveTranscriptPosition(transcriptPanelRef.current, () => {
+        flushSync(() => {
+          setFullText(expand);
+          setTab("record");
+        });
       });
-    readingPosition.current = null;
-  }, [fullText]);
+    }
+
+    void animateReadingMode(expand, update, transition.controller.signal).finally(
+      () => {
+        if (readingTransition.current === transition)
+          readingTransition.current = null;
+      },
+    );
+  }, []);
+
+  useEffect(() => () => readingTransition.current?.controller.abort(), []);
   useEffect(() => {
     const sync = () => {
-      rememberReadingPosition();
-      setFullText(visitRoute(location.hash)?.fullText ?? false);
+      const route = visitRoute(location.hash);
+      if (route?.id === e.id && route.fullText !== fullText) {
+        switchReadingMode(route.fullText);
+      } else if (
+        route?.id !== e.id ||
+        readingTransition.current?.expand !== fullText
+      ) {
+        readingTransition.current?.controller.abort();
+      }
     };
     window.addEventListener("hashchange", sync);
     window.addEventListener("popstate", sync);
@@ -200,22 +228,22 @@ export function VisitWorkspace({
       window.removeEventListener("hashchange", sync);
       window.removeEventListener("popstate", sync);
     };
-  }, []);
+  }, [e.id, fullText, switchReadingMode]);
   function textPage(expand: boolean) {
-    rememberReadingPosition();
+    if (readingTransition.current?.expand === expand) return;
+    history.scrollRestoration = "manual";
     history.pushState(
       null,
       "",
       `/app#visit/${encodeURIComponent(e.id)}${expand ? "/text" : ""}`,
     );
-    setFullText(expand);
-    setTab("record");
+    switchReadingMode(expand);
   }
   const [inlineEdit, setInlineEdit] = useState<{
     index: number;
     offset: number;
   } | null>(null);
-  const inlineTyped = useRef(false);
+  const [speakerDirty, setSpeakerDirty] = useState(false);
   const [titleDirty, setTitleDirty] = useState(false);
   const [patientEditing, setPatientEditing] = useState(false);
   const [patientDirty, setPatientDirty] = useState(false);
@@ -234,10 +262,7 @@ export function VisitWorkspace({
   const [medicalDirty, setMedicalDirty] = useState(false);
   const uploadRef = useRef<HTMLInputElement>(null);
   useEffect(() => {
-    if (!textDirty) setSegments(e.transcript);
-  }, [JSON.stringify(e.transcript), textDirty]);
-  useEffect(() => {
-    setCard(e.card);
+    setCard(completeCard(e.card));
     setNotes(e.notes);
     setCardDirty(false);
   }, [JSON.stringify(e.card), e.notes]);
@@ -248,7 +273,7 @@ export function VisitWorkspace({
         medicalDirty ||
         speechDirty ||
         patientDirty ||
-        titleDirty,
+        titleDirty || speakerDirty || blankBusy || blankReviewBusy,
     );
   }, [
     textDirty,
@@ -256,33 +281,41 @@ export function VisitWorkspace({
     medicalDirty,
     speechDirty,
     patientDirty,
-    titleDirty,
+    titleDirty, speakerDirty, blankBusy, blankReviewBusy,
   ]);
   const transcriptLocked =
     !!busy || applyingAudio || speechDirty || !!voiceActivity.pending;
 
   function openInlineText(index: number, offset: number) {
-    inlineTyped.current = false;
     setInlineEdit({ index, offset });
     setSelectedAnnotation(null);
   }
 
+  function renameSpeaker(previous: string, next: string) {
+    if (transcriptLocked || next === previous) return;
+    editTranscript((current) =>
+      current.map((part) =>
+        part.speaker === previous ? { ...part, speaker: next } : part,
+      ),
+    );
+  }
+
   function addSegment() {
     if (transcriptLocked || segments.length >= 500) return;
-    setSegments([
-      ...segments,
+    editTranscript((current) => [
+      ...current,
       {
-        speaker: segments.length % 2 ? "Врач" : "Пациент",
+        speaker: current.length % 2 ? "Врач" : "Пациент",
         text: "",
         time: "",
       },
     ]);
-    setTextDirty(true);
     openInlineText(segments.length, 0);
   }
 
   function openPatientEditor() {
     actionMenuRef.current?.removeAttribute("open");
+    actionMenuRef.current?.querySelector("summary")?.focus({ preventScroll: true });
     setPatientEditing(true);
   }
 
@@ -300,25 +333,23 @@ export function VisitWorkspace({
       await refresh();
     });
   }
+  function openPhrase(index: number) {
+    if (transcriptLocked || textDirty) return false;
+    setInlineEdit(null);
+    setSpeechDirty(true);
+    setEditingPhrase(index);
+    setSelectedAnnotation(null);
+    return true;
+  }
   function closePhrase(index: number) {
     setEditingPhrase(null);
     setSpeechDirty(false);
     requestAnimationFrame(() => {
       document
         .getElementById("source-" + index)
-        ?.querySelector<HTMLButtonElement>(".phrase-edit-trigger")
+        ?.querySelector<HTMLElement>("p.visit-edit-surface")
         ?.focus({ preventScroll: true });
     });
-  }
-  async function saveText() {
-    const next = await api<Encounter>(
-      "/encounters/" + e.id + "/transcript",
-      "PUT",
-      { segments, expected_version: e.input_version },
-    );
-    setEncounter(next);
-    setTextDirty(false);
-    return next;
   }
   async function saveCard() {
     const next = await api<Encounter>("/encounters/" + e.id + "/card", "PUT", {
@@ -393,13 +424,64 @@ export function VisitWorkspace({
     (f) => f.value.trim() && f.status === "confirmed",
   ).length;
   const filled = Object.values(card).filter((f) => f.value.trim()).length;
+  const formSearchLabel = t("Найти бланк или протокол", "Find a form or protocol");
+  const cannotOpenDocuments = !!busy || applyingAudio || speechDirty || blankBusy || [
+    "requesting", "recording", "transcribing", "saving",
+  ].includes(voiceActivity.phase);
+  async function showSavedDocument(id: string) {
+    const doc = await api<Doc>("/documents/" + id);
+    setTab("record");
+    setInlineDocument({ doc });
+  }
+  function leaveSheet(nextTab = "record") {
+    if (blankBusy || blankReviewBusy) return;
+    setInlineDocument(undefined);
+    setTab(nextTab);
+  }
+  function chooseVisitDocument(choice: VisitDocumentChoice) {
+    void action("visitDocument", async () => {
+      if (patientDirty) throw new Error(t("Сохраните сведения пациента перед заполнением.", "Save patient details before filling a form."));
+      const savedText = await saveText();
+      const savedCard = cardDirty ? await saveCard() : savedText;
+      if (choice.type === "blank") {
+        setBlankBusy(false);
+        setInlineDocument({ choice, inputVersion: savedCard.input_version });
+      } else {
+        const previous = savedCard.documents.find((d) => d.type === choice.template);
+        const existing = previous ? await api<Doc>("/documents/" + previous.id) : undefined;
+        if (existing?.snapshot?.input_version === savedCard.input_version) setInlineDocument({ doc: existing! });
+        else {
+          const d = await api<{id: string}>("/encounters/" + e.id + "/documents", "POST", {
+            type: choice.template, language: lang === "en" ? "en" : "ru",
+            from_conversation: true, expected_input_version: savedCard.input_version,
+          });
+          const [doc, latest] = await Promise.all([
+            api<Doc>("/documents/" + d.id), api<Encounter>("/encounters/" + e.id),
+          ]);
+          setInlineDocument({ doc });
+          setEncounter(latest);
+          void refresh().catch(() => {});
+        }
+      }
+      setTab("record");
+      setDocumentPickerOpen(false);
+    });
+  }
   const visitActions = (
     <div className="button-row visit-actions">
+      {!fullText && <button
+        type="button" className="icon-button visit-document-trigger"
+        title={formSearchLabel} aria-label={formSearchLabel}
+        aria-haspopup="dialog" aria-expanded={documentPickerOpen}
+        disabled={cannotOpenDocuments} onClick={() => setDocumentPickerOpen(true)}
+      ><Search size={18} aria-hidden="true" /></button>}
       <details
         className="visit-action-menu"
         ref={actionMenuRef}
         onKeyDown={(event) => {
-          if (event.key === "Escape") {
+          if (event.key === "Escape" && event.currentTarget.open) {
+            event.preventDefault();
+            event.stopPropagation();
             event.currentTarget.removeAttribute("open");
             event.currentTarget.querySelector("summary")?.focus();
           }
@@ -408,9 +490,17 @@ export function VisitWorkspace({
         <summary
           aria-label={t("Другие действия с приёмом", "More visit actions")}
         >
-          ···
+          <MoreHorizontal size={20} aria-hidden="true" />
         </summary>
         <div className="visit-action-options">
+          {inlineDocument?.choice && <button type="button" disabled={blankBusy}
+            onClick={() => {
+              actionMenuRef.current?.removeAttribute("open");
+              setBlankReviewOpen(true);
+            }}>
+            <FileText size={17} aria-hidden="true" />
+            <span>{t("Проверить и скачать PDF", "Review and download PDF")}</span>
+          </button>}
           <section
             className="visit-menu-patient"
             aria-label={t("Сведения пациента", "Patient details")}
@@ -469,11 +559,7 @@ export function VisitWorkspace({
             disabled={!!busy || applyingAudio || speechDirty}
             onClick={() => {
               actionMenuRef.current?.removeAttribute("open");
-              void action("proposals", async () => {
-                if (textDirty) await saveText();
-                if (cardDirty) await saveCard();
-                setSuggestionsOpen(true);
-              });
+              setDocumentPickerOpen(true);
             }}
           >
             <FileText size={16} />
@@ -503,7 +589,7 @@ export function VisitWorkspace({
           </button>
         </div>
       </details>
-      <Button
+      {!fullText && <Button
         disabled={!!busy || applyingAudio || speechDirty}
         onClick={() =>
           action("status", async () => {
@@ -514,7 +600,7 @@ export function VisitWorkspace({
                   "Save or discard the patient details first.",
                 ),
               );
-            if (textDirty) await saveText();
+            await saveText();
             if (cardDirty) await saveCard();
             if (e.status !== "completed") {
               await new Promise<void>((resolve) =>
@@ -544,7 +630,7 @@ export function VisitWorkspace({
         {e.status === "completed"
           ? t("Вернуть в работу", "Reopen")
           : t("Завершить приём", "Complete visit")}
-      </Button>
+      </Button>}
     </div>
   );
   const transcriptTools = (
@@ -591,22 +677,40 @@ export function VisitWorkspace({
   );
   return (
     <div
+      onKeyDown={(event) => {
+        if (event.key !== "Escape" || !fullText || event.defaultPrevented ||
+            event.nativeEvent.isComposing || (event.target as Element).closest("dialog, input, textarea, select, [contenteditable]")) return;
+        event.preventDefault();
+        textPage(false);
+      }}
       className={
         "visit-sheet visit-focus visit-timeline" +
         (fullText ? " visit-full-text" : "")
       }
     >
-      {suggestionsOpen && (
-        <DocumentSuggestions
-          encounterId={e.id}
-          close={() => setSuggestionsOpen(false)}
-          notify={notify}
-          openDoc={openDoc}
-          onDone={async () => {
-            setEncounter(await api("/encounters/" + e.id));
-            await refresh();
-          }}
-        />
+      {documentPickerOpen && (
+        <VisitDocumentPicker encounter={e} lang={lang} close={() => setDocumentPickerOpen(false)}
+          select={chooseVisitDocument} disabled={cannotOpenDocuments} />
+      )}
+      {blankReviewOpen && inlineDocument?.choice && (
+        <Modal title={inlineDocument.choice.form.title} className="form-modal document-viewer library-document-viewer"
+          wide onClose={() => {
+            if (reviewEditor.current) reviewEditor.current.requestClose();
+            else setBlankReviewOpen(false);
+          }}>
+          <div className="library-editor">
+            <Suspense fallback={<p role="status">{t("Открываем бланк…", "Opening form…")}</p>}>
+              <BlankFilling ref={reviewEditor} formId={inlineDocument.choice.form.id}
+                encounterId={e.id} inputVersion={inlineDocument.inputVersion}
+                initialDraftId={inlineDocument.choice.draft?.id} notify={notify}
+                onDirtyChange={setBlankReviewBusy} onFinish={() => {
+                  setBlankReviewBusy(false);
+                  setBlankReviewOpen(false);
+                  actionMenuRef.current?.querySelector("summary")?.focus({ preventScroll: true });
+                }} />
+            </Suspense>
+          </div>
+        </Modal>
       )}
       <div className="visit-top">
         <button className="text-button muted" onClick={back}>
@@ -655,7 +759,7 @@ export function VisitWorkspace({
                   aria-selected={tab === key}
                   tabIndex={tab === key ? 0 : -1}
                   className={tab === key ? "active" : ""}
-                  onClick={() => setTab(key as string)}
+                  onClick={() => leaveSheet(key as string)}
                   onKeyDown={(event) => {
                     if (
                       ![
@@ -708,6 +812,7 @@ export function VisitWorkspace({
           </div>
           <details
             className="visit-record-settings"
+            {...recordSettings}
             open={!compactVisit || recordSettingsOpen}
             onToggle={(event) => {
               if (compactVisit) setRecordSettingsOpen(event.currentTarget.open);
@@ -751,6 +856,8 @@ export function VisitWorkspace({
               textDirty ||
               cardDirty ||
               speechDirty ||
+              speakerDirty ||
+              !!inlineDocument ||
               applyingAudio
             }
             panelHost={voicePanelHost}
@@ -764,7 +871,7 @@ export function VisitWorkspace({
               profileId={speechProfile}
               onApplying={setApplyingAudio}
               encounter={e}
-              workspaceDirty={textDirty || cardDirty || speechDirty}
+              workspaceDirty={textDirty || cardDirty || speechDirty || speakerDirty}
               onUpdate={setEncounter}
               onDirty={setMedicalDirty}
               onResult={setMedicalLink}
@@ -775,9 +882,35 @@ export function VisitWorkspace({
         </aside>
         <div className="visit-focus-content">
           <div className="visit-timeline-toolbar">
-            {tab === "record" && transcriptTools}
-            {!fullText && visitActions}
+            {inlineDocument ? (
+              <button type="button" className="text-button inline-visit-back"
+                disabled={blankBusy || blankReviewBusy}
+                onClick={() => leaveSheet()}>{t("← К тексту", "← Back to transcript")}</button>
+            ) : tab === "record" && transcriptTools}
+            {visitActions}
           </div>
+          {inlineDocument ? (
+            <InlineVisitSheet lang={lang} code={inlineDocument.choice?.form.code}
+              dismissDisabled={blankBusy || blankReviewBusy || blankReviewOpen}
+              onDismiss={() => {
+                leaveSheet();
+                requestAnimationFrame(() => {
+                  const target = document.querySelector<HTMLElement>(".visit-document-trigger:not(:disabled)") ??
+                    document.querySelector<HTMLElement>(".visit-text-back, .transcript-expand");
+                  target?.focus({ preventScroll: true });
+                });
+              }}
+              key={inlineDocument.choice ? inlineDocument.choice.draft?.id || inlineDocument.choice.form.id : inlineDocument.doc.id}
+              title={inlineDocument.choice?.form.title ?? inlineDocument.doc!.title}>
+              {inlineDocument.choice ? (!blankReviewOpen && (
+                <VisitBlankSheet encounterId={e.id} version={e.input_version}
+                  formId={inlineDocument.choice.form.id} formTitle={inlineDocument.choice.form.title}
+                  lang={lang} draftId={inlineDocument.choice.draft?.id} onDirtyChange={setBlankBusy} />
+              )) : <article className="document-paper inline-visit-protocol">
+                <DocumentPaperContents doc={inlineDocument.doc!} />
+              </article>}
+            </InlineVisitSheet>
+          ) : (<>
           <div hidden={tab !== "record" && tab !== "overview"}>
             {e.analysis_stale && (
               <p className="sheet-warning" role="status">
@@ -828,51 +961,27 @@ export function VisitWorkspace({
                           key={i}
                         >
                           <div className="segment-meta">
-                            <span
-                              className={
-                                "speaker " +
-                                (/врач|doctor/i.test(s.speaker) ? "doctor" : "")
-                              }
-                            >
-                              {tr(s.speaker) || t("Участник", "Speaker")}
-                            </span>
+                            <VisitSpeakerName
+                              name={tr(s.speaker) || t("Участник", "Speaker")}
+                              label={t("Изменить имя говорящего", "Edit speaker name")}
+                              disabled={transcriptLocked}
+                              onRename={(next) => renameSpeaker(s.speaker, next)}
+                              onDirty={setSpeakerDirty}
+                            />
                             <span>{s.time || "—"}</span>
-                            {editingPhrase !== i && (
-                              <button
-                                type="button"
-                                className="phrase-edit-trigger"
-                                aria-label={
-                                  t(
-                                    "Действия с репликой ",
-                                    "Utterance actions ",
-                                  ) +
-                                  (i + 1)
-                                }
-                                disabled={transcriptLocked || textDirty}
-                                onClick={() => {
-                                  setSpeechDirty(true);
-                                  setEditingPhrase(i);
-                                  setSelectedAnnotation(null);
-                                }}
-                              >
-                                <MoreHorizontal size={16} />
-                              </button>
-                            )}
                           </div>
                           {editingPhrase === i ? (
                             <PhraseEditor
                               segment={s}
                               previous={i > 0 ? segments[i - 1] : undefined}
-                              speakers={segments.map((item) => item.speaker)}
                               capacity={500 - segments.length + 1}
                               lang={lang}
                               onDirty={setSpeechDirty}
                               onCancel={() => closePhrase(i)}
                               onRemove={() => {
-                                setSegments(
-                                  segments.filter((_, index) => index !== i),
+                                editTranscript((current) =>
+                                  current.filter((_, index) => index !== i),
                                 );
-                                setTextDirty(true);
                                 closePhrase(i);
                               }}
                               onSave={async (parts, mergePrevious) => {
@@ -893,7 +1002,6 @@ export function VisitWorkspace({
                                       expected_version: e.input_version,
                                     },
                                   );
-                                  setSegments(next.transcript);
                                   setEncounter(next);
                                   closePhrase(i);
                                   setSelectedAnnotation(null);
@@ -907,7 +1015,7 @@ export function VisitWorkspace({
                             />
                           ) : inlineEdit?.index === i ? (
                             <AutoGrowTextarea
-                              className="segment-text visit-inline-transcript"
+                              className="segment-text visit-edit-surface visit-inline-transcript"
                               aria-label={tr("Текст фрагмента ") + (i + 1)}
                               value={s.text}
                               rows={1}
@@ -921,51 +1029,18 @@ export function VisitWorkspace({
                               }
                               onChange={(event) => {
                                 const text = event.target.value;
-                                inlineTyped.current = true;
-                                setSegments((current) =>
+                                editTranscript((current) =>
                                   current.map((part, index) =>
                                     index === i ? { ...part, text } : part,
                                   ),
                                 );
-                                setTextDirty(true);
                               }}
                             />
                           ) : (
                             <p
-                              className="segment-text"
+                              className="segment-text visit-edit-surface"
                               data-editable={!transcriptLocked}
                               tabIndex={transcriptLocked ? undefined : 0}
-                              onPointerMove={(event) => {
-                                if (
-                                  transcriptLocked ||
-                                  event.pointerType !== "mouse" ||
-                                  event.buttons ||
-                                  (event.target as Element).closest("button")
-                                )
-                                  return;
-                                if (
-                                  textEntryFocused() &&
-                                  (!document.activeElement?.matches(
-                                    ".visit-inline-transcript",
-                                  ) ||
-                                    inlineTyped.current)
-                                )
-                                  return;
-                                const element = event.currentTarget;
-                                const caret = caretAtPoint(
-                                  element,
-                                  event.clientX,
-                                  event.clientY,
-                                );
-                                if (caret)
-                                  openInlineText(
-                                    i,
-                                    Math.min(
-                                      s.text.length,
-                                      textOffset(element, caret),
-                                    ),
-                                  );
-                              }}
                               onClick={(event) => {
                                 if (
                                   transcriptLocked ||
@@ -973,6 +1048,13 @@ export function VisitWorkspace({
                                 )
                                   return;
                                 const element = event.currentTarget;
+                                // A deliberate drag can copy text without opening the editor.
+                                const selection = window.getSelection();
+                                if (
+                                  selection && !selection.isCollapsed &&
+                                  element.contains(selection.anchorNode) &&
+                                  element.contains(selection.focusNode)
+                                ) return;
                                 const touch =
                                   (event.nativeEvent as PointerEvent)
                                     .pointerType === "touch" ||
@@ -992,13 +1074,19 @@ export function VisitWorkspace({
                                   : s.text.length;
                                 flushSync(() => openInlineText(i, offset));
                               }}
+                              onContextMenu={(event) => {
+                                if ((event.target as Element).closest("button")) return;
+                                const selection = window.getSelection();
+                                if (selection && !selection.isCollapsed) return;
+                                if (openPhrase(i)) event.preventDefault();
+                              }}
                               onKeyDown={(event) => {
-                                if (
-                                  transcriptLocked ||
-                                  event.target !== event.currentTarget ||
-                                  event.key !== "Enter"
-                                )
+                                if (transcriptLocked || event.target !== event.currentTarget) return;
+                                if (event.key === "ContextMenu" || (event.shiftKey && event.key === "F10")) {
+                                  if (openPhrase(i)) event.preventDefault();
                                   return;
+                                }
+                                if (event.key !== "Enter") return;
                                 event.preventDefault();
                                 openInlineText(i, s.text.length);
                               }}
@@ -1170,22 +1258,21 @@ export function VisitWorkspace({
                         <Plus size={16} />
                         {t("Добавить фрагмент", "Add segment")}
                       </Button>
-                      <Button
-                        disabled={!textDirty || transcriptLocked}
-                        onClick={() =>
-                          action("saveText", async () => {
-                            await saveText();
-                            notify("Текст сохранён");
-                          })
-                        }
-                      >
-                        {busy === "saveText" ? (
-                          <Loader2 className="spin" size={15} />
-                        ) : (
-                          <Check size={15} />
-                        )}{" "}
-                        {t("Сохранить текст", "Save text")}
-                      </Button>
+                      {transcriptSaveError && (
+                        <span className="transcript-save-error" role="status">
+                          {transcriptSaveError instanceof ApiError && transcriptSaveError.status === 409
+                            ? t("Текст изменён в другом окне. Эти правки не записаны. ", "The transcript changed in another window. These edits weren’t saved. ")
+                            : t("Правки не сохранены. ", "Edits weren’t saved. ")}
+                          <button
+                            type="button"
+                            className="text-button"
+                            disabled={transcriptLocked}
+                            onClick={() => void action("retryTranscript", async () => { await saveText(); })}
+                          >
+                            {t("Повторить", "Retry")}
+                          </button>
+                        </span>
+                      )}
                     </div>
                   )}
               </section>
@@ -1518,11 +1605,7 @@ export function VisitWorkspace({
                   className="create-sheet-document"
                   disabled={!!busy || applyingAudio || speechDirty}
                   onClick={() =>
-                    action("proposals", async () => {
-                      if (textDirty) await saveText();
-                      if (cardDirty) await saveCard();
-                      setSuggestionsOpen(true);
-                    })
+                    setDocumentPickerOpen(true)
                   }
                 >
                   {t("Создать документ", "Create document")}
@@ -1546,9 +1629,7 @@ export function VisitWorkspace({
                   {e.analysis.suggestions.map((s: any) => (
                     <button
                       key={s.type}
-                      onClick={() => {
-                        setSuggestionsOpen(true);
-                      }}
+                      onClick={() => chooseVisitDocument({ type: "template", template: s.type })}
                     >
                       <span className="document-icon">
                         <FileText size={21} />
@@ -1674,6 +1755,10 @@ export function VisitWorkspace({
             <section className="panel visit-detail-panel">
               <div className="panel-heading">
                 <h2>{t("Документы приёма", "Visit documents")}</h2>
+                <button type="button" className="text-button visit-document-panel-search"
+                  disabled={cannotOpenDocuments} onClick={() => setDocumentPickerOpen(true)}>
+                  <Search size={15} aria-hidden="true" />{t("Найти бланк", "Find a form")}
+                </button>
               </div>
               <details className="document-template-picker">
                 <summary>
@@ -1684,13 +1769,8 @@ export function VisitWorkspace({
                   {Object.entries(TEMPLATES).map(([type, labels]) => (
                     <button
                       key={type}
-                      onClick={() => {
-                        setDocType(type);
-                        setStudy("");
-                        setReason("");
-                        setDocNotes(notes);
-                        setDocLang(lang);
-                      }}
+                      disabled={cannotOpenDocuments}
+                      onClick={() => chooseVisitDocument({ type: "template", template: type })}
                     >
                       <FileText size={22} />
                       <strong>{t(...labels)}</strong>
@@ -1708,7 +1788,7 @@ export function VisitWorkspace({
                     <button
                       className="document-row"
                       key={d.id}
-                      onClick={() => action("doc", () => openDoc(d.id))}
+                      onClick={() => action("doc", () => showSavedDocument(d.id))}
                     >
                       <span className="document-icon">
                         <FileText size={21} />
@@ -1744,119 +1824,10 @@ export function VisitWorkspace({
               )}
             </section>
           )}
+          </>)}
           <div className="voice-controls-host" ref={setVoicePanelHost} />
         </div>
       </div>
-      {docType && (
-        <Modal title={t(...TEMPLATES[docType])} onClose={() => setDocType("")}>
-          <form
-            onSubmit={(ev) => {
-              ev.preventDefault();
-              action("createDoc", async () => {
-                if (cardDirty) await saveCard();
-                if (textDirty) await saveText();
-                const d = await api(
-                  "/encounters/" + e.id + "/documents",
-                  "POST",
-                  {
-                    type: docType,
-                    language: docLang,
-                    study,
-                    reason,
-                    notes: docNotes,
-                  },
-                );
-                setEncounter(await api("/encounters/" + e.id));
-                await refresh();
-                setDocType("");
-                await openDoc(d.id);
-                notify("Черновик сохранён");
-              });
-            }}
-          >
-            <div className="notice">
-              <FileText size={17} />
-              {t(
-                "Учебный образец. Проверьте карточку перед созданием и документ перед экспортом.",
-                "Educational sample. Review the record before creating a document and review the document before export.",
-              )}
-            </div>
-            <label className="field">
-              {t("Язык заголовков документа", "Document heading language")}
-              <select
-                value={docLang}
-                onChange={(ev) => setDocLang(ev.target.value)}
-              >
-                <option value="ru">
-                  <L text="Русский" />
-                </option>
-                <option value="en">English</option>
-              </select>
-            </label>
-            {docLang === "en" && (
-              <p className="hint">
-                {t(
-                  "Медицинские значения сохраняются на исходном языке. Автоматический перевод произвольного текста не подключён.",
-                  "Clinical values remain in their original language. Arbitrary-text translation is not connected.",
-                )}
-              </p>
-            )}
-            {docType === "referral" && (
-              <>
-                <label className="field">
-                  {t("Исследование", "Requested test")}
-                  <input
-                    required
-                    maxLength={2000}
-                    value={study}
-                    onChange={(ev) => setStudy(ev.target.value)}
-                    placeholder={t(
-                      "Определяется врачом",
-                      "Chosen by the doctor",
-                    )}
-                  />
-                </label>
-                <label className="field">
-                  {t("Основание", "Reason")}
-                  <textarea
-                    required
-                    maxLength={4000}
-                    rows={3}
-                    value={reason}
-                    onChange={(ev) => setReason(ev.target.value)}
-                  />
-                </label>
-              </>
-            )}
-            <label className="field">
-              {t("Примечания к документу", "Document notes")}
-              <textarea
-                value={docNotes}
-                maxLength={10000}
-                rows={3}
-                onChange={(ev) => setDocNotes(ev.target.value)}
-              />
-            </label>
-            <div className="modal-actions">
-              <Button onClick={() => setDocType("")}>
-                {t("Отмена", "Cancel")}
-              </Button>
-              <Button
-                variant="primary"
-                type="submit"
-                disabled={!!busy || applyingAudio || speechDirty}
-              >
-                {busy === "createDoc" ? (
-                  <Loader2 size={16} className="spin" />
-                ) : (
-                  <FileText size={16} />
-                )}{" "}
-                {t("Создать черновик", "Create draft")}
-              </Button>
-            </div>
-          </form>
-        </Modal>
-      )}
     </div>
   );
 }

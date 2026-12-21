@@ -1,6 +1,6 @@
 {
   "pdf_sha256": "99b5a9b735e355f28547c19abbb329435cd0a815843afc1be85b340a519c9731",
-  "revision": 3,
+  "revision": 4,
   "fields": [
     {
       "id": "manual_p0_org_stamp",
@@ -248,9 +248,9 @@
       "semantic_key": "",
       "page": 0,
       "box": {
-        "x": 0.288833,
+        "x": 0.2887523,
         "y": 0.303444,
-        "width": 0.126784,
+        "width": 0.1970369,
         "height": 0.013064
       },
       "kind": "text",

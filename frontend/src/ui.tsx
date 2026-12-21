@@ -1,7 +1,16 @@
 import { tr } from "./i18n";
-import { Files, Search, X } from "./WorkspaceIcons";
+import { ArrowLeft, Files, Search, X } from "./WorkspaceIcons";
 import type { LucideIcon } from "./WorkspaceIcons";
-import { useEffect, useId, useRef, useState, type ReactNode } from "react";
+import {
+  useEffect,
+  useId,
+  useLayoutEffect,
+  type ComponentProps,
+  useRef,
+  useState,
+  type AnimationEventHandler,
+  type ReactNode,
+} from "react";
 
 export function Button({
   children,
@@ -29,49 +38,161 @@ export function Button({
     </button>
   );
 }
+// A backdrop press should dismiss one layer only. Remember where the press
+// began so selecting text or dragging a sheet outside never closes it.
+function outsideDialog(event: React.MouseEvent<HTMLDialogElement>) {
+  if (event.target !== event.currentTarget) return false;
+  const { top, right, bottom, left } =
+    event.currentTarget.getBoundingClientRect();
+  return (
+    event.clientX < left ||
+    event.clientX >= right ||
+    event.clientY < top ||
+    event.clientY >= bottom
+  );
+}
+
+export function Dialog({
+  onDismiss,
+  dismissDisabled,
+  ...props
+}: ComponentProps<"dialog"> & {
+  onDismiss: () => void;
+  dismissDisabled?: boolean;
+}) {
+  const ref = useRef<HTMLDialogElement>(null);
+  const press = useRef<{ x: number; y: number } | null>(null);
+  useLayoutEffect(() => {
+    const node = ref.current!;
+    node.showModal();
+    node
+      .querySelector<HTMLElement>("[data-initial-focus]")
+      ?.focus({ preventScroll: true });
+    // Close before React detaches the node so the browser restores focus.
+    return () => node.close();
+  }, []);
+  return (
+    <dialog
+      {...props}
+      ref={ref}
+      onPointerDown={(event) => {
+        press.current =
+          !dismissDisabled &&
+          event.button === 0 &&
+          event.isPrimary &&
+          outsideDialog(event) &&
+          !event.currentTarget.querySelector("[data-popover-open=true]")
+            ? { x: event.clientX, y: event.clientY }
+            : null;
+      }}
+      onPointerCancel={() => {
+        press.current = null;
+      }}
+      onClick={(event) => {
+        const start = press.current;
+        press.current = null;
+        if (
+          start &&
+          event.detail > 0 &&
+          !dismissDisabled &&
+          outsideDialog(event) &&
+          Math.hypot(event.clientX - start.x, event.clientY - start.y) < 10
+        )
+          onDismiss();
+      }}
+      onCancel={(event) => {
+        if (event.target !== event.currentTarget) return;
+        event.preventDefault();
+        if (!dismissDisabled) onDismiss();
+      }}
+    />
+  );
+}
+
+export function usePopover<T extends HTMLElement>(
+  open: boolean,
+  close: () => void,
+) {
+  const ref = useRef<T>(null);
+  useEffect(() => {
+    const node = ref.current;
+    if (!node || !open) return;
+    const outside = (event: Event) => {
+      const target = event.target as Element;
+      // A child opened through a portal lives outside its trigger's DOM tree.
+      const modal = target.closest("dialog:modal");
+      if (modal && !modal.contains(node)) return;
+      if (!node.contains(target)) close();
+    };
+    document.addEventListener("pointerdown", outside);
+    document.addEventListener("focusin", outside);
+    return () => {
+      document.removeEventListener("pointerdown", outside);
+      document.removeEventListener("focusin", outside);
+    };
+  }, [open, close]);
+  return {
+    ref,
+    "data-popover-open": open,
+    onKeyDown(event: React.KeyboardEvent<T>) {
+      if (!open || event.key !== "Escape" || event.defaultPrevented ||
+          !event.currentTarget.contains(event.target as Node)) return;
+      event.preventDefault();
+      event.stopPropagation();
+      close();
+      ref.current?.querySelector<HTMLElement>("button, summary")?.focus();
+    },
+  };
+}
+
 export function Modal({
   title,
   children,
   onClose,
   wide = false,
   className = "",
+  backLabel,
+  dismissDisabled = false,
+  onAnimationEnd,
 }: {
   title: string;
   children: ReactNode;
   onClose: () => void;
   wide?: boolean;
   className?: string;
+  backLabel?: string;
+  dismissDisabled?: boolean;
+  onAnimationEnd?: AnimationEventHandler<HTMLDialogElement>;
 }) {
-  const ref = useRef<HTMLDialogElement>(null);
   const titleId = useId();
-  useEffect(() => {
-    const dialog = ref.current;
-    dialog?.showModal();
-    return () => dialog?.close();
-  }, []);
+  const dismissButton = (
+    <button
+      type="button"
+      className="icon-button"
+      aria-label={backLabel ?? tr("Закрыть")}
+      title={(backLabel ?? tr("Закрыть")) + " (Esc)"}
+      aria-keyshortcuts="Escape"
+      disabled={dismissDisabled}
+      onClick={onClose}
+    >
+      {backLabel ? <ArrowLeft size={21} /> : <X size={20} />}
+    </button>
+  );
   return (
-    <dialog
-      ref={ref}
+    <Dialog
       aria-labelledby={titleId}
       className={"modal " + (wide ? "wide " : "") + className}
-      onCancel={(event) => {
-        event.preventDefault();
-        onClose();
-      }}
+      onDismiss={onClose}
+      dismissDisabled={dismissDisabled}
+      onAnimationEnd={onAnimationEnd}
     >
       <header>
+        {backLabel && dismissButton}
         <h2 id={titleId}>{title}</h2>
-        <button
-          type="button"
-          className="icon-button"
-          aria-label={tr("Закрыть")}
-          onClick={onClose}
-        >
-          <X size={20} />
-        </button>
+        {!backLabel && dismissButton}
       </header>
       {children}
-    </dialog>
+    </Dialog>
   );
 }
 export function Empty({
@@ -215,6 +336,12 @@ export function SearchBar({
       <Search size={18} />
       <input
         value={value}
+        onKeyDown={(e) => {
+          if (e.key === "Escape" && value) {
+            e.preventDefault();
+            set("");
+          }
+        }}
         onChange={(e) => set(e.target.value)}
         placeholder={placeholder}
         aria-label={placeholder}

@@ -1,4 +1,4 @@
-import { tr } from "./i18n";
+import { tr, useLanguage } from "./i18n";
 import {
   useRef,
   type CSSProperties,
@@ -18,6 +18,7 @@ export default function PDFField({
   selected,
   disabled,
   layoutMode,
+  quiet = false,
   onSelect,
   onValue,
   onBox,
@@ -29,6 +30,7 @@ export default function PDFField({
   selected: boolean;
   disabled: boolean;
   layoutMode: boolean;
+  quiet?: boolean;
   onSelect: (id: string) => void;
   onValue: (id: string, value: string | boolean) => void;
   onBox: (id: string, box: FieldBox) => void;
@@ -43,6 +45,8 @@ export default function PDFField({
     resize: boolean;
     target: HTMLElement;
   } | null>(null);
+  const { lang } = useLanguage();
+  const verifyLabel = lang === "en" ? "Please verify" : "Проверьте значение";
   const manual = isManualField(field);
   if (field.kind === "protected") return null;
   function begin(event: PointerEvent<HTMLElement>, resize = false) {
@@ -112,13 +116,19 @@ export default function PDFField({
     );
   }
   const content = paperText(field);
-  const useMeasuredInk = paperMetric && !layoutMode && !isToggleField(field) && content && !/[\r\n]/.test(content);
+  const useMeasuredInk = Boolean(paperMetric && !layoutMode && content && typeof field.value !== "boolean" && !/[\r\n]/.test(content));
+  const baseSize = field.font_size || 10;
+  const textUnits = Array.from(content).reduce((total, char) =>
+    total + (/[1il.,: ]/.test(char) ? 0.38 : /[МЖШЩмжшщW]/.test(char) ? 0.88 : 0.61), 0);
+  const fitSize = quiet && field.kind !== "multiline" && textUnits > 0
+    ? Math.max(3.5, Math.min(baseSize, (pageWidth * field.box.width - 2.5) / textUnits))
+    : baseSize;
   const style: CSSProperties = {
     left: `${field.box.x * 100}%`,
     top: `${field.box.y * 100}%`,
     width: `${field.box.width * 100}%`,
     height: `${field.box.height * 100}%`,
-    fontSize: `${(100 * (field.font_size || 10)) / pageWidth}cqw`,
+    fontSize: `${(100 * fitSize) / pageWidth}cqw`,
   };
   return (
     <div
@@ -127,13 +137,13 @@ export default function PDFField({
         (selected ? "is-active " : "") +
         (manual ? "is-manual " : "") +
         (layoutMode ? "is-moving " : "") +
-        (field.kind === "underline" ? "is-underline-choice" : "")
+        (quiet ? "is-quiet " : "") + (field.kind === "underline" ? "is-underline-choice " : "") + (field.pendingReview ? "has-provisional-value" : "")
       }
       style={style}
       data-field-id={field.id}
-      data-measured-ink={useMeasuredInk ? true : undefined}
+      data-measured-ink={useMeasuredInk || undefined}
       data-label={field.label}
-      title={field.label}
+      title={field.pendingReview ? field.label + " · " + verifyLabel + (field.suggestedValue ? ": " + field.suggestedValue : "") : field.label}
       onClick={(e) => e.stopPropagation()}
       onPointerDown={(e) => {
         if (layoutMode) begin(e);
@@ -157,6 +167,7 @@ export default function PDFField({
           disabled={disabled}
           readOnly={layoutMode}
           value={String(field.value ?? "")}
+          placeholder={field.suggestedValue}
           onFocus={() => onSelect(field.id)}
           onChange={(e) => onValue(field.id, e.target.value)}
           maxLength={field.max_length ?? 1000}
@@ -170,6 +181,7 @@ export default function PDFField({
           disabled={disabled}
           readOnly={layoutMode}
           value={String(field.value ?? "")}
+          placeholder={field.suggestedValue}
           onFocus={() => onSelect(field.id)}
           onChange={(e) => onValue(field.id, e.target.value)}
           maxLength={field.max_length ?? 1000}
@@ -179,7 +191,9 @@ export default function PDFField({
       )}
       {useMeasuredInk && paperMetric &&
         <PaperFieldInk field={field} width={pageWidth} height={pageHeight} metric={paperMetric}/>}
-      {selected && (manual || layoutMode) && !disabled && (
+      {field.pendingReview && <span className="inline-pdf-question"
+        aria-label={verifyLabel}>?</span>}
+      {!quiet && selected && (manual || layoutMode) && !disabled && (
         <>
           <button
             type="button"

@@ -13,6 +13,7 @@ export type Patient = {
   note: string;
   demo: number;
   encounters_count: number;
+  document_details?: import("./PatientDocumentDetails").PatientDocDetails;
   provisional?: boolean;
   archived?: number;
   tracked?: number;
@@ -76,6 +77,7 @@ export const FIELD_LABELS: Record<string, [string, string]> = {
   allergies: ["Аллергии", "Allergies"],
   medications: ["Лекарства", "Medication"],
   research: ["Результаты исследований", "Test results"],
+  temperature: ["Температура", "Temperature"],
 };
 export const TEMPLATES: Record<string, [string, string]> = {
   protocol: ["Протокол приёма", "Consultation record"],

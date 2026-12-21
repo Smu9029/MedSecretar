@@ -2,17 +2,37 @@
 import io
 import json
 import zipfile
+from functools import lru_cache
 from pathlib import Path
 from fastapi import HTTPException
 from fastapi.responses import FileResponse, Response
 from .assets import restore_library
 restore_library()
 LIBRARY=Path(__file__).resolve().parent/'library'
+def _stat(path):
+    try:
+        st=path.stat()
+        return path, st.st_mtime_ns, st.st_size, st.st_ctime_ns
+    except FileNotFoundError:
+        return path, 0, 0, 0
+
+@lru_cache(maxsize=4)
+def _catalog(base, supplement, meta):
+    def read(key, default):
+        return json.loads(key[0].read_text()) if key[1] else default
+    extra=read(meta, {})
+    items=[{**row, **extra.get(row['id'], {})} for row in read(base, [])+read(supplement, [])]
+    by_id={item['id']:item for item in items}
+    if len(by_id)!=len(items):
+        raise RuntimeError('Повторяющийся идентификатор бланка')
+    return items, by_id
+
+def _index():
+    return _catalog(_stat(LIBRARY/'catalog.json'), _stat(LIBRARY/'catalog_202612.json'), _stat(Path(__file__).with_name('form_catalog_meta.json')))
 def catalog():
-    path=LIBRARY/'catalog.json'
-    return json.loads(path.read_text()) if path.exists() else []
+    return _index()[0]
 def form_by_id(id):
-    result=next((f for f in catalog() if f['id']==id),None)
+    result=_index()[1].get(id)
     if result is None:raise HTTPException(404,'Бланк не найден')
     return result
 def asset(id,preview=False):

@@ -1,6 +1,6 @@
 {
   "pdf_sha256": "19b1819728ce5bfd3a262acfd0550c399f90f9f3be4e3555dfdb811abb4658d7",
-  "revision": 2,
+  "revision": 3,
   "fields": [
     {
       "id": "auto_p0_865_159",
@@ -216,9 +216,9 @@
       "semantic_key": "",
       "page": 0,
       "box": {
-        "x": 0.451637,
+        "x": 0.1671415,
         "y": 0.330166,
-        "width": 0.367002,
+        "width": 0.6514319,
         "height": 0.010689
       },
       "kind": "text",

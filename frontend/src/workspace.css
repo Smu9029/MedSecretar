@@ -1449,22 +1449,32 @@ html[data-app-open] .app-shell .visit-list {
   padding: 0;
 }
 html[data-app-open] .app-shell .visit-list > li {
+  display: flex;
+  align-items: center;
+  gap: 17px;
+  padding-inline-end: 6px;
   border-top: 1px solid var(--line);
+  border-radius: 8px;
+  transition: background-color 0.15s ease;
+}
+html[data-app-open] .app-shell .visit-list > li:is(:hover, :focus-within, :has(.visit-menu-trigger > button[aria-expanded="true"])) {
+  --visit-avatar-background: var(--ws-hover);
+  --visit-menu-background: var(--bg);
+  --visit-menu-shadow: 0 1px 3px light-dark(#292b2a1f, #0004);
+  background-color: var(--ws-soft);
 }
 html[data-app-open] .app-shell .visit-list-row {
   display: grid;
-  grid-template-columns: 32px minmax(0, 1fr) 116px 90px 38px 16px;
+  flex: 1;
+  min-width: 0;
+  grid-template-columns: 32px minmax(0, 1fr) 116px 90px;
   gap: 16px;
   align-items: center;
   min-height: 78px;
-  width: 100%;
-  padding: 17px 6px;
+  padding: 17px 0 17px 6px;
   text-align: left;
   border-radius: 8px;
-  transition: background 0.15s ease;
-}
-html[data-app-open] .app-shell .visit-list-row:hover {
-  background: var(--ws-soft);
+  outline-offset: -2px;
 }
 html[data-app-open] .app-shell .visit-list-row .avatar {
   width: 32px;
@@ -1473,7 +1483,7 @@ html[data-app-open] .app-shell .visit-list-row .avatar {
   border-radius: 50%;
   border: 0;
   font-size: 11px;
-  background: var(--ws-soft);
+  background: var(--visit-avatar-background, var(--ws-soft));
   color: var(--muted);
 }
 html[data-app-open] .app-shell .visit-list-person {
@@ -1495,7 +1505,7 @@ html[data-app-open] .app-shell .visit-list-person > span {
 }
 html[data-app-open]
   .app-shell
-  :is(.visit-list-date, .visit-list-status, .visit-list-docs) {
+  :is(.visit-list-date, .visit-list-status) {
   color: var(--muted);
   font-size: 12px;
 }
@@ -1507,15 +1517,6 @@ html[data-app-open] .app-shell .visit-list-status.completed {
 }
 html[data-app-open] .app-shell .visit-list-date {
   white-space: nowrap;
-}
-html[data-app-open] .app-shell .visit-list-docs {
-  display: flex;
-  align-items: center;
-  gap: 5px;
-  justify-content: flex-end;
-}
-html[data-app-open] .app-shell .visit-list-row > svg {
-  color: var(--muted);
 }
 html[data-app-open] .app-shell .person-cell strong {
   font-weight: 500;
@@ -1640,9 +1641,8 @@ html[data-app-open] .app-shell .library-search-submit {
 }
 @media (max-width: 900px) {
   html[data-app-open] .app-shell .visit-list-row {
-    grid-template-columns: 32px minmax(0, 1fr) auto 16px;
+    grid-template-columns: 32px minmax(0, 1fr) auto;
     gap: 7px 12px;
-    padding: 17px 4px;
   }
   html[data-app-open] .app-shell .visit-list-row .avatar {
     grid-row: 1/3;
@@ -1658,14 +1658,6 @@ html[data-app-open] .app-shell .library-search-submit {
   html[data-app-open] .app-shell .visit-list-status {
     grid-column: 3;
     grid-row: 1;
-  }
-  html[data-app-open] .app-shell .visit-list-docs {
-    grid-column: 3;
-    grid-row: 2;
-  }
-  html[data-app-open] .app-shell .visit-list-row > svg {
-    grid-column: 4;
-    grid-row: 1/3;
   }
   html[data-app-open] .app-shell .list-tools {
     gap: 14px;
@@ -1708,15 +1700,11 @@ html[data-app-open] .app-shell .library-search-submit {
   html[data-app-open] .app-shell .visit-list-row {
     grid-template-columns: 30px minmax(0, 1fr) auto;
     gap: 7px 10px;
-    padding: 17px 0;
   }
   html[data-app-open] .app-shell .visit-list-row .avatar {
     width: 30px;
     min-width: 30px;
     height: 30px;
-  }
-  html[data-app-open] .app-shell .visit-list-row > svg {
-    display: none;
   }
   html[data-app-open] .app-shell .visit-list-person strong {
     font-size: 14px;
@@ -2069,110 +2057,15 @@ html[data-app-open] .app-shell .visit-sheet .visit-title-field {
   border-radius: 6px;
   white-space: pre-wrap;
 }
-html[data-app-open] .app-shell .visit-sheet .visit-title-field[contenteditable="plaintext-only"] {
+html[data-app-open] .app-shell .visit-sheet .visit-title-field[contenteditable="plaintext-only"]:not(:focus) {
+  cursor: pointer;
+}
+html[data-app-open] .app-shell .visit-sheet .visit-title-field[contenteditable="plaintext-only"]:focus {
   cursor: text;
 }
 html[data-app-open] .app-shell .visit-sheet .visit-title-field:focus {
   outline: 2px solid var(--line);
   outline-offset: 4px;
-}
-.visit-title-hover-caret {
-  display: none;
-}
-@media (any-hover: hover) and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
-  html[data-app-open]:not([data-reduced-motion="true"]) .app-shell .visit-sheet .visit-title-field[contenteditable="plaintext-only"]:focus:hover:has(+ .visit-title-hover-caret[data-phase]) {
-    cursor: none;
-  }
-  html[data-app-open]:not([data-reduced-motion="true"]) .app-shell .visit-sheet .visit-title-field[contenteditable="plaintext-only"]:focus:hover:has(+ .visit-title-hover-caret:is([data-phase="moving"], [data-phase="settling"])) {
-    caret-color: transparent;
-    caret-animation: manual;
-  }
-  html:not([data-reduced-motion="true"]) .visit-title-field[contenteditable="plaintext-only"]:focus:hover + .visit-title-hover-caret:is([data-phase="moving"], [data-phase="settling"]) {
-    --caret-steel-dark: light-dark(#292929, #656565);
-    --caret-steel-mid: light-dark(#555, #a3a3a3);
-    --caret-steel-light: light-dark(#8d8d8d, #d0d0d0);
-    --caret-focus-transition: var(--caret-focus-duration) cubic-bezier(0.29, 0.07, 0.3, 1);
-    display: block;
-    position: absolute;
-    top: 0;
-    left: -1.2px;
-    width: 2.4px;
-    pointer-events: none;
-    z-index: 1;
-  }
-  .visit-title-hover-caret > span {
-    position: absolute;
-    inset: 0;
-    transition:
-      opacity var(--caret-focus-transition),
-      filter var(--caret-focus-transition),
-      transform var(--caret-focus-transition);
-  }
-  .visit-title-hover-caret > .visit-title-caret-axis {
-    inset: calc(-1 * var(--caret-top-inset)) 0 calc(-1 * var(--caret-bottom-inset));
-    background: currentColor;
-    filter: blur(0);
-    opacity: 1;
-    transform: scaleX(0.42);
-    transition:
-      inset var(--caret-focus-transition),
-      opacity var(--caret-focus-transition),
-      filter var(--caret-focus-transition),
-      transform var(--caret-focus-transition);
-  }
-  .visit-title-hover-caret > .visit-title-caret-haze {
-    inset: 1% -4.25px 0;
-    background: linear-gradient(
-      90deg,
-      transparent,
-      var(--caret-steel-dark) 37%,
-      var(--caret-steel-mid) 59%,
-      transparent
-    );
-    mask-image: linear-gradient(
-      180deg,
-      transparent,
-      #000 12%,
-      #000 92%,
-      transparent
-    );
-    filter: blur(0.35px);
-    opacity: 0;
-    transform: translateY(0) scaleX(0.24);
-  }
-  .visit-title-hover-caret > .visit-title-caret-edge {
-    inset: 2% -0.6px 0;
-    background: linear-gradient(
-      180deg,
-      transparent,
-      var(--caret-steel-light) 15%,
-      var(--caret-steel-dark) 43%,
-      var(--caret-steel-mid) 93%,
-      transparent
-    );
-    filter: blur(0);
-    opacity: 0.12;
-    transform: translateY(0) scaleX(0.66);
-  }
-  .visit-title-hover-caret[data-phase="moving"] > span {
-    transition-duration: 105ms;
-  }
-  .visit-title-hover-caret[data-phase="moving"] > .visit-title-caret-axis {
-    inset: 0;
-    filter: blur(0.75px);
-    opacity: 0.13;
-    transform: scaleX(1);
-  }
-  .visit-title-hover-caret[data-phase="moving"] > .visit-title-caret-haze {
-    filter: blur(1.5px);
-    opacity: 0.25;
-    transform: translateY(-1.5px) scaleX(1.16);
-  }
-  .visit-title-hover-caret[data-phase="moving"] > .visit-title-caret-edge {
-    filter: blur(0.88px);
-    opacity: 0.46;
-    transform: translateY(-1.5px) scaleX(1.1);
-  }
 }
 html[data-app-open] .app-shell .visit-sheet .visit-meta {
   display: block;
@@ -2397,6 +2290,11 @@ html[data-app-open] .app-shell .visit-sheet .transcript-bottom {
   padding: 12px 0;
   background: transparent;
 }
+html[data-app-open] .app-shell .visit-sheet .transcript-save-error {
+  color: var(--muted);
+  font-size: 13px;
+}
+
 html[data-app-open] .app-shell .visit-sheet [hidden] {
   display: none !important;
 }
@@ -4272,47 +4170,6 @@ html[data-app-open] .app-shell .form-studio-loading {
   font-variant-ligatures: none;
   letter-spacing: normal;
 }
-
-/* Use PDF-point coordinates, not native input padding, for the resting print view. */
-.paper-field-ink {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  pointer-events: none;
-  overflow: visible;
-  clip-path: inset(-45% 0 -25% 0);
-  font-family: "Priem Paper", serif;
-  font-weight: 400;
-  font-style: normal;
-  font-kerning: none;
-  font-variant-ligatures: none;
-  letter-spacing: normal;
-  word-spacing: normal;
-  fill: var(--paper-ink-color, #000);
-  stroke: var(--paper-ink-color, #000);
-}
-html[data-app-open] .app-shell .pdf-edit-field[data-measured-ink]:not(:focus-within) :is(input:not([type="checkbox"]), textarea),
-html[data-app-open] .app-shell .pdf-edit-field[data-measured-ink]:not(:focus-within) :is(input,textarea)::placeholder {
-  color: transparent !important;
-  -webkit-text-fill-color: transparent;
-}
-.pdf-edit-field[data-measured-ink]:focus-within .paper-field-ink { visibility: hidden; }
-
-/* A printed «underline one» choice is not a blank checkbox. */
-html[data-app-open] .app-shell .pdf-edit-field.is-underline-choice input[type="checkbox"] {
-  opacity: 0;
-  cursor: pointer;
-}
-html[data-app-open] .app-shell .pdf-edit-field.is-underline-choice:has(input:checked)::after,
-html[data-app-open] .app-shell .pdf-overlay[data-underlined="true"]::after {
-  content: "";
-  position: absolute;
-  inset: auto 0 0;
-  border-bottom: 1.5px solid #263836;
-  pointer-events: none;
-}
-
 .pdf-edit-field:hover {
   background: #66889c20;
   border-color: #527d9370;
@@ -6387,9 +6244,6 @@ html[data-app-open] .app-shell .visit-full-text .visit-focus-layout {
 html[data-app-open] .app-shell .visit-full-text .visit-focus-content {
   grid-column: 1;
 }
-html[data-app-open] .app-shell .visit-full-text .visit-actions {
-  display: none;
-}
 html[data-app-open] .app-shell .visit-full-text .transcript-panel {
   max-width: 860px;
 }
@@ -7327,6 +7181,8 @@ html[data-app-open]
   position: relative;
   --timeline-gap: 22px;
   --timeline-node-y: 11px;
+  --timeline-node-radius: 4px;
+  --timeline-line-inset: calc(var(--timeline-node-radius) - 1px);
   gap: var(--timeline-gap);
   padding: 0;
 }
@@ -7344,13 +7200,12 @@ html[data-app-open] .app-shell .visit-timeline .transcript-segment {
 html[data-app-open] .app-shell .visit-timeline .transcript-segment::before {
   content: "";
   position: absolute;
-  top: calc(var(--timeline-node-y) - 4px);
+  top: calc(var(--timeline-node-y) - var(--timeline-node-radius));
   left: 0;
-  width: 8px;
-  height: 8px;
+  width: calc(2 * var(--timeline-node-radius));
+  height: calc(2 * var(--timeline-node-radius));
   border-radius: 50%;
   background: var(--muted);
-  box-shadow: 0 0 0 5px var(--paper);
   z-index: 1;
   pointer-events: none;
 }
@@ -7360,11 +7215,12 @@ html[data-app-open]
   .transcript-segment:not(:last-child)::after {
   content: "";
   position: absolute;
-  top: var(--timeline-node-y);
-  bottom: calc(-1 * var(--timeline-gap) - var(--timeline-node-y));
+  top: calc(var(--timeline-node-y) + var(--timeline-line-inset));
+  bottom: calc(var(--timeline-line-inset) - var(--timeline-gap) - var(--timeline-node-y));
   left: 3px;
   width: 2px;
   background: color-mix(in srgb, var(--muted) 22%, transparent);
+  z-index: 0;
   pointer-events: none;
 }
 html[data-app-open] .app-shell .visit-timeline .segment-text {
@@ -7374,8 +7230,93 @@ html[data-app-open] .app-shell .visit-timeline .segment-text {
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }
-html[data-app-open] .app-shell .visit-timeline .segment-text[data-editable="true"] {
-  cursor: text;
+/* Keep hover and editing paint out of layout, so the timeline never shifts. */
+html[data-app-open] .app-shell .visit-timeline .visit-edit-surface {
+  --transcript-hover-wash: color-mix(in srgb, var(--ink) 5%, var(--paper));
+  --transcript-edit-wash: color-mix(in srgb, var(--ink) 7%, var(--paper));
+  --transcript-side-extra: 4px;
+  --transcript-wash: transparent;
+  border-radius: 6px;
+  box-shadow:
+    calc(-1 * var(--transcript-side-extra)) 0 0 5px var(--transcript-wash),
+    var(--transcript-side-extra) 0 0 5px var(--transcript-wash);
+  transition: background-color 150ms ease, box-shadow 150ms ease;
+}
+html[data-app-open] .app-shell .visit-timeline p.visit-edit-surface[data-editable="true"] {
+  cursor: pointer;
+}
+@media (hover: hover) and (pointer: fine) {
+  html[data-app-open] .app-shell .visit-timeline p.visit-edit-surface[data-editable="true"]:hover {
+    --transcript-wash: var(--transcript-hover-wash);
+    background: var(--transcript-wash);
+  }
+}
+html[data-app-open] .app-shell .visit-timeline p.visit-edit-surface[data-editable="true"]:focus-visible {
+  --transcript-wash: var(--transcript-hover-wash);
+  background: var(--transcript-wash);
+  outline: 1px solid color-mix(in srgb, var(--ink) 40%, transparent);
+  outline-offset: 5px;
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-app-open] .app-shell .visit-timeline .visit-edit-surface {
+    transition: none;
+  }
+}
+html[data-app-open][data-reduced-motion="true"] .app-shell .visit-timeline .visit-edit-surface {
+  transition: none;
+}
+html[data-app-open] .app-shell .visit-sheet .segment-meta .visit-speaker-name {
+  position: relative;
+  display: inline-grid;
+  min-width: 0;
+  max-width: 100%;
+  line-height: 1.35;
+}
+html[data-app-open] .app-shell .visit-sheet .visit-speaker-name :is(.visit-speaker-label, .visit-speaker-mirror) {
+  display: block;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  font: inherit;
+  color: inherit;
+  background: none;
+  text-align: start;
+  white-space: pre;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+html[data-app-open] .app-shell .visit-sheet .visit-speaker-name button {
+  cursor: pointer;
+  user-select: none;
+}
+html[data-app-open] .app-shell .visit-sheet .visit-speaker-name button:focus-visible {
+  outline: 0;
+  text-decoration: underline dotted;
+  text-underline-offset: .2em;
+}
+html[data-app-open] .app-shell .visit-sheet .visit-speaker-name .visit-speaker-mirror {
+  visibility: hidden;
+  padding-inline-end: 2px;
+}
+html[data-app-open] .app-shell .visit-sheet .visit-speaker-name input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+  caret-color: currentColor;
+  font: inherit;
+  outline: none;
+  box-shadow: none;
+}
+html[data-app-open] .app-shell .visit-sheet .visit-speaker-name + span {
+  flex: 0 0 auto;
 }
 html[data-app-open] .app-shell .visit-timeline .segment-meta {
   min-height: 22px;
@@ -7463,8 +7404,13 @@ html[data-app-open]
   html[data-app-open]
     .app-shell
     .visit-timeline.visit-full-text
-    .transcript-segment {
+    .transcript-content:has(.transcript-segment) {
     --timeline-node-y: 17px;
+  }
+  html[data-app-open]
+    .app-shell
+    .visit-timeline.visit-full-text
+    .transcript-segment {
     display: grid;
     grid-template-columns: minmax(100px, 150px) minmax(0, 1fr);
     column-gap: clamp(24px, 3vw, 48px);
@@ -7507,15 +7453,18 @@ html[data-app-open] .app-shell .visit-timeline .transcript-segment textarea.visi
   min-height: 0;
   padding: 0;
   border: 0;
-  border-radius: 4px;
-  background: transparent;
-  box-shadow: none;
+  border-radius: 6px;
+  --transcript-wash: var(--transcript-edit-wash);
+  background: var(--transcript-wash);
   font-family: inherit;
   font-size: 17px;
   line-height: 1.75;
   color: var(--ink);
-  outline: 1px solid var(--line);
-  outline-offset: 4px;
+  outline: 1px solid color-mix(in srgb, var(--ink) 23%, transparent);
+  outline-offset: 5px;
+  display: block;
+  cursor: text;
+  caret-color: var(--ink);
 }
 html[data-app-open] .app-shell .visit-timeline.visit-full-text .transcript-segment textarea.visit-inline-transcript {
   max-width: 78ch;
@@ -8818,137 +8767,102 @@ html[data-app-open] .app-shell .speech-review-error {
     box-sizing: border-box;
   }
 }
-/* Phrase tools stay beside the utterance, with a persistent touch target. */
-html[data-app-open] .app-shell .visit-sheet .phrase-edit-trigger {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  min-height: 36px;
-  padding: 6px 10px;
-  margin-left: auto;
-  border: 0;
-  border-radius: 10px;
-  background: transparent;
-  color: var(--muted);
-  font: inherit;
-  font-size: 12px;
-  cursor: pointer;
-  transition:
-    opacity 240ms ease,
-    background-color 240ms ease,
-    color 240ms ease;
-}
-html[data-app-open] .app-shell .visit-sheet .phrase-edit-trigger:hover,
-html[data-app-open] .app-shell .visit-sheet .phrase-edit-trigger:focus-visible {
-  background: color-mix(in srgb, var(--ink) 8%, transparent);
-  color: var(--ink);
-}
-html[data-app-open] .app-shell .visit-sheet .phrase-edit-trigger:disabled {
-  cursor: default;
-  opacity: 0.4;
-}
-@media (hover: hover) and (pointer: fine) {
-  html[data-app-open] .app-shell .visit-sheet .phrase-edit-trigger {
-    opacity: 0;
-  }
-  html[data-app-open]
-    .app-shell
-    .visit-sheet
-    .transcript-segment:is(:hover, :focus-within)
-    .phrase-edit-trigger {
-    opacity: 1;
-  }
-}
-html[data-app-open]
-  .app-shell
-  .visit-sheet
-  .segment-meta:has(.phrase-edit-trigger) {
-  min-height: 36px;
-  flex-wrap: wrap;
-}
 html[data-app-open] .app-shell .visit-sheet .phrase-editor {
+  --phrase-target: 28px;
+  --phrase-gap: 3px;
+  position: relative;
   min-width: 0;
-  padding: clamp(12px, 2vw, 20px);
-  border-radius: 16px;
+  padding: 6px 8px 8px;
+  border-radius: 10px;
   background: color-mix(in srgb, var(--ink) 3%, var(--paper));
   border: 1px solid color-mix(in srgb, var(--ink) 12%, transparent);
 }
 html[data-app-open] .app-shell .visit-sheet .phrase-editor-part {
   display: grid;
-  gap: 10px;
+  min-width: 0;
+  gap: 4px;
 }
-html[data-app-open]
-  .app-shell
-  .visit-sheet
-  .phrase-editor-part
-  + .phrase-editor-part {
-  margin-top: 20px;
+html[data-app-open] .app-shell .visit-sheet .phrase-editor-part + .phrase-editor-part {
+  margin-top: 6px;
+  padding-top: 6px;
+  border-top: 1px solid var(--line);
 }
-html[data-app-open] .app-shell .visit-sheet .phrase-speaker {
-  display: grid;
-  gap: 6px;
-  font-size: 12px;
-  color: var(--muted);
+html[data-app-open] .app-shell .visit-sheet .phrase-editor-meta {
+  display: flex;
+  align-items: center;
+  min-height: var(--phrase-target);
+  min-width: 0;
+  gap: 2px;
 }
-html[data-app-open] .app-shell .visit-sheet .phrase-speaker input {
-  width: min(100%, 280px);
-  min-height: 44px;
-  font-size: 16px;
+html[data-app-open] .app-shell .visit-sheet .phrase-editor-part:first-of-type .phrase-editor-meta {
+  padding-inline-end: calc(4 * var(--phrase-target) + 3 * var(--phrase-gap) + 6px);
 }
 html[data-app-open] .app-shell .visit-sheet .phrase-editor textarea {
   box-sizing: border-box;
+  field-sizing: content;
   width: 100%;
-  min-height: 110px;
-  resize: vertical;
+  min-height: 34px;
+  max-height: min(38vh, 14em);
+  padding: 6px 8px;
+  resize: none;
+  border-radius: 6px;
+  overflow: auto;
+  font: inherit;
   font-size: 16px;
-  line-height: 1.65;
+  line-height: 1.45;
   background: var(--paper);
+  outline: 1px solid var(--line);
+  outline-offset: 0;
 }
-html[data-app-open] .app-shell .visit-sheet .phrase-editor-hint {
-  margin: 12px 0 16px;
-  font-size: 12px;
-  line-height: 1.6;
-  color: var(--muted);
+html[data-app-open] .app-shell .visit-sheet .phrase-editor textarea:focus {
+  outline: 1px solid color-mix(in srgb, var(--ink) 36%, transparent);
 }
 html[data-app-open] .app-shell .visit-sheet .phrase-editor-actions {
+  position: absolute;
+  inset-block-start: 6px;
+  inset-inline-end: 8px;
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  gap: 8px;
+  gap: var(--phrase-gap);
 }
-html[data-app-open] .app-shell .visit-sheet .phrase-editor-actions .button {
-  min-height: 44px;
-  padding: 10px 12px;
-  font-size: 13px;
+html[data-app-open] .app-shell .visit-sheet .phrase-tool {
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 auto;
+  width: var(--phrase-target);
+  height: var(--phrase-target);
+  padding: 0;
+  border: 0;
+  border-radius: 6px;
+  color: var(--muted);
+  background: transparent;
+  cursor: pointer;
 }
-html[data-app-open] .app-shell .visit-sheet .phrase-editor-spacer {
-  flex: 1;
+html[data-app-open] .app-shell .visit-sheet .phrase-tool:hover:not(:disabled),
+html[data-app-open] .app-shell .visit-sheet .phrase-tool:focus-visible {
+  color: var(--ink);
+  background: color-mix(in srgb, var(--ink) 9%, transparent);
 }
-@media (max-width: 480px) {
-  html[data-app-open]
-    .app-shell
-    .visit-sheet
-    .phrase-editor-actions
-    .button:first-child {
-    flex-basis: 100%;
-  }
-  html[data-app-open] .app-shell .visit-sheet .phrase-editor-spacer {
-    display: none;
-  }
-  html[data-app-open] .app-shell .visit-sheet .phrase-editor-actions .button {
-    flex: 1;
-  }
-  html[data-app-open] .app-shell .visit-sheet .phrase-edit-trigger {
-    min-height: 44px;
+html[data-app-open] .app-shell .visit-sheet .phrase-tool-danger:hover:not(:disabled) {
+  color: var(--ws-danger, #b44646);
+}
+html[data-app-open] .app-shell .visit-sheet .phrase-tool-save {
+  color: var(--ws-success, var(--ink));
+}
+html[data-app-open] .app-shell .visit-sheet .phrase-tool:disabled {
+  opacity: .38;
+  cursor: default;
+}
+html[data-app-open] .app-shell .visit-sheet .phrase-editor [role="alert"] {
+  margin: 5px 0 0;
+  font-size: 12px;
+}
+@media (pointer: coarse) {
+  html[data-app-open] .app-shell .visit-sheet .phrase-editor {
+    --phrase-target: 38px;
+    --phrase-gap: 1px;
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  html[data-app-open] .app-shell .visit-sheet .phrase-edit-trigger {
-    transition: none;
-  }
-}
-
 /* Shared dictionary chooser: one preference per physician, touch and keyboard. */
 .speech-dictionary-trigger { display:flex; align-items:center; gap:10px; width:100%; min-height:44px; padding:12px 14px; border:0; border-radius:14px; background:transparent; color:var(--muted); text-align:left; font:inherit; font-size:13px; cursor:pointer; transition:background 280ms ease,color 280ms ease; }
 .speech-dictionary-trigger span { flex:1; min-width:0; overflow-wrap:anywhere; }
@@ -8957,8 +8871,64 @@ html[data-app-open] .app-shell .visit-sheet .phrase-editor-spacer {
 .speech-dictionary-trigger:disabled { opacity:.55; cursor:default; }
 .speech-dictionary-settings { margin-top:28px; padding-top:8px; }
 .speech-dictionary-settings h3 { font-size:16px; margin-bottom:8px; }
-.speech-dictionary-modal { width:min(540px,calc(100vw - 24px)); }
-.speech-dictionary-intro { color:var(--muted); line-height:1.6; margin:0 0 20px; }
+html[data-app-open] .app-shell .speech-dictionary-modal {
+  --speech-dictionary-inset: clamp(16px, 4vw, 24px);
+  width: min(540px, calc(100vw - 24px));
+  padding: 0;
+  overflow: hidden;
+}
+html[data-app-open] .app-shell .speech-dictionary-modal[open] {
+  display: flex;
+  flex-direction: column;
+}
+html[data-app-open] .app-shell .speech-dictionary-modal > header {
+  flex: none;
+  justify-content: flex-start;
+  gap: 9px;
+  margin: 0;
+  padding: 12px var(--speech-dictionary-inset);
+  border-bottom: 1px solid var(--line);
+}
+html[data-app-open] .app-shell .speech-dictionary-modal > header > .icon-button {
+  flex: 0 0 44px;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border-radius: 12px;
+  color: var(--ink);
+}
+html[data-app-open] .app-shell .speech-dictionary-modal.is-closing {
+  --speech-dictionary-exit-duration: 170ms;
+  animation: speech-dictionary-exit var(--speech-dictionary-exit-duration) ease-in both;
+}
+html[data-app-open] .app-shell .speech-dictionary-modal.is-closing::backdrop {
+  animation: speech-dictionary-backdrop-exit var(--speech-dictionary-exit-duration) ease-in both;
+}
+@keyframes speech-dictionary-exit {
+  to { opacity: 0; }
+}
+@keyframes speech-dictionary-backdrop-exit {
+  to { opacity: 0; backdrop-filter: blur(0); }
+}
+@media (prefers-reduced-motion: reduce) {
+  html[data-app-open] .app-shell .speech-dictionary-modal.is-closing {
+    --speech-dictionary-exit-duration: 1ms;
+  }
+}
+html[data-app-open][data-reduced-motion="true"] .app-shell .speech-dictionary-modal.is-closing {
+  --speech-dictionary-exit-duration: 1ms;
+}
+.speech-dictionary-scroll {
+  min-height: 0;
+  margin-inline: 6px;
+  padding: 16px calc(var(--speech-dictionary-inset) - 6px);
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--muted) 55%, transparent) transparent;
+  scrollbar-gutter: stable both-edges;
+}
+.speech-dictionary-intro { color:var(--muted); line-height:1.6; margin:0 0 16px; }
 .speech-dictionary-options { display:grid; gap:8px; }
 .speech-dictionary-option { display:flex; align-items:center; gap:12px; min-height:66px; padding:14px; border:1px solid color-mix(in srgb,var(--ink) 10%,transparent); border-radius:16px; cursor:pointer; transition:border-color 280ms ease,background 280ms ease; }
 .speech-dictionary-option.selected { border-color:color-mix(in srgb,var(--ink) 40%,transparent); background:color-mix(in srgb,var(--ink) 5%,transparent); }
@@ -8969,8 +8939,20 @@ html[data-app-open] .app-shell .visit-sheet .phrase-editor-spacer {
 .speech-dictionary-option small { display:block; color:var(--muted); font-size:12px; line-height:1.5; margin-top:4px; }
 .speech-dictionary-option > svg { opacity:0; flex-shrink:0; transition:opacity 280ms ease; }
 .speech-dictionary-option.selected > svg { opacity:1; }
-.speech-dictionary-note { color:var(--muted); font-size:12px; line-height:1.6; margin:18px 0; }
-.speech-dictionary-footer { display:flex; justify-content:flex-end; margin-top:20px; }
+.speech-dictionary-note { color:var(--muted); font-size:12px; line-height:1.6; margin:14px 0 0; }
+.speech-dictionary-footer {
+  display: flex;
+  flex: none;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  padding: 12px var(--speech-dictionary-inset);
+  border-top: 1px solid var(--line);
+}
+.speech-dictionary-footer .speech-dictionary-error {
+  align-self: stretch;
+  margin: 0;
+}
 .speech-dictionary-error { font-size:13px; line-height:1.5; color:var(--ink); }
 @media(max-width:480px) { .speech-dictionary-footer .button { width:100%; justify-content:center; } }
 @media(prefers-reduced-motion:reduce) { .speech-dictionary-option,.speech-dictionary-trigger,.speech-dictionary-option > svg { transition:none; } }
@@ -8995,11 +8977,6 @@ html[data-app-open] .app-shell .visit-sheet .phrase-editor-spacer {
 .patient-unsaved h3 { margin: 0 0 12px; }
 .patient-unsaved p { color: var(--muted); line-height: 1.6; }
 .patient-modal form[hidden] { display: none; }
-.phrase-split-preview { padding: 10px 14px; border-radius: 12px; background: var(--ws-soft); overflow-wrap: anywhere; }
-.phrase-split-preview > span { color: var(--muted); font-size: 12px; }
-.phrase-split-preview p { margin: 6px 0 0; line-height: 1.6; }
-.phrase-split-preview strong { color: var(--ws-success); }
-.phrase-merge { justify-self: start; min-height: 44px; margin-bottom: 8px; }
 .live-facts-intro { color: var(--muted); font-size: 13px; line-height: 1.6; }
 .clinical-suggestions { display: grid; gap: 10px; margin-block: 12px; }
 .clinical-suggestion { display: flex; align-items: center; gap: 12px; padding: 14px; border-radius: 14px; background: var(--ws-soft); }
@@ -9077,50 +9054,41 @@ html[data-app-open] .app-shell .studio-entry-paging { grid-column: 1 / -1; displ
 html[data-app-open] .app-shell .patient-modal .date-field { position: relative; margin-bottom: 0; padding-bottom: 36px; }
 html[data-app-open] .app-shell .patient-modal .date-error { position: absolute; left: 0; right: 0; bottom: 0; margin: 0; }
 
-/* Keep visit actions beside the row without nesting interactive buttons. */
-html[data-app-open] .app-shell .visit-list > li {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-html[data-app-open] .app-shell .visit-list-row {
-  flex: 1;
-  min-width: 0;
-  grid-template-columns: 32px minmax(0, 1fr) 116px 90px 38px;
-}
 html[data-app-open] .app-shell .visit-menu-trigger {
   flex: 0 0 44px;
-  margin-right: 6px;
 }
-html[data-app-open] .app-shell .visit-menu-trigger > button {
+html[data-app-open] .app-shell .visit-list .visit-menu-trigger > button {
   width: 44px;
+  height: 44px;
   min-height: 44px;
+  border-color: transparent;
+  border-radius: 12px;
   background: transparent;
-  transition: background 220ms ease, border-color 220ms ease;
+  position: relative;
+  isolation: isolate;
 }
-html[data-app-open] .app-shell .visit-menu-trigger > button:hover,
-html[data-app-open] .app-shell .visit-menu-trigger > button[aria-expanded="true"] {
-  background: var(--ws-soft);
-}
-@media (max-width: 900px) {
-  html[data-app-open] .app-shell .visit-list-row {
-    grid-template-columns: 32px minmax(0, 1fr) auto;
-  }
+html[data-app-open] .app-shell .visit-list .visit-menu-trigger > button::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: var(--visit-menu-background, transparent);
+  box-shadow: var(--visit-menu-shadow, none);
+  pointer-events: none;
+  transition: background-color 0.15s ease, box-shadow 0.15s ease;
 }
 @media (max-width: 560px) {
-  html[data-app-open] .app-shell .visit-list > li { gap: 8px; }
+  html[data-app-open] .app-shell .visit-list > li { gap: 12px; }
   html[data-app-open] .app-shell .visit-list-row {
     grid-template-columns: 30px minmax(0, 1fr);
   }
   html[data-app-open] .app-shell .visit-list-status { grid-column: 2; grid-row: 3; justify-self: start; }
-  html[data-app-open] .app-shell .visit-list-docs { grid-column: 2; grid-row: 3; justify-self: end; }
 }
 
 
 /* Patient information stays beside the transcript, without an intermediate screen. */
-.visit-patient-editor { border: 1px solid var(--line); border-radius: 20px; padding: 22px; margin: 0 0 24px; min-width: 0; }
 .visit-patient-card-heading { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; margin-bottom: 18px; }
-.visit-patient-card-heading h2 { font-size: 17px; margin: 0; }
 .visit-patient-card-heading .text-button { min-height: 44px; }
 .visit-patient-fields { padding: 0; margin: 0; border: 0; min-width: 0; display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 16px; }
 .visit-patient-fields .field { margin: 0; min-width: 0; }
@@ -9131,6 +9099,74 @@ html[data-app-open] .app-shell .visit-menu-trigger > button[aria-expanded="true"
 .visit-patient-picker .patient-picker-results button { width: 100%; text-align: left; }
 .visit-patient-picker small { display: block; color: var(--muted); margin-top: 4px; }
 @media (max-width: 560px) {
-  .visit-patient-editor { padding: 16px; }
   .visit-patient-fields { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* Keep the actions within reach even with all patient details expanded. */
+@media screen {
+  html:has(dialog:modal) { overflow: hidden; }
+  dialog:modal { overscroll-behavior: contain; }
+  html[data-app-open] .app-shell .modal.patient-modal[open] {
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+    overflow: hidden;
+    --patient-gutter: clamp(14px, 4vw, 24px);
+  }
+  .patient-modal > header {
+    flex: none;
+    padding: 14px var(--patient-gutter);
+    margin: 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .patient-modal > form:not([hidden]) {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+  }
+  .patient-form-scroll, .patient-modal > .patient-unsaved, .patient-modal > .visit-patient-editor {
+    padding: 16px var(--patient-gutter);
+    overflow: auto;
+    overscroll-behavior: contain;
+    scroll-padding-block: 12px;
+  }
+  .patient-modal > form > .modal-actions, .visit-patient-editor .modal-actions {
+    flex: none;
+    background: var(--ws-surface);
+    border-top: 1px solid var(--line);
+    margin-top: 0;
+    padding: 12px var(--patient-gutter);
+  }
+  .visit-patient-editor .modal-actions {
+    position: sticky;
+    bottom: -16px;
+    margin: 16px 0 -16px;
+    padding-inline: 0;
+  }
+  .patient-modal > .visit-patient-editor { scroll-padding-bottom: 84px; }
+  .visit-patient-fields .patient-document-details { grid-column: 1 / -1; }
+  .patient-modal .visit-patient-fields { grid-template-columns: minmax(0, 1fr); }
+  .visit-patient-editor .visit-patient-picker button { min-height: 44px; }
+  html[data-app-open] .patient-new-fields :is(input,textarea,select):focus-visible {
+    outline-offset: -2px;
+  }
+  html[data-app-open] .app-shell .visit-document-picker[open] {
+    display: flex;
+    flex-direction: column;
+    padding: 0;
+  }
+  @media (max-width: 480px) {
+    html[data-app-open] .app-shell .visit-top > .text-button { min-height: 40px; }
+    html[data-app-open] .app-shell .visit-focus .visit-top { margin-bottom: 4px; gap: 6px; }
+  }
+  .draft-fields { border: 0; margin: 0; padding: 0; min-width: 0; }
+}
+
+html[data-app-open] .app-shell dialog:modal > .toast {
+  position: absolute;
+  top: 10px;
+  bottom: auto;
+  max-width: calc(100% - 24px);
+  overflow-wrap: anywhere;
+}
+html[data-app-open] .app-shell .toast button { min-width: 32px; min-height: 32px; align-items: center; justify-content: center; }

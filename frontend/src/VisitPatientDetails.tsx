@@ -1,10 +1,14 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { api } from "./api";
 import { DateField, localDate } from "./DateField";
 import type { Encounter, Patient } from "./domain";
 import { useLanguage } from "./i18n";
+import {
+  PatientDocumentDetails,
+  type PatientDocDetails,
+} from "./PatientDocumentDetails";
 import { matchesPatient } from "./patient-search";
-import { Button } from "./ui";
+import { Button, Modal } from "./ui";
 import { Users } from "./WorkspaceIcons";
 
 export default function VisitPatientDetails({
@@ -32,6 +36,9 @@ export default function VisitPatientDetails({
   const [birthText, setBirthText] = useState(
     (p.birth_date || "").split("-").reverse().join("."),
   );
+  const [details, setDetails] = useState<PatientDocDetails>(
+    p.document_details || {},
+  );
   const [note, setNote] = useState(p.note || "");
   const [picker, setPicker] = useState(false);
   const [patients, setPatients] = useState<Patient[] | null>(null);
@@ -42,11 +49,28 @@ export default function VisitPatientDetails({
   const dirty =
     name !== (p.provisional ? "" : p.name) ||
     birthText !== (p.birth_date || "").split("-").reverse().join(".") ||
-    note !== (p.note || "");
+    note !== (p.note || "") ||
+    JSON.stringify(details) !== JSON.stringify(p.document_details || {});
   useEffect(() => {
     onDirty(dirty);
   }, [dirty, onDirty]);
   useEffect(() => () => onDirty(false), [onDirty]);
+  const root = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const target = discard
+      ? '[role="alert"] button'
+      : picker
+        ? 'input[type="search"]'
+        : "input[required]";
+    root.current?.querySelector<HTMLElement>(target)?.focus();
+  }, [picker, discard]);
+  function requestClose() {
+    if (busy) return;
+    if (discard) setDiscard(false);
+    else if (picker) setPicker(false);
+    else if (dirty) setDiscard(true);
+    else close();
+  }
   async function loadPatients() {
     if (loading) return;
     setPicker(true);
@@ -64,42 +88,44 @@ export default function VisitPatientDetails({
     (item) => item.id !== p.id && matchesPatient(item, query),
   );
   return (
-    <section
-      className="visit-patient-editor"
-      aria-label={t("Сведения пациента", "Patient details")}
+    <Modal
+      title={t("Сведения пациента", "Patient details")}
+      onClose={requestClose}
+      className="patient-modal"
+      dismissDisabled={busy}
     >
-      <div className="visit-patient-card-heading">
-        <h2>{t("Сведения пациента", "Patient details")}</h2>
-        <button
-          type="button"
-          className="text-button"
-          disabled={busy}
-          aria-expanded={picker}
-          onClick={() => (picker ? setPicker(false) : void loadPatients())}
-        >
-          <Users size={17} />
-          {picker
-            ? t("Скрыть картотеку", "Hide patients")
-            : t("Выбрать из картотеки", "Choose existing patient")}
-        </button>
-      </div>
-      {discard ? (
-        <div role="alert">
-          <p>
-            {t(
-              "Закрыть без сохранения сведений?",
-              "Discard unsaved patient details?",
-            )}
-          </p>
-          <div className="button-row">
-            <Button onClick={() => setDiscard(false)}>
-              {t("Продолжить заполнение", "Keep editing")}
-            </Button>
-            <Button onClick={close}>{t("Не сохранять", "Discard")}</Button>
-          </div>
+      <section ref={root} className="visit-patient-editor">
+        <div className="visit-patient-card-heading">
+          <button
+            type="button"
+            className="text-button"
+            disabled={busy || discard}
+            aria-expanded={picker}
+            onClick={() => (picker ? setPicker(false) : void loadPatients())}
+          >
+            <Users size={17} />
+            {picker
+              ? t("Скрыть картотеку", "Hide patients")
+              : t("Выбрать из картотеки", "Choose existing patient")}
+          </button>
         </div>
-      ) : (
-        <>
+        {discard ? (
+          <div role="alert">
+            <p>
+              {t(
+                "Закрыть без сохранения сведений?",
+                "Discard unsaved patient details?",
+              )}
+            </p>
+            <div className="button-row">
+              <Button onClick={() => setDiscard(false)}>
+                {t("Продолжить заполнение", "Keep editing")}
+              </Button>
+              <Button onClick={close}>{t("Не сохранять", "Discard")}</Button>
+            </div>
+          </div>
+        ) : null}
+        <div hidden={discard} inert={discard}>
           {picker && (
             <div className="visit-patient-picker">
               <label className="field">
@@ -141,6 +167,16 @@ export default function VisitPatientDetails({
                       type="button"
                       disabled={busy}
                       onClick={() => {
+                        if (
+                          dirty &&
+                          !window.confirm(
+                            t(
+                              "Заменить введённые сведения данными выбранного пациента?",
+                              "Replace your edits with the selected patient's details?",
+                            ),
+                          )
+                        )
+                          return;
                         void action("visitPatient", async () => {
                           const result = await api<Encounter>(
                             `/encounters/${encounter.id}/patient`,
@@ -191,6 +227,8 @@ export default function VisitPatientDetails({
             </div>
           )}
           <form
+            hidden={picker}
+            inert={picker}
             onSubmit={(event) => {
               event.preventDefault();
               if (busy || !name.trim()) return;
@@ -199,6 +237,7 @@ export default function VisitPatientDetails({
                   name: name.trim(),
                   birth_date: birth,
                   note,
+                  document_details: details,
                 });
                 update(await api<Encounter>(`/encounters/${encounter.id}`));
                 onDirty(false);
@@ -235,12 +274,15 @@ export default function VisitPatientDetails({
                   onChange={(e) => setNote(e.target.value)}
                 />
               </label>
+              <PatientDocumentDetails
+                name={name}
+                birth={birth}
+                value={details}
+                onChange={setDetails}
+              />
             </fieldset>
             <div className="modal-actions">
-              <Button
-                disabled={busy}
-                onClick={() => (dirty ? setDiscard(true) : close())}
-              >
+              <Button disabled={busy} onClick={requestClose}>
                 {t("Закрыть", "Close")}
               </Button>
               <Button
@@ -252,8 +294,8 @@ export default function VisitPatientDetails({
               </Button>
             </div>
           </form>
-        </>
-      )}
-    </section>
+        </div>
+      </section>
+    </Modal>
   );
 }

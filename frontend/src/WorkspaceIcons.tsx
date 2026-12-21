@@ -35,6 +35,14 @@ export const LayoutDashboard = icon(
     d="m4 10 8-6 8 6v9a2 2 0 0 1-2 2h-3v-7H9v7H6a2 2 0 0 1-2-2Z"
   />,
 );
+export const Scissors = icon(
+  "Scissors",
+  <><circle cx="6" cy="6" r="3" /><circle cx="6" cy="18" r="3" /><path d="M8 8l12 12M8 16l12-12" /></>,
+);
+export const Merge = icon(
+  "Merge",
+  <path d="M7 20v-4a4 4 0 0 1 4-4h2a4 4 0 0 0 4-4V4m-4 4 4-4 4 4M7 4v4a4 4 0 0 0 4 4" />,
+);
 export const Users = icon(
   "Patients",
   <>
@@ -85,6 +93,7 @@ export const Search = icon(
 );
 export const Plus = icon("Add", <path d="M12 5v14M5 12h14" />);
 export const X = icon("Close", <path d="m6 6 12 12M6 18 18 6" />);
+export const ArrowLeft = icon("Back", <path d="M20 12H4m6-6-6 6 6 6" />);
 export const ArrowRight = icon("Next", <path d="M4 12h16m-6-6 6 6-6 6" />);
 export const ArrowUpRight = icon("Open", <path d="M6 18 18 6M7 6h11v11" />);
 export const Minimize2 = icon(
@@ -267,11 +276,14 @@ export const EyeOff = icon(
     <path d="m3 3 18 18M9 5a11 11 0 0 1 3 0c6 0 10 7 10 7a16 16 0 0 1-3 4M6 6a18 18 0 0 0-4 6s4 7 10 7c2 0 4-1 5-2M10 10a3 3 0 0 0 4 4" />
   </>,
 );
-export const KeyRound = icon(
-  "Key",
+export const KeyAsterisk = icon(
+  "KeyAsterisk",
   <>
-    <circle cx="8" cy="8" r="5" />
-    <path d="m12 12 9 9m-4-4 3-3m-6 0 3-3" />
+    <g transform="translate(0 6) scale(0.75)">
+      <path d="M10.6 12.9a5.5 5.5 0 1 1 2.9-2.9l6.8 6.8a2 2 0 0 1 .6 1.4V21H17v-3h-3v-3l-3.4-2.1Z" />
+      <circle cx="8.2" cy="7.8" r="0.9" />
+    </g>
+    <path d="M0-4v8m-3.5-6 7 4m-7 0 7-4" transform="translate(19 5) scale(0.75)" />
   </>,
 );
 export const LockKeyhole = icon(

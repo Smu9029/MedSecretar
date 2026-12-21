@@ -1,0 +1,838 @@
+{
+  "pdf_sha256": "1410fcba12d5ae72f2182436c7216f96d96f61332d37459951db48d56962c390",
+  "revision": 1,
+  "fields": [
+    {
+      "id": "m_p0_000",
+      "label": "Медицинская организация, адрес и ОГРН",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "text",
+      "box": {
+        "x": 0.1705128,
+        "y": 0.1927273,
+        "width": 0.7192308,
+        "height": 0.0181818
+      },
+      "font_size": 10.7,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_001",
+      "label": "День выдачи",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "text",
+      "box": {
+        "x": 0.4012821,
+        "y": 0.3118182,
+        "width": 0.025641,
+        "height": 0.0118182
+      },
+      "font_size": 7.0,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_002",
+      "label": "Месяц выдачи",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "text",
+      "box": {
+        "x": 0.4397436,
+        "y": 0.31,
+        "width": 0.1012821,
+        "height": 0.0136364
+      },
+      "font_size": 8.0,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_003",
+      "label": "Год выдачи, две цифры",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "text",
+      "box": {
+        "x": 0.5730769,
+        "y": 0.3109091,
+        "width": 0.0205128,
+        "height": 0.0136364
+      },
+      "font_size": 8.0,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_004",
+      "label": "Номер заключения",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "text",
+      "box": {
+        "x": 0.65,
+        "y": 0.3109091,
+        "width": 0.0461538,
+        "height": 0.0136364
+      },
+      "font_size": 8.0,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_005",
+      "label": "ФИО пациента",
+      "semantic_key": "patient.full_name",
+      "page": 0,
+      "kind": "text",
+      "box": {
+        "x": 0.4371795,
+        "y": 0.3445455,
+        "width": 0.5166667,
+        "height": 0.0136364
+      },
+      "font_size": 8.0,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_006",
+      "label": "День рождения",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "text",
+      "box": {
+        "x": 0.2961538,
+        "y": 0.3618182,
+        "width": 0.0205128,
+        "height": 0.0127273
+      },
+      "font_size": 7.5,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_007",
+      "label": "Месяц рождения",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "text",
+      "box": {
+        "x": 0.3782051,
+        "y": 0.3618182,
+        "width": 0.2653846,
+        "height": 0.0127273
+      },
+      "font_size": 7.5,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_008",
+      "label": "Год рождения",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "text",
+      "box": {
+        "x": 0.6858974,
+        "y": 0.3627273,
+        "width": 0.2679487,
+        "height": 0.0127273
+      },
+      "font_size": 7.5,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_009",
+      "label": "Документ, удостоверяющий личность",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "text",
+      "box": {
+        "x": 0.4397436,
+        "y": 0.3781818,
+        "width": 0.1564103,
+        "height": 0.0127273
+      },
+      "font_size": 7.5,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_010",
+      "label": "Серия документа",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "text",
+      "box": {
+        "x": 0.6564103,
+        "y": 0.3790909,
+        "width": 0.1423077,
+        "height": 0.0127273
+      },
+      "font_size": 7.5,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_011",
+      "label": "Номер документа",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "text",
+      "box": {
+        "x": 0.8269231,
+        "y": 0.3790909,
+        "width": 0.125641,
+        "height": 0.0127273
+      },
+      "font_size": 7.5,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_012",
+      "label": "Дата выдачи документа",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "date",
+      "box": {
+        "x": 0.2153846,
+        "y": 0.3954545,
+        "width": 0.0897436,
+        "height": 0.0127273
+      },
+      "font_size": 7.5,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_013",
+      "label": "Кем выдан документ",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "text",
+      "box": {
+        "x": 0.6935897,
+        "y": 0.3954545,
+        "width": 0.2589744,
+        "height": 0.0127273
+      },
+      "font_size": 7.5,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_014",
+      "label": "Сведения о документе (продолжение)",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "text",
+      "box": {
+        "x": 0.1038462,
+        "y": 0.41,
+        "width": 0.8461538,
+        "height": 0.0145455
+      },
+      "font_size": 8.6,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_015",
+      "label": "Полис ОМС / ДМС",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "text",
+      "box": {
+        "x": 0.3461538,
+        "y": 0.4454545,
+        "width": 0.6038462,
+        "height": 0.0154545
+      },
+      "font_size": 9.1,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_016",
+      "label": "Страхование (продолжение)",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "text",
+      "box": {
+        "x": 0.1038462,
+        "y": 0.4627273,
+        "width": 0.8448718,
+        "height": 0.0145455
+      },
+      "font_size": 8.6,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_017",
+      "label": "СНИЛС",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "text",
+      "box": {
+        "x": 0.5897436,
+        "y": 0.5136364,
+        "width": 0.3538462,
+        "height": 0.0154545
+      },
+      "font_size": 9.1,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_018",
+      "label": "Субъект Российской Федерации",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "text",
+      "box": {
+        "x": 0.3782051,
+        "y": 0.5618182,
+        "width": 0.5705128,
+        "height": 0.0154545
+      },
+      "font_size": 9.1,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_019",
+      "label": "Район",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "text",
+      "box": {
+        "x": 0.1564103,
+        "y": 0.5790909,
+        "width": 0.7935897,
+        "height": 0.0136364
+      },
+      "font_size": 8.0,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_020",
+      "label": "Населённый пункт",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "text",
+      "box": {
+        "x": 0.2615385,
+        "y": 0.5963636,
+        "width": 0.6871795,
+        "height": 0.0136364
+      },
+      "font_size": 8.0,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_021",
+      "label": "Улица",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "text",
+      "box": {
+        "x": 0.1564103,
+        "y": 0.6136364,
+        "width": 0.2038462,
+        "height": 0.0118182
+      },
+      "font_size": 7.0,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_022",
+      "label": "Дом",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "text",
+      "box": {
+        "x": 0.4115385,
+        "y": 0.6136364,
+        "width": 0.0666667,
+        "height": 0.0118182
+      },
+      "font_size": 7.0,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_023",
+      "label": "Корпус или строение",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "text",
+      "box": {
+        "x": 0.6487179,
+        "y": 0.6136364,
+        "width": 0.0910256,
+        "height": 0.0118182
+      },
+      "font_size": 7.0,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_024",
+      "label": "Квартира",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "text",
+      "box": {
+        "x": 0.8346154,
+        "y": 0.6136364,
+        "width": 0.1141026,
+        "height": 0.0127273
+      },
+      "font_size": 7.5,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_025",
+      "label": "Работодатель",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "text",
+      "box": {
+        "x": 0.2705128,
+        "y": 0.6590909,
+        "width": 0.675641,
+        "height": 0.0154545
+      },
+      "font_size": 9.1,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_026",
+      "label": "Адрес работодателя",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "text",
+      "box": {
+        "x": 0.7717949,
+        "y": 0.6927273,
+        "width": 0.174359,
+        "height": 0.0154545
+      },
+      "font_size": 9.1,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_027",
+      "label": "Адрес работодателя (продолжение)",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "text",
+      "box": {
+        "x": 0.1038462,
+        "y": 0.7118182,
+        "width": 0.8448718,
+        "height": 0.0127273
+      },
+      "font_size": 7.5,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_028",
+      "label": "ИНН работодателя",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "text",
+      "box": {
+        "x": 0.1551282,
+        "y": 0.7254545,
+        "width": 0.2307692,
+        "height": 0.0154545
+      },
+      "font_size": 9.1,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_029",
+      "label": "ОГРН / ОГРНИП работодателя",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "text",
+      "box": {
+        "x": 0.5602564,
+        "y": 0.7281818,
+        "width": 0.3884615,
+        "height": 0.0145455
+      },
+      "font_size": 8.6,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_030",
+      "label": "Подразделение работодателя",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "text",
+      "box": {
+        "x": 0.6025641,
+        "y": 0.7445455,
+        "width": 0.3435897,
+        "height": 0.0136364
+      },
+      "font_size": 8.0,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_031",
+      "label": "Должность работника",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "text",
+      "box": {
+        "x": 0.4051282,
+        "y": 0.7609091,
+        "width": 0.5410256,
+        "height": 0.0127273
+      },
+      "font_size": 7.5,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_032",
+      "label": "Вид работы",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "text",
+      "box": {
+        "x": 0.4358974,
+        "y": 0.7763636,
+        "width": 0.5102564,
+        "height": 0.0154545
+      },
+      "font_size": 9.1,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_033",
+      "label": "Работы с противопоказаниями",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "text",
+      "box": {
+        "x": 0.1025641,
+        "y": 0.8063636,
+        "width": 0.8423077,
+        "height": 0.0172727
+      },
+      "font_size": 10.2,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "choice_p0_fitness_1",
+      "label": "Работник признан пригодным",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "underline",
+      "box": {
+        "x": 0.3141026,
+        "y": 0.8427273,
+        "width": 0.0974359,
+        "height": 0.0163636
+      },
+      "font_size": 9.6,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "choice_p0_fitness_2",
+      "label": "Работник признан временно непригодным",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "underline",
+      "box": {
+        "x": 0.3474359,
+        "y": 0.8772727,
+        "width": 0.225641,
+        "height": 0.0145455
+      },
+      "font_size": 8.6,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_036",
+      "label": "День окончания периода",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "text",
+      "box": {
+        "x": 0.3064103,
+        "y": 0.8945455,
+        "width": 0.0307692,
+        "height": 0.0127273
+      },
+      "font_size": 7.5,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_037",
+      "label": "Месяц окончания периода",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "text",
+      "box": {
+        "x": 0.3538462,
+        "y": 0.8927273,
+        "width": 0.0871795,
+        "height": 0.0127273
+      },
+      "font_size": 7.5,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_038",
+      "label": "Год окончания периода, две цифры",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "text",
+      "box": {
+        "x": 0.4717949,
+        "y": 0.8936364,
+        "width": 0.0166667,
+        "height": 0.0127273
+      },
+      "font_size": 7.5,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_039",
+      "label": "Основание решения комиссии",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "text",
+      "box": {
+        "x": 0.3653846,
+        "y": 0.9081818,
+        "width": 0.574359,
+        "height": 0.0154545
+      },
+      "font_size": 9.1,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p1_000",
+      "label": "Рекомендации врачебной комиссии",
+      "semantic_key": "",
+      "page": 1,
+      "kind": "text",
+      "box": {
+        "x": 0.6782051,
+        "y": 0.0836364,
+        "width": 0.2730769,
+        "height": 0.0163636
+      },
+      "font_size": 9.6,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p1_001",
+      "label": "Рекомендации (продолжение)",
+      "semantic_key": "",
+      "page": 1,
+      "kind": "text",
+      "box": {
+        "x": 0.1038462,
+        "y": 0.1036364,
+        "width": 0.8474359,
+        "height": 0.0136364
+      },
+      "font_size": 8.0,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "choice_p0_fitness_3",
+      "label": "Работник признан постоянно непригодным",
+      "semantic_key": "",
+      "page": 1,
+      "kind": "underline",
+      "box": {
+        "x": 0.2794872,
+        "y": 0.12,
+        "width": 0.2217949,
+        "height": 0.0136364
+      },
+      "font_size": 8.0,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p1_003",
+      "label": "Подпись председателя",
+      "semantic_key": "",
+      "page": 1,
+      "kind": "protected",
+      "box": {
+        "x": 0.1038462,
+        "y": 0.1836364,
+        "width": 0.1269231,
+        "height": 0.0154545
+      },
+      "font_size": 9.1,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p1_004",
+      "label": "ФИО председателя",
+      "semantic_key": "",
+      "page": 1,
+      "kind": "text",
+      "box": {
+        "x": 0.2551282,
+        "y": 0.1836364,
+        "width": 0.2448718,
+        "height": 0.0163636
+      },
+      "font_size": 9.6,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p1_005",
+      "label": "Печать организации",
+      "semantic_key": "",
+      "page": 1,
+      "kind": "protected",
+      "box": {
+        "x": 0.5192308,
+        "y": 0.1790909,
+        "width": 0.25,
+        "height": 0.0718182
+      },
+      "font_size": 11,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p1_006",
+      "label": "Подпись члена комиссии 1",
+      "semantic_key": "",
+      "page": 1,
+      "kind": "protected",
+      "box": {
+        "x": 0.1038462,
+        "y": 0.2636364,
+        "width": 0.1282051,
+        "height": 0.0172727
+      },
+      "font_size": 10.2,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p1_007",
+      "label": "ФИО члена комиссии 1",
+      "semantic_key": "",
+      "page": 1,
+      "kind": "text",
+      "box": {
+        "x": 0.2538462,
+        "y": 0.2636364,
+        "width": 0.2448718,
+        "height": 0.0172727
+      },
+      "font_size": 10.2,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p1_008",
+      "label": "Подпись члена комиссии 2",
+      "semantic_key": "",
+      "page": 1,
+      "kind": "protected",
+      "box": {
+        "x": 0.1038462,
+        "y": 0.2981818,
+        "width": 0.1282051,
+        "height": 0.0172727
+      },
+      "font_size": 10.2,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p1_009",
+      "label": "ФИО члена комиссии 2",
+      "semantic_key": "",
+      "page": 1,
+      "kind": "text",
+      "box": {
+        "x": 0.2538462,
+        "y": 0.2981818,
+        "width": 0.2448718,
+        "height": 0.0172727
+      },
+      "font_size": 10.2,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p1_010",
+      "label": "Подпись члена комиссии 3",
+      "semantic_key": "",
+      "page": 1,
+      "kind": "protected",
+      "box": {
+        "x": 0.1038462,
+        "y": 0.3318182,
+        "width": 0.1282051,
+        "height": 0.0172727
+      },
+      "font_size": 10.2,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p1_011",
+      "label": "ФИО члена комиссии 3",
+      "semantic_key": "",
+      "page": 1,
+      "kind": "text",
+      "box": {
+        "x": 0.2538462,
+        "y": 0.3318182,
+        "width": 0.2448718,
+        "height": 0.0172727
+      },
+      "font_size": 10.2,
+      "max_length": 240,
+      "required": false
+    }
+  ]
+}

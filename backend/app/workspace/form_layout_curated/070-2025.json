@@ -1,6 +1,6 @@
 {
   "pdf_sha256": "6540f4fe4487369787d2c8bb11fc472ec48034e9290a447a5681dd0f04f91afd",
-  "revision": 3,
+  "revision": 4,
   "fields": [
     {
       "id": "auto_p0_122_393",
@@ -792,9 +792,9 @@
       "semantic_key": "",
       "page": 0,
       "box": {
-        "x": 0.425904,
+        "x": 0.725,
         "y": 0.859155,
-        "width": 0.47958,
+        "width": 0.180484,
         "height": 0.028169
       },
       "kind": "protected",
@@ -808,9 +808,9 @@
       "semantic_key": "",
       "page": 0,
       "box": {
-        "x": 0.28238,
+        "x": 0.725,
         "y": 0.887324,
-        "width": 0.616103,
+        "width": 0.173483,
         "height": 0.02237
       },
       "kind": "protected",
@@ -824,9 +824,9 @@
       "semantic_key": "",
       "page": 0,
       "box": {
-        "x": 0.352392,
+        "x": 0.72,
         "y": 0.910522,
-        "width": 0.556593,
+        "width": 0.188985,
         "height": 0.033969
       },
       "kind": "protected",
@@ -848,6 +848,182 @@
       "kind": "protected",
       "font_size": 8.6,
       "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "manual_p0_treating_name",
+      "label": "ФИО лечащего врача или врача-специалиста",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "text",
+      "box": {
+        "x": 0.427,
+        "y": 0.854,
+        "width": 0.289,
+        "height": 0.016
+      },
+      "font_size": 8.0,
+      "max_length": 120,
+      "required": false
+    },
+    {
+      "id": "manual_p0_department_name",
+      "label": "ФИО заведующего отделением",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "text",
+      "box": {
+        "x": 0.285,
+        "y": 0.88,
+        "width": 0.431,
+        "height": 0.017
+      },
+      "font_size": 8.0,
+      "max_length": 120,
+      "required": false
+    },
+    {
+      "id": "manual_p0_commission_name",
+      "label": "ФИО председателя врачебной комиссии",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "text",
+      "box": {
+        "x": 0.355,
+        "y": 0.903,
+        "width": 0.356,
+        "height": 0.017
+      },
+      "font_size": 8.0,
+      "max_length": 120,
+      "required": false
+    },
+    {
+      "id": "choice_p0_sex_1",
+      "label": "Пол: мужской",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "underline",
+      "box": {
+        "x": 0.462,
+        "y": 0.392,
+        "width": 0.064,
+        "height": 0.013
+      },
+      "font_size": 8,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "choice_p0_sex_2",
+      "label": "Пол: женский",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "underline",
+      "box": {
+        "x": 0.53,
+        "y": 0.392,
+        "width": 0.06,
+        "height": 0.013
+      },
+      "font_size": 8,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "choice_p0_therapy_1",
+      "label": "Лечение: пребывание в санаторно-курортной организации",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "underline",
+      "box": {
+        "x": 0.282,
+        "y": 0.761,
+        "width": 0.456,
+        "height": 0.015
+      },
+      "font_size": 8,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "choice_p0_therapy_2",
+      "label": "Лечение: амбулаторно",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "underline",
+      "box": {
+        "x": 0.744,
+        "y": 0.762,
+        "width": 0.119,
+        "height": 0.015
+      },
+      "font_size": 8,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "choice_p0_season1_1",
+      "label": "Рекомендуемые сезоны: зима",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "underline",
+      "box": {
+        "x": 0.338,
+        "y": 0.84,
+        "width": 0.064,
+        "height": 0.013
+      },
+      "font_size": 8,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "choice_p0_season2_1",
+      "label": "Рекомендуемые сезоны: весна",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "underline",
+      "box": {
+        "x": 0.406,
+        "y": 0.84,
+        "width": 0.067,
+        "height": 0.013
+      },
+      "font_size": 8,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "choice_p0_season3_1",
+      "label": "Рекомендуемые сезоны: лето",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "underline",
+      "box": {
+        "x": 0.477,
+        "y": 0.84,
+        "width": 0.064,
+        "height": 0.013
+      },
+      "font_size": 8,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "choice_p0_season4_1",
+      "label": "Рекомендуемые сезоны: осень",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "underline",
+      "box": {
+        "x": 0.545,
+        "y": 0.84,
+        "width": 0.062,
+        "height": 0.013
+      },
+      "font_size": 8,
+      "max_length": 1,
       "required": false
     }
   ]

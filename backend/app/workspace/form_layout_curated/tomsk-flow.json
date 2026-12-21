@@ -1,0 +1,342 @@
+{
+  "pdf_sha256": "c01c17b3ec650702e7a56981a82d703ac49775cde88d9065ceea00c8e8198860",
+  "revision": 1,
+  "fields": [
+    {
+      "id": "m_p0_000",
+      "label": "Фамилия",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "text",
+      "box": {
+        "x": 0.574359,
+        "y": 0.1050725,
+        "width": 0.3961538,
+        "height": 0.0199275
+      },
+      "font_size": 11,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_001",
+      "label": "Имя",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "text",
+      "box": {
+        "x": 0.5512821,
+        "y": 0.1449275,
+        "width": 0.1282051,
+        "height": 0.0217391
+      },
+      "font_size": 11,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_002",
+      "label": "Отчество",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "text",
+      "box": {
+        "x": 0.7435897,
+        "y": 0.1449275,
+        "width": 0.2269231,
+        "height": 0.0217391
+      },
+      "font_size": 11,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_003",
+      "label": "День рождения",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "text",
+      "box": {
+        "x": 0.8551282,
+        "y": 0.1811594,
+        "width": 0.0320513,
+        "height": 0.0199275
+      },
+      "font_size": 11,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_004",
+      "label": "Месяц рождения",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "text",
+      "box": {
+        "x": 0.8935897,
+        "y": 0.1811594,
+        "width": 0.025641,
+        "height": 0.0199275
+      },
+      "font_size": 11,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_005",
+      "label": "Год рождения",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "text",
+      "box": {
+        "x": 0.9230769,
+        "y": 0.1811594,
+        "width": 0.0538462,
+        "height": 0.0199275
+      },
+      "font_size": 11,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_006",
+      "label": "Код диагноза",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "text",
+      "box": {
+        "x": 0.6012821,
+        "y": 0.2137681,
+        "width": 0.1012821,
+        "height": 0.0217391
+      },
+      "font_size": 11,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_007",
+      "label": "Врач",
+      "semantic_key": "doctor.name",
+      "page": 0,
+      "kind": "text",
+      "box": {
+        "x": 0.5525641,
+        "y": 0.2445652,
+        "width": 0.4217949,
+        "height": 0.0217391
+      },
+      "font_size": 11,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_008",
+      "label": "Отделение",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "text",
+      "box": {
+        "x": 0.5871795,
+        "y": 0.2789855,
+        "width": 0.3884615,
+        "height": 0.0199275
+      },
+      "font_size": 11,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_009",
+      "label": "Номер направления",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "text",
+      "box": {
+        "x": 0.6192308,
+        "y": 0.3115942,
+        "width": 0.0730769,
+        "height": 0.0217391
+      },
+      "font_size": 11,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_010",
+      "label": "День направления",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "text",
+      "box": {
+        "x": 0.7435897,
+        "y": 0.3134058,
+        "width": 0.0269231,
+        "height": 0.0199275
+      },
+      "font_size": 11,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_011",
+      "label": "Месяц направления",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "text",
+      "box": {
+        "x": 0.775641,
+        "y": 0.3134058,
+        "width": 0.025641,
+        "height": 0.0199275
+      },
+      "font_size": 11,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_012",
+      "label": "Год направления",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "text",
+      "box": {
+        "x": 0.8076923,
+        "y": 0.3134058,
+        "width": 0.0423077,
+        "height": 0.0199275
+      },
+      "font_size": 11,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_013",
+      "label": "Направившая организация",
+      "semantic_key": "clinic.name",
+      "page": 0,
+      "kind": "text",
+      "box": {
+        "x": 0.5166667,
+        "y": 0.3641304,
+        "width": 0.4589744,
+        "height": 0.0235507
+      },
+      "font_size": 11,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_014",
+      "label": "Отметка: жен,",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "checkbox",
+      "box": {
+        "x": 0.5486795,
+        "y": 0.1863406,
+        "width": 0.0086026,
+        "height": 0.0121739
+      },
+      "font_size": 7.2,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_015",
+      "label": "Отметка: муж.                                     Дата рождения ____/____/________",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "checkbox",
+      "box": {
+        "x": 0.5916923,
+        "y": 0.1863406,
+        "width": 0.0086154,
+        "height": 0.0121739
+      },
+      "font_size": 7.2,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_016",
+      "label": "Отметка: СРОЧНО",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "checkbox",
+      "box": {
+        "x": 0.5086154,
+        "y": 0.4020109,
+        "width": 0.0129103,
+        "height": 0.0182428
+      },
+      "font_size": 10.8,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_017",
+      "label": "Отметка: ПЛАТНО",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "checkbox",
+      "box": {
+        "x": 0.628359,
+        "y": 0.4020109,
+        "width": 0.0129103,
+        "height": 0.0182428
+      },
+      "font_size": 10.8,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_018",
+      "label": "Отметка: пробирка c фиолетовой  крышкой",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "checkbox",
+      "box": {
+        "x": 0.5170256,
+        "y": 0.5521739,
+        "width": 0.0086026,
+        "height": 0.0121739
+      },
+      "font_size": 7.2,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_019",
+      "label": "Отметка: A08.30.005.007 Исследование популяций лимфоцитов CD3; CD4; CD8; CD16/56 CD19",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "checkbox",
+      "box": {
+        "x": 0.5086154,
+        "y": 0.8999094,
+        "width": 0.007141,
+        "height": 0.0101087
+      },
+      "font_size": 6,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_020",
+      "label": "Отметка: A08.30.005.002 Эозин-5-малеимидный тест (ЭМА-тест)",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "checkbox",
+      "box": {
+        "x": 0.5086154,
+        "y": 0.944221,
+        "width": 0.007141,
+        "height": 0.0100906
+      },
+      "font_size": 6,
+      "max_length": 240,
+      "required": false
+    }
+  ]
+}

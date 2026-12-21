@@ -1,5 +1,5 @@
 import { createPortal } from "react-dom";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { api, medicalApi } from "./api";
 import { Modal } from "./ui";
 import { BookOpen, Check, ChevronRight } from "./WorkspaceIcons";
@@ -54,7 +54,10 @@ export default function SpeechDictionary({
   const [profiles, setProfiles] = useState<Profile[]>([]);
   const [selected, setSelected] = useState("general");
   const [saved, setSaved] = useState<string | null>(null);
-  const [open, setOpen] = useState(false);
+  const trigger = useRef<HTMLButtonElement>(null);
+  const [dialog, setDialog] = useState<"closed" | "open" | "closing">("closed");
+  const open = dialog !== "closed";
+  const closing = dialog === "closing";
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
@@ -78,7 +81,7 @@ export default function SpeechDictionary({
         setSaved(known);
         setSelected(known || "general");
         onProfile?.(known || "standard");
-        if (firstVisit && !known) setOpen(true);
+        if (firstVisit && !known) setDialog("open");
         setError("");
       })
       .catch((e) => {
@@ -107,22 +110,36 @@ export default function SpeechDictionary({
       await api("/asr/preference", "PUT", { profile_id: selected });
       setSaved(selected);
       onProfile?.(selected);
-      setOpen(false);
+      setDialog("closing");
     } catch (e) {
       setError((e as Error).message);
     } finally {
       setSaving(false);
     }
   }
+  // Reduced motion and interrupted animations can suppress animationend.
+  useEffect(() => {
+    if (!closing) return;
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+      document.documentElement.dataset.reducedMotion === "true";
+    const timer = window.setTimeout(() => setDialog("closed"), reduced ? 0 : 240);
+    return () => window.clearTimeout(timer);
+  }, [closing]);
+  function dismiss() {
+    if (dialog === "open" && !saving) setDialog("closing");
+  }
   return (
     <>
       <button
+        ref={trigger}
         type="button"
         className="speech-dictionary-trigger"
+        aria-haspopup="dialog"
+        aria-expanded={open}
         disabled={disabled || loading}
         onClick={() => {
           setSelected(saved || "general");
-          setOpen(true);
+          setDialog("open");
         }}
       >
         <BookOpen size={18} />
@@ -145,70 +162,87 @@ export default function SpeechDictionary({
         createPortal(
           <Modal
             title={t("Какой у вас приём?", "Choose your dictionary")}
-            className="speech-dictionary-modal"
-            onClose={() => {
-              if (!saving) setOpen(false);
+            backLabel={t("Назад", "Back")}
+            className={
+              "speech-dictionary-modal" + (closing ? " is-closing" : "")
+            }
+            dismissDisabled={saving || closing}
+            onClose={dismiss}
+            onAnimationEnd={(event) => {
+              if (
+                event.target !== event.currentTarget ||
+                event.animationName !== "speech-dictionary-exit"
+              )
+                return;
+              event.currentTarget.close();
+              trigger.current?.focus({ preventScroll: true });
+              setDialog("closed");
             }}
           >
-            <p className="speech-dictionary-intro">
-              {t(
-                "Выберите словарь один раз — он сохранится для следующих приёмов. Поменять его можно здесь или в настройках профиля.",
-                "Choose once for future visits. Change it here or in your profile settings.",
-              )}
-            </p>
-            <div
-              className="speech-dictionary-options"
-              role="radiogroup"
-              aria-label={t("Словарь распознавания", "Recognition dictionary")}
-            >
-              {profiles.map((p) => (
-                <label
-                  key={p.id}
-                  className={
-                    "speech-dictionary-option" +
-                    (selected === p.id ? " selected" : "")
-                  }
-                >
-                  <input
-                    type="radio"
-                    name="speech-dictionary"
-                    value={p.id}
-                    checked={selected === p.id}
-                    disabled={saving}
-                    onChange={() => setSelected(p.id)}
-                  />
-                  <span>
-                    <strong>{title(p.id)}</strong>
-                    <small>{descriptions[p.id]?.[en ? 1 : 0]}</small>
-                  </span>
-                  <Check size={18} aria-hidden="true" />
-                </label>
-              ))}
-            </div>
-            {diarization === false && (
-              <p className="speech-dictionary-note">
+            <div className="speech-dictionary-scroll">
+              <p className="speech-dictionary-intro">
                 {t(
-                  "Автоматическое разделение голосов пока не подключено на сервере. Распознавание речи и словари доступны.",
-                  "Automatic voice separation is not configured on this server. Transcription and dictionaries are available.",
+                  "Выберите словарь один раз — он сохранится для следующих приёмов. Поменять его можно здесь или в настройках профиля.",
+                  "Choose once for future visits. Change it here or in your profile settings.",
                 )}
               </p>
-            )}
-            <p className="speech-dictionary-note">
-              {t(
-                "Словарь помогает распознавать медицинские термины. Если подсказки мешают, выберите «Без словаря».",
-                "Hints help recognize medical terminology. Choose no dictionary if hints interfere.",
+              <div
+                className="speech-dictionary-options"
+                role="radiogroup"
+                aria-label={t(
+                  "Словарь распознавания",
+                  "Recognition dictionary",
+                )}
+              >
+                {profiles.map((p) => (
+                  <label
+                    key={p.id}
+                    className={
+                      "speech-dictionary-option" +
+                      (selected === p.id ? " selected" : "")
+                    }
+                  >
+                    <input
+                      type="radio"
+                      name="speech-dictionary"
+                      value={p.id}
+                      checked={selected === p.id}
+                      disabled={saving || closing}
+                      onChange={() => setSelected(p.id)}
+                    />
+                    <span>
+                      <strong>{title(p.id)}</strong>
+                      <small>{descriptions[p.id]?.[en ? 1 : 0]}</small>
+                    </span>
+                    <Check size={18} aria-hidden="true" />
+                  </label>
+                ))}
+              </div>
+              {diarization === false && (
+                <p className="speech-dictionary-note">
+                  {t(
+                    "Автоматическое разделение голосов пока не подключено на сервере. Распознавание речи и словари доступны.",
+                    "Automatic voice separation is not configured on this server. Transcription and dictionaries are available.",
+                  )}
+                </p>
               )}
-            </p>
-            {error && (
-              <p role="alert" className="speech-dictionary-error">
-                {error}
+              <p className="speech-dictionary-note">
+                {t(
+                  "Словарь помогает распознавать медицинские термины. Если подсказки мешают, выберите «Без словаря».",
+                  "Hints help recognize medical terminology. Choose no dictionary if hints interfere.",
+                )}
               </p>
-            )}
+            </div>
             <div className="speech-dictionary-footer">
+              {error && (
+                <p role="alert" className="speech-dictionary-error">
+                  {error}
+                </p>
+              )}
               <button
                 type="button"
                 className="button primary"
-                disabled={saving || !profiles.length}
+                disabled={saving || closing || !profiles.length}
                 onClick={save}
               >
                 {saving

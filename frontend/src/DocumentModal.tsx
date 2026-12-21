@@ -1,4 +1,4 @@
-import { documentNotes } from "./document-notes";
+import { DocumentPaperContents } from "./DocumentPaperContents";
 import { L, tr } from "./i18n";
 import {
   AlertCircle,
@@ -12,7 +12,7 @@ import { createPortal } from "react-dom";
 import { ContentFields, contentsFromSnapshot } from "./DocumentSuggestions";
 
 import type { Doc } from "./domain";
-import { date, FIELD_LABELS, TEMPLATES } from "./domain";
+
 import { Button, Modal } from "./ui";
 export function DocumentModal({
   doc,
@@ -38,6 +38,29 @@ export function DocumentModal({
     [contents, setContents] = useState<any>(() => contentsFromSnapshot(s)),
     [editBusy, setEditBusy] = useState(false),
     [editError, setEditError] = useState("");
+  const [discard, setDiscard] = useState<"close" | "preview" | null>(null);
+  const editor = useRef<HTMLFormElement>(null);
+  const dirty =
+    editing &&
+    JSON.stringify(contents) !== JSON.stringify(contentsFromSnapshot(s));
+  useEffect(() => {
+    if (!editing) return;
+    const warn = (event: BeforeUnloadEvent) => {
+      if (!dirty && !editor.current?.querySelector('[aria-invalid="true"]'))
+        return;
+      event.preventDefault();
+      event.returnValue = "";
+    };
+    window.addEventListener("beforeunload", warn);
+    return () => window.removeEventListener("beforeunload", warn);
+  }, [editing, dirty]);
+  function requestExit(destination: "close" | "preview") {
+    if (editBusy || closing || busy) return;
+    if (dirty || editor.current?.querySelector('[aria-invalid="true"]'))
+      setDiscard(destination);
+    else if (destination === "preview") setEditing(false);
+    else handleClose();
+  }
   const [zoomed, setZoomed] = useState(false);
   const [paperReady, setPaperReady] = useState(false);
   const [closing, setClosing] = useState(false);
@@ -132,84 +155,13 @@ export function DocumentModal({
     }
   }
 
-  const en = s.language === "en";
   const t = (ru: string, en: string) => (lang === "ru" ? ru : en);
-  const rows: [string, string][] = [
-    [en ? "Patient" : "Пациент", s.patient.name],
-    [
-      en ? "Date of birth" : "Дата рождения",
-      s.patient.birth_date
-        ? s.patient.birth_date.split("-").reverse().join(".")
-        : "—",
-    ],
-    [en ? "Visit date" : "Дата приёма", date(s.date, en ? "en-GB" : "ru-RU")],
-    [en ? "Doctor" : "Врач", s.profile.doctor_name],
-    [en ? "Clinic" : "Клиника", s.profile.clinic_name],
-  ];
-  for (const [key, ru, eng] of [
-    ["specialty", "Специальность", "Specialty"],
-    ["position", "Должность", "Position"],
-    ["clinic_address", "Адрес клиники", "Clinic address"],
-  ])
-    if (s.profile[key]) rows.push([en ? eng : ru, s.profile[key]]);
-  if (doc.type === "protocol")
-    Object.entries(FIELD_LABELS).forEach(([k, labels]) =>
-      rows.push([
-        labels[en ? 1 : 0],
-        s.fields[k]?.value || (en ? "Not specified" : "Не указано"),
-      ]),
-    );
-  if (doc.type === "referral")
-    rows.push(
-      [en ? "Requested test" : "Исследование", s.study || "—"],
-      [en ? "Reason" : "Основание", s.reason || "—"],
-    );
-  if (doc.type === "attendance")
-    rows.push([
-      en ? "Statement" : "Содержание",
-      en
-        ? s.statement ||
-          "The patient attended the consultation on the date above."
-        : s.statement || "Пациент посетил приём в указанную дату.",
-    ]);
-  if (s.profile.signature_text)
-    rows.push([
-      en ? "Signature line" : "Строка подписи",
-      s.profile.signature_text,
-    ]);
-  if (s.notes)
-    rows.push([
-      en ? "Doctor’s notes" : "Заметки врача",
-      documentNotes(s.notes),
-    ]);
   const unconfirmed =
     doc.type === "protocol" &&
     Object.values(s.fields).some(
       (v: any) => v.value.trim() && v.status !== "confirmed",
     );
-  const paperContent = (
-    <>
-      <div className="paper-disclaimer">
-        {en
-          ? "EDUCATIONAL SAMPLE · NOT AN OFFICIAL DOCUMENT"
-          : "УЧЕБНЫЙ ОБРАЗЕЦ · НЕ ЯВЛЯЕТСЯ ОФИЦИАЛЬНЫМ ДОКУМЕНТОМ"}
-      </div>
-      <h1>{TEMPLATES[doc.type][en ? 1 : 0]}</h1>
-      {rows.map(([label, value], i) => (
-        <div className="paper-field" key={i}>
-          <strong>{label}</strong>
-          <p>{value}</p>
-        </div>
-      ))}
-      <div className="paper-sign">
-        {en ? "Signature" : "Подпись"}: ____________________
-      </div>
-      <footer>
-        {en ? "Priem · " : "Приём · "}
-        {s.version_label}
-      </footer>
-    </>
-  );
+  const paperContent = <DocumentPaperContents doc={doc} />;
   return (
     <>
       {!editing &&
@@ -221,7 +173,8 @@ export function DocumentModal({
         )}
       <Modal
         title={t("Просмотр документа", "Document preview")}
-        onClose={handleClose}
+        onClose={() => requestExit("close")}
+        dismissDisabled={editBusy || closing || busy}
         className={
           "document-viewer" +
           (closing ? " is-closing" : "") +
@@ -245,6 +198,7 @@ export function DocumentModal({
           <button
             className="icon-button"
             aria-label={tr("Удалить документ")}
+            disabled={busy || editBusy || closing}
             onClick={remove}
           >
             <Trash2 size={17} />
@@ -253,9 +207,12 @@ export function DocumentModal({
         {doc.status === "draft" && (
           <button
             className="button draft-edit-button"
+            disabled={busy || editBusy || closing}
             onClick={() => {
+              if (editing) return requestExit("preview");
               setContents(contentsFromSnapshot(s));
-              setEditing(!editing);
+              setEditError("");
+              setEditing(true);
             }}
           >
             {editing ? tr("Вернуться к просмотру") : tr("Редактировать поля")}
@@ -264,16 +221,19 @@ export function DocumentModal({
         {editing ? (
           <form
             className="draft-editor"
+            ref={editor}
             onSubmit={(ev) => {
               ev.preventDefault();
               saveEdited(false);
             }}
           >
-            <ContentFields
-              value={contents}
-              onChange={setContents}
-              type={doc.type}
-            />
+            <fieldset disabled={editBusy || closing} className="draft-fields">
+              <ContentFields
+                value={contents}
+                onChange={setContents}
+                type={doc.type}
+              />
+            </fieldset>
             {editError && <p role="alert">{tr(editError)}</p>}
             <div className="button-row">
               <button className="button" disabled={editBusy}>
@@ -389,6 +349,38 @@ export function DocumentModal({
           </div>
         )}
       </Modal>
+      {discard && (
+        <Modal
+          title={tr("Закрыть без сохранения?")}
+          onClose={() => setDiscard(null)}
+        >
+          <p className="modal-intro">
+            {t(
+              "Правки черновика будут потеряны.",
+              "Your draft edits will be lost.",
+            )}
+          </p>
+          <div className="modal-actions">
+            <button
+              type="button"
+              className="button primary"
+              data-initial-focus
+              onClick={() => setDiscard(null)}
+            >
+              {tr("Продолжить заполнение")}
+            </button>
+            <Button
+              onClick={() => {
+                setDiscard(null);
+                if (discard === "preview") setEditing(false);
+                else handleClose();
+              }}
+            >
+              {tr("Не сохранять")}
+            </Button>
+          </div>
+        </Modal>
+      )}
     </>
   );
 }

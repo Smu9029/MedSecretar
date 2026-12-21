@@ -1,5 +1,8 @@
-import { L, tr } from "./i18n";
-import { useEffect, useRef, useState } from "react";
+import { usePopover } from "./ui";
+import { isToggleField, toggleFormValue } from "./form-editor";
+import { L, tr, useLanguage } from "./i18n";
+import ReviewHint from "./ReviewHint";
+import { useEffect, useImperativeHandle, useRef, useState, type Ref } from "react";
 import { api, download } from "./api";
 import {
   Plus,
@@ -18,25 +21,39 @@ import PDFPreview, { type PDFPreviewHandle } from "./PDFPreview";
 import {
   boxesOverlap,
   isManualField,
-  isToggleField,
-  toggleFormValue,
   upgradeFormTemplate,
   type FormDraft,
   type FormField,
   type FormTemplate,
 } from "./form-editor";
 
+export type BlankEditorHandle = { requestClose: () => void };
+
 export default function BlankFilling({
+  ref,
   formId,
+  encounterId,
+  inputVersion,
+  initialDraftId,
   notify,
   onDirtyChange,
   onFinish,
 }: {
+  ref?: Ref<BlankEditorHandle>;
   formId: string;
+  encounterId?: string;
+  inputVersion?: number;
+  initialDraftId?: string;
   notify: (text: string, error?: boolean) => void;
-  onDirtyChange: (dirty: boolean) => void;
+  onDirtyChange?: (dirty: boolean) => void;
   onFinish: () => void;
 }) {
+  const { lang } = useLanguage();
+  const scope = encounterId ? "?encounter_id=" + encodeURIComponent(encounterId) : "";
+  const listUrl = `/library/${formId}/drafts${scope}`;
+  const createUrl = listUrl + (encounterId ? "&expected_input_version=" + inputVersion : "");
+  const [deciding, setDeciding] = useState(false);
+  const inDecision = useRef(false);
   const [draft, setDraft] = useState<FormDraft | null>(null);
   const current = useRef<FormDraft | null>(null);
   const serverVersion = useRef(0),
@@ -46,6 +63,7 @@ export default function BlankFilling({
   const [dirty, setDirty] = useState(false),
     [saving, setSaving] = useState(false),
     [finishing, setFinishing] = useState(false);
+  const [exitRequested, setExitRequested] = useState(false);
   const [revision, setRevision] = useState(0),
     [error, setError] = useState("");
   const [active, setActive] = useState(""),
@@ -63,6 +81,7 @@ export default function BlankFilling({
   const [fieldLimit, setFieldLimit] = useState(80);
   const [more, setMore] = useState(false),
     [drafts, setDrafts] = useState<{ id: string; updated: string }[]>([]);
+  const moreMenu = usePopover<HTMLDivElement>(more, () => setMore(false));
   const pdf = useRef<PDFPreviewHandle>(null);
   useEffect(() => {
     live.current = true;
@@ -71,8 +90,8 @@ export default function BlankFilling({
     };
   }, []);
   useEffect(() => {
-    onDirtyChange(dirty);
-  }, [dirty]);
+    onDirtyChange?.(dirty || saving || deciding || finishing);
+  }, [dirty, saving, deciding, finishing, onDirtyChange]);
   useEffect(() => {
     if (!dirty) return;
     const warn = (event: BeforeUnloadEvent) => {
@@ -100,34 +119,36 @@ export default function BlankFilling({
     setRevision(generation.current);
     setActive("");
     setEntryPage(0);
+    setReady(false);
     setSearch("");
-    setPreview(false);
+    setPreview(Boolean(encounterId && next.reviewed));
     setError("");
     setMore(false);
   }
   async function load(id: string) {
     const [data, base] = await Promise.all([
-      api<FormDraft>(`/form-drafts/${id}`),
-      api<FormTemplate>(`/library/${formId}/template`),
+      api<FormDraft>(`/form-drafts/${id}${encounterId ? "/refresh-visit" : ""}`, encounterId ? "POST" : "GET"),
+      encounterId ? undefined : api<FormTemplate>(`/library/${formId}/template`),
     ]);
     if (live.current) install(data, base);
   }
   async function create() {
-    const data = await api<FormDraft>(`/library/${formId}/drafts`, "POST");
+    const data = await api<FormDraft>(createUrl, "POST");
     if (live.current) {
       install(data);
-      setDrafts(await api(`/library/${formId}/drafts`));
+      setDrafts(await api(listUrl));
     }
   }
   useEffect(() => {
     let cancelled = false;
     (async () => {
       const list = await api<{ id: string; updated: string }[]>(
-        `/library/${formId}/drafts`,
+        listUrl,
       );
       if (cancelled) return;
       setDrafts(list);
-      if (list.length) await load(list[0].id);
+      if (initialDraftId && list.some((row) => row.id === initialDraftId)) await load(initialDraftId);
+      else if (list.length) await load(list[0].id);
       else await create();
     })().catch((e) => {
       if (!cancelled) setError(e.message);
@@ -135,19 +156,23 @@ export default function BlankFilling({
     return () => {
       cancelled = true;
     };
-  }, [formId]);
+  }, [formId, encounterId, initialDraftId]);
   function edit(
     fields: FormField[],
     values = current.current!.values,
     layoutChanged = false,
   ) {
+    setExitRequested(false);
     const previous = current.current!;
+    if (layoutChanged && encounterId && Object.keys(previous.proposals).length) {
+      setError(lang === "en" ? "Review the suggestions before moving fields." : "Сначала примите или отклоните подсказки, затем меняйте разметку.");
+      return;
+    }
     const next = {
       ...previous,
       template: {
         ...previous.template,
         fields,
-        paper_metrics: layoutChanged ? undefined : previous.template.paper_metrics,
         layout_reviewed: layoutChanged
           ? false
           : previous.template.layout_reviewed,
@@ -201,19 +226,70 @@ export default function BlankFilling({
     saveQueue.current = task.catch(() => {});
     return task;
   }
+  // An immediate exit after typing should flush the pending autosave once.
+  // Never dismiss on a failed write or silently discard a later edit.
+  useImperativeHandle(ref, () => ({
+    requestClose() {
+      if (finishing || deciding) return;
+      if (!dirty && !saving) onFinish();
+      else if (error && !saving) {
+        if (window.confirm(tr("В бланке есть несохранённые изменения. Закрыть без сохранения?"))) onFinish();
+      } else setExitRequested(true);
+    },
+  }));
   useEffect(() => {
-    if (!dirty || finishing) return;
+    if (!exitRequested || saving || deciding || finishing) return;
+    if (error) setExitRequested(false);
+    else if (!dirty) {
+      setExitRequested(false);
+      onFinish();
+    }
+  }, [exitRequested, dirty, saving, deciding, finishing, error, onFinish]);
+  useEffect(() => {
+    if (!dirty || finishing || saving || error) return;
     const timer = setTimeout(() => {
       persist().catch((e) => {
         if (live.current) setError(e.message);
       });
-    }, 900);
+    }, exitRequested ? 0 : 900);
     return () => clearTimeout(timer);
-  }, [revision, dirty, finishing]);
-  async function finish() {
+  }, [revision, dirty, finishing, saving, error, exitRequested]);
+  async function decide(id: string, action: "accept" | "reject") {
+    if (!current.current || inDecision.current || dirty || saving || finishing) return;
+    const expectedDraft = current.current;
+    inDecision.current = true;
+    setDeciding(true);
+    try {
+      const data = await api<FormDraft>(
+        `/form-drafts/${expectedDraft.id}/${action}`, "POST",
+        { expected_version: serverVersion.current, field_ids: [id] },
+      );
+      if (!live.current) return;
+      current.current = data;
+      serverVersion.current = data.version;
+      setDraft(data);
+      setError("");
+      requestAnimationFrame(() => document.getElementById("entry-" + id)?.focus());
+    } catch (err) {
+      if (live.current) setError(err instanceof Error ? err.message : String(err));
+    } finally {
+      inDecision.current = false;
+      if (live.current) setDeciding(false);
+    }
+  }
+  async function finish(confirm = false) {
     setFinishing(true);
     setError("");
     try {
+      const awaiting = Object.keys(current.current?.proposals ?? {})[0];
+      if (awaiting) {
+        setEntryMode("fields");
+        setSearch("");
+        const page = current.current?.template.fields.find((f) => f.id === awaiting)?.page;
+        setEntryPage(page ?? 0);
+        requestAnimationFrame(() => document.getElementById("review-" + awaiting)?.scrollIntoView({ block: "nearest" }));
+        throw new Error(lang === "en" ? "Accept or reject the remaining suggestions first." : "Сначала примите или отклоните оставшиеся подсказки.");
+      }
       const missing = current.current?.template.fields.find(
         (f) =>
           f.required &&
@@ -232,7 +308,8 @@ export default function BlankFilling({
         } else pdf.current?.focusField(missing.id);
         throw new Error("Заполните поле «" + missing.label + "»");
       }
-      await persist(true);
+      if (!encounterId || confirm) await persist(true);
+      else if (dirty) await persist(false);
       setReady(false);
       setPreview(true);
       setAdding(false);
@@ -281,14 +358,27 @@ export default function BlankFilling({
         )}
       </div>
     );
-  const busy = finishing;
+  const busy = finishing || deciding || exitRequested;
   return (
     <div
+      onKeyDown={(event) => {
+        if (event.key !== "Escape" || event.defaultPrevented) return;
+        if (adding || moving) {
+          setAdding(false);
+          setMoving(false);
+        } else if (panel && entryMode === "layout") {
+          setPanel(false);
+          event.currentTarget.querySelector<HTMLButtonElement>(".studio-tool[aria-pressed]")?.focus();
+        } else return;
+        event.preventDefault();
+        event.stopPropagation();
+      }}
       className={
         "form-studio " +
         (preview ? "is-preview " : "") +
         (panel ? "has-panel " : "") +
-        (!preview && entryMode === "fields" ? "is-entry" : "")
+        (!preview && entryMode === "fields" ? "is-entry" : "") +
+        (encounterId ? " is-visit-form" : "")
       }
     >
       <div className="form-studio-tools">
@@ -421,7 +511,7 @@ export default function BlankFilling({
             </>
           )}
         </div>
-        <div className="studio-more-wrap">
+        <div className="studio-more-wrap" {...moreMenu}>
           <button
             className="studio-tool studio-more"
             aria-label={tr("Другие действия с бланком")}
@@ -522,6 +612,19 @@ export default function BlankFilling({
               </label>
             </div>
             <div className="studio-entry-fields" ref={entryFields}>
+              {encounterId && proposals.length > 0 && (
+                <button type="button" className="visit-review-jump" onClick={() => {
+                  const first = fields.find((f) => draft.proposals[f.id]);
+                  if (!first) return;
+                  setEntryPage(first.page);
+                  setSearch("");
+                  requestAnimationFrame(() =>
+                    document.getElementById("review-" + first.id)?.querySelector("button")?.focus());
+                }}>
+                  <span aria-hidden="true">?</span>
+                  {lang === "en" ? "Fields to check" : "Поля на проверку"} · {proposals.length}
+                </button>
+              )}
               <p className="studio-entry-hint">
                 {tr(
                   "Заполните поля. Изменения сохраняются автоматически. Перед завершением проверьте готовый лист.",
@@ -531,12 +634,13 @@ export default function BlankFilling({
                 ? searchedFields
                 : fields.filter((field) => field.page === entryPage)
               ).map((field) => (
+                <div key={field.id} className="studio-entry-item" id={"review-" + field.id}>
                 <label
                   className={
                     "field studio-entry-field " +
                     (isToggleField(field) ? "is-checkbox" : "")
                   }
-                  key={field.id}
+                  htmlFor={"entry-" + field.id}
                 >
                   <span>
                     {field.label}
@@ -589,6 +693,29 @@ export default function BlankFilling({
                     />
                   )}
                 </label>
+                {draft.proposals[field.id] && (
+                  draft.proposals[field.id].model_id === "patient_record_review" ? (
+                    <details>
+                      <summary>{lang === "en" ? "Review from the patient record" : "Проверить данные из карты пациента"}</summary>
+                  <ReviewHint
+                    candidate={draft.proposals[field.id]}
+                    label={field.label} lang={lang}
+                    disabled={busy || saving || dirty}
+                    accept={() => void decide(field.id, "accept")}
+                    reject={() => void decide(field.id, "reject")}
+                  />
+                    </details>
+                  ) : (
+                  <ReviewHint
+                    candidate={draft.proposals[field.id]}
+                    label={field.label} lang={lang}
+                    disabled={busy || saving || dirty}
+                    accept={() => void decide(field.id, "accept")}
+                    reject={() => void decide(field.id, "reject")}
+                  />
+                  )
+                )}
+                </div>
               ))}
               {!(
                 search
@@ -798,11 +925,11 @@ export default function BlankFilling({
                 {proposals.map((p) => (
                   <div key={p.field_id}>
                     <b>{fields.find((f) => f.id === p.field_id)?.label}</b>
-                    <p>{String(p.value)}</p>
+                    <p>{p.value === true ? (lang === "en" ? "Select" : "Отметить") : String(p.source_text ?? p.value)}</p>
                     {["accept", "reject"].map((action) => (
                       <button
                         key={action}
-                        disabled={dirty || saving || busy}
+                        disabled={dirty || saving || busy || (action === "accept" && p.requires_shortening)}
                         onClick={async () => {
                           try {
                             const data = await api<FormDraft>(
@@ -828,11 +955,44 @@ export default function BlankFilling({
             )}
           </aside>
         )}
+        {encounterId && !preview && entryMode === "fields" && (
+          <div className="visit-form-live-preview">
+            <PDFPreview
+              fitPages pageIndex={entryPage} paperMetrics={draft.template.paper_metrics}
+              onPageChange={(page) => {
+                setEntryPage(page);
+                setSearch("");
+                entryFields.current?.scrollTo(0, 0);
+              }}
+              url={`/workspace/api/library/${formId}/file`}
+              onReady={() => {}}
+              documentLabel={lang === "en" ? "Form preview" : "Предпросмотр бланка"}
+              overlays={fields.filter((f) => draft.values[f.id] || draft.proposals[f.id]).map((f) => ({
+                ...f,
+                value: draft.values[f.id] ?? (isToggleField(f) ? false : "?"),
+                pendingReview: Boolean(draft.proposals[f.id]),
+              }))}
+              selectedField={active}
+              onSelectField={(id) => {
+                const field = fields.find((f) => f.id === id);
+                if (!field) return;
+                setActive(id);
+                setEntryPage(field.page);
+                setSearch("");
+                requestAnimationFrame(() => {
+                  const target = draft.proposals[id]
+                    ? document.getElementById("review-" + id)?.querySelector("button")
+                    : document.getElementById("entry-" + id);
+                  target?.focus();
+                });
+              }}
+            />
+          </div>
+        )}
         {(preview || entryMode === "layout") && (
           <PDFPreview
             ref={pdf}
-            fitPages
-            paperMetrics={draft.template.paper_metrics}
+            fitPages paperMetrics={draft.template.paper_metrics}
             zoomed={preview ? previewZoom : true}
             onZoom={preview ? () => setPreviewZoom(!previewZoom) : undefined}
             pageScale={pageScale}
@@ -859,14 +1019,12 @@ export default function BlankFilling({
             editFields={!preview}
             fieldsDisabled={busy}
             layoutMode={moving}
-            onChangeFieldValue={(id, value) => {
-              const { template, values } = current.current!;
-              const field = template.fields.find((item) => item.id === id);
-              const updates = field && typeof value === "boolean"
-                ? toggleFormValue(template.fields, field, value)
-                : { [id]: value };
-              edit(template.fields, { ...values, ...updates });
-            }}
+            onChangeFieldValue={(id, value) =>
+              edit(current.current!.template.fields, {
+                ...current.current!.values,
+                [id]: value,
+              })
+            }
             onChangeFieldBox={(id, box) => {
               const d = current.current!;
               const f = d.template.fields.find((f) => f.id === id);
@@ -936,7 +1094,7 @@ export default function BlankFilling({
       )}
       <footer className="form-studio-finish">
         <div className="studio-secondary-actions">
-          {preview ? (
+          {preview && (!encounterId || draft.reviewed) ? (
             <>
               <button
                 className="button"
@@ -973,14 +1131,20 @@ export default function BlankFilling({
         <button
           className="button primary studio-complete"
           disabled={busy || ((preview || entryMode === "layout") && !ready)}
-          onClick={preview ? onFinish : finish}
+          onClick={() => {
+            if (!preview) void finish();
+            else if (encounterId && !draft.reviewed) void finish(true);
+            else onFinish();
+          }}
         >
           {finishing ? (
             <Loader2 size={16} className="spin" />
           ) : preview ? (
             <Check size={17} />
           ) : null}
-          {preview ? tr("Готово") : tr("Проверить лист")}
+          {preview && encounterId && !draft.reviewed
+            ? lang === "en" ? "Confirm form" : "Подтвердить бланк"
+            : preview ? tr("Готово") : tr("Проверить лист")}
           {!preview && !finishing && <ArrowRight size={17} />}
         </button>
       </footer>

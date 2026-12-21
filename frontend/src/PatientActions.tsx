@@ -200,7 +200,7 @@ export function PatientActions({
               type="button"
               role="menuitem"
               onClick={() => {
-                close();
+                close(true);
                 onEdit();
               }}
             >

@@ -147,17 +147,15 @@ def apply_record(visit_id: str, body: Apply):
             raise HTTPException(409, "Карточка изменена в другом окне. Обновите приём и сопоставьте правки.")
         card = visit["card"]
         draft = record.confirmed
-        for destination, source in {"complaints": "complaints", "duration": "duration", "history": "anamnesis", "medications": "medications"}.items():
+        for destination, source in {"complaints": "complaints", "duration": "duration", "history": "anamnesis", "medications": "medications", "temperature": "temperature"}.items():
             facts = getattr(draft, source)
             if not facts:
                 continue  # Do not erase data entered manually by the doctor.
             quotes = [re.sub(r"^(?:Пациент|Врач|Говорящий \d+):\s*", "", fact.source) for fact in facts]
             indices = [i for i, segment in enumerate(visit["transcript"]) if any(quote in segment["text"] for quote in quotes)]
             card[destination] = {"value": "; ".join(fact.value for fact in facts), "status": "confirmed", "source": indices[0] if indices else None}
-        notes = re.sub(r"\n?\[MedSecretar\][\s\S]*?\[/MedSecretar\]", "", visit["notes"]).rstrip()
-        if draft.temperature:
-            notes += "\n[MedSecretar]\nТемпература (проверено врачом): " + "; ".join(fact.value for fact in draft.temperature) + "\n[/MedSecretar]"
-        db.execute("UPDATE encounters SET card=?,notes=? WHERE id=?", (workspace.dump(card), notes.strip(), visit_id))
+        # Temperature is a structured field. Keep existing free-form notes intact.
+        db.execute("UPDATE encounters SET card=? WHERE id=?", (workspace.dump(card), visit_id))
         workspace.audit(db, "medical_record_applied", visit_id)
         return workspace.encounter_detail(db, visit_id)
 

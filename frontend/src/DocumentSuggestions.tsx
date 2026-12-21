@@ -1,5 +1,8 @@
+import { Dialog } from "./ui";
 import { DateField, localDate } from "./DateField";
-import { L, tr } from "./i18n";
+import { date as formatDate } from "./domain";
+import { L, tr, useLanguage } from "./i18n";
+import ReviewHint, { type ReviewCandidate } from "./ReviewHint";
 import { useEffect, useRef, useState } from "react";
 import {
   FileText,
@@ -19,6 +22,7 @@ const labels: Record<string, string> = {
   allergies: "Аллергии",
   medications: "Лекарства",
   research: "Результаты исследований",
+  temperature: "Температура",
 };
 export function contentsFromSnapshot(s: any) {
   return {
@@ -44,11 +48,18 @@ export function ContentFields({
   value,
   onChange,
   type,
+  pending = {},
+  decide,
+  disabled,
 }: {
   value: any;
   onChange: (s: any) => void;
   type: string;
+  pending?: Record<string, ReviewCandidate>;
+  decide?: (field: string, accept: boolean) => void;
+  disabled?: boolean;
 }) {
+  const { lang } = useLanguage();
   const set = (k: string, v: string) => onChange({ ...value, [k]: v });
   return (
     <div className="document-content-fields">
@@ -122,7 +133,8 @@ export function ContentFields({
       )}
       {type === "protocol" &&
         Object.entries(labels).map(([key, label]) => (
-          <label className="field" key={key}>
+          <div key={key}>
+          <label className="field">
             {tr(label)}
             <textarea
               aria-label={tr(label)}
@@ -138,6 +150,11 @@ export function ContentFields({
               placeholder={tr("Не указано — заполните при необходимости")}
             />
           </label>
+          {pending[key] && decide && (
+            <ReviewHint candidate={pending[key]} label={tr(label)} lang={lang}
+              disabled={disabled} accept={() => decide(key, true)} reject={() => decide(key, false)} />
+          )}
+          </div>
         ))}
       <label className="field">
         <L text="Примечания врача" />
@@ -154,12 +171,14 @@ export function ContentFields({
 }
 export default function DocumentSuggestions({
   encounterId,
+  initialType,
   close,
   notify,
   onDone,
   openDoc,
 }: {
   encounterId: string;
+  initialType?: string;
   close: () => void;
   notify: (s: string, error?: boolean) => void;
   onDone: () => Promise<void>;
@@ -173,20 +192,29 @@ export default function DocumentSuggestions({
     [printed, setPrinted] = useState(""),
     [ready, setReady] = useState(false),
     [failed, setFailed] = useState(false);
-  const dialog = useRef<HTMLDialogElement>(null),
-    pdf = useRef<PDFPreviewHandle>(null);
+  const [pending, setPending] = useState<Record<string, ReviewCandidate>>({});
+  const { lang } = useLanguage();
+  const pdf = useRef<PDFPreviewHandle>(null);
   const proposal = rows.find((r) => r.id === selected);
   useEffect(() => {
-    dialog.current?.showModal();
     load().catch((e: any) => {
       setFailed(true);
       notify(e.message, true);
     });
   }, []);
+  function canLeave() {
+    return !busy && (printed || !proposal ||
+      (JSON.stringify(value) === JSON.stringify(proposal.contents) &&
+       JSON.stringify(pending) === JSON.stringify(proposal.pending_review || {})) ||
+      window.confirm(tr("В бланке есть несохранённые изменения. Закрыть без сохранения?")));
+  }
+  function requestClose() {
+    if (canLeave()) close();
+  }
   async function load() {
     const next = await api<any[]>("/encounters/" + encounterId + "/proposals");
     setRows(next);
-    const first = next.find((r) => r.status === "available");
+    const first = next.find((r) => r.type === initialType && r.status === "available") ?? next.find((r) => r.status === "available");
     if (first) choose(first);
     else {
       setSelected("");
@@ -196,6 +224,7 @@ export default function DocumentSuggestions({
   function choose(r: any) {
     setSelected(r.id);
     setValue(structuredClone(r.contents));
+    setPending(r.pending_review || {});
     setReviewed(false);
   }
   async function run(fn: () => Promise<void>) {
@@ -209,7 +238,18 @@ export default function DocumentSuggestions({
       setBusy(false);
     }
   }
+  function decide(field: string, useSuggestion: boolean) {
+    const candidate = pending[field];
+    if (!candidate) return;
+    if (useSuggestion) setValue((old: any) => ({
+      ...old, fields: { ...old.fields, [field]: old.fields[field]?.trim() || String(candidate.value) },
+    }));
+    setPending(({ [field]: _, ...rest }) => rest);
+    setReviewed(false);
+  }
+  const hasPending = Object.keys(pending).length > 0;
   async function accept(print: boolean) {
+    if (hasPending) return;
     const d = await api(
       "/encounters/" + encounterId + "/proposals/" + selected + "/accept",
       "POST",
@@ -231,13 +271,11 @@ export default function DocumentSuggestions({
     }
   }
   return (
-    <dialog
-      ref={dialog}
+    <Dialog
+      aria-label={printed ? tr("Документ готов к печати") : tr("Подготовка документов")}
       className="modal wide proposal-modal"
-      onCancel={(e) => {
-        e.preventDefault();
-        close();
-      }}
+      onDismiss={requestClose}
+      dismissDisabled={busy}
     >
       <header>
         <div>
@@ -250,7 +288,8 @@ export default function DocumentSuggestions({
         <button
           className="icon-button"
           aria-label={tr("Закрыть предложения")}
-          onClick={close}
+          disabled={busy}
+          onClick={requestClose}
         >
           <X size={21} />
         </button>
@@ -314,9 +353,9 @@ export default function DocumentSuggestions({
             {rows.map((r) => (
               <div key={r.id}>
                 <button
-                  disabled={r.status !== "available"}
+                  disabled={busy || r.status !== "available"}
                   className={selected === r.id ? "selected" : ""}
-                  onClick={() => choose(r)}
+                  onClick={() => { if (r.id !== selected && canLeave()) choose(r); }}
                 >
                   <FileText size={20} />
                   <span>
@@ -335,7 +374,7 @@ export default function DocumentSuggestions({
                   <button
                     className="text-button proposal-restore"
                     onClick={() =>
-                      run(async () => {
+                      canLeave() && run(async () => {
                         await api(
                           "/encounters/" +
                             encounterId +
@@ -356,7 +395,7 @@ export default function DocumentSuggestions({
                   <button
                     className="text-button proposal-restore"
                     onClick={() =>
-                      run(async () => {
+                      canLeave() && run(async () => {
                         close();
                         await openDoc(r.document_id);
                       })
@@ -385,6 +424,25 @@ export default function DocumentSuggestions({
                     <L text="Поля уже заполнены доступными сведениями. Правки относятся к этому документу и не изменяют карточку пациента." />
                   </p>
                 </div>
+                <section className="visit-protocol-preview"
+                  aria-label={lang === "en" ? "Document preview" : "Предпросмотр документа"}>
+                  <div className="visit-protocol-preview-kicker">
+                    {lang === "en" ? "Draft preview" : "Предпросмотр черновика"}
+                    {value.date && <time dateTime={value.date}>{formatDate(value.date)}</time>}
+                  </div>
+                  <strong>{value.patient_name}</strong>
+                  <span>{[value.doctor_name, value.clinic_name].filter(Boolean).join(" · ")}</span>
+                  {proposal.type === "protocol" && (
+                    <dl>
+                      {Object.entries(labels).filter(([key]) => value.fields[key]?.trim() || pending[key]).map(([key, label]) => (
+                        <div key={key}>
+                          <dt>{tr(label)}</dt>
+                          <dd>{value.fields[key]?.trim() || (lang === "en" ? "Pending review" : "На проверку")}</dd>
+                        </div>
+                      ))}
+                    </dl>
+                  )}
+                </section>
                 {proposal.stale && (
                   <div className="notice warn">
                     <L text="Текст приёма изменён после разбора. Сначала обновите сведения." />
@@ -392,13 +450,20 @@ export default function DocumentSuggestions({
                 )}
                 <ContentFields
                   value={value}
-                  onChange={setValue}
+                  onChange={(next) => { setValue(next); setReviewed(false); }}
                   type={proposal.type}
+                  pending={pending}
+                  decide={decide}
+                  disabled={busy || proposal.stale}
                 />
+                {hasPending && <p className="visit-document-note" role="status">
+                  {lang === "en" ? "Accept or reject the marked suggestions before saving." : "Примите или отклоните отмеченные подсказки перед сохранением."}
+                </p>}
                 <label className="review-check">
                   <input
                     type="checkbox"
                     checked={reviewed}
+                    disabled={hasPending || proposal.stale}
                     onChange={(e) => setReviewed(e.target.checked)}
                   />
                   <span>
@@ -411,7 +476,7 @@ export default function DocumentSuggestions({
                     className="text-button"
                     disabled={busy}
                     onClick={() =>
-                      run(async () => {
+                      canLeave() && run(async () => {
                         await api(
                           "/encounters/" +
                             encounterId +
@@ -427,13 +492,13 @@ export default function DocumentSuggestions({
                   >
                     <L text="Отклонить" />
                   </button>
-                  <button className="button" disabled={busy || proposal.stale}>
+                  <button className="button" disabled={busy || proposal.stale || hasPending}>
                     <L text="Сохранить черновик" />
                   </button>
                   <button
                     type="button"
                     className="button primary"
-                    disabled={busy || !reviewed || proposal.stale}
+                    disabled={busy || !reviewed || proposal.stale || hasPending}
                     onClick={(e) => {
                       const f = e.currentTarget.closest("form");
                       if (f?.reportValidity()) run(() => accept(true));
@@ -465,6 +530,6 @@ export default function DocumentSuggestions({
           </section>
         </div>
       )}
-    </dialog>
+    </Dialog>
   );
 }

@@ -1,0 +1,518 @@
+{
+  "pdf_sha256": "a8d1acce66956fa2f0696430139e0fe84164d3c9374eafaa6984ffcd3a539a04",
+  "revision": 1,
+  "fields": [
+    {
+      "id": "m_p0_000",
+      "label": "Наименование и адрес организации; ОГРН / ОГРНИП",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "multiline",
+      "box": {
+        "x": 0.5730769,
+        "y": 0.2290909,
+        "width": 0.3666667,
+        "height": 0.1154545
+      },
+      "font_size": 11,
+      "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "m_p0_001",
+      "label": "Реестровый номер заключения",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "text",
+      "box": {
+        "x": 0.4397436,
+        "y": 0.4436364,
+        "width": 0.2179487,
+        "height": 0.0145455
+      },
+      "font_size": 8.6,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_002",
+      "label": "Название команды",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "text",
+      "box": {
+        "x": 0.5102564,
+        "y": 0.4781818,
+        "width": 0.3474359,
+        "height": 0.0127273
+      },
+      "font_size": 7.5,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_003",
+      "label": "Название команды (продолжение)",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "text",
+      "box": {
+        "x": 0.1128205,
+        "y": 0.4945455,
+        "width": 0.7448718,
+        "height": 0.0127273
+      },
+      "font_size": 7.5,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_004",
+      "label": "Спортивная организация",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "text",
+      "box": {
+        "x": 0.3307692,
+        "y": 0.5127273,
+        "width": 0.5269231,
+        "height": 0.0118182
+      },
+      "font_size": 7.0,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_005",
+      "label": "Спортивная организация (продолжение)",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "text",
+      "box": {
+        "x": 0.1128205,
+        "y": 0.5290909,
+        "width": 0.7461538,
+        "height": 0.0118182
+      },
+      "font_size": 7.0,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_006",
+      "label": "Вид спорта и дисциплина",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "text",
+      "box": {
+        "x": 0.425641,
+        "y": 0.5454545,
+        "width": 0.4333333,
+        "height": 0.0127273
+      },
+      "font_size": 7.5,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_007",
+      "label": "Вид спорта (продолжение)",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "text",
+      "box": {
+        "x": 0.1128205,
+        "y": 0.5627273,
+        "width": 0.7474359,
+        "height": 0.0118182
+      },
+      "font_size": 7.0,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_008",
+      "label": "Количество спортсменов",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "number",
+      "box": {
+        "x": 0.3333333,
+        "y": 0.58,
+        "width": 0.524359,
+        "height": 0.0118182
+      },
+      "font_size": 7.0,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_009",
+      "label": "Спортсмен 1 · №",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "text",
+      "box": {
+        "x": 0.1076923,
+        "y": 0.6918182,
+        "width": 0.0423077,
+        "height": 0.0236364
+      },
+      "font_size": 11,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_010",
+      "label": "Спортсмен 1 · ФИО",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "text",
+      "box": {
+        "x": 0.1551282,
+        "y": 0.6918182,
+        "width": 0.1615385,
+        "height": 0.0236364
+      },
+      "font_size": 11,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_011",
+      "label": "Спортсмен 1 · Дата рождения",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "date",
+      "box": {
+        "x": 0.3217949,
+        "y": 0.6918182,
+        "width": 0.1269231,
+        "height": 0.0236364
+      },
+      "font_size": 11,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_012",
+      "label": "Спортсмен 1 · Реестровый номер спортсмена",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "text",
+      "box": {
+        "x": 0.4538462,
+        "y": 0.6918182,
+        "width": 0.1589744,
+        "height": 0.0236364
+      },
+      "font_size": 11,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_013",
+      "label": "Спортсмен 1 · Реестровый номер заключения",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "text",
+      "box": {
+        "x": 0.6179487,
+        "y": 0.6918182,
+        "width": 0.1833333,
+        "height": 0.0236364
+      },
+      "font_size": 11,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_014",
+      "label": "Спортсмен 1 · Допущен до / не допущен",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "text",
+      "box": {
+        "x": 0.8064103,
+        "y": 0.6918182,
+        "width": 0.1384615,
+        "height": 0.0236364
+      },
+      "font_size": 11,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_015",
+      "label": "Спортсмен 2 · №",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "text",
+      "box": {
+        "x": 0.1076923,
+        "y": 0.7209091,
+        "width": 0.0423077,
+        "height": 0.0236364
+      },
+      "font_size": 11,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_016",
+      "label": "Спортсмен 2 · ФИО",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "text",
+      "box": {
+        "x": 0.1551282,
+        "y": 0.7209091,
+        "width": 0.1615385,
+        "height": 0.0236364
+      },
+      "font_size": 11,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_017",
+      "label": "Спортсмен 2 · Дата рождения",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "date",
+      "box": {
+        "x": 0.3217949,
+        "y": 0.7209091,
+        "width": 0.1269231,
+        "height": 0.0236364
+      },
+      "font_size": 11,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_018",
+      "label": "Спортсмен 2 · Реестровый номер спортсмена",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "text",
+      "box": {
+        "x": 0.4538462,
+        "y": 0.7209091,
+        "width": 0.1589744,
+        "height": 0.0236364
+      },
+      "font_size": 11,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_019",
+      "label": "Спортсмен 2 · Реестровый номер заключения",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "text",
+      "box": {
+        "x": 0.6179487,
+        "y": 0.7209091,
+        "width": 0.1833333,
+        "height": 0.0236364
+      },
+      "font_size": 11,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_020",
+      "label": "Спортсмен 2 · Допущен до / не допущен",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "text",
+      "box": {
+        "x": 0.8064103,
+        "y": 0.7209091,
+        "width": 0.1384615,
+        "height": 0.0236364
+      },
+      "font_size": 11,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_021",
+      "label": "Спортсмен 3 · №",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "text",
+      "box": {
+        "x": 0.1076923,
+        "y": 0.75,
+        "width": 0.0423077,
+        "height": 0.0236364
+      },
+      "font_size": 11,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_022",
+      "label": "Спортсмен 3 · ФИО",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "text",
+      "box": {
+        "x": 0.1551282,
+        "y": 0.75,
+        "width": 0.1615385,
+        "height": 0.0236364
+      },
+      "font_size": 11,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_023",
+      "label": "Спортсмен 3 · Дата рождения",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "date",
+      "box": {
+        "x": 0.3217949,
+        "y": 0.75,
+        "width": 0.1269231,
+        "height": 0.0236364
+      },
+      "font_size": 11,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_024",
+      "label": "Спортсмен 3 · Реестровый номер спортсмена",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "text",
+      "box": {
+        "x": 0.4538462,
+        "y": 0.75,
+        "width": 0.1589744,
+        "height": 0.0236364
+      },
+      "font_size": 11,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_025",
+      "label": "Спортсмен 3 · Реестровый номер заключения",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "text",
+      "box": {
+        "x": 0.6179487,
+        "y": 0.75,
+        "width": 0.1833333,
+        "height": 0.0236364
+      },
+      "font_size": 11,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_026",
+      "label": "Спортсмен 3 · Допущен до / не допущен",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "text",
+      "box": {
+        "x": 0.8064103,
+        "y": 0.75,
+        "width": 0.1384615,
+        "height": 0.0236364
+      },
+      "font_size": 11,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_027",
+      "label": "Дата выдачи",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "date",
+      "box": {
+        "x": 0.4589744,
+        "y": 0.7945455,
+        "width": 0.4653846,
+        "height": 0.0127273
+      },
+      "font_size": 7.5,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_028",
+      "label": "Должность",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "text",
+      "box": {
+        "x": 0.4679487,
+        "y": 0.8245455,
+        "width": 0.4551282,
+        "height": 0.0154545
+      },
+      "font_size": 9.1,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_029",
+      "label": "Подпись",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "protected",
+      "box": {
+        "x": 0.4666667,
+        "y": 0.8554545,
+        "width": 0.1141026,
+        "height": 0.0172727
+      },
+      "font_size": 10.2,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_030",
+      "label": "ФИО медицинского работника",
+      "semantic_key": "doctor.name",
+      "page": 0,
+      "kind": "text",
+      "box": {
+        "x": 0.6025641,
+        "y": 0.8563636,
+        "width": 0.3205128,
+        "height": 0.0163636
+      },
+      "font_size": 9.6,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_031",
+      "label": "Печать медицинской организации",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "protected",
+      "box": {
+        "x": 0.1089744,
+        "y": 0.9309091,
+        "width": 0.2602564,
+        "height": 0.0527273
+      },
+      "font_size": 11,
+      "max_length": 240,
+      "required": false
+    }
+  ]
+}

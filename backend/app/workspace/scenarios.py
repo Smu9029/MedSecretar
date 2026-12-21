@@ -1,4 +1,4 @@
-FIELDS = ['complaints','duration','history','allergies','medications','research']
+FIELDS = ['complaints','duration','history','allergies','medications','research','temperature']
 SCENARIOS = [
  {'id':'visit','title':'Первичный приём','subtitle':'Жалобы и подтверждение посещения','language':'ru','patient':{'name':'Анна Смирнова','birth_date':'1991-04-12','note':'Вымышленный пациент'},
   'segments':[

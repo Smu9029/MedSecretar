@@ -1,0 +1,1126 @@
+{
+  "pdf_sha256": "87ede43cfc7fe2b08cceff1e3e05a2643e51f11c654f6ab544b7a84cc8914e4b",
+  "revision": 1,
+  "fields": [
+    {
+      "id": "m_p0_000",
+      "label": "Штамп заказчика",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "protected",
+      "box": {
+        "x": 0.0730769,
+        "y": 0.0543971,
+        "width": 0.2038462,
+        "height": 0.0707162
+      },
+      "font_size": 11,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_001",
+      "label": "Код ЛПУ в системе ОМС",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "text",
+      "box": {
+        "x": 0.1153846,
+        "y": 0.1368994,
+        "width": 0.1192308,
+        "height": 0.0281052
+      },
+      "font_size": 11,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_002",
+      "label": "Номер направления",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "text",
+      "box": {
+        "x": 0.6423077,
+        "y": 0.0543971,
+        "width": 0.1935897,
+        "height": 0.0154125
+      },
+      "font_size": 9.1,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_003",
+      "label": "Фамилия",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "text",
+      "box": {
+        "x": 0.4012821,
+        "y": 0.0761559,
+        "width": 0.2346154,
+        "height": 0.0126927
+      },
+      "font_size": 7.5,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_004",
+      "label": "Имя",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "text",
+      "box": {
+        "x": 0.6794872,
+        "y": 0.0761559,
+        "width": 0.2320513,
+        "height": 0.0126927
+      },
+      "font_size": 7.5,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_005",
+      "label": "Отчество",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "text",
+      "box": {
+        "x": 0.4012821,
+        "y": 0.0933817,
+        "width": 0.2333333,
+        "height": 0.011786
+      },
+      "font_size": 6.9,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_006",
+      "label": "Пол",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "text",
+      "box": {
+        "x": 0.6769231,
+        "y": 0.0924751,
+        "width": 0.0153846,
+        "height": 0.011786
+      },
+      "font_size": 6.9,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_007",
+      "label": "Дата рождения",
+      "semantic_key": "patient.birth_date",
+      "page": 0,
+      "kind": "date",
+      "box": {
+        "x": 0.7833333,
+        "y": 0.0924751,
+        "width": 0.1294872,
+        "height": 0.011786
+      },
+      "font_size": 6.9,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_008",
+      "label": "Отношение к работе",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "text",
+      "box": {
+        "x": 0.4730769,
+        "y": 0.1097008,
+        "width": 0.4397436,
+        "height": 0.0108794
+      },
+      "font_size": 6.4,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_009",
+      "label": "Регион регистрации",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "text",
+      "box": {
+        "x": 0.3910256,
+        "y": 0.1432457,
+        "width": 0.5269231,
+        "height": 0.0099728
+      },
+      "font_size": 6,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_010",
+      "label": "Населённый пункт регистрации",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "text",
+      "box": {
+        "x": 0.4628205,
+        "y": 0.1595648,
+        "width": 0.4551282,
+        "height": 0.0108794
+      },
+      "font_size": 6.4,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_011",
+      "label": "Улица регистрации",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "text",
+      "box": {
+        "x": 0.3871795,
+        "y": 0.1749773,
+        "width": 0.2769231,
+        "height": 0.0099728
+      },
+      "font_size": 6,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_012",
+      "label": "Дом",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "text",
+      "box": {
+        "x": 0.7025641,
+        "y": 0.1749773,
+        "width": 0.0487179,
+        "height": 0.0108794
+      },
+      "font_size": 6.4,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_013",
+      "label": "Корпус",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "text",
+      "box": {
+        "x": 0.7897436,
+        "y": 0.1749773,
+        "width": 0.0487179,
+        "height": 0.0108794
+      },
+      "font_size": 6.4,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_014",
+      "label": "Квартира",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "text",
+      "box": {
+        "x": 0.874359,
+        "y": 0.1749773,
+        "width": 0.0423077,
+        "height": 0.0108794
+      },
+      "font_size": 6.4,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_015",
+      "label": "Вид полиса ОМС",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "text",
+      "box": {
+        "x": 0.4141026,
+        "y": 0.2076156,
+        "width": 0.3025641,
+        "height": 0.011786
+      },
+      "font_size": 6.9,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_016",
+      "label": "Серия полиса ОМС",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "text",
+      "box": {
+        "x": 0.7717949,
+        "y": 0.2076156,
+        "width": 0.0461538,
+        "height": 0.011786
+      },
+      "font_size": 6.9,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_017",
+      "label": "Номер полиса ОМС",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "text",
+      "box": {
+        "x": 0.8730769,
+        "y": 0.2076156,
+        "width": 0.0448718,
+        "height": 0.011786
+      },
+      "font_size": 6.9,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_018",
+      "label": "Регион страховой медицинской организации",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "text",
+      "box": {
+        "x": 0.4217949,
+        "y": 0.2239347,
+        "width": 0.4961538,
+        "height": 0.011786
+      },
+      "font_size": 6.9,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_019",
+      "label": "Страховая компания",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "text",
+      "box": {
+        "x": 0.4730769,
+        "y": 0.2402539,
+        "width": 0.4448718,
+        "height": 0.0108794
+      },
+      "font_size": 6.4,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_020",
+      "label": "Вид документа, удостоверяющего личность",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "text",
+      "box": {
+        "x": 0.4384615,
+        "y": 0.2728921,
+        "width": 0.1948718,
+        "height": 0.011786
+      },
+      "font_size": 6.9,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_021",
+      "label": "Серия документа",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "text",
+      "box": {
+        "x": 0.6782051,
+        "y": 0.2728921,
+        "width": 0.0807692,
+        "height": 0.011786
+      },
+      "font_size": 6.9,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_022",
+      "label": "Номер документа",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "text",
+      "box": {
+        "x": 0.8179487,
+        "y": 0.2728921,
+        "width": 0.0987179,
+        "height": 0.011786
+      },
+      "font_size": 6.9,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_023",
+      "label": "Фолликулярная фаза",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "checkbox",
+      "box": {
+        "x": 0.4205128,
+        "y": 0.3082502,
+        "width": 0.0217949,
+        "height": 0.019039
+      },
+      "font_size": 11,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_024",
+      "label": "Овуляция",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "checkbox",
+      "box": {
+        "x": 0.4807692,
+        "y": 0.3082502,
+        "width": 0.0192308,
+        "height": 0.019039
+      },
+      "font_size": 11,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_025",
+      "label": "Лютеиновая фаза",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "checkbox",
+      "box": {
+        "x": 0.5371795,
+        "y": 0.3082502,
+        "width": 0.0205128,
+        "height": 0.019039
+      },
+      "font_size": 11,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_026",
+      "label": "Менопауза",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "checkbox",
+      "box": {
+        "x": 0.6102564,
+        "y": 0.3082502,
+        "width": 0.0205128,
+        "height": 0.019039
+      },
+      "font_size": 11,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_027",
+      "label": "Беременность",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "checkbox",
+      "box": {
+        "x": 0.6782051,
+        "y": 0.3082502,
+        "width": 0.0205128,
+        "height": 0.0181324
+      },
+      "font_size": 10.7,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_028",
+      "label": "Недели беременности",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "text",
+      "box": {
+        "x": 0.7089744,
+        "y": 0.3091568,
+        "width": 0.024359,
+        "height": 0.0181324
+      },
+      "font_size": 10.7,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_029",
+      "label": "Номер пробирки",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "text",
+      "box": {
+        "x": 0.8294872,
+        "y": 0.3082502,
+        "width": 0.0820513,
+        "height": 0.0181324
+      },
+      "font_size": 10.7,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_030",
+      "label": "Код диагноза",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "text",
+      "box": {
+        "x": 0.4371795,
+        "y": 0.3291024,
+        "width": 0.1679487,
+        "height": 0.0108794
+      },
+      "font_size": 6.4,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_031",
+      "label": "Особые отметки",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "text",
+      "box": {
+        "x": 0.7179487,
+        "y": 0.3291024,
+        "width": 0.1923077,
+        "height": 0.0108794
+      },
+      "font_size": 6.4,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_032",
+      "label": "Диагноз",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "text",
+      "box": {
+        "x": 0.3987179,
+        "y": 0.3535811,
+        "width": 0.5166667,
+        "height": 0.0126927
+      },
+      "font_size": 7.5,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_033",
+      "label": "Дата выдачи направления",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "date",
+      "box": {
+        "x": 0.424359,
+        "y": 0.3862194,
+        "width": 0.1397436,
+        "height": 0.0145059
+      },
+      "font_size": 8.5,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_034",
+      "label": "Дата взятия пробы",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "date",
+      "box": {
+        "x": 0.425641,
+        "y": 0.4088849,
+        "width": 0.1384615,
+        "height": 0.0126927
+      },
+      "font_size": 7.5,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_035",
+      "label": "Время взятия пробы",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "text",
+      "box": {
+        "x": 0.425641,
+        "y": 0.4297371,
+        "width": 0.1384615,
+        "height": 0.011786
+      },
+      "font_size": 6.9,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_036",
+      "label": "Табельный номер и ФИО врача",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "text",
+      "box": {
+        "x": 0.5884615,
+        "y": 0.4125113,
+        "width": 0.1076923,
+        "height": 0.0172257
+      },
+      "font_size": 10.2,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_037",
+      "label": "Печать врача",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "protected",
+      "box": {
+        "x": 0.6987179,
+        "y": 0.3844062,
+        "width": 0.0384615,
+        "height": 0.0453309
+      },
+      "font_size": 11,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_038",
+      "label": "Место штрих-этикетки",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "protected",
+      "box": {
+        "x": 0.7423077,
+        "y": 0.3816863,
+        "width": 0.1833333,
+        "height": 0.068903
+      },
+      "font_size": 11,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_039",
+      "label": "Исследование № 1 · A0830069",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "checkbox",
+      "box": {
+        "x": 0.1012821,
+        "y": 0.5108402,
+        "width": 0.0128205,
+        "height": 0.0090662
+      },
+      "font_size": 6,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_040",
+      "label": "Исследование № 2 · A0830006",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "checkbox",
+      "box": {
+        "x": 0.1012821,
+        "y": 0.5346265,
+        "width": 0.0128205,
+        "height": 0.0090662
+      },
+      "font_size": 6,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_041",
+      "label": "Исследование № 3 · A0830014",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "checkbox",
+      "box": {
+        "x": 0.1012821,
+        "y": 0.5477343,
+        "width": 0.0128205,
+        "height": 0.0090662
+      },
+      "font_size": 6,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_042",
+      "label": "Исследование № 4 · A0820001",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "checkbox",
+      "box": {
+        "x": 0.1012821,
+        "y": 0.5822003,
+        "width": 0.0128205,
+        "height": 0.0090662
+      },
+      "font_size": 6,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_043",
+      "label": "Исследование № 5 · A0820003",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "checkbox",
+      "box": {
+        "x": 0.1012821,
+        "y": 0.6166674,
+        "width": 0.0128205,
+        "height": 0.0090662
+      },
+      "font_size": 6,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_044",
+      "label": "Исследование № 6 · A0820011",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "checkbox",
+      "box": {
+        "x": 0.1012821,
+        "y": 0.6404549,
+        "width": 0.0128205,
+        "height": 0.0090662
+      },
+      "font_size": 6,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_045",
+      "label": "Исследование № 7 · A0820005",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "checkbox",
+      "box": {
+        "x": 0.1012821,
+        "y": 0.6749208,
+        "width": 0.0128205,
+        "height": 0.0090662
+      },
+      "font_size": 6,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_046",
+      "label": "Исследование № 8 · A0821003",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "checkbox",
+      "box": {
+        "x": 0.1012821,
+        "y": 0.709388,
+        "width": 0.0128205,
+        "height": 0.0090662
+      },
+      "font_size": 6,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_047",
+      "label": "Исследование № 9 · A0820009",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "checkbox",
+      "box": {
+        "x": 0.1012821,
+        "y": 0.7438551,
+        "width": 0.0128205,
+        "height": 0.0090662
+      },
+      "font_size": 6,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_048",
+      "label": "Исследование № 10 · A0821001",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "checkbox",
+      "box": {
+        "x": 0.1012821,
+        "y": 0.7783223,
+        "width": 0.0128205,
+        "height": 0.0090662
+      },
+      "font_size": 6,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_049",
+      "label": "Исследование № 11 · A0821002",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "checkbox",
+      "box": {
+        "x": 0.1012821,
+        "y": 0.8127883,
+        "width": 0.0128205,
+        "height": 0.0090662
+      },
+      "font_size": 6,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_050",
+      "label": "Исследование № 12 · A0822003",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "checkbox",
+      "box": {
+        "x": 0.1012821,
+        "y": 0.8472554,
+        "width": 0.0128205,
+        "height": 0.0090662
+      },
+      "font_size": 6,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_051",
+      "label": "Исследование № 13",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "checkbox",
+      "box": {
+        "x": 0.5294872,
+        "y": 0.4977323,
+        "width": 0.0128205,
+        "height": 0.0090662
+      },
+      "font_size": 6,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_052",
+      "label": "Исследование № 14",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "checkbox",
+      "box": {
+        "x": 0.5294872,
+        "y": 0.5321995,
+        "width": 0.0128205,
+        "height": 0.0090662
+      },
+      "font_size": 6,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_053",
+      "label": "Исследование № 15",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "checkbox",
+      "box": {
+        "x": 0.5294872,
+        "y": 0.5666667,
+        "width": 0.0128205,
+        "height": 0.0090662
+      },
+      "font_size": 6,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_054",
+      "label": "Исследование № 16",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "checkbox",
+      "box": {
+        "x": 0.5294872,
+        "y": 0.6011326,
+        "width": 0.0128205,
+        "height": 0.0090662
+      },
+      "font_size": 6,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_055",
+      "label": "Исследование № 17",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "checkbox",
+      "box": {
+        "x": 0.5294872,
+        "y": 0.6355997,
+        "width": 0.0128205,
+        "height": 0.0090662
+      },
+      "font_size": 6,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_056",
+      "label": "Исследование № 18",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "checkbox",
+      "box": {
+        "x": 0.5294872,
+        "y": 0.6700669,
+        "width": 0.0128205,
+        "height": 0.0090662
+      },
+      "font_size": 6,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_057",
+      "label": "Исследование № 19",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "checkbox",
+      "box": {
+        "x": 0.5294872,
+        "y": 0.7045341,
+        "width": 0.0128205,
+        "height": 0.0090662
+      },
+      "font_size": 6,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_058",
+      "label": "Исследование № 20",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "checkbox",
+      "box": {
+        "x": 0.5294872,
+        "y": 0.7390012,
+        "width": 0.0128205,
+        "height": 0.0090662
+      },
+      "font_size": 6,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_059",
+      "label": "Исследование № 21",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "checkbox",
+      "box": {
+        "x": 0.5294872,
+        "y": 0.7627875,
+        "width": 0.0128205,
+        "height": 0.0090662
+      },
+      "font_size": 6,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_060",
+      "label": "Исследование № 22",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "checkbox",
+      "box": {
+        "x": 0.5294872,
+        "y": 0.7972546,
+        "width": 0.0128205,
+        "height": 0.0090662
+      },
+      "font_size": 6,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_061",
+      "label": "Исследование № 23",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "checkbox",
+      "box": {
+        "x": 0.5294872,
+        "y": 0.8210409,
+        "width": 0.0128205,
+        "height": 0.0090662
+      },
+      "font_size": 6,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_062",
+      "label": "Исследование № 25",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "checkbox",
+      "box": {
+        "x": 0.5294872,
+        "y": 0.8448284,
+        "width": 0.0128205,
+        "height": 0.0090662
+      },
+      "font_size": 6,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_063",
+      "label": "Исследование № 26",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "checkbox",
+      "box": {
+        "x": 0.5294872,
+        "y": 0.8792956,
+        "width": 0.0128205,
+        "height": 0.0090662
+      },
+      "font_size": 6,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p1_000",
+      "label": "Исследование № 27 · A0830002",
+      "semantic_key": "",
+      "page": 1,
+      "kind": "checkbox",
+      "box": {
+        "x": 0.1012821,
+        "y": 0.0814379,
+        "width": 0.0128205,
+        "height": 0.0090662
+      },
+      "font_size": 6,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p1_001",
+      "label": "Исследование № 28 · A0801001",
+      "semantic_key": "",
+      "page": 1,
+      "kind": "checkbox",
+      "box": {
+        "x": 0.1012821,
+        "y": 0.1162685,
+        "width": 0.0128205,
+        "height": 0.0090662
+      },
+      "font_size": 6,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p1_002",
+      "label": "Исследование № 45 · A0817001",
+      "semantic_key": "",
+      "page": 1,
+      "kind": "checkbox",
+      "box": {
+        "x": 0.1012821,
+        "y": 0.1403078,
+        "width": 0.0128205,
+        "height": 0.0090662
+      },
+      "font_size": 6,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p1_003",
+      "label": "Исследование № 46 · A0819001",
+      "semantic_key": "",
+      "page": 1,
+      "kind": "checkbox",
+      "box": {
+        "x": 0.5294872,
+        "y": 0.0814379,
+        "width": 0.0128205,
+        "height": 0.0090662
+      },
+      "font_size": 6,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p1_004",
+      "label": "Исследование № 47 · A0819002",
+      "semantic_key": "",
+      "page": 1,
+      "kind": "checkbox",
+      "box": {
+        "x": 0.5294872,
+        "y": 0.1162685,
+        "width": 0.0128205,
+        "height": 0.0090662
+      },
+      "font_size": 6,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p1_005",
+      "label": "Исследование № 62 · A0830012",
+      "semantic_key": "",
+      "page": 1,
+      "kind": "checkbox",
+      "box": {
+        "x": 0.5294872,
+        "y": 0.1511004,
+        "width": 0.0128205,
+        "height": 0.0090662
+      },
+      "font_size": 6,
+      "max_length": 240,
+      "required": false
+    }
+  ]
+}

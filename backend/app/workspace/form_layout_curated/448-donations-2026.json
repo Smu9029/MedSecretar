@@ -1,0 +1,246 @@
+{
+  "pdf_sha256": "e3c3be7241cdaa44f7a53d1d0f2621ce8c0c7b7812ee0546604b7d0a6355a932",
+  "revision": 1,
+  "fields": [
+    {
+      "id": "m_p0_000",
+      "label": "Медицинская организация",
+      "semantic_key": "clinic.name",
+      "page": 0,
+      "kind": "text",
+      "box": {
+        "x": 0.4807692,
+        "y": 0.4057971,
+        "width": 0.374359,
+        "height": 0.0153986
+      },
+      "font_size": 9.1,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_001",
+      "label": "Наименование организации (продолжение)",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "text",
+      "box": {
+        "x": 0.1025641,
+        "y": 0.432971,
+        "width": 0.7551282,
+        "height": 0.0172101
+      },
+      "font_size": 10.1,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_002",
+      "label": "ФИО донора",
+      "semantic_key": "patient.full_name",
+      "page": 0,
+      "kind": "text",
+      "box": {
+        "x": 0.1807692,
+        "y": 0.4628623,
+        "width": 0.4487179,
+        "height": 0.0163043
+      },
+      "font_size": 9.6,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_003",
+      "label": "Дата рождения",
+      "semantic_key": "patient.birth_date",
+      "page": 0,
+      "kind": "date",
+      "box": {
+        "x": 0.6358974,
+        "y": 0.4628623,
+        "width": 0.2217949,
+        "height": 0.0163043
+      },
+      "font_size": 9.6,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_004",
+      "label": "Организация донорства",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "text",
+      "box": {
+        "x": 0.4051282,
+        "y": 0.5199275,
+        "width": 0.4525641,
+        "height": 0.0172101
+      },
+      "font_size": 10.1,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_005",
+      "label": "Донации с",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "date",
+      "box": {
+        "x": 0.3423077,
+        "y": 0.5788043,
+        "width": 0.2153846,
+        "height": 0.0153986
+      },
+      "font_size": 9.1,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_006",
+      "label": "Донации по",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "date",
+      "box": {
+        "x": 0.5987179,
+        "y": 0.5788043,
+        "width": 0.2589744,
+        "height": 0.0163043
+      },
+      "font_size": 9.6,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_007",
+      "label": "Донации крови • всего",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "number",
+      "box": {
+        "x": 0.4358974,
+        "y": 0.6304348,
+        "width": 0.0589744,
+        "height": 0.0144928
+      },
+      "font_size": 8.5,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_008",
+      "label": "Донации крови • безвозмездные",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "number",
+      "box": {
+        "x": 0.7217949,
+        "y": 0.6304348,
+        "width": 0.0769231,
+        "height": 0.0144928
+      },
+      "font_size": 8.5,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_009",
+      "label": "Донации плазмы • всего",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "number",
+      "box": {
+        "x": 0.4089744,
+        "y": 0.6585145,
+        "width": 0.0884615,
+        "height": 0.0153986
+      },
+      "font_size": 9.1,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_010",
+      "label": "Донации плазмы • безвозмездные",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "number",
+      "box": {
+        "x": 0.7269231,
+        "y": 0.6585145,
+        "width": 0.0705128,
+        "height": 0.0153986
+      },
+      "font_size": 9.1,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_011",
+      "label": "Донации клеток • всего",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "number",
+      "box": {
+        "x": 0.7807692,
+        "y": 0.6875,
+        "width": 0.05,
+        "height": 0.0163043
+      },
+      "font_size": 9.6,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_012",
+      "label": "Донации клеток • безвозмездные",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "number",
+      "box": {
+        "x": 0.3192308,
+        "y": 0.7056159,
+        "width": 0.0589744,
+        "height": 0.0126812
+      },
+      "font_size": 7.5,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_013",
+      "label": "Подпись руководителя",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "protected",
+      "box": {
+        "x": 0.4628205,
+        "y": 0.7653986,
+        "width": 0.0923077,
+        "height": 0.0172101
+      },
+      "font_size": 10.1,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_014",
+      "label": "ФИО руководителя",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "text",
+      "box": {
+        "x": 0.575641,
+        "y": 0.7653986,
+        "width": 0.2564103,
+        "height": 0.0172101
+      },
+      "font_size": 10.1,
+      "max_length": 240,
+      "required": false
+    }
+  ]
+}

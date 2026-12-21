@@ -1,3 +1,4 @@
+import { Dialog, usePopover } from "./ui";
 import { L } from "./i18n";
 import { tr } from "./i18n";
 import { useCallback, useEffect, useRef, useState } from "react";
@@ -12,7 +13,7 @@ import {
 } from "./WorkspaceIcons";
 import { download } from "./api";
 import PDFPreview, { type PDFPreviewHandle } from "./PDFPreview";
-import BlankFilling from "./BlankFilling";
+import BlankFilling, { type BlankEditorHandle } from "./BlankFilling";
 import { cachedForms, loadForms, type Form } from "./library-data";
 const normalize = (s: string) =>
   s
@@ -100,7 +101,7 @@ export default function Library({
   );
   useEffect(() => () => clearTimeout(closeTimer.current), []);
   function closePreview() {
-    if (closing || !canLeaveEditor()) return;
+    if (closing) return;
     if (
       matchMedia("(prefers-reduced-motion: reduce)").matches ||
       document.documentElement.dataset.reducedMotion === "true"
@@ -115,17 +116,13 @@ export default function Library({
     }, 160);
   }
   const [editing, setEditing] = useState(false);
-  const [fillingDirty, setFillingDirty] = useState(false);
-  function canLeaveEditor() {
-    return (
-      !fillingDirty ||
-      window.confirm(
-        tr("В бланке есть несохранённые изменения. Закрыть без сохранения?"),
-      )
-    );
+  const editor = useRef<BlankEditorHandle>(null);
+  function requestClose() {
+    if (editor.current) editor.current.requestClose();
+    else closePreview();
   }
-  const dialog = useRef<HTMLDialogElement>(null),
-    preview = useRef<PDFPreviewHandle>(null),
+  const source = usePopover<HTMLDivElement>(sourceOpen, () => setSourceOpen(false));
+  const preview = useRef<PDFPreviewHandle>(null),
     input = useRef<HTMLInputElement>(null);
   useEffect(() => {
     let live = true;
@@ -154,8 +151,6 @@ export default function Library({
     setZoomed(false);
     setSourceOpen(false);
     setEditing(false);
-    setFillingDirty(false);
-    if (selected) dialog.current?.showModal();
   }, [selected]);
   function favorite(id: string) {
     setFavorites((old) => {
@@ -187,6 +182,7 @@ export default function Library({
           [
             f.code,
             f.title,
+            f.short_title,
             tr(f.title),
             tr(f.category),
             tr(f.region),
@@ -316,6 +312,7 @@ export default function Library({
               onKeyDown={(event) => {
                 if (event.key === "Escape") {
                   event.preventDefault();
+                  if (!showSuggestions) setQuery("");
                   setSearchOpen(false);
                   setActiveSuggestion(-1);
                 }
@@ -367,7 +364,7 @@ export default function Library({
                 onClick={() => openSuggestion(form)}
               >
                 <Search size={16} aria-hidden="true" />
-                <span>{highlight(tr(form.title))}</span>
+                <span>{highlight(tr(form.short_title || form.title))}</span>
                 <small>{highlight(form.code)}</small>
               </li>
             ))}
@@ -524,8 +521,8 @@ export default function Library({
               </button>
             </div>
             <div className="form-info">
-              <button className="form-title" onClick={() => setSelected(f)}>
-                {tr(f.title)}
+              <button className="form-title" title={f.title} onClick={() => setSelected(f)}>
+                {tr(f.short_title || f.title)}
               </button>
               <div className="form-region">
                 <button
@@ -592,17 +589,14 @@ export default function Library({
         </details>
       )}
       {selected && (
-        <dialog
-          ref={dialog}
+        <Dialog
+          aria-label={tr(selected.title)}
           className={
             "modal wide form-modal document-viewer library-document-viewer" +
             (closing ? " is-closing" : "")
           }
-          onCancel={(e) => {
-            e.preventDefault();
-            if (sourceOpen) setSourceOpen(false);
-            else closePreview();
-          }}
+          onDismiss={requestClose}
+          dismissDisabled={closing}
         >
           <header>
             <div>
@@ -614,9 +608,8 @@ export default function Library({
             <button
               className="icon-button"
               aria-label={tr("Закрыть бланк")}
-              onClick={() => {
-                closePreview();
-              }}
+              title={tr("Закрыть бланк") + " (Esc)"}
+              onClick={requestClose}
             >
               <X size={22} />
             </button>
@@ -629,7 +622,7 @@ export default function Library({
                   {tr(selected.status_label)}
                 </span>
               )}
-              <div className="form-source">
+              <div className="form-source" {...source}>
                 <button
                   type="button"
                   className="text-button form-source-toggle"
@@ -689,7 +682,7 @@ export default function Library({
               <BlankFilling
                 formId={selected.id}
                 notify={notify}
-                onDirtyChange={setFillingDirty}
+                ref={editor}
                 onFinish={closePreview}
               />
             </div>
@@ -720,23 +713,14 @@ export default function Library({
               )}
               <button
                 className="button"
-                aria-label={
-                  editing
-                    ? t("К пустому бланку", "Blank preview")
-                    : t("Заполнить бланк", "Fill form")
-                }
+                aria-label={t("Заполнить бланк", "Fill form")}
                 onClick={() => {
-                  if (!editing || canLeaveEditor()) {
-                    setEditing(!editing);
-                    setSourceOpen(false);
-                    setZoomed(false);
-                    setFillingDirty(false);
-                  }
+                  setEditing(true);
+                  setSourceOpen(false);
+                  setZoomed(false);
                 }}
               >
-                {editing
-                  ? t("К бланку", "Blank preview")
-                  : t("Заполнить", "Fill")}
+                {t("Заполнить", "Fill")}
               </button>
               {!editing && (
                 <button
@@ -759,7 +743,7 @@ export default function Library({
               </button>
             </div>
           )}
-        </dialog>
+        </Dialog>
       )}
     </section>
   );

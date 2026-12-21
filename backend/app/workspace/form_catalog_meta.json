@@ -1,0 +1,338 @@
+{
+  "079-2025": {
+    "status_label": "Федеральная форма",
+    "reference": "https://publication.pravo.gov.ru/document/0001202505300033",
+    "authority": "Минздрав РФ, 13.05.2025 №274н; форма: прил. 11, порядок: прил. 12.",
+    "short_title": "В детский лагерь"
+  },
+  "070-2025": {
+    "status_label": "Федеральная форма",
+    "reference": "https://publication.pravo.gov.ru/document/0001202505300033",
+    "authority": "Минздрав РФ, 13.05.2025 №274н; форма: прил. 5, порядок: прил. 6.",
+    "short_title": "Для путёвки"
+  },
+  "072-2025": {
+    "status_label": "Федеральная форма",
+    "reference": "https://publication.pravo.gov.ru/document/0001202505300033",
+    "authority": "Минздрав РФ, 13.05.2025 №274н; форма: прил. 7, порядок: прил. 8.",
+    "short_title": "Санаторная карта"
+  },
+  "076-2025": {
+    "status_label": "Федеральная форма",
+    "reference": "https://publication.pravo.gov.ru/document/0001202505300033",
+    "authority": "Минздрав РФ, 13.05.2025 №274н; форма: прил. 9, порядок: прил. 10.",
+    "short_title": "Санаторная карта ребёнка"
+  },
+  "057-2025": {
+    "status_label": "Федеральная форма",
+    "reference": "https://publication.pravo.gov.ru/document/0001202510160032",
+    "authority": "Минздрав РФ, 02.09.2025 №519н, прил. 1 (форма), 2 (порядок).",
+    "short_title": "Направление на помощь"
+  },
+  "025-2025": {
+    "status_label": "Федеральная форма",
+    "reference": "https://publication.pravo.gov.ru/document/0001202505300033",
+    "authority": "Минздрав РФ, 13.05.2025 №274н; форма: прил. 1, порядок: прил. 2.",
+    "short_title": "Амбулаторная карта"
+  },
+  "025-1-2025": {
+    "status_label": "Федеральная форма",
+    "reference": "https://publication.pravo.gov.ru/document/0001202505300033",
+    "authority": "Минздрав РФ, 13.05.2025 №274н; форма: прил. 3, порядок: прил. 4.",
+    "short_title": "Талон пациента"
+  },
+  "consent-1051": {
+    "status_label": "Федеральная форма",
+    "reference": "https://publication.pravo.gov.ru/document/0001202111250019",
+    "authority": "Минздрав РФ, 12.11.2021 №1051н, прил. 2; дача согласия/отказа — прил. 1.",
+    "short_title": "Согласие на вмешательство"
+  },
+  "refusal-1051": {
+    "status_label": "Федеральная форма",
+    "reference": "https://publication.pravo.gov.ru/document/0001202111250019",
+    "authority": "Минздрав РФ, 12.11.2021 №1051н, прил. 3; дача согласия/отказа — прил. 1.",
+    "short_title": "Отказ от вмешательства"
+  },
+  "088-2022": {
+    "status_label": "Федеральная форма",
+    "reference": "https://publication.pravo.gov.ru/document/0001202211100014",
+    "authority": "Минтруд РФ №488н / Минздрав РФ №551н, 12.08.2022, прил. 1 (форма), 2 (порядок).",
+    "short_title": "Направление на МСЭ"
+  },
+  "legacy-027": {
+    "status_label": "Исторический / локально применяемый образец",
+    "reference": "https://pravo.gov.ru/proxy/ips/?docbody=&nd=102856785",
+    "authority": "Исторический №1030; Минздрав РФ, 31.07.2020 №789н, Порядок п. 9: бумажная выписка произвольной формы.",
+    "short_title": "Выписка из карты"
+  },
+  "legacy-095": {
+    "status_label": "Исторический / локально применяемый образец",
+    "reference": "https://publication.pravo.gov.ru/document/0001202605290025",
+    "authority": "Историческая форма №1030; общие правила выдачи справок — №286н, если специальная форма не установлена.",
+    "short_title": "После болезни · учащимся"
+  },
+  "legacy-095-talon": {
+    "status_label": "Вариант печати",
+    "reference": "https://publication.pravo.gov.ru/document/0001202605290025",
+    "authority": "Вариант 095/у с талоном; самостоятельный действующий федеральный бланк не подтверждён.",
+    "short_title": "Справка учащегося с талоном"
+  },
+  "legacy-063": {
+    "status_label": "Исторический / локально применяемый образец",
+    "reference": "https://26.rospotrebnadzor.ru/press-center/pr/11950/",
+    "authority": "Историческая 063/у; актуальное применение описано Роспотребнадзором; МР 3.3.0399-25 — рекомендации, не приказ с новой формой.",
+    "short_title": "Карта прививок"
+  },
+  "legacy-063-double": {
+    "status_label": "Вариант печати",
+    "reference": "https://26.rospotrebnadzor.ru/press-center/pr/11950/",
+    "authority": "Две копии 063/у. Самостоятельный нормативный номер отсутствует.",
+    "short_title": "Карта прививок · 2 экз."
+  },
+  "legacy-026": {
+    "status_label": "Отдельный отраслевой образец",
+    "reference": "https://mpku.rosguard.gov.ru/uploads/2026/01/perechen_dokumentov.pdf",
+    "authority": "Минздрав РФ, 03.07.2000 №241, прил. 1. Пример запроса карты учреждения в 2026 г.",
+    "short_title": "Карта ребёнка · образование"
+  },
+  "legacy-086": {
+    "status_label": "Архив",
+    "reference": "https://publication.pravo.gov.ru/document/0001202505300033",
+    "authority": "Старая 086/у приказа №834н; №274н, п. 2, отменил №834н. В перечне новых шести 086/у нет.",
+    "short_title": "Для поступления · архив"
+  },
+  "legacy-156": {
+    "status_label": "Исторический / локально применяемый образец",
+    "reference": "https://26.rospotrebnadzor.ru/press-center/pr/11950/",
+    "authority": "Сертификат 156/у-93; применение подтверждает Роспотребнадзор. МР 3.3.0399-25 — рекомендации.",
+    "short_title": "Сертификат прививок"
+  },
+  "legacy-156-a5": {
+    "status_label": "Вариант печати",
+    "reference": "https://26.rospotrebnadzor.ru/press-center/pr/11950/",
+    "authority": "Вариант двусторонней печати сертификата 156/у-93 на А5.",
+    "short_title": "Сертификат прививок · А5"
+  },
+  "legacy-001-gs": {
+    "status_label": "Новая редакция того же кода",
+    "reference": "https://publication.pravo.gov.ru/document/0001202505210002",
+    "authority": "Минздрав РФ, 14.04.2025 №201н, действующая форма 001-ГС/у — прил. 3.",
+    "short_title": "Для госслужбы · архив"
+  },
+  "legacy-084": {
+    "status_label": "Исторический / локально применяемый образец",
+    "reference": "https://publication.pravo.gov.ru/document/0001202605290025",
+    "authority": "Исторические формы приказа №1030; №286н регулирует выдачу справок/заключений при отсутствии специальной формы.",
+    "short_title": "Перевод беременной"
+  },
+  "legacy-082": {
+    "status_label": "Исторический / локально применяемый образец",
+    "reference": "https://publication.pravo.gov.ru/document/0001202605290025",
+    "authority": "Исторические формы приказа №1030; №286н регулирует выдачу справок/заключений при отсутствии специальной формы.",
+    "short_title": "Для поездки за рубеж"
+  },
+  "spb-patient-data": {
+    "status_label": "Источник или актуальность макета не подтверждены",
+    "reference": "https://mintrud.gov.ru/docs/laws/130",
+    "authority": "152-ФЗ, ст. 9; это основание для требований к согласию, а не утверждение макета СПб.",
+    "short_title": "Данные ребёнка · согласие"
+  },
+  "sverdlovsk-first-consult": {
+    "status_label": "Локальный маршрут; сверить актуальность",
+    "reference": "https://www.s.okb1.ru/patsientam/vazhno-znat/marshrutnyy-listok/",
+    "authority": "СОКБ №1 Свердловской области: маршрут в консультативную поликлинику; сейчас организация указывает на оформление направлений в ЕЦП.",
+    "short_title": "Первичная консультация"
+  },
+  "sverdlovsk-repeat-consult": {
+    "status_label": "Локальный маршрут; сверить актуальность",
+    "reference": "https://www.s.okb1.ru/patsientam/vazhno-znat/marshrutnyy-listok/",
+    "authority": "СОКБ №1 Свердловской области: маршрут в консультативную поликлинику; сейчас организация указывает на оформление направлений в ЕЦП.",
+    "short_title": "Повторная консультация"
+  },
+  "sverdlovsk-route": {
+    "status_label": "Локальный маршрут; сверить актуальность",
+    "reference": "https://www.s.okb1.ru/patsientam/vazhno-znat/marshrutnyy-listok/",
+    "authority": "СОКБ №1 Свердловской области: маршрут в консультативную поликлинику; сейчас организация указывает на оформление направлений в ЕЦП.",
+    "short_title": "Маршрут в поликлинику"
+  },
+  "district-passport-pediatric": {
+    "status_label": "Федеральная форма — организационный учёт",
+    "reference": "https://publication.pravo.gov.ru/document/0001202608140006",
+    "authority": "Минздрав РФ, 09.07.2026 №671н, форма прил. 1, порядок прил. 2.",
+    "short_title": "Участок педиатра"
+  },
+  "district-passport-therapeutic": {
+    "status_label": "Федеральная форма — организационный учёт",
+    "reference": "https://publication.pravo.gov.ru/document/0001202608140006",
+    "authority": "Минздрав РФ, 09.07.2026 №671н, форма прил. 3, порядок прил. 4.",
+    "short_title": "Участок терапевта"
+  },
+  "kalmykia-anesthesia-consent": {
+    "status_label": "Форма конкретной организации",
+    "reference": "https://rdmc08.ru/node/406",
+    "authority": "РДМЦ Калмыкии: приказ №547 (2018), в редакции №406 от 18.07.2023; сайт расходится в числе исходного приказа.",
+    "short_title": "Согласие на анестезию"
+  },
+  "kalmykia-consent": {
+    "status_label": "Форма конкретной организации",
+    "reference": "https://rdmc08.ru/sites/default/files/568.ot24.12.24g._ids_i_otkaz.pdf",
+    "authority": "БУ РК РДМЦ №568 от 24.12.2024 применяет федеральный №1051н, прил. 2.",
+    "short_title": "Согласие · РДМЦ"
+  },
+  "kalmykia-refusal": {
+    "status_label": "Форма конкретной организации",
+    "reference": "https://rdmc08.ru/sites/default/files/568.ot24.12.24g._ids_i_otkaz.pdf",
+    "authority": "БУ РК РДМЦ №568 от 24.12.2024 применяет федеральный №1051н, прил. 3.",
+    "short_title": "Отказ · РДМЦ"
+  },
+  "tomsk-generalclinical": {
+    "status_label": "Форма конкретной организации",
+    "reference": "https://www.odbtomsk.ru/patients/laboratory-research",
+    "authority": "ОДБ, Томск; опубликованный самим получателем бланк.",
+    "short_title": "Общеклинические анализы"
+  },
+  "yaroslavl-dental": {
+    "status_label": "Форма конкретной организации",
+    "reference": "https://picasso-diagnostic.ru/doctors/napravleniya/",
+    "authority": "«Пикассо», раздел направлений врача; опубликованный самим получателем бланк.",
+    "short_title": "Снимки для стоматолога"
+  },
+  "yaroslavl-ortho": {
+    "status_label": "Форма конкретной организации",
+    "reference": "https://picasso-diagnostic.ru/doctors/napravleniya/",
+    "authority": "«Пикассо», раздел направлений врача; опубликованный самим получателем бланк.",
+    "short_title": "Снимки для ортодонта"
+  },
+  "yaroslavl-ent": {
+    "status_label": "Форма конкретной организации",
+    "reference": "https://picasso-diagnostic.ru/doctors/napravleniya/",
+    "authority": "«Пикассо», раздел направлений врача; опубликованный самим получателем бланк.",
+    "short_title": "Снимки для ЛОРа"
+  },
+  "picasso-template": {
+    "status_label": "Форма конкретной организации",
+    "reference": "https://picasso-diagnostic.ru/doctors/napravleniya/",
+    "authority": "«Пикассо», раздел направлений врача; опубликованный самим получателем бланк.",
+    "short_title": "Хирургический шаблон"
+  },
+  "picasso-implant": {
+    "status_label": "Форма конкретной организации",
+    "reference": "https://picasso-diagnostic.ru/doctors/napravleniya/",
+    "authority": "«Пикассо», раздел направлений врача; опубликованный самим получателем бланк.",
+    "short_title": "План имплантации"
+  },
+  "research-20261114-driver-998bb855": {
+    "status_label": "Федеральная форма",
+    "reference": "https://gp67.mos.ru/wp-content/uploads/2023/10/prikaz-minzdrava-rf-ot-24.11.2021-n-1092n-ob-utverzhdenii-porjadka-provedenija-objazatelnogo.pdf",
+    "authority": "Минздрав, 24.11.2021 №1092н, прил. 3. С 01.03.2027 — новый №947н, прил. 2.",
+    "short_title": "Для водителя"
+  },
+  "research-20261114-weapon-c24e45fb": {
+    "status_label": "Федеральная форма",
+    "reference": "https://publication.pravo.gov.ru/document/0001202111300144",
+    "authority": "Минздрав РФ, 26.11.2021 №1104н, прил. 2.",
+    "short_title": "Медосмотр на оружие"
+  },
+  "research-20261114-weapon-54cb0542": {
+    "status_label": "Федеральная форма",
+    "reference": "https://publication.pravo.gov.ru/document/0001202111300144",
+    "authority": "Минздрав РФ, 26.11.2021 №1104н, прил. 3.",
+    "short_title": "Исследование для освидетельствования"
+  },
+  "research-20261114-child-check-05762b88": {
+    "status_label": "Федеральная форма",
+    "reference": "https://publication.pravo.gov.ru/document/0001202505230032",
+    "authority": "Минздрав РФ, 14.04.2025 №211н, прил. 2; порядок ведения — прил. 3.",
+    "short_title": "Профосмотр ребёнка"
+  },
+  "research-20261114-physical-group-5b57e325": {
+    "status_label": "Федеральный рекомендуемый образец",
+    "reference": "https://publication.pravo.gov.ru/document/0001202505230032",
+    "authority": "Минздрав РФ, 14.04.2025 №211н, приложение 4 к Порядку (Порядок в прил. 1 к приказу).",
+    "short_title": "Группа по физкультуре"
+  },
+  "research-20261114-pool-9dd7a10b": {
+    "status_label": "Источник или актуальность макета не подтверждены",
+    "reference": "https://publication.pravo.gov.ru/document/0001202605290025",
+    "authority": "№286н — общий порядок; единая федеральная печатная форма именно показанного образца не подтверждена.",
+    "short_title": "Для бассейна"
+  },
+  "research-20261114-infection-5f18747d": {
+    "status_label": "Исторический образец; преемник опубликован",
+    "reference": "https://publication.pravo.gov.ru/document/0001202609170010",
+    "authority": "Приказ Минздрава РФ 20.08.2026 №740н, прил. 1; порядок — прил. 2. Вступает только 01.03.2027.",
+    "short_title": "Экстренное извещение"
+  },
+  "research-20261114-oncology-ea325dfe": {
+    "status_label": "Федеральная отраслевая форма; проверить изменения",
+    "reference": "https://spbmiac.ru/wp-content/uploads/2017/12/Prikaz-MZ-135-19-04-1999-O-sovershenstvovanii-sistemy-gosudarstvennogo-rakovogo-registra.pdf",
+    "authority": "Минздрав РФ, 19.04.1999 №135: форма 090/у — прил. 2, инструкция — прил. 3.",
+    "short_title": "Онкологическое извещение"
+  },
+  "research-20261114-injury-8e1c4868": {
+    "status_label": "Федеральная форма",
+    "reference": "https://publication.pravo.gov.ru/document/0001202505190024",
+    "authority": "Минздрав РФ, 11.04.2025 №196н, прил. 1; см. также перечень СФР.",
+    "short_title": "Тяжесть травмы на работе"
+  },
+  "research-20261114-injury-c962881e": {
+    "status_label": "Федеральная форма",
+    "reference": "https://publication.pravo.gov.ru/document/0001202505190024",
+    "authority": "Минздрав РФ, 11.04.2025 №196н, прил. 2; см. также перечень СФР.",
+    "short_title": "Исход травмы на работе"
+  },
+  "research-20261114-bacteria-386022a8": {
+    "status_label": "Форма конкретной организации",
+    "reference": "https://www.odbtomsk.ru/patients/laboratory-research",
+    "authority": "ОДБ, Томск; опубликованный самим получателем бланк.",
+    "short_title": "Бактериология"
+  },
+  "research-20261114-biochemistry-78c2910d": {
+    "status_label": "Форма конкретной организации",
+    "reference": "https://www.odbtomsk.ru/patients/laboratory-research",
+    "authority": "ОДБ, Томск; опубликованный самим получателем бланк.",
+    "short_title": "Биохимия"
+  },
+  "research-20261114-hemostasis-bac5a38e": {
+    "status_label": "Форма конкретной организации",
+    "reference": "https://www.odbtomsk.ru/patients/laboratory-research",
+    "authority": "ОДБ, Томск; опубликованный самим получателем бланк.",
+    "short_title": "Гемостаз"
+  },
+  "research-20261114-st1-a6ff7dec": {
+    "status_label": "Форма конкретной организации",
+    "reference": "https://dgkb-krd.ru/informatsiya-dlya-patsientov/sots-laboratoriya/24-obraztsy-blankov",
+    "authority": "ДГКБ, Краснодар, ОМС; опубликованный самим получателем бланк.",
+    "short_title": "Анализы по ОМС"
+  },
+  "research-20261114-mb1-1c523c30": {
+    "status_label": "Форма конкретной организации",
+    "reference": "https://dgkb-krd.ru/informatsiya-dlya-patsientov/sots-laboratoriya/24-obraztsy-blankov",
+    "authority": "ДГКБ, Краснодар, ОМС; опубликованный самим получателем бланк.",
+    "short_title": "Микробиология по ОМС"
+  },
+  "research-20261114-pcr-1e86ebdd": {
+    "status_label": "Форма конкретной организации",
+    "reference": "https://dgkb-krd.ru/informatsiya-dlya-patsientov/sots-laboratoriya/24-obraztsy-blankov",
+    "authority": "ДГКБ, Краснодар, ОМС; опубликованный самим получателем бланк.",
+    "short_title": "ПЦР по ОМС"
+  },
+  "research-20261114-hematology-6fdd0b32": {
+    "status_label": "Форма конкретной организации",
+    "reference": "https://blood.ru/patsientu/diagnosticheskie-issledovaniya/laboratornye-issledovaniya/pravila-napravleniya-i-priema-biomateriala-v-laboratoriyu-molekulyarnoy-gematologii/",
+    "authority": "НМИЦ гематологии; опубликованный самим получателем бланк.",
+    "short_title": "Генетика · гематология"
+  },
+  "research-20261114-prenatal-d1ffc05e": {
+    "status_label": "Форма конкретной организации",
+    "reference": "https://e-m-l.ru/information/blanks/",
+    "authority": "ООО «ЕМЛ», раздел бланков; опубликованный самим получателем бланк.",
+    "short_title": "Пренатальный скрининг"
+  },
+  "research-20261114-pathology-5d9e451a": {
+    "status_label": "Форма конкретной организации",
+    "reference": "https://e-m-l.ru/information/blanks/",
+    "authority": "ООО «ЕМЛ», раздел бланков; опубликованный самим получателем бланк.",
+    "short_title": "Патоморфология"
+  }
+}

@@ -1,0 +1,80 @@
+.visit-reading-transition {
+  --reading-veil: rgb(255 249 239 / 20%);
+  --reading-light: rgb(255 238 206 / 62%);
+  --reading-warm: rgb(232 165 108 / 41%);
+  --reading-violet: rgb(209 149 175 / 39%);
+  --reading-cool: rgb(185 163 156 / 29%);
+  position: fixed;
+  z-index: 2000;
+  inset: 0;
+  overflow: clip;
+  pointer-events: none;
+}
+
+html[data-appearance="night"] .visit-reading-transition {
+  --reading-veil: rgb(12 14 17 / 30%);
+  --reading-light: rgb(198 210 223 / 34%);
+  --reading-warm: rgb(102 109 121 / 38%);
+  --reading-violet: rgb(92 102 124 / 37%);
+  --reading-cool: rgb(68 112 149 / 36%);
+}
+
+html:has(body > .visit-reading-transition) {
+  overflow-anchor: none;
+}
+
+.visit-reading-transition > div {
+  position: absolute;
+  inset: 0;
+  background: var(--reading-veil);
+  opacity: 0;
+}
+
+.visit-reading-transition > div > div {
+  position: absolute;
+  inset: -34%;
+  will-change: transform;
+}
+
+.visit-reading-transition > div > :first-child {
+  background:
+    radial-gradient(
+      ellipse 44% 15% at 55% 41%,
+      var(--reading-light),
+      transparent 100%
+    ),
+    radial-gradient(
+      ellipse 48% 26% at 38% 60%,
+      var(--reading-warm),
+      transparent 100%
+    ),
+    radial-gradient(
+      ellipse 48% 30% at 69% 29%,
+      var(--reading-cool),
+      transparent 100%
+    );
+}
+
+.visit-reading-transition > div > :last-child {
+  background:
+    radial-gradient(
+      ellipse 38% 24% at 62% 44%,
+      var(--reading-light),
+      transparent 100%
+    ),
+    radial-gradient(
+      ellipse 45% 32% at 48% 62%,
+      var(--reading-violet),
+      transparent 100%
+    );
+}
+
+@media (prefers-reduced-motion: reduce), (forced-colors: active) {
+  .visit-reading-transition {
+    display: none;
+  }
+}
+
+html[data-reduced-motion="true"] .visit-reading-transition {
+  display: none;
+}

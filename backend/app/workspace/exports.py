@@ -21,8 +21,8 @@ from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer
 from .paper_font import PAPER_FONT, PAPER_FONT_NAME
 
 TITLES = {'protocol':'Протокол приёма','referral':'Направление на исследование','attendance':'Справка о посещении'}
-FIELD_LABELS = {'complaints':'Жалобы','duration':'Длительность симптомов','history':'Анамнез','allergies':'Аллергии','medications':'Лекарства','research':'Результаты исследований'}
-EN_LABELS = {'complaints':'Complaints','duration':'Symptom duration','history':'Medical history','allergies':'Allergies','medications':'Medication','research':'Test results'}
+FIELD_LABELS = {'complaints':'Жалобы','duration':'Длительность симптомов','history':'Анамнез','allergies':'Аллергии','medications':'Лекарства','research':'Результаты исследований','temperature':'Температура'}
+EN_LABELS = {'complaints':'Complaints','duration':'Symptom duration','history':'Medical history','allergies':'Allergies','medications':'Medication','research':'Test results','temperature':'Temperature'}
 EN_TITLES = {'protocol':'Consultation record','referral':'Test referral','attendance':'Attendance confirmation'}
 
 def display_date(value):

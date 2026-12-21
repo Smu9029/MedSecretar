@@ -1,0 +1,2790 @@
+{
+  "pdf_sha256": "f3db81255888606c28d029cac28c15a1035343ea79ff7b1f71d2308174992ad9",
+  "revision": 1,
+  "fields": [
+    {
+      "id": "m_p0_000",
+      "label": "Фамилия",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "text",
+      "box": {
+        "x": 0.574359,
+        "y": 0.1050725,
+        "width": 0.3961538,
+        "height": 0.0199275
+      },
+      "font_size": 11,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_001",
+      "label": "Имя",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "text",
+      "box": {
+        "x": 0.5512821,
+        "y": 0.1449275,
+        "width": 0.1282051,
+        "height": 0.0217391
+      },
+      "font_size": 11,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_002",
+      "label": "Отчество",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "text",
+      "box": {
+        "x": 0.7435897,
+        "y": 0.1449275,
+        "width": 0.2269231,
+        "height": 0.0217391
+      },
+      "font_size": 11,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_003",
+      "label": "День рождения",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "text",
+      "box": {
+        "x": 0.8551282,
+        "y": 0.1811594,
+        "width": 0.0320513,
+        "height": 0.0199275
+      },
+      "font_size": 11,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_004",
+      "label": "Месяц рождения",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "text",
+      "box": {
+        "x": 0.8935897,
+        "y": 0.1811594,
+        "width": 0.025641,
+        "height": 0.0199275
+      },
+      "font_size": 11,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_005",
+      "label": "Год рождения",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "text",
+      "box": {
+        "x": 0.9230769,
+        "y": 0.1811594,
+        "width": 0.0538462,
+        "height": 0.0199275
+      },
+      "font_size": 11,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_006",
+      "label": "Код диагноза",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "text",
+      "box": {
+        "x": 0.6012821,
+        "y": 0.2137681,
+        "width": 0.1012821,
+        "height": 0.0217391
+      },
+      "font_size": 11,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_007",
+      "label": "Врач",
+      "semantic_key": "doctor.name",
+      "page": 0,
+      "kind": "text",
+      "box": {
+        "x": 0.5525641,
+        "y": 0.2445652,
+        "width": 0.4217949,
+        "height": 0.0217391
+      },
+      "font_size": 11,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_008",
+      "label": "Отделение",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "text",
+      "box": {
+        "x": 0.5871795,
+        "y": 0.2789855,
+        "width": 0.3884615,
+        "height": 0.0199275
+      },
+      "font_size": 11,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_009",
+      "label": "Номер направления",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "text",
+      "box": {
+        "x": 0.6192308,
+        "y": 0.3115942,
+        "width": 0.0730769,
+        "height": 0.0217391
+      },
+      "font_size": 11,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_010",
+      "label": "День направления",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "text",
+      "box": {
+        "x": 0.7435897,
+        "y": 0.3134058,
+        "width": 0.0269231,
+        "height": 0.0199275
+      },
+      "font_size": 11,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_011",
+      "label": "Месяц направления",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "text",
+      "box": {
+        "x": 0.775641,
+        "y": 0.3134058,
+        "width": 0.025641,
+        "height": 0.0199275
+      },
+      "font_size": 11,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_012",
+      "label": "Год направления",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "text",
+      "box": {
+        "x": 0.8076923,
+        "y": 0.3134058,
+        "width": 0.0423077,
+        "height": 0.0199275
+      },
+      "font_size": 11,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_013",
+      "label": "Направившая организация",
+      "semantic_key": "clinic.name",
+      "page": 0,
+      "kind": "text",
+      "box": {
+        "x": 0.5166667,
+        "y": 0.3641304,
+        "width": 0.4589744,
+        "height": 0.0235507
+      },
+      "font_size": 11,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_014",
+      "label": "Код услуги / аллергена",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "text",
+      "box": {
+        "x": 0.9064103,
+        "y": 0.5597826,
+        "width": 0.0320513,
+        "height": 0.0271739
+      },
+      "font_size": 11,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_015",
+      "label": "Отметка: А09.05.118 Панель №1 сорных трав (амброзия высокая, полынь, нивяник, марь,",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "checkbox",
+      "box": {
+        "x": 0.0203846,
+        "y": 0.0472101,
+        "width": 0.007141,
+        "height": 0.0101087
+      },
+      "font_size": 6,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_016",
+      "label": "Отметка: А09.05.118 Панель №2 сорных трав (полынь, подорожник, марь, золотарник, крапива",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "checkbox",
+      "box": {
+        "x": 0.0203846,
+        "y": 0.0861232,
+        "width": 0.007141,
+        "height": 0.0100906
+      },
+      "font_size": 6,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_017",
+      "label": "Отметка: А09.05.118  Панель №3 луговых трав (ежа сборная, овсяница, плевел, тимофеевка,",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "checkbox",
+      "box": {
+        "x": 0.0203846,
+        "y": 0.1304348,
+        "width": 0.007141,
+        "height": 0.0100906
+      },
+      "font_size": 6,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_018",
+      "label": "Отметка: А09.05.118 w6 полынь обыкновенная",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "checkbox",
+      "box": {
+        "x": 0.0203846,
+        "y": 0.2146196,
+        "width": 0.007141,
+        "height": 0.0100906
+      },
+      "font_size": 6,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_019",
+      "label": "Отметка: А09.05.118 w8 одуванчик",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "checkbox",
+      "box": {
+        "x": 0.2457436,
+        "y": 0.2146196,
+        "width": 0.0071538,
+        "height": 0.0100906
+      },
+      "font_size": 6,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_020",
+      "label": "Отметка: А09.05.118 w15 лебеда",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "checkbox",
+      "box": {
+        "x": 0.0203846,
+        "y": 0.2405978,
+        "width": 0.007141,
+        "height": 0.0100906
+      },
+      "font_size": 6,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_021",
+      "label": "Отметка: А09.05.118 w9 подорожник",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "checkbox",
+      "box": {
+        "x": 0.2457436,
+        "y": 0.2405978,
+        "width": 0.0071538,
+        "height": 0.0100906
+      },
+      "font_size": 6,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_022",
+      "label": "Отметка: А09.05.118 w9 подорожник",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "checkbox",
+      "box": {
+        "x": 0.0203846,
+        "y": 0.2698551,
+        "width": 0.007141,
+        "height": 0.0100906
+      },
+      "font_size": 6,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_023",
+      "label": "Отметка: А09.05.118 w204 подсолнечник",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "checkbox",
+      "box": {
+        "x": 0.2457436,
+        "y": 0.2698551,
+        "width": 0.0071538,
+        "height": 0.0100906
+      },
+      "font_size": 6,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_024",
+      "label": "Отметка: А09.05.118 w20 крапива двудомная",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "checkbox",
+      "box": {
+        "x": 0.0203846,
+        "y": 0.2956341,
+        "width": 0.007141,
+        "height": 0.0100906
+      },
+      "font_size": 6,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_025",
+      "label": "Отметка: А09.05.118 g3 ежа сборная",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "checkbox",
+      "box": {
+        "x": 0.2457436,
+        "y": 0.2956341,
+        "width": 0.0071538,
+        "height": 0.0100906
+      },
+      "font_size": 6,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_026",
+      "label": "Отметка: А09.05.118 w206 ромашка",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "checkbox",
+      "box": {
+        "x": 0.0203846,
+        "y": 0.3216123,
+        "width": 0.007141,
+        "height": 0.0100906
+      },
+      "font_size": 6,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_027",
+      "label": "Отметка: А09.05.118 g8 мятлик",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "checkbox",
+      "box": {
+        "x": 0.2457436,
+        "y": 0.3216123,
+        "width": 0.0071538,
+        "height": 0.0100906
+      },
+      "font_size": 6,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_028",
+      "label": "Отметка: А09.05.118 g6 тимофеевка",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "checkbox",
+      "box": {
+        "x": 0.0203846,
+        "y": 0.3475906,
+        "width": 0.007141,
+        "height": 0.0100906
+      },
+      "font_size": 6,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_029",
+      "label": "Отметка: А09.05.118 t3 береза",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "checkbox",
+      "box": {
+        "x": 0.2457436,
+        "y": 0.3475906,
+        "width": 0.0071538,
+        "height": 0.0100906
+      },
+      "font_size": 6,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_030",
+      "label": "Отметка: А09.05.118 t2 ольха серая",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "checkbox",
+      "box": {
+        "x": 0.0203846,
+        "y": 0.3735688,
+        "width": 0.007141,
+        "height": 0.0100906
+      },
+      "font_size": 6,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_031",
+      "label": "Отметка: А09.05.118 t10 грецкий орех",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "checkbox",
+      "box": {
+        "x": 0.2457436,
+        "y": 0.3735688,
+        "width": 0.0071538,
+        "height": 0.0100906
+      },
+      "font_size": 6,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_032",
+      "label": "Отметка: А09.05.118 t4 лещина/орешник",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "checkbox",
+      "box": {
+        "x": 0.0203846,
+        "y": 0.3993478,
+        "width": 0.007141,
+        "height": 0.0101087
+      },
+      "font_size": 6,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_033",
+      "label": "Отметка: А09.05.118 t14 тополь трехгранный",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "checkbox",
+      "box": {
+        "x": 0.2457436,
+        "y": 0.3993478,
+        "width": 0.0071538,
+        "height": 0.0101087
+      },
+      "font_size": 6,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_034",
+      "label": "Отметка: А09.05.118 t12 ива",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "checkbox",
+      "box": {
+        "x": 0.0203846,
+        "y": 0.4253261,
+        "width": 0.007141,
+        "height": 0.0101087
+      },
+      "font_size": 6,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_035",
+      "label": "Отметка: А09.05.118 k81 фикус бенджамина",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "checkbox",
+      "box": {
+        "x": 0.2457436,
+        "y": 0.4253261,
+        "width": 0.0071538,
+        "height": 0.0101087
+      },
+      "font_size": 6,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_036",
+      "label": "Отметка: А09.05.118 t16 сосна",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "checkbox",
+      "box": {
+        "x": 0.0203846,
+        "y": 0.4513406,
+        "width": 0.007141,
+        "height": 0.0101087
+      },
+      "font_size": 6,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_037",
+      "label": "Отметка: А09.05.118 t38 черемуха",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "checkbox",
+      "box": {
+        "x": 0.2457436,
+        "y": 0.4513406,
+        "width": 0.0071538,
+        "height": 0.0101087
+      },
+      "font_size": 6,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_038",
+      "label": "Отметка: А09.05.118 t215rBetv1 береза",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "checkbox",
+      "box": {
+        "x": 0.0203846,
+        "y": 0.5236413,
+        "width": 0.007141,
+        "height": 0.0101087
+      },
+      "font_size": 6,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_039",
+      "label": "Отметка: А09.05.118 g205rPhl p 1 тимофеевка",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "checkbox",
+      "box": {
+        "x": 0.2457436,
+        "y": 0.5236413,
+        "width": 0.0071538,
+        "height": 0.0101087
+      },
+      "font_size": 6,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_040",
+      "label": "Отметка: А09.05.118 t216 rBetv2 береза",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "checkbox",
+      "box": {
+        "x": 0.0203846,
+        "y": 0.5494384,
+        "width": 0.007141,
+        "height": 0.0100906
+      },
+      "font_size": 6,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_041",
+      "label": "Отметка: А09.05.118g212 rPhl p 12 Тимофеевка",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "checkbox",
+      "box": {
+        "x": 0.2457436,
+        "y": 0.5494384,
+        "width": 0.0071538,
+        "height": 0.0100906
+      },
+      "font_size": 6,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_042",
+      "label": "Отметка: А09.05.118 t220 rBetv4 береза",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "checkbox",
+      "box": {
+        "x": 0.0203846,
+        "y": 0.5754167,
+        "width": 0.007141,
+        "height": 0.0100906
+      },
+      "font_size": 6,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_043",
+      "label": "Отметка: А09.05.118 Панель ядов насекомых (пчела медоносная, оса обыкновенная, таракан-",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "checkbox",
+      "box": {
+        "x": 0.0203846,
+        "y": 0.6445471,
+        "width": 0.007141,
+        "height": 0.0100906
+      },
+      "font_size": 6,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_044",
+      "label": "Отметка: А09.05.118 i1 – пчела медоносная",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "checkbox",
+      "box": {
+        "x": 0.0203846,
+        "y": 0.7287319,
+        "width": 0.007141,
+        "height": 0.0100906
+      },
+      "font_size": 6,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_045",
+      "label": "Отметка: А09.05.118 i74 – комар обыкновенный",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "checkbox",
+      "box": {
+        "x": 0.2457436,
+        "y": 0.7172464,
+        "width": 0.0071538,
+        "height": 0.0100906
+      },
+      "font_size": 6,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_046",
+      "label": "Отметка: А09.05.118 i68 – мошки",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "checkbox",
+      "box": {
+        "x": 0.0203846,
+        "y": 0.7512862,
+        "width": 0.007141,
+        "height": 0.0100906
+      },
+      "font_size": 6,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_047",
+      "label": "Отметка: А09.05.118 i66 –блоха кошачья",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "checkbox",
+      "box": {
+        "x": 0.2457436,
+        "y": 0.7512862,
+        "width": 0.0071538,
+        "height": 0.0100906
+      },
+      "font_size": 6,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_048",
+      "label": "Отметка: А09.05.118 с1 Пенициллин G",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "checkbox",
+      "box": {
+        "x": 0.0203846,
+        "y": 0.8282609,
+        "width": 0.007141,
+        "height": 0.0100906
+      },
+      "font_size": 6,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_049",
+      "label": "Отметка: А09.05.118 с1 Пенициллин V",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "checkbox",
+      "box": {
+        "x": 0.0203846,
+        "y": 0.8475906,
+        "width": 0.007141,
+        "height": 0.0100906
+      },
+      "font_size": 6,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_050",
+      "label": "Отметка: А09.05.118 с68 Ультракаин",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "checkbox",
+      "box": {
+        "x": 0.2373333,
+        "y": 0.8379167,
+        "width": 0.0071538,
+        "height": 0.0101087
+      },
+      "font_size": 6,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_051",
+      "label": "Отметка: А09.05.118 с51 Аспирин",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "checkbox",
+      "box": {
+        "x": 0.0203846,
+        "y": 0.8705435,
+        "width": 0.007141,
+        "height": 0.0101087
+      },
+      "font_size": 6,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_052",
+      "label": "Отметка: А09.05.118 с83 Новокаин",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "checkbox",
+      "box": {
+        "x": 0.2373333,
+        "y": 0.8705435,
+        "width": 0.0071538,
+        "height": 0.0101087
+      },
+      "font_size": 6,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_053",
+      "label": "Отметка: А09.05.118 с82 Лидокаин",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "checkbox",
+      "box": {
+        "x": 0.0203846,
+        "y": 0.8949275,
+        "width": 0.007141,
+        "height": 0.0100906
+      },
+      "font_size": 6,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_054",
+      "label": "Отметка: А09.05.118 c204 Амоксициллин",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "checkbox",
+      "box": {
+        "x": 0.2373333,
+        "y": 0.8949275,
+        "width": 0.0071538,
+        "height": 0.0100906
+      },
+      "font_size": 6,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_055",
+      "label": "Отметка: А09.05.118 с194 Азитромицин",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "checkbox",
+      "box": {
+        "x": 0.0203846,
+        "y": 0.9192935,
+        "width": 0.007141,
+        "height": 0.0100906
+      },
+      "font_size": 6,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_056",
+      "label": "Отметка: А09.05.118 с206 Цефалоспорин",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "checkbox",
+      "box": {
+        "x": 0.2373333,
+        "y": 0.9192935,
+        "width": 0.0071538,
+        "height": 0.0100906
+      },
+      "font_size": 6,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_057",
+      "label": "Отметка: А09.05.118 с205 Тетрациклин",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "checkbox",
+      "box": {
+        "x": 0.0203846,
+        "y": 0.9436594,
+        "width": 0.007141,
+        "height": 0.0100906
+      },
+      "font_size": 6,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_058",
+      "label": "Отметка: А09.05.118 с82 Лидокаин",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "checkbox",
+      "box": {
+        "x": 0.2373333,
+        "y": 0.9436594,
+        "width": 0.0071538,
+        "height": 0.0100906
+      },
+      "font_size": 6,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_059",
+      "label": "Отметка: А09.05.118 с286 Ибупрофен",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "checkbox",
+      "box": {
+        "x": 0.0203846,
+        "y": 0.9682246,
+        "width": 0.007141,
+        "height": 0.0101087
+      },
+      "font_size": 6,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_060",
+      "label": "Отметка: А09.05.118 с89 Бупивакаин",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "checkbox",
+      "box": {
+        "x": 0.2373333,
+        "y": 0.9682246,
+        "width": 0.0071538,
+        "height": 0.0101087
+      },
+      "font_size": 6,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_061",
+      "label": "Отметка: жен,",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "checkbox",
+      "box": {
+        "x": 0.5487051,
+        "y": 0.1863406,
+        "width": 0.0086026,
+        "height": 0.0121739
+      },
+      "font_size": 7.2,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_062",
+      "label": "Отметка: муж.                                     Дата рождения ____/____/________",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "checkbox",
+      "box": {
+        "x": 0.5917179,
+        "y": 0.1863406,
+        "width": 0.0086026,
+        "height": 0.0121739
+      },
+      "font_size": 7.2,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_063",
+      "label": "Отметка: СРОЧНО",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "checkbox",
+      "box": {
+        "x": 0.508641,
+        "y": 0.4020109,
+        "width": 0.0129103,
+        "height": 0.0182428
+      },
+      "font_size": 10.8,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_064",
+      "label": "Отметка: ПЛАТНО",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "checkbox",
+      "box": {
+        "x": 0.628359,
+        "y": 0.4020109,
+        "width": 0.0129103,
+        "height": 0.0182428
+      },
+      "font_size": 10.8,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p0_065",
+      "label": "Отметка: пробирка с желтой (красной)  крышкой",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "checkbox",
+      "box": {
+        "x": 0.5170385,
+        "y": 0.6099819,
+        "width": 0.0086154,
+        "height": 0.0121558
+      },
+      "font_size": 7.2,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p1_000",
+      "label": "Отметка: А09.05.118 панель №1 аллергенов детского питания (яичный белок, молоко, треска,",
+      "semantic_key": "",
+      "page": 1,
+      "kind": "checkbox",
+      "box": {
+        "x": 0.0142564,
+        "y": 0.0407609,
+        "width": 0.007141,
+        "height": 0.0101087
+      },
+      "font_size": 6,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p1_001",
+      "label": "Отметка: А09.05.118 панель №2 аллергенов злаковых (пшеница, ячмень, овес, кукуруза, рис) =5",
+      "semantic_key": "",
+      "page": 1,
+      "kind": "checkbox",
+      "box": {
+        "x": 0.0142564,
+        "y": 0.0794746,
+        "width": 0.007141,
+        "height": 0.0100906
+      },
+      "font_size": 6,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p1_002",
+      "label": "Отметка: А09.05.118 панель №3 аллергенов рыбы (треска, лосось/семга, сельдь, скумбрия,",
+      "semantic_key": "",
+      "page": 1,
+      "kind": "checkbox",
+      "box": {
+        "x": 0.0142564,
+        "y": 0.0988043,
+        "width": 0.007141,
+        "height": 0.0101087
+      },
+      "font_size": 6,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p1_003",
+      "label": "Отметка: А09.05.118 панель №4 пищевая педиатрическая (яичный белок, молоко коровье, рыба",
+      "semantic_key": "",
+      "page": 1,
+      "kind": "checkbox",
+      "box": {
+        "x": 0.0142564,
+        "y": 0.1372826,
+        "width": 0.007141,
+        "height": 0.0100906
+      },
+      "font_size": 6,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p1_004",
+      "label": "Отметка: А09.05.118 панель №5 аллергенов овощей (горох, фасоль белая, томаты, морковь",
+      "semantic_key": "",
+      "page": 1,
+      "kind": "checkbox",
+      "box": {
+        "x": 0.0142564,
+        "y": 0.175942,
+        "width": 0.007141,
+        "height": 0.0100906
+      },
+      "font_size": 6,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p1_005",
+      "label": "Отметка: А09.05.118  панель №6 фруктовая (апельсин, яблоко, банан, персик) =4",
+      "semantic_key": "",
+      "page": 1,
+      "kind": "checkbox",
+      "box": {
+        "x": 0.0142564,
+        "y": 0.2146196,
+        "width": 0.007141,
+        "height": 0.0100906
+      },
+      "font_size": 6,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p1_006",
+      "label": "Отметка: А09.05.118  панель №7 фруктовая (клубника, груша, лимон, ананас) =4",
+      "semantic_key": "",
+      "page": 1,
+      "kind": "checkbox",
+      "box": {
+        "x": 0.0142564,
+        "y": 0.2339493,
+        "width": 0.007141,
+        "height": 0.0100906
+      },
+      "font_size": 6,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p1_007",
+      "label": "Отметка: А09.05.118  панель №8 аллергенов орехов (арахис, фундук, миндаль, кокос, грецкий",
+      "semantic_key": "",
+      "page": 1,
+      "kind": "checkbox",
+      "box": {
+        "x": 0.0142564,
+        "y": 0.2530616,
+        "width": 0.0071538,
+        "height": 0.0101087
+      },
+      "font_size": 6,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p1_008",
+      "label": "Отметка: А09.05.118 панель №9 пищевая (арахис, соевые бобы, грецкий орех, фундук, свинина,",
+      "semantic_key": "",
+      "page": 1,
+      "kind": "checkbox",
+      "box": {
+        "x": 0.0142564,
+        "y": 0.2917935,
+        "width": 0.007141,
+        "height": 0.0101087
+      },
+      "font_size": 6,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p1_009",
+      "label": "Отметка: А09.05.118 f1  яичный белок",
+      "semantic_key": "",
+      "page": 1,
+      "kind": "checkbox",
+      "box": {
+        "x": 0.0206667,
+        "y": 0.3546377,
+        "width": 0.007141,
+        "height": 0.0100906
+      },
+      "font_size": 6,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p1_010",
+      "label": "Отметка: А09.05.118 f2  молоко коровье",
+      "semantic_key": "",
+      "page": 1,
+      "kind": "checkbox",
+      "box": {
+        "x": 0.2614231,
+        "y": 0.3546377,
+        "width": 0.0071538,
+        "height": 0.0100906
+      },
+      "font_size": 6,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p1_011",
+      "label": "Отметка: А09.05.118 f3  рыба (треска)",
+      "semantic_key": "",
+      "page": 1,
+      "kind": "checkbox",
+      "box": {
+        "x": 0.0206667,
+        "y": 0.3747826,
+        "width": 0.007141,
+        "height": 0.0100906
+      },
+      "font_size": 6,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p1_012",
+      "label": "Отметка: А09.05.118 f4  пшеница",
+      "semantic_key": "",
+      "page": 1,
+      "kind": "checkbox",
+      "box": {
+        "x": 0.2614231,
+        "y": 0.3747826,
+        "width": 0.0071538,
+        "height": 0.0100906
+      },
+      "font_size": 6,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p1_013",
+      "label": "Отметка: А09.05.118 f5  рожь",
+      "semantic_key": "",
+      "page": 1,
+      "kind": "checkbox",
+      "box": {
+        "x": 0.0206667,
+        "y": 0.3951268,
+        "width": 0.007141,
+        "height": 0.0100906
+      },
+      "font_size": 6,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p1_014",
+      "label": "Отметка: А09.05.118 f7  овес",
+      "semantic_key": "",
+      "page": 1,
+      "kind": "checkbox",
+      "box": {
+        "x": 0.2614231,
+        "y": 0.3951268,
+        "width": 0.0071538,
+        "height": 0.0100906
+      },
+      "font_size": 6,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p1_015",
+      "label": "Отметка: А09.05.118 f8  кукуруза",
+      "semantic_key": "",
+      "page": 1,
+      "kind": "checkbox",
+      "box": {
+        "x": 0.0206667,
+        "y": 0.4152536,
+        "width": 0.007141,
+        "height": 0.0101087
+      },
+      "font_size": 6,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p1_016",
+      "label": "Отметка: А09.05.118 f9  рис",
+      "semantic_key": "",
+      "page": 1,
+      "kind": "checkbox",
+      "box": {
+        "x": 0.2614231,
+        "y": 0.4152536,
+        "width": 0.0071538,
+        "height": 0.0101087
+      },
+      "font_size": 6,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p1_017",
+      "label": "Отметка: А09.05.118  f11  греча",
+      "semantic_key": "",
+      "page": 1,
+      "kind": "checkbox",
+      "box": {
+        "x": 0.0206667,
+        "y": 0.4353804,
+        "width": 0.0071667,
+        "height": 0.0101268
+      },
+      "font_size": 6,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p1_018",
+      "label": "Отметка: А09.05.118  f12  горох",
+      "semantic_key": "",
+      "page": 1,
+      "kind": "checkbox",
+      "box": {
+        "x": 0.2614231,
+        "y": 0.4353804,
+        "width": 0.0071667,
+        "height": 0.0101268
+      },
+      "font_size": 6,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p1_019",
+      "label": "Отметка: А09.05.118  f13  арахис",
+      "semantic_key": "",
+      "page": 1,
+      "kind": "checkbox",
+      "box": {
+        "x": 0.0206667,
+        "y": 0.455779,
+        "width": 0.007141,
+        "height": 0.0100906
+      },
+      "font_size": 6,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p1_020",
+      "label": "Отметка: А09.05.118  f14  соевые бобы",
+      "semantic_key": "",
+      "page": 1,
+      "kind": "checkbox",
+      "box": {
+        "x": 0.2614231,
+        "y": 0.455779,
+        "width": 0.0071538,
+        "height": 0.0100906
+      },
+      "font_size": 6,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p1_021",
+      "label": "Отметка: А09.05.118  f17  лесной орех/фундук",
+      "semantic_key": "",
+      "page": 1,
+      "kind": "checkbox",
+      "box": {
+        "x": 0.0206667,
+        "y": 0.4759239,
+        "width": 0.007141,
+        "height": 0.0100906
+      },
+      "font_size": 6,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p1_022",
+      "label": "Отметка: А09.05.118  f24  креветки",
+      "semantic_key": "",
+      "page": 1,
+      "kind": "checkbox",
+      "box": {
+        "x": 0.2614231,
+        "y": 0.4759239,
+        "width": 0.0071538,
+        "height": 0.0100906
+      },
+      "font_size": 6,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p1_023",
+      "label": "Отметка: А09.05.118 f253  кедровый орех",
+      "semantic_key": "",
+      "page": 1,
+      "kind": "checkbox",
+      "box": {
+        "x": 0.0206667,
+        "y": 0.4962681,
+        "width": 0.007141,
+        "height": 0.0100906
+      },
+      "font_size": 6,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p1_024",
+      "label": "Отметка: А09.05.118  f26  свинина",
+      "semantic_key": "",
+      "page": 1,
+      "kind": "checkbox",
+      "box": {
+        "x": 0.2614231,
+        "y": 0.4962681,
+        "width": 0.0071538,
+        "height": 0.0100906
+      },
+      "font_size": 6,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p1_025",
+      "label": "Отметка: А09.05.118 f256  грецкий орех",
+      "semantic_key": "",
+      "page": 1,
+      "kind": "checkbox",
+      "box": {
+        "x": 0.0206667,
+        "y": 0.5163949,
+        "width": 0.007141,
+        "height": 0.0101087
+      },
+      "font_size": 6,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p1_026",
+      "label": "Отметка: А09.05.118  f31  морковь",
+      "semantic_key": "",
+      "page": 1,
+      "kind": "checkbox",
+      "box": {
+        "x": 0.2614231,
+        "y": 0.5163949,
+        "width": 0.0071538,
+        "height": 0.0101087
+      },
+      "font_size": 6,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p1_027",
+      "label": "Отметка: А09.05.118  f25  томат",
+      "semantic_key": "",
+      "page": 1,
+      "kind": "checkbox",
+      "box": {
+        "x": 0.0206667,
+        "y": 0.5365399,
+        "width": 0.007141,
+        "height": 0.0100906
+      },
+      "font_size": 6,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p1_028",
+      "label": "Отметка: А09.05.118  f35  картофель",
+      "semantic_key": "",
+      "page": 1,
+      "kind": "checkbox",
+      "box": {
+        "x": 0.2614231,
+        "y": 0.5365399,
+        "width": 0.0071538,
+        "height": 0.0100906
+      },
+      "font_size": 6,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p1_029",
+      "label": "Отметка: А09.05.118  f27  говядина",
+      "semantic_key": "",
+      "page": 1,
+      "kind": "checkbox",
+      "box": {
+        "x": 0.0206667,
+        "y": 0.5568841,
+        "width": 0.007141,
+        "height": 0.0100906
+      },
+      "font_size": 6,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p1_030",
+      "label": "Отметка: А09.05.118 f244  огурец",
+      "semantic_key": "",
+      "page": 1,
+      "kind": "checkbox",
+      "box": {
+        "x": 0.2614231,
+        "y": 0.5568841,
+        "width": 0.0071538,
+        "height": 0.0100906
+      },
+      "font_size": 6,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p1_031",
+      "label": "Отметка: А09.05.118  f41 лосось/семга",
+      "semantic_key": "",
+      "page": 1,
+      "kind": "checkbox",
+      "box": {
+        "x": 0.0206667,
+        "y": 0.577029,
+        "width": 0.007141,
+        "height": 0.0100906
+      },
+      "font_size": 6,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p1_032",
+      "label": "Отметка: А09.05.118 f218  перец сладкий",
+      "semantic_key": "",
+      "page": 1,
+      "kind": "checkbox",
+      "box": {
+        "x": 0.2614231,
+        "y": 0.577029,
+        "width": 0.0071538,
+        "height": 0.0100906
+      },
+      "font_size": 6,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p1_033",
+      "label": "Отметка: А09.05.118 f45  дрожжи пекарские",
+      "semantic_key": "",
+      "page": 1,
+      "kind": "checkbox",
+      "box": {
+        "x": 0.0206667,
+        "y": 0.5973551,
+        "width": 0.007141,
+        "height": 0.0101087
+      },
+      "font_size": 6,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p1_034",
+      "label": "Отметка: А09.05.118 f216  капуста белокочанная",
+      "semantic_key": "",
+      "page": 1,
+      "kind": "checkbox",
+      "box": {
+        "x": 0.2614231,
+        "y": 0.5973551,
+        "width": 0.0071538,
+        "height": 0.0101087
+      },
+      "font_size": 6,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p1_035",
+      "label": "Отметка: А09.05.118  f75  яичный желток",
+      "semantic_key": "",
+      "page": 1,
+      "kind": "checkbox",
+      "box": {
+        "x": 0.0206667,
+        "y": 0.6175,
+        "width": 0.007141,
+        "height": 0.0101087
+      },
+      "font_size": 6,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p1_036",
+      "label": "Отметка: А09.05.118 f225  тыква",
+      "semantic_key": "",
+      "page": 1,
+      "kind": "checkbox",
+      "box": {
+        "x": 0.2614231,
+        "y": 0.6175,
+        "width": 0.0071538,
+        "height": 0.0101087
+      },
+      "font_size": 6,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p1_037",
+      "label": "Отметка: А09.05.118 f245  яйцо куриное (цельное)",
+      "semantic_key": "",
+      "page": 1,
+      "kind": "checkbox",
+      "box": {
+        "x": 0.0206667,
+        "y": 0.6378986,
+        "width": 0.007141,
+        "height": 0.0100906
+      },
+      "font_size": 6,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p1_038",
+      "label": "Отметка: А09.05.118  f44  клубника/земляника",
+      "semantic_key": "",
+      "page": 1,
+      "kind": "checkbox",
+      "box": {
+        "x": 0.2614231,
+        "y": 0.6378986,
+        "width": 0.0071538,
+        "height": 0.0100906
+      },
+      "font_size": 6,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p1_039",
+      "label": "Отметка: А09.05.118 f83  куриное мясо",
+      "semantic_key": "",
+      "page": 1,
+      "kind": "checkbox",
+      "box": {
+        "x": 0.0206667,
+        "y": 0.6580435,
+        "width": 0.007141,
+        "height": 0.0100906
+      },
+      "font_size": 6,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p1_040",
+      "label": "Отметка: А09.05.118  f49  яблоко",
+      "semantic_key": "",
+      "page": 1,
+      "kind": "checkbox",
+      "box": {
+        "x": 0.2614231,
+        "y": 0.6580435,
+        "width": 0.0071538,
+        "height": 0.0100906
+      },
+      "font_size": 6,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p1_041",
+      "label": "Отметка: А09.05.118 f79  глютен",
+      "semantic_key": "",
+      "page": 1,
+      "kind": "checkbox",
+      "box": {
+        "x": 0.0206667,
+        "y": 0.6781703,
+        "width": 0.007141,
+        "height": 0.0101087
+      },
+      "font_size": 6,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p1_042",
+      "label": "Отметка: А09.05.118  f193 яйцо перепелиное",
+      "semantic_key": "",
+      "page": 1,
+      "kind": "checkbox",
+      "box": {
+        "x": 0.2614231,
+        "y": 0.6781703,
+        "width": 0.0071538,
+        "height": 0.0101087
+      },
+      "font_size": 6,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p1_043",
+      "label": "Отметка: А09.05.118 f92  банан",
+      "semantic_key": "",
+      "page": 1,
+      "kind": "checkbox",
+      "box": {
+        "x": 0.0206667,
+        "y": 0.6985145,
+        "width": 0.007141,
+        "height": 0.0101087
+      },
+      "font_size": 6,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p1_044",
+      "label": "Отметка: А09.05.118  f204  форель",
+      "semantic_key": "",
+      "page": 1,
+      "kind": "checkbox",
+      "box": {
+        "x": 0.2614231,
+        "y": 0.6985145,
+        "width": 0.0071538,
+        "height": 0.0101087
+      },
+      "font_size": 6,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p1_045",
+      "label": "Отметка: А09.05.118 f94  груша",
+      "semantic_key": "",
+      "page": 1,
+      "kind": "checkbox",
+      "box": {
+        "x": 0.0206667,
+        "y": 0.7186594,
+        "width": 0.007141,
+        "height": 0.0100906
+      },
+      "font_size": 6,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p1_046",
+      "label": "Отметка: А09.05.118  f206  скумбрия",
+      "semantic_key": "",
+      "page": 1,
+      "kind": "checkbox",
+      "box": {
+        "x": 0.2614231,
+        "y": 0.7186594,
+        "width": 0.0071538,
+        "height": 0.0100906
+      },
+      "font_size": 6,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p1_047",
+      "label": "Отметка: А09.05.118 f208  лимон",
+      "semantic_key": "",
+      "page": 1,
+      "kind": "checkbox",
+      "box": {
+        "x": 0.0206667,
+        "y": 0.7390036,
+        "width": 0.007141,
+        "height": 0.0100906
+      },
+      "font_size": 6,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p1_048",
+      "label": "Отметка: А09.05.118 f300  козье молоко",
+      "semantic_key": "",
+      "page": 1,
+      "kind": "checkbox",
+      "box": {
+        "x": 0.2614231,
+        "y": 0.7390036,
+        "width": 0.0071538,
+        "height": 0.0100906
+      },
+      "font_size": 6,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p1_049",
+      "label": "Отметка: А09.05.118 f210  ананас",
+      "semantic_key": "",
+      "page": 1,
+      "kind": "checkbox",
+      "box": {
+        "x": 0.0206667,
+        "y": 0.7591486,
+        "width": 0.007141,
+        "height": 0.0100906
+      },
+      "font_size": 6,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p1_050",
+      "label": "Отметка: А09.05.118 f231 кипяченое молоко",
+      "semantic_key": "",
+      "page": 1,
+      "kind": "checkbox",
+      "box": {
+        "x": 0.2614231,
+        "y": 0.7591486,
+        "width": 0.0071538,
+        "height": 0.0100906
+      },
+      "font_size": 6,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p1_051",
+      "label": "Отметка: А09.05.118  f33  апельсин",
+      "semantic_key": "",
+      "page": 1,
+      "kind": "checkbox",
+      "box": {
+        "x": 0.0206667,
+        "y": 0.7792754,
+        "width": 0.007141,
+        "height": 0.0101087
+      },
+      "font_size": 6,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p1_052",
+      "label": "Отметка: А09.05.118 f93 какао",
+      "semantic_key": "",
+      "page": 1,
+      "kind": "checkbox",
+      "box": {
+        "x": 0.2614231,
+        "y": 0.7792754,
+        "width": 0.0071538,
+        "height": 0.0101087
+      },
+      "font_size": 6,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p1_053",
+      "label": "Отметка: А09.05.118 f237  абрикос",
+      "semantic_key": "",
+      "page": 1,
+      "kind": "checkbox",
+      "box": {
+        "x": 0.0206667,
+        "y": 0.7996196,
+        "width": 0.007141,
+        "height": 0.0101087
+      },
+      "font_size": 6,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p1_054",
+      "label": "Отметка: А09.05.118 f105  шоколад",
+      "semantic_key": "",
+      "page": 1,
+      "kind": "checkbox",
+      "box": {
+        "x": 0.2614231,
+        "y": 0.7996196,
+        "width": 0.0071538,
+        "height": 0.0101087
+      },
+      "font_size": 6,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p1_055",
+      "label": "Отметка: А09.05.118 f259  виноград",
+      "semantic_key": "",
+      "page": 1,
+      "kind": "checkbox",
+      "box": {
+        "x": 0.0206667,
+        "y": 0.8198007,
+        "width": 0.007141,
+        "height": 0.0100906
+      },
+      "font_size": 6,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p1_056",
+      "label": "Отметка: А09.05.118 f95  персик",
+      "semantic_key": "",
+      "page": 1,
+      "kind": "checkbox",
+      "box": {
+        "x": 0.2614231,
+        "y": 0.8198007,
+        "width": 0.0071538,
+        "height": 0.0100906
+      },
+      "font_size": 6,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p1_057",
+      "label": "Отметка: А09.05.118 f302 мандарин",
+      "semantic_key": "",
+      "page": 1,
+      "kind": "checkbox",
+      "box": {
+        "x": 0.0206667,
+        "y": 0.8401449,
+        "width": 0.007141,
+        "height": 0.0100906
+      },
+      "font_size": 6,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p1_058",
+      "label": "Отметка: А09.05.118 f204  форель",
+      "semantic_key": "",
+      "page": 1,
+      "kind": "checkbox",
+      "box": {
+        "x": 0.2614231,
+        "y": 0.8401449,
+        "width": 0.0071538,
+        "height": 0.0100906
+      },
+      "font_size": 6,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p1_059",
+      "label": "Отметка: А09.05.118 f247  мед",
+      "semantic_key": "",
+      "page": 1,
+      "kind": "checkbox",
+      "box": {
+        "x": 0.0206667,
+        "y": 0.8602717,
+        "width": 0.007141,
+        "height": 0.0101087
+      },
+      "font_size": 6,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p1_060",
+      "label": "Отметка: А09.05.118 f233  глиадин",
+      "semantic_key": "",
+      "page": 1,
+      "kind": "checkbox",
+      "box": {
+        "x": 0.2614231,
+        "y": 0.8602717,
+        "width": 0.0071538,
+        "height": 0.0101087
+      },
+      "font_size": 6,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p1_061",
+      "label": "Отметка: А09.05.118 f411  горбуша",
+      "semantic_key": "",
+      "page": 1,
+      "kind": "checkbox",
+      "box": {
+        "x": 0.2614231,
+        "y": 0.8796196,
+        "width": 0.0071538,
+        "height": 0.0100906
+      },
+      "font_size": 6,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p1_062",
+      "label": "Отметка: А09.05.118  f67nGald2  овальбумин",
+      "semantic_key": "",
+      "page": 1,
+      "kind": "checkbox",
+      "box": {
+        "x": 0.0206667,
+        "y": 0.9209058,
+        "width": 0.007141,
+        "height": 0.0100906
+      },
+      "font_size": 6,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p1_063",
+      "label": "Отметка: А09.05.118  f76 nBosd4 α-лактальбумин",
+      "semantic_key": "",
+      "page": 1,
+      "kind": "checkbox",
+      "box": {
+        "x": 0.2614231,
+        "y": 0.9198913,
+        "width": 0.0071538,
+        "height": 0.0100906
+      },
+      "font_size": 6,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p1_064",
+      "label": "Отметка: А09.05.118  f68nGald1  овомукоид",
+      "semantic_key": "",
+      "page": 1,
+      "kind": "checkbox",
+      "box": {
+        "x": 0.0206667,
+        "y": 0.94125,
+        "width": 0.007141,
+        "height": 0.0100906
+      },
+      "font_size": 6,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p1_065",
+      "label": "Отметка: А09.05.118  f77 nBosd5 β-лактоглобулин",
+      "semantic_key": "",
+      "page": 1,
+      "kind": "checkbox",
+      "box": {
+        "x": 0.2614231,
+        "y": 0.9402355,
+        "width": 0.0071538,
+        "height": 0.0100906
+      },
+      "font_size": 6,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p1_066",
+      "label": "Отметка: А09.05.118  f67nGald3  кональбумин яйца",
+      "semantic_key": "",
+      "page": 1,
+      "kind": "checkbox",
+      "box": {
+        "x": 0.0206667,
+        "y": 0.9613768,
+        "width": 0.007141,
+        "height": 0.0101087
+      },
+      "font_size": 6,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p1_067",
+      "label": "Отметка: А09.05.118  f78 nBosd8  казеин",
+      "semantic_key": "",
+      "page": 1,
+      "kind": "checkbox",
+      "box": {
+        "x": 0.2614231,
+        "y": 0.9613768,
+        "width": 0.0071538,
+        "height": 0.0101087
+      },
+      "font_size": 6,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p1_068",
+      "label": "Отметка: А09.05.118 Панель №1 плесневых аллергенов (Penicilium notatum, Cladosporium",
+      "semantic_key": "",
+      "page": 1,
+      "kind": "checkbox",
+      "box": {
+        "x": 0.5170385,
+        "y": 0.0431884,
+        "width": 0.0071538,
+        "height": 0.0100906
+      },
+      "font_size": 6,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p1_069",
+      "label": "Отметка: А09.05.118 Панель №2 аллергенов домашней пыли (домашняя пыль, Dermatophagoides",
+      "semantic_key": "",
+      "page": 1,
+      "kind": "checkbox",
+      "box": {
+        "x": 0.5170385,
+        "y": 0.0869203,
+        "width": 0.0071538,
+        "height": 0.0101087
+      },
+      "font_size": 6,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p1_070",
+      "label": "Отметка: А09.05.118 Панель №3 аллергенов домашней пыли (Penicillium notatum, Aspergillus",
+      "semantic_key": "",
+      "page": 1,
+      "kind": "checkbox",
+      "box": {
+        "x": 0.5170385,
+        "y": 0.1306341,
+        "width": 0.0071538,
+        "height": 0.0100906
+      },
+      "font_size": 6,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p1_071",
+      "label": "Отметка: А09.05.118 Панель №4 перьевых аллергенов (гусиные перья, куриные перья, утиные",
+      "semantic_key": "",
+      "page": 1,
+      "kind": "checkbox",
+      "box": {
+        "x": 0.5170385,
+        "y": 0.196087,
+        "width": 0.0071538,
+        "height": 0.0100906
+      },
+      "font_size": 6,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p1_072",
+      "label": "Отметка: А09.05.118 Панель №5 бытовых аллергенов (Dermatophagoides pteronyssinus,",
+      "semantic_key": "",
+      "page": 1,
+      "kind": "checkbox",
+      "box": {
+        "x": 0.5170385,
+        "y": 0.2395833,
+        "width": 0.0071538,
+        "height": 0.0101087
+      },
+      "font_size": 6,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p1_073",
+      "label": "Отметка: А09.05.118 Панель №6 эпителиальная (эпителий кошки, эпителий собаки, перхоть",
+      "semantic_key": "",
+      "page": 1,
+      "kind": "checkbox",
+      "box": {
+        "x": 0.5170385,
+        "y": 0.2833514,
+        "width": 0.0071538,
+        "height": 0.0100906
+      },
+      "font_size": 6,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p1_074",
+      "label": "Отметка: А09.05.118 d1 Dermatophagoides",
+      "semantic_key": "",
+      "page": 1,
+      "kind": "checkbox",
+      "box": {
+        "x": 0.5150513,
+        "y": 0.3981341,
+        "width": 0.007141,
+        "height": 0.0101087
+      },
+      "font_size": 6,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p1_075",
+      "label": "Отметка: А09.05.118  d2 Dermatophagoides",
+      "semantic_key": "",
+      "page": 1,
+      "kind": "checkbox",
+      "box": {
+        "x": 0.7676538,
+        "y": 0.3981341,
+        "width": 0.007141,
+        "height": 0.0101087
+      },
+      "font_size": 6,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p1_076",
+      "label": "Отметка: А09.05.118 d3 Dermatophagoides   microceras",
+      "semantic_key": "",
+      "page": 1,
+      "kind": "checkbox",
+      "box": {
+        "x": 0.5150513,
+        "y": 0.4485326,
+        "width": 0.007141,
+        "height": 0.0100906
+      },
+      "font_size": 6,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p1_077",
+      "label": "Отметка: А09.05.118 d70 Acarus siro",
+      "semantic_key": "",
+      "page": 1,
+      "kind": "checkbox",
+      "box": {
+        "x": 0.7676538,
+        "y": 0.4485326,
+        "width": 0.007141,
+        "height": 0.0100906
+      },
+      "font_size": 6,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p1_078",
+      "label": "Отметка: А09.05.118 d71 Lepidoglyphus notatum",
+      "semantic_key": "",
+      "page": 1,
+      "kind": "checkbox",
+      "box": {
+        "x": 0.5150513,
+        "y": 0.4736957,
+        "width": 0.007141,
+        "height": 0.0101087
+      },
+      "font_size": 6,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p1_079",
+      "label": "Отметка: А09.05.118 e1 эпителий кошки",
+      "semantic_key": "",
+      "page": 1,
+      "kind": "checkbox",
+      "box": {
+        "x": 0.7676538,
+        "y": 0.4736957,
+        "width": 0.007141,
+        "height": 0.0101087
+      },
+      "font_size": 6,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p1_080",
+      "label": "Отметка: А09.05.118 e2 эпителий собаки",
+      "semantic_key": "",
+      "page": 1,
+      "kind": "checkbox",
+      "box": {
+        "x": 0.5150513,
+        "y": 0.4988768,
+        "width": 0.007141,
+        "height": 0.0100906
+      },
+      "font_size": 6,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p1_081",
+      "label": "Отметка: А09.05.118 e100 перхоть кошки",
+      "semantic_key": "",
+      "page": 1,
+      "kind": "checkbox",
+      "box": {
+        "x": 0.7676538,
+        "y": 0.4988768,
+        "width": 0.007141,
+        "height": 0.0100906
+      },
+      "font_size": 6,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p1_082",
+      "label": "Отметка: А09.05.118 e5 перхоть собаки",
+      "semantic_key": "",
+      "page": 1,
+      "kind": "checkbox",
+      "box": {
+        "x": 0.5150513,
+        "y": 0.524058,
+        "width": 0.007141,
+        "height": 0.0100906
+      },
+      "font_size": 6,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p1_083",
+      "label": "Отметка: А09.05.118 e78 перья волнистого",
+      "semantic_key": "",
+      "page": 1,
+      "kind": "checkbox",
+      "box": {
+        "x": 0.7676538,
+        "y": 0.524058,
+        "width": 0.007141,
+        "height": 0.0100906
+      },
+      "font_size": 6,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p1_084",
+      "label": "Отметка: А09.05.118  e6 эпителий морской свинки",
+      "semantic_key": "",
+      "page": 1,
+      "kind": "checkbox",
+      "box": {
+        "x": 0.5150513,
+        "y": 0.5744022,
+        "width": 0.007141,
+        "height": 0.0100906
+      },
+      "font_size": 6,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p1_085",
+      "label": "Отметка: А09.05.118 e82 эпителий кролика",
+      "semantic_key": "",
+      "page": 1,
+      "kind": "checkbox",
+      "box": {
+        "x": 0.7676538,
+        "y": 0.5744022,
+        "width": 0.007141,
+        "height": 0.0100906
+      },
+      "font_size": 6,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p1_086",
+      "label": "Отметка: А09.05.118 e81 эпителий и шерсть овцы",
+      "semantic_key": "",
+      "page": 1,
+      "kind": "checkbox",
+      "box": {
+        "x": 0.5150513,
+        "y": 0.5995833,
+        "width": 0.007141,
+        "height": 0.0100906
+      },
+      "font_size": 6,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p1_087",
+      "label": "Отметка: А09.05.118 e85 куриные перья",
+      "semantic_key": "",
+      "page": 1,
+      "kind": "checkbox",
+      "box": {
+        "x": 0.7676538,
+        "y": 0.5995833,
+        "width": 0.007141,
+        "height": 0.0100906
+      },
+      "font_size": 6,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p1_088",
+      "label": "Отметка: А09.05.118 e84 эпителий хомяка",
+      "semantic_key": "",
+      "page": 1,
+      "kind": "checkbox",
+      "box": {
+        "x": 0.5150513,
+        "y": 0.6247283,
+        "width": 0.0071667,
+        "height": 0.0101268
+      },
+      "font_size": 6,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p1_089",
+      "label": "Отметка: А09.05.118 m1 Penicillium notatum",
+      "semantic_key": "",
+      "page": 1,
+      "kind": "checkbox",
+      "box": {
+        "x": 0.7676538,
+        "y": 0.6247283,
+        "width": 0.0071538,
+        "height": 0.0101268
+      },
+      "font_size": 6,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p1_090",
+      "label": "Отметка: А09.05.118 m2 Cladosporium  herbarum",
+      "semantic_key": "",
+      "page": 1,
+      "kind": "checkbox",
+      "box": {
+        "x": 0.5150513,
+        "y": 0.6499819,
+        "width": 0.007141,
+        "height": 0.0100906
+      },
+      "font_size": 6,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p1_091",
+      "label": "Отметка: А09.05.118 m3 Aspergillus fumigatus",
+      "semantic_key": "",
+      "page": 1,
+      "kind": "checkbox",
+      "box": {
+        "x": 0.7676538,
+        "y": 0.6499819,
+        "width": 0.007141,
+        "height": 0.0100906
+      },
+      "font_size": 6,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p1_092",
+      "label": "Отметка: А09.05.118 m4 Mucor racemosus",
+      "semantic_key": "",
+      "page": 1,
+      "kind": "checkbox",
+      "box": {
+        "x": 0.5150513,
+        "y": 0.675163,
+        "width": 0.007141,
+        "height": 0.0100906
+      },
+      "font_size": 6,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p1_093",
+      "label": "Отметка: А09.05.118 m5 Candida albicans",
+      "semantic_key": "",
+      "page": 1,
+      "kind": "checkbox",
+      "box": {
+        "x": 0.7676538,
+        "y": 0.675163,
+        "width": 0.007141,
+        "height": 0.0100906
+      },
+      "font_size": 6,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p1_094",
+      "label": "Отметка: А09.05.118 m6 Alternaria alternate",
+      "semantic_key": "",
+      "page": 1,
+      "kind": "checkbox",
+      "box": {
+        "x": 0.5150513,
+        "y": 0.7003261,
+        "width": 0.007141,
+        "height": 0.0101087
+      },
+      "font_size": 6,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p1_095",
+      "label": "Отметка: А09.05.118 m33 Aspergillus niger",
+      "semantic_key": "",
+      "page": 1,
+      "kind": "checkbox",
+      "box": {
+        "x": 0.7676538,
+        "y": 0.7003261,
+        "width": 0.007141,
+        "height": 0.0101087
+      },
+      "font_size": 6,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p1_096",
+      "label": "Отметка: А09.05.118 h1 домашняя пыль",
+      "semantic_key": "",
+      "page": 1,
+      "kind": "checkbox",
+      "box": {
+        "x": 0.5150513,
+        "y": 0.7255072,
+        "width": 0.007141,
+        "height": 0.0100906
+      },
+      "font_size": 6,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p1_097",
+      "label": "Отметка: А09.05.118 h3 библиотечная пыль",
+      "semantic_key": "",
+      "page": 1,
+      "kind": "checkbox",
+      "box": {
+        "x": 0.7676538,
+        "y": 0.7255072,
+        "width": 0.007141,
+        "height": 0.0100906
+      },
+      "font_size": 6,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p1_098",
+      "label": "Отметка: А09.05.118 k85 хлорамин",
+      "semantic_key": "",
+      "page": 1,
+      "kind": "checkbox",
+      "box": {
+        "x": 0.5150513,
+        "y": 0.7506884,
+        "width": 0.007141,
+        "height": 0.0100906
+      },
+      "font_size": 6,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p1_099",
+      "label": "Отметка: А09.05.118 k82 латекс",
+      "semantic_key": "",
+      "page": 1,
+      "kind": "checkbox",
+      "box": {
+        "x": 0.5150513,
+        "y": 0.7758514,
+        "width": 0.007141,
+        "height": 0.0101087
+      },
+      "font_size": 6,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p1_100",
+      "label": "Отметка: А09.05.118 о71 волос человека",
+      "semantic_key": "",
+      "page": 1,
+      "kind": "checkbox",
+      "box": {
+        "x": 0.5150513,
+        "y": 0.8010326,
+        "width": 0.007141,
+        "height": 0.0100906
+      },
+      "font_size": 6,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p1_101",
+      "label": "Отметка: А09.05.118 k20 шерсть овцы (обработанная)",
+      "semantic_key": "",
+      "page": 1,
+      "kind": "checkbox",
+      "box": {
+        "x": 0.5150513,
+        "y": 0.82625,
+        "width": 0.007141,
+        "height": 0.0100906
+      },
+      "font_size": 6,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p1_102",
+      "label": "Отметка: А09.05.118 o207 дафния",
+      "semantic_key": "",
+      "page": 1,
+      "kind": "checkbox",
+      "box": {
+        "x": 0.7676538,
+        "y": 0.7506884,
+        "width": 0.007141,
+        "height": 0.0100906
+      },
+      "font_size": 6,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p1_103",
+      "label": "Отметка: А09.05.118 o208 артемия",
+      "semantic_key": "",
+      "page": 1,
+      "kind": "checkbox",
+      "box": {
+        "x": 0.7676538,
+        "y": 0.7758514,
+        "width": 0.007141,
+        "height": 0.0101087
+      },
+      "font_size": 6,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p1_104",
+      "label": "Отметка: А09.05.118 o209 тетрамин",
+      "semantic_key": "",
+      "page": 1,
+      "kind": "checkbox",
+      "box": {
+        "x": 0.7676538,
+        "y": 0.8010326,
+        "width": 0.007141,
+        "height": 0.0100906
+      },
+      "font_size": 6,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p1_105",
+      "label": "Отметка: А09.05.118 е204 nBosd6 бычий сывороточный альбумин",
+      "semantic_key": "",
+      "page": 1,
+      "kind": "checkbox",
+      "box": {
+        "x": 0.508641,
+        "y": 0.9009601,
+        "width": 0.007141,
+        "height": 0.0100906
+      },
+      "font_size": 6,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p1_106",
+      "label": "Отметка: А09.05.118 е220nFeld2 сывороточный альбумин кошки",
+      "semantic_key": "",
+      "page": 1,
+      "kind": "checkbox",
+      "box": {
+        "x": 0.508641,
+        "y": 0.9261413,
+        "width": 0.007141,
+        "height": 0.0100906
+      },
+      "font_size": 6,
+      "max_length": 240,
+      "required": false
+    },
+    {
+      "id": "m_p1_107",
+      "label": "Отметка: А09.05.118 k208 nGald4 лизоцим яйца",
+      "semantic_key": "",
+      "page": 1,
+      "kind": "checkbox",
+      "box": {
+        "x": 0.508641,
+        "y": 0.9513043,
+        "width": 0.007141,
+        "height": 0.0101087
+      },
+      "font_size": 6,
+      "max_length": 240,
+      "required": false
+    }
+  ]
+}

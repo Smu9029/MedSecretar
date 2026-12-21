@@ -1,6 +1,6 @@
 {
   "pdf_sha256": "ab72d0fab44727fe4d8824e3e5f75f13e265beb457991e1d1eded5a2412f0e6b",
-  "revision": 3,
+  "revision": 4,
   "fields": [
     {
       "id": "cur_p0_95_298",
@@ -1908,7 +1908,7 @@
     },
     {
       "id": "auto_p1_755_1056",
-      "label": "ФИО и подпись лица, заполнившего карту",
+      "label": "ФИО лица, заполнившего карту",
       "semantic_key": "",
       "page": 1,
       "box": {
@@ -1917,9 +1917,9 @@
         "width": 0.275379,
         "height": 0.013256
       },
-      "kind": "protected",
+      "kind": "text",
       "font_size": 8.6,
-      "max_length": 1000,
+      "max_length": 120,
       "required": false
     },
     {
@@ -1940,13 +1940,13 @@
     },
     {
       "id": "cur_p1_442_805",
-      "label": "Подпись заведующего отделением или председателя комиссии",
+      "label": "Место для рукописной подписи: заведующего отделением или председателя комиссии",
       "semantic_key": "",
       "page": 1,
       "box": {
-        "x": 0.515753,
+        "x": 0.779,
         "y": 0.641259,
-        "width": 0.390898,
+        "width": 0.127651,
         "height": 0.024855
       },
       "kind": "protected",
@@ -2100,13 +2100,13 @@
     },
     {
       "id": "cur_p1_345_1109",
-      "label": "ФИО и подпись лечащего врача",
+      "label": "Место для рукописной подписи: лечащего врача",
       "semantic_key": "",
       "page": 1,
       "box": {
-        "x": 0.402567,
+        "x": 0.716,
         "y": 0.89478,
-        "width": 0.480747,
+        "width": 0.167314,
         "height": 0.023198
       },
       "kind": "protected",
@@ -2116,13 +2116,13 @@
     },
     {
       "id": "cur_p1_368_1138",
-      "label": "ФИО и подпись главного врача санаторно-курортной организации",
+      "label": "Место для рукописной подписи: главного врача санаторно-курортной организации",
       "semantic_key": "",
       "page": 1,
       "box": {
-        "x": 0.429405,
+        "x": 0.675,
         "y": 0.919635,
-        "width": 0.467911,
+        "width": 0.222316,
         "height": 0.02237
       },
       "kind": "protected",
@@ -2144,6 +2144,214 @@
       "kind": "protected",
       "font_size": 8.6,
       "max_length": 1000,
+      "required": false
+    },
+    {
+      "id": "choice_p0_sex_1",
+      "label": "Пол: мужской",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "underline",
+      "box": {
+        "x": 0.4629333,
+        "y": 0.3966564,
+        "width": 0.0628,
+        "height": 0.0128005
+      },
+      "font_size": 8,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "choice_p0_sex_2",
+      "label": "Пол: женский",
+      "semantic_key": "",
+      "page": 0,
+      "kind": "underline",
+      "box": {
+        "x": 0.5302667,
+        "y": 0.3971303,
+        "width": 0.0568,
+        "height": 0.0099569
+      },
+      "font_size": 8,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "choice_p1_therapy_1",
+      "label": "Лечение: в санаторно-курортной организации",
+      "semantic_key": "",
+      "page": 1,
+      "kind": "underline",
+      "box": {
+        "x": 0.1504678,
+        "y": 0.5715379,
+        "width": 0.4567413,
+        "height": 0.0142223
+      },
+      "font_size": 8,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "choice_p1_therapy_2",
+      "label": "Лечение: амбулаторно",
+      "semantic_key": "",
+      "page": 1,
+      "kind": "underline",
+      "box": {
+        "x": 0.6124171,
+        "y": 0.5734336,
+        "width": 0.1156198,
+        "height": 0.0132744
+      },
+      "font_size": 8,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "choice_p1_outcome_1",
+      "label": "Результат: Значительное улучшение",
+      "semantic_key": "",
+      "page": 1,
+      "kind": "underline",
+      "box": {
+        "x": 0.3801073,
+        "y": 0.8141919,
+        "width": 0.2084101,
+        "height": 0.0123265
+      },
+      "font_size": 8,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "choice_p1_outcome_2",
+      "label": "Результат: Улучшение",
+      "semantic_key": "",
+      "page": 1,
+      "kind": "underline",
+      "box": {
+        "x": 0.5930579,
+        "y": 0.8146659,
+        "width": 0.1076091,
+        "height": 0.0123265
+      },
+      "font_size": 8,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "choice_p1_outcome_3",
+      "label": "Результат: Без перемен",
+      "semantic_key": "",
+      "page": 1,
+      "kind": "underline",
+      "box": {
+        "x": 0.7052075,
+        "y": 0.8151398,
+        "width": 0.1136171,
+        "height": 0.0128005
+      },
+      "font_size": 8,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "choice_p1_outcome_4",
+      "label": "Результат: ухудшение",
+      "semantic_key": "",
+      "page": 1,
+      "kind": "underline",
+      "box": {
+        "x": 0.0790393,
+        "y": 0.8255664,
+        "width": 0.1036037,
+        "height": 0.0123265
+      },
+      "font_size": 8,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "choice_p1_flare_1",
+      "label": "Обострения с отменой процедур: да",
+      "semantic_key": "",
+      "page": 1,
+      "kind": "underline",
+      "box": {
+        "x": 0.4789057,
+        "y": 0.8412062,
+        "width": 0.0448587,
+        "height": 0.0118526
+      },
+      "font_size": 8,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "choice_p1_flare_2",
+      "label": "Обострения с отменой процедур: нет",
+      "semantic_key": "",
+      "page": 1,
+      "kind": "underline",
+      "box": {
+        "x": 0.5289725,
+        "y": 0.8416801,
+        "width": 0.0481965,
+        "height": 0.0099569
+      },
+      "font_size": 8,
+      "max_length": 1,
+      "required": false
+    },
+    {
+      "id": "manual_p1_department_name",
+      "label": "ФИО заведующего отделением или председателя комиссии",
+      "semantic_key": "",
+      "page": 1,
+      "kind": "text",
+      "box": {
+        "x": 0.516753,
+        "y": 0.6415,
+        "width": 0.256247,
+        "height": 0.012
+      },
+      "font_size": 8,
+      "max_length": 120,
+      "required": false
+    },
+    {
+      "id": "manual_p1_treating_name",
+      "label": "ФИО лечащего врача",
+      "semantic_key": "",
+      "page": 1,
+      "kind": "text",
+      "box": {
+        "x": 0.404,
+        "y": 0.895,
+        "width": 0.306,
+        "height": 0.012
+      },
+      "font_size": 8,
+      "max_length": 120,
+      "required": false
+    },
+    {
+      "id": "manual_p1_chief_name",
+      "label": "ФИО главного врача санаторно-курортной организации",
+      "semantic_key": "",
+      "page": 1,
+      "kind": "text",
+      "box": {
+        "x": 0.43,
+        "y": 0.9198,
+        "width": 0.239,
+        "height": 0.0122
+      },
+      "font_size": 8,
+      "max_length": 120,
       "required": false
     }
   ]

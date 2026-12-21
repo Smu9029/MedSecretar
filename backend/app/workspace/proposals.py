@@ -6,6 +6,7 @@ from fastapi import Depends, HTTPException
 from pydantic import BaseModel, Field
 from .exports import TITLES
 from .scenarios import FIELDS
+from .visit_form_fill import pending_clinical
 
 class Contents(BaseModel):
     patient_name:str=Field(min_length=1,max_length=150)
@@ -39,12 +40,15 @@ def install(app,db,require_user,get_encounter,get_patient,get_document,audit,uid
         if any(word in evidence.lower() for word in ['справк','посещен','attendance','confirmation']):types.insert(0,{'type':'attendance','reason':'В разговоре есть просьба подтвердить посещение'})
         if any(word in evidence.lower() for word in ['направлен','referral']):types.insert(0,{'type':'referral','reason':'В разговоре упоминается направление; исследование указывает врач'})
         if not any(t['type']=='attendance' for t in types):types.append({'type':'attendance','reason':'Можно подтвердить факт текущего посещения'})
+        if not any(t['type']=='referral' for t in types):
+            types.append({'type':'referral','reason':'Выберите, если врач назначил исследование'})
+        review=pending_clinical(e)
         rows=[]
         for item in types:
             pid=hashlib.sha256(f'{id}:{e["input_version"]}:{item["type"]}'.encode()).hexdigest()[:32]
             d=c.execute('SELECT * FROM proposal_decisions WHERE id=?',(pid,)).fetchone()
-            values={k:(v.get('value','') if v.get('status')!='conflict' else '') for k,v in e['card'].items()}
-            row={'id':pid,**item,'title':TITLES[item['type']],'status':d['status'] if d and (d['status']!='accepted' or d['document_id']) else 'available','document_id':d['document_id'] if d else None,'input_version':e['input_version'],'stale':e['analysis_stale'] if 'analysis_stale' in e else bool(e['analysis'] and e['analysis']['input_version']!=e['input_version']),'mode':'rules','contents':{'patient_name':p['name'],'birth_date':p.get('birth_date') or '', 'date':e['date'][:10],'doctor_name':profile['doctor_name'],'clinic_name':profile['clinic_name'],'fields':values,'study':'','reason':values.get('complaints',''),'statement':'Пациент посетил приём в указанную дату.','notes':e['notes']},'missing':[k for k in FIELDS if not values.get(k)],'sources':{k:v.get('source') for k,v in e['card'].items()}}
+            values={k:(v.get('value','') if v.get('status')=='confirmed' else '') for k,v in e['card'].items()}
+            row={'id':pid,**item,'title':TITLES[item['type']],'status':d['status'] if d and (d['status']!='accepted' or d['document_id']) else 'available','document_id':d['document_id'] if d else None,'input_version':e['input_version'],'stale':e['analysis_stale'] if 'analysis_stale' in e else bool(e['analysis'] and e['analysis']['input_version']!=e['input_version']),'mode':'rules','pending_review':{k:v for k,v in review.items() if k in FIELDS} if item['type']=='protocol' else {},'contents':{'patient_name':p['name'],'birth_date':p.get('birth_date') or '', 'date':e['date'][:10],'doctor_name':profile['doctor_name'],'clinic_name':profile['clinic_name'],'fields':values,'study':'','reason':values.get('complaints',''),'statement':'Пациент посетил приём в указанную дату.','notes':e['notes']},'missing':[k for k in FIELDS if not values.get(k)],'sources':{k:v.get('source') for k,v in e['card'].items()}}
             rows.append(row)
         return e,p,profile,rows
     @app.get('/api/encounters/{id}/proposals')

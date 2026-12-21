@@ -478,3 +478,113 @@ test("legacy note markers disappear without losing medical content", () => {
   assert.equal(documentNotes("Заметка\n[MedSecretar]\nТемпература: 38 °C\n[/MedSecretar]"), "Заметка\n\nТемпература: 38 °C");
   assert.equal(documentNotes("обычный текст"), "обычный текст");
 });
+
+test("selecting a printed option clears the competing underline only", async () => {
+  const { toggleFormValue } = await loadModule("form-editor");
+  const yes = { id: "choice_p0_status_0", kind: "underline" };
+  const no = { id: "choice_p0_status_1", kind: "underline" };
+  const other = { id: "choice_p0_other_0", kind: "underline" };
+  assert.deepEqual(toggleFormValue([yes, no, other], yes, true), { [yes.id]: true, [no.id]: false });
+  assert.deepEqual(toggleFormValue([yes, no, other], yes, false), { [yes.id]: false });
+});
+
+test("reader titles prefer compact catalog codes without losing qualifiers", async () => {
+  const { readerDocumentLabel } = await loadModule("visit-reader");
+  assert.equal(readerDocumentLabel("Справка", " 087 / У "), "087у");
+  assert.equal(readerDocumentLabel("Талон", "025-1/у"), "025-1у");
+  assert.equal(readerDocumentLabel("Сертификат", "156/у-93 · А5"), "156у-93");
+  assert.equal(readerDocumentLabel("Согласие", "ИДС"), "ИДС");
+  assert.equal(readerDocumentLabel("Направление на исследование"), "Направление на исследование");
+});
+
+test("visit document search ranks codes and titles and avoids unrelated results", async () => {
+  const { documentRank, suggestedVisitForms } = await loadModule("visit-document-search");
+  assert.equal(documentRank("079у", "Справка в детский лагерь", "079/у"), 120);
+  assert.equal(documentRank("ребёнок", "Справка", "", ["ребенок"]), 67);
+  assert.equal(documentRank("ничего подходящего", "Справка в лагерь", "079/у"), 0);
+  const catalog = [{ id: "079-2025", code: "079/у" }, { id: "070-2025", code: "070/у" }];
+  assert.deepEqual(suggestedVisitForms(catalog, "Нужна справка в детский лагерь.").map(x => x.id), ["079-2025"]);
+  assert.deepEqual(suggestedVisitForms(catalog, "Справка в лагерь не нужна."), []);
+});
+
+test("inline visit paper drag and resize are bounded and do not jump across edges", async () => {
+  const { defaultSheet, constrainSheet, adjustSheet } = await loadModule("inline-sheet-geometry");
+  const layout = { width: 720, height: 540 };
+  const rect = defaultSheet(layout);
+  const smaller = adjustSheet(rect, layout, "resize", -160, -140);
+  assert.deepEqual([smaller.x, smaller.y], [rect.x, rect.y]);
+  const moved = adjustSheet(smaller, layout, "move", 900, 800);
+  assert.equal(moved.x + moved.width, layout.width);
+  assert.equal(moved.y + moved.height, layout.height);
+  const shrunk = constrainSheet(moved, { width: 350, height: 450 });
+  assert.ok(shrunk.x >= 0 && shrunk.x + shrunk.width <= 350);
+  assert.ok(shrunk.y >= 0 && shrunk.y + shrunk.height <= 450);
+  const min = adjustSheet(shrunk, { width: 350, height: 450 }, "resize", -900, -600);
+  assert.ok(min.width >= 240 && min.height >= 210);
+});
+
+test("the visit sheet opens at a calmer portrait-fit zoom without limiting manual zoom", async () => {
+  const { defaultSheet, adjustSheet } = await loadModule("inline-sheet-geometry");
+  const desktop={width:780,height:680};
+  const sheet=defaultSheet(desktop);
+  assert.ok(sheet.width >= 400 && sheet.width <= 460);
+  assert.ok(Math.abs(sheet.x*2+sheet.width-desktop.width) < 1);
+  assert.ok(adjustSheet(sheet, desktop, "resize", 160, 0).width > sheet.width);
+  const wide=defaultSheet({width:1300,height:1000});
+  assert.equal(wide.width,530);
+  const mobile=defaultSheet({width:356,height:560});
+  assert.ok(mobile.width >= 300 && mobile.width <= 330);
+});
+
+test("autosave merges independent edits but protects overlapping, relocated and finalized fields", async () => {
+  const { reconcileInlineEdits } = await loadModule("form-autosave");
+  const mk = (id,label) => ({ id,label,kind:"text",page:0,semantic_key:"",box:{x:.1,y:.2,width:.2,height:.04} });
+  const draft = { values:{a:"Анна",b:"01"},template:{fields:[mk("a","Имя"),mk("b","День")]} };
+  const remote = { ...draft,values:{a:"Анна",b:"28"} };
+  assert.deepEqual(reconcileInlineEdits(draft,remote,{a:"Аня"}),{
+    edits:{a:"Аня"},conflicts:[],blocked:[],
+  });
+  assert.deepEqual(reconcileInlineEdits(draft,remote,{a:"Аня",b:"03"}),{
+    edits:{a:"Аня",b:"03"},conflicts:["День"],blocked:[],
+  });
+  assert.deepEqual(reconcileInlineEdits(draft,remote,{b:"28"}),{
+    edits:{},conflicts:[],blocked:[],
+  });
+  assert.deepEqual(reconcileInlineEdits(draft,{...remote,reviewed:true},{a:"Аня"}).blocked,["Имя"]);
+  const moved={...remote,template:{fields:[{...mk("a","Имя"),page:1},mk("b","День")]}};
+  assert.deepEqual(reconcileInlineEdits(draft,moved,{a:"Аня"}).blocked,["Имя"]);
+});
+
+test("visit transcript previews on hover and only edits on click or Enter", async () => {
+  const component = await readFile(new URL("../src/VisitWorkspace.tsx", import.meta.url), "utf8");
+  const css = await readFile(new URL("../src/workspace.css", import.meta.url), "utf8");
+  const preview = component.slice(component.indexOf('data-editable={!transcriptLocked}'),
+    component.indexOf("{marks[i]?.length", component.indexOf('data-editable={!transcriptLocked}')));
+  assert.ok(preview.length > 200);
+  assert.doesNotMatch(preview, /onPointerMove|onMouseEnter|onMouseMove|onPointerEnter/);
+  assert.match(preview, /onClick[\s\S]*caretAtPoint[\s\S]*openInlineText/);
+  assert.match(preview, /onKeyDown[\s\S]*event\.key !== "Enter"[\s\S]*openInlineText/);
+  assert.match(css, /p\.visit-edit-surface\[data-editable="true"\]\s*\{\s*cursor: pointer/);
+  assert.match(css, /p\.visit-edit-surface\[data-editable="true"\]:hover\s*\{[\s\S]*?background:/);
+  assert.match(css, /textarea\.visit-inline-transcript\s*\{[^}]*cursor: text/);
+});
+
+test("FHIR patient import requires matching identity and never overwrites existing details", async () => {
+  const { readPatientFile } = await loadModule("patient-import");
+  const record = {resourceType:"Patient", name:[{family:"Тестова",given:["Анна"]}], birthDate:"2002-03-01",
+    gender:"female",identifier:[{type:{text:"СНИЛС"},value:"000-000-000 00"},{type:{text:"ОМС"},value:"0000000000000000"}],
+    telecom:[{system:"phone",value:"+70000000000"}]};
+  const read = (p,details={}) => readPatientFile(JSON.stringify(p), "Тестова Анна", record.birthDate, details);
+  assert.deepEqual(read(record, {residence:{city:"Макетск"}}).details,
+    {sex:"female", snils:"00000000000", oms:"0000000000000000",residence:{city:"Макетск",phone:"+70000000000"}});
+  assert.throws(()=>read({...record,birthDate:"2000-01-01"}));
+  assert.throws(()=>read({...record,name:[{text:"Другой пациент"}]}));
+  assert.throws(()=>read({...record,identifier:[...record.identifier,...record.identifier]}));
+  assert.throws(()=>read(record,{oms:"1111111111111111"}));
+  assert.throws(()=>read({resourceType:"Bundle"}));
+});
+test("sex checkboxes clear their siblings only", async () => {
+  const {toggleFormValue} = await loadModule("form-editor");
+  const fields = ["8.1. Мужской","8.2. Женский","Согласие"].map((label,i)=>({label,id:String(i),kind:"checkbox"}));
+  assert.deepEqual(toggleFormValue(fields,fields[1],true),{"0":false,"1":true});
+});

@@ -7,10 +7,11 @@ import {
   useLayoutEffect,
   useRef,
   useState,
+  type CSSProperties,
 } from "react";
 import { Loader2, AlertCircle, ChevronRight } from "./WorkspaceIcons";
-import { PaperFieldInk, paperText, type PaperMetric } from "./PaperFieldInk";
 import PDFField from "./PDFField";
+import { PaperFieldInk, paperText, type PaperMetric } from "./PaperFieldInk";
 import type { FieldBox } from "./form-editor";
 import workerUrl from "pdfjs-dist/build/pdf.worker.min.mjs?url";
 type PageImage = { url: string; width: number; height: number };
@@ -23,6 +24,8 @@ export type PDFOverlay = {
   value?: string | boolean;
   font_size?: number;
   max_length?: number;
+  pendingReview?: boolean;
+  suggestedValue?: string;
 };
 export type PDFPreviewHandle = {
   print: () => void;
@@ -35,11 +38,15 @@ const PDFPreview = forwardRef<
     fitPages?: boolean;
     zoomed?: boolean;
     pageScale?: number;
+    pageIndex?: number;
+    onPageChange?: (i: number) => void;
     onZoom?: () => void;
     onReady: (v: boolean) => void;
     overlays?: PDFOverlay[];
-    paperMetrics?: Record<string, PaperMetric>;
     documentLabel?: string;
+    quiet?: boolean;
+    paperMetrics?: Record<string, PaperMetric>;
+    inlineFit?: boolean;
     selectedField?: string;
     onSelectField?: (id: string) => void;
     onAddField?: (page: number, x: number, y: number) => void;
@@ -56,10 +63,11 @@ const PDFPreview = forwardRef<
       fitPages = false,
       zoomed = false,
       pageScale = 1,
+      pageIndex,
+      onPageChange,
       onZoom,
       onReady,
       overlays,
-      paperMetrics,
       selectedField,
       onSelectField,
       onAddField,
@@ -69,16 +77,27 @@ const PDFPreview = forwardRef<
       onChangeFieldValue,
       onChangeFieldBox,
       documentLabel = "пустой бланк",
+      quiet = false,
+      paperMetrics,
+      inlineFit = false,
     },
     ref,
   ) => {
+    const [retry, setRetry] = useState(0);
     const [pages, setPages] = useState<PageImage[]>([]),
       [error, setError] = useState(""),
+      [printError, setPrintError] = useState(false),
       [total, setTotal] = useState(0);
     const printFrame = useRef<HTMLIFrameElement | null>(null);
     const viewportRef = useRef<HTMLDivElement>(null);
     const pendingFocus = useRef<string | null>(null);
-    const [activePage, setActivePage] = useState(0);
+    const lazyObserver = useRef<IntersectionObserver | null>(null);
+    const [localPage, setLocalPage] = useState(0);
+    const activePage = pageIndex ?? localPage;
+    function setActivePage(i: number) {
+      if (onPageChange) onPageChange(i);
+      else setLocalPage(i);
+    }
     const [fitHeight, setFitHeight] = useState(1);
     const [fitWidth, setFitWidth] = useState(1);
     useLayoutEffect(() => {
@@ -124,19 +143,21 @@ const PDFPreview = forwardRef<
         target.scrollIntoView({ block: "nearest", inline: "nearest" });
         pendingFocus.current = null;
       }
-    }, [activePage, overlays]);
+    }, [activePage, overlays, pages]);
     useEffect(() => {
       let disposed = false;
       let task: any;
       const urls: string[] = [];
       setPages([]);
-      setActivePage(0);
+      setLocalPage(0);
       setError("");
+      setPrintError(false);
       setTotal(0);
       onReady(false);
       (async () => {
         const pdfjs = await import("pdfjs-dist");
         if (disposed) return;
+        if (!pdfjs.GlobalWorkerOptions) throw new Error(tr("Не удалось открыть PDF"));
         pdfjs.GlobalWorkerOptions.workerSrc = workerUrl;
         task = pdfjs.getDocument({
           url,
@@ -146,40 +167,65 @@ const PDFPreview = forwardRef<
         const pdf = await task.promise;
         if (disposed) return;
         setTotal(pdf.numPages);
-        for (let i = 1; i <= pdf.numPages; i++) {
+        const raster = async (index: number): Promise<PageImage | undefined> => {
           if (disposed) return;
-          const page = await pdf.getPage(i);
+          const page = await pdf.getPage(index + 1);
+          if (disposed) return;
           const base = page.getViewport({ scale: 1 });
           const viewport = page.getViewport({ scale: 2 });
           const canvas = document.createElement("canvas");
           canvas.width = Math.ceil(viewport.width);
           canvas.height = Math.ceil(viewport.height);
-          await page.render({
-            canvas,
-            canvasContext: canvas.getContext("2d")!,
-            viewport,
-          }).promise;
-          const blob = await new Promise<Blob>((resolve, reject) =>
-            canvas.toBlob(
-              (v) =>
-                v
-                  ? resolve(v)
-                  : reject(new Error("Не удалось показать страницу")),
-              "image/png",
-            ),
-          );
-          canvas.width = 0;
-          canvas.height = 0;
-          page.cleanup();
+          try {
+            await page.render({canvas, canvasContext: canvas.getContext("2d")!, viewport}).promise;
+            const blob = await new Promise<Blob>((resolve, reject) => canvas.toBlob(
+              (v) => v ? resolve(v) : reject(new Error("Не удалось показать страницу")), "image/png"));
+            if (disposed) return;
+            const imageUrl = URL.createObjectURL(blob);
+            urls.push(imageUrl);
+            return {url: imageUrl, width: base.width, height: base.height};
+          } finally { canvas.width=0; canvas.height=0; page.cleanup(); }
+        };
+        if (quiet && pdf.numPages > 2 && typeof IntersectionObserver !== "undefined") {
+          // The visit reader never prints these preview tiles. Preserve the exact geometry
+          // of every page, but rasterise only sheets approaching the visible viewport.
+          const dimensions: PageImage[] = [];
+          for (let i=0; i<pdf.numPages; i++) {
+            if (disposed) return;
+            const page = await pdf.getPage(i+1);
+            const view = page.getViewport({scale:1});
+            dimensions.push({url:"", width:view.width, height:view.height});
+          }
+          const queued=new Set<number>();
+          let work=Promise.resolve();
+          function queue(index:number) {
+            if (disposed || queued.has(index)) return;
+            queued.add(index);
+            work=work.then(async () => {
+              const image=await raster(index);
+              if (!image || disposed) return;
+              setPages(old=>old.map((value,i)=>i===index ? image : value));
+              if(index===0) onReady(true);
+            }).catch((err)=>{if (!disposed) {setError(err.message || "Не удалось открыть страницу");onReady(false);}});
+          }
           if (disposed) return;
-          const imageUrl = URL.createObjectURL(blob);
-          urls.push(imageUrl);
-          setPages((old) => [
-            ...old,
-            { url: imageUrl, width: base.width, height: base.height },
-          ]);
+          lazyObserver.current=new IntersectionObserver(entries=>entries.forEach(entry=>{
+            if(entry.isIntersecting) {
+              const node=entry.target as HTMLElement;
+              lazyObserver.current?.unobserve(node);
+              queue(Number(node.dataset.tilePage));
+            }
+          }),{rootMargin:"500px 0px"});
+          setPages(dimensions);
+          queue(0);
+        } else {
+          for (let i=0; i<pdf.numPages; i++) {
+            const image=await raster(i);
+            if (!image || disposed) return;
+            setPages(old=>[...old,image]);
+          }
+          if (!disposed) onReady(true);
         }
-        if (!disposed) onReady(true);
       })().catch((e) => {
         if (!disposed) {
           setError(e.message || "Не удалось открыть PDF");
@@ -188,12 +234,13 @@ const PDFPreview = forwardRef<
       });
       return () => {
         disposed = true;
+        lazyObserver.current?.disconnect(); lazyObserver.current=null;
         task?.destroy();
         urls.forEach((u) => URL.revokeObjectURL(u));
         printFrame.current?.remove();
         printFrame.current = null;
       };
-    }, [url]);
+    }, [url, quiet, retry]);
     useImperativeHandle(
       ref,
       () => ({
@@ -202,6 +249,7 @@ const PDFPreview = forwardRef<
           if (!field) return;
           pendingFocus.current = id;
           setActivePage(field.page);
+          if (quiet) viewportRef.current?.querySelector<HTMLElement>(`[data-tile-page="${field.page}"]`)?.scrollIntoView({block:"nearest"});
           const target = viewportRef.current?.querySelector<HTMLElement>(
             `[data-field-id="${id}"] input, [data-field-id="${id}"] textarea`,
           );
@@ -212,8 +260,9 @@ const PDFPreview = forwardRef<
           }
         },
         print() {
-          if (!pages.length || pages.length !== total) return;
+          if (!pages.length || pages.length !== total || pages.some(p=>!p.url)) return;
           printFrame.current?.remove();
+          setPrintError(false);
           const previousFocus = document.activeElement;
           const frame = document.createElement("iframe");
           printFrame.current = frame;
@@ -224,16 +273,23 @@ const PDFPreview = forwardRef<
           frame.onload = async () => {
             const w = frame.contentWindow;
             if (!w) return;
-            await Promise.all(
-              Array.from(w.document.images).map((img) =>
-                img.complete
-                  ? Promise.resolve()
-                  : new Promise<void>((resolve) => {
-                      img.onload = () => resolve();
-                      img.onerror = () => resolve();
-                    }),
-              ),
-            );
+            try {
+              const images = Array.from(w.document.images);
+              if (images.length !== pages.length) throw new Error("Incomplete print job");
+              await Promise.all(images.map(async (img) => {
+                await img.decode();
+                if (!img.naturalWidth || !img.naturalHeight) throw new Error("Unrenderable page");
+              }));
+            } catch {
+              if (printFrame.current === frame) {
+                frame.remove();
+                printFrame.current = null;
+                setPrintError(true);
+                if (previousFocus instanceof HTMLElement) previousFocus.focus();
+              }
+              return;
+            }
+            if (!frame.isConnected || printFrame.current !== frame) return;
             w.addEventListener(
               "afterprint",
               () => {
@@ -246,11 +302,12 @@ const PDFPreview = forwardRef<
             w.focus();
             w.print();
           };
-          frame.srcdoc = `<!doctype html><html lang="ru"><head><title>Медицинский документ</title><style>@page{size:${first.width}pt ${first.height}pt;margin:0}*{box-sizing:border-box}body{margin:0}img{display:block;width:100%;height:${first.height - 0.5}pt;object-fit:contain;break-inside:avoid;break-after:page}img:last-child{break-after:auto}</style></head><body>${pages.map((p) => `<img src="${p.url}" width="${p.width}" height="${p.height}" alt="Страница документа">`).join("")}</body></html>`;
+          const perPage = pages.map((p,i)=>`@page sheet${i}{size:${p.width}pt ${p.height}pt;margin:0}.sheet${i}{page:sheet${i};width:${p.width}pt;height:${p.height-.5}pt}`).join("");
+          frame.srcdoc = `<!doctype html><html lang="ru"><head><title>Медицинский документ</title><style>@page{size:${first.width}pt ${first.height}pt;margin:0}*{box-sizing:border-box}body{margin:0}img{display:block;object-fit:contain;break-inside:avoid;break-after:page}img:last-child{break-after:auto}${perPage}</style></head><body>${pages.map((p,i) => `<img class="sheet${i}" src="${p.url}" width="${p.width}" height="${p.height}" alt="Страница документа">`).join("")}</body></html>`;
           document.body.appendChild(frame);
         },
       }),
-      [pages, total, overlays],
+      [pages, total, overlays, onPageChange],
     );
     return (
       <div
@@ -258,10 +315,11 @@ const PDFPreview = forwardRef<
         className={
           "pdf-preview" +
           (fitPages ? " pdf-document-pages" : "") +
-          (zoomed ? " is-zoomed" : "")
+          (zoomed ? " is-zoomed" : "") + (quiet ? " is-quiet-sheet" : "")
         }
-        aria-label={tr("Просмотр пустого PDF-бланка")}
+        aria-label={quiet ? documentLabel : tr("Просмотр пустого PDF-бланка")}
       >
+        {printError && <p className="pdf-preview-message" role="alert"><L text="Не все страницы загрузились для печати. Нажмите «Печать» ещё раз или скачайте PDF." /></p>}
         {error ? (
           <div className="pdf-preview-message" role="alert">
             <AlertCircle size={25} />
@@ -269,6 +327,9 @@ const PDFPreview = forwardRef<
               <L text="Не удалось показать бланк." />
             </p>
             <small>{tr(error)}</small>
+            <button type="button" className="button" onClick={() => setRetry((n) => n + 1)}>
+              <L text="Повторить" />
+            </button>
             <p>
               <L text="Скачайте PDF и откройте его на устройстве." />
             </p>
@@ -281,7 +342,7 @@ const PDFPreview = forwardRef<
                 <L text="Подготавливаем бланк" />
                 {total ? ` · ${pages.length} ${tr("из")} ${total}` : "…"}
               </div>
-            ) : !fitPages ? (
+            ) : !fitPages && !quiet ? (
               <div className="pdf-preview-progress">
                 {total} <L text=" стр. · " />
                 {documentLabel}
@@ -290,14 +351,18 @@ const PDFPreview = forwardRef<
             {pages.map((p, i) =>
               fitPages && i !== activePage ? null : (
                 <figure
-                  key={p.url}
+                  key={url + ":" + i}
+                  data-tile-page={i}
+                  ref={node=>{if (node && !p.url) lazyObserver.current?.observe(node);}}
                   style={
                     fitPages && zoomed && pageScale > 1
                       ? {
                           width: Math.min(720, fitWidth) * pageScale,
                           maxWidth: "none",
                         }
-                      : undefined
+                      : inlineFit
+                        ? { "--inline-page-aspect": p.width / p.height } as CSSProperties
+                        : undefined
                   }
                 >
                   <div
@@ -325,13 +390,14 @@ const PDFPreview = forwardRef<
                       );
                     }}
                   >
-                    <img
+                    {p.url ? <img
                       src={p.url}
                       alt={`${tr("Пустой бланк")}, ${tr("Страница")} ${i + 1}`}
                       loading={i ? "lazy" : "eager"}
                       width={p.width}
                       height={p.height}
-                    />
+                    /> : <div className="pdf-page-placeholder" aria-hidden="true"
+                      style={{width:"100%",aspectRatio:p.width+"/"+p.height,background:"white"}} />}
                     {fitPages && onZoom && !overlays && !onAddField && (
                       <button
                         type="button"
@@ -346,7 +412,7 @@ const PDFPreview = forwardRef<
                         }}
                       />
                     )}
-                    {overlays
+                    {(!quiet || p.url) && overlays
                       ?.filter((f) => f.page === i)
                       .map((f) =>
                         editFields ? (
@@ -359,6 +425,7 @@ const PDFPreview = forwardRef<
                             selected={selectedField === f.id}
                             disabled={fieldsDisabled}
                             layoutMode={layoutMode}
+                            quiet={quiet}
                             onSelect={(id) => onSelectField?.(id)}
                             onValue={(id, value) =>
                               onChangeFieldValue?.(id, value)
@@ -369,7 +436,7 @@ const PDFPreview = forwardRef<
                           <button
                             key={f.id}
                             type="button"
-                            className={`pdf-overlay ${f.kind === "protected" ? "protected" : ""} ${selectedField === f.id ? "selected" : ""}`}
+                            className={`pdf-overlay ${f.kind === "protected" ? "protected" : ""} ${selectedField === f.id ? "selected" : ""} ${f.pendingReview ? "pdf-overlay-review" : ""}`}
                             style={{
                               left: `${f.box.x * 100}%`,
                               top: `${f.box.y * 100}%`,
@@ -377,7 +444,7 @@ const PDFPreview = forwardRef<
                               height: `${f.box.height * 100}%`,
                               fontSize: `${(100 * (f.font_size || 10)) / p.width}cqw`,
                             }}
-                            data-underlined={f.kind === "underline" && f.value === true || undefined}
+                            data-underlined={f.kind === "underline" && f.value === true}
                             title={f.label}
                             aria-label={`${tr("Поле")} ${f.label}`}
                             onClick={(e) => {
@@ -387,20 +454,19 @@ const PDFPreview = forwardRef<
                           >
                             {f.kind === "protected"
                               ? "🔒"
+                              : f.kind === "underline" ? ""
                               : f.kind === "checkbox"
                                 ? f.value
                                   ? "×"
                                   : ""
-                                : f.kind === "underline"
-                                  ? ""
-                                  : paperMetrics?.[f.id] && paperText(f) && !/[\r\n]/.test(paperText(f))
-                                    ? <PaperFieldInk field={f} width={p.width} height={p.height} metric={paperMetrics[f.id]}/>
-                                    : String(f.value ?? "")}
+                                : paperMetrics?.[f.id] && paperText(f).indexOf("\n") < 0
+                                  ? <PaperFieldInk field={f} width={p.width} height={p.height} metric={paperMetrics[f.id]}/>
+                                  : String(f.value ?? "")}
                           </button>
                         ),
                       )}
                   </div>
-                  {!fitPages && (
+                  {!fitPages && !quiet && (
                     <figcaption>
                       <L text="Страница " />
                       {i + 1} <L text=" из " />

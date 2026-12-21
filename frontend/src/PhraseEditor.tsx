@@ -1,13 +1,19 @@
 import { phraseBoundary } from "./phrase-boundary";
-import { useEffect, useId, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import type { Segment } from "./domain";
-import { Check, Loader2, Plus, Trash2, X } from "./WorkspaceIcons";
+import {
+  Check,
+  Loader2,
+  Merge,
+  Scissors,
+  Trash2,
+  X,
+} from "./WorkspaceIcons";
 
 /** Local drafts keep cancellation and failed saves from changing the conversation. */
 export default function PhraseEditor({
   segment,
   previous,
-  speakers,
   capacity,
   lang,
   onSave,
@@ -17,7 +23,6 @@ export default function PhraseEditor({
 }: {
   segment: Segment;
   previous?: Segment;
-  speakers: string[];
   capacity: number;
   lang: string;
   onSave: (parts: Segment[], mergePrevious?: boolean) => Promise<void>;
@@ -33,7 +38,6 @@ export default function PhraseEditor({
   const [error, setError] = useState("");
   const fields = useRef<(HTMLTextAreaElement | null)[]>([]);
   const focus = useRef<number | null>(0);
-  const list = useId();
   useEffect(() => {
     onDirty(true);
     return () => onDirty(false);
@@ -93,13 +97,13 @@ export default function PhraseEditor({
     setCursor({ index: index - 1, offset: before.text.length });
   }
   async function save() {
-    if (busy || parts.some((part) => !part.text.trim() || !part.speaker.trim()))
+    if (busy || parts.some((part) => !part.text.trim()))
       return;
     setBusy(true);
     setError("");
     try {
       await onSave(
-        parts.map((part) => ({ ...part, speaker: part.speaker.trim() })),
+        parts,
         mergedPrevious,
       );
     } catch (err) {
@@ -124,165 +128,119 @@ export default function PhraseEditor({
         }
       }}
     >
-      <datalist id={list}>
-        {Array.from(new Set(["Врач", "Пациент", ...speakers])).map(
-          (speaker) => (
-            <option key={speaker} value={speaker} />
-          ),
-        )}
-      </datalist>
-      {previous && !mergedPrevious && (
-        <button
-          type="button"
-          className="button ghost phrase-merge"
-          disabled={busy}
-          onClick={() => {
-            const first = parts[0];
-            setParts([
-              {
-                speaker: previous.speaker,
-                time: previous.time,
-                text: previous.text.trimEnd() + " " + first.text.trimStart(),
-              },
-              ...parts.slice(1),
-            ]);
-            setMergedPrevious(true);
-            focus.current = 0;
-            requestAnimationFrame(() => fields.current[0]?.focus());
-          }}
-        >
-          {t(
-            "Объединить с предыдущей репликой",
-            "Merge with previous utterance",
-          )}
-        </button>
-      )}
-      {mergedPrevious && (
-        <p className="phrase-editor-hint">
-          {t(
-            "Реплики объединены. Проверьте говорящего перед сохранением.",
-            "Utterances merged. Check the speaker before saving.",
-          )}
-        </p>
-      )}
-      {parts.map((part, index) => (
-        <div className="phrase-editor-part" key={index}>
-          {index > 0 && (
-            <button
-              type="button"
-              className="button ghost phrase-merge"
+      {parts.map((part, index) => {
+        const mergeLabel =
+          index === 0
+            ? t(
+                "Объединить с предыдущей репликой",
+                "Merge with previous utterance",
+              )
+            : t("Объединить с предыдущей", "Merge with previous");
+        return (
+          <div className="phrase-editor-part" key={index}>
+            <div className="phrase-editor-meta">
+              {(index > 0 || (previous && !mergedPrevious)) && (
+                <button
+                  type="button"
+                  className="phrase-tool"
+                  aria-label={mergeLabel}
+                  title={mergeLabel}
+                  disabled={busy}
+                  onClick={() => {
+                    if (index > 0) {
+                      merge(index);
+                      return;
+                    }
+                    if (!previous) return;
+                    const first = parts[0];
+                    setParts([
+                      {
+                        speaker: previous.speaker,
+                        time: previous.time,
+                        text:
+                          previous.text.trimEnd() +
+                          " " +
+                          first.text.trimStart(),
+                      },
+                      ...parts.slice(1),
+                    ]);
+                    setMergedPrevious(true);
+                    requestAnimationFrame(() =>
+                      fields.current[0]?.focus({ preventScroll: true }),
+                    );
+                  }}
+                >
+                  <Merge size={15} />
+                </button>
+              )}
+            </div>
+            <textarea
+              ref={(node) => {
+                fields.current[index] = node;
+              }}
+              value={part.text}
               disabled={busy}
-              onClick={() => merge(index)}
-            >
-              {t("Объединить с предыдущей", "Merge with previous")}
-            </button>
-          )}
-          <label className="phrase-speaker">
-            <span>
-              {t("Говорящий", "Speaker")}
-              {parts.length > 1 ? ` · ${index + 1}` : ""}
-            </span>
-            <input
-              list={list}
-              value={part.speaker}
-              maxLength={100}
-              disabled={busy}
-              aria-label={
-                t("Говорящий фразы ", "Speaker for phrase ") + (index + 1)
+              aria-label={t("Текст фразы ", "Phrase text ") + (index + 1)}
+              rows={1}
+              maxLength={20000}
+              onSelect={(event) =>
+                setCursor({ index, offset: event.currentTarget.selectionStart })
               }
               onChange={(event) =>
                 setParts(
                   parts.map((item, i) =>
-                    i === index
-                      ? { ...item, speaker: event.target.value }
-                      : item,
+                    i === index ? { ...item, text: event.target.value } : item,
                   ),
                 )
               }
             />
-          </label>
-          <textarea
-            ref={(node) => {
-              fields.current[index] = node;
-            }}
-            value={part.text}
-            disabled={busy}
-            aria-label={t("Текст фразы ", "Phrase text ") + (index + 1)}
-            rows={Math.min(12, Math.max(3, Math.ceil(part.text.length / 65)))}
-            maxLength={20000}
-            onSelect={(event) =>
-              setCursor({ index, offset: event.currentTarget.selectionStart })
-            }
-            onChange={(event) =>
-              setParts(
-                parts.map((item, i) =>
-                  i === index ? { ...item, text: event.target.value } : item,
-                ),
-              )
-            }
-          />
-        </div>
-      ))}
-      <p className="phrase-editor-hint">
-        {t(
-          "Поставьте курсор между фразами и нажмите «Разделить». Для каждой части можно выбрать своего говорящего.",
-          "Place the cursor between phrases and choose Split. Each part can have its own speaker.",
-        )}
-      </p>
-      {canSplit && boundary !== null && (
-        <div className="phrase-split-preview" aria-live="polite">
-          <span>{t("Граница разделения", "Split boundary")}</span>
-          <p>
-            {parts[cursor.index].text.slice(
-              Math.max(0, boundary - 45),
-              boundary,
-            )}
-            <strong aria-label={t("Здесь", "Here")}> | </strong>
-            {parts[cursor.index].text.slice(boundary, boundary + 45)}
-          </p>
-        </div>
-      )}
+          </div>
+        );
+      })}
       {error && <p role="alert">{error}</p>}
       <div className="phrase-editor-actions">
         <button
           type="button"
-          className="button ghost"
+          className="phrase-tool phrase-tool-danger"
+          aria-label={t("Удалить реплику", "Remove utterance")}
+          title={t("Удалить реплику", "Remove utterance")}
           onClick={onRemove}
           disabled={busy}
         >
           <Trash2 size={15} />
-          {t("Удалить реплику", "Remove utterance")}
         </button>
         <button
           type="button"
-          className="button ghost"
+          className="phrase-tool"
+          aria-label={t("Разделить", "Split")}
+          title={t("Разделить", "Split")}
           onClick={split}
           disabled={!canSplit || busy}
         >
-          <Plus size={15} />
-          {t("Разделить", "Split")}
+          <Scissors size={15} />
         </button>
-        <span className="phrase-editor-spacer" />
         <button
           type="button"
-          className="button ghost"
+          className="phrase-tool"
+          aria-label={t("Отмена", "Cancel")}
+          title={t("Отмена", "Cancel")}
           disabled={busy}
           onClick={onCancel}
         >
           <X size={15} />
-          {t("Отмена", "Cancel")}
         </button>
         <button
           type="button"
-          className="button"
+          className="phrase-tool phrase-tool-save"
+          aria-label={t("Сохранить", "Save")}
+          title={t("Сохранить", "Save")}
           disabled={
             busy ||
-            parts.some((part) => !part.text.trim() || !part.speaker.trim())
+            parts.some((part) => !part.text.trim())
           }
           onClick={() => void save()}
         >
           {busy ? <Loader2 size={15} className="spin" /> : <Check size={15} />}
-          {t("Сохранить", "Save")}
         </button>
       </div>
     </div>
