@@ -81,14 +81,14 @@ flowchart TD
     end
 
     subgraph Storage ["Хранилище данных"]
-        Workspace --> DB_Work["SQLite (Пациенты, Бланки, Документы)"]
-        Engine --> DB_Med["SQLite / PostgreSQL (Записи приёмов, Черновики)"]
+        Workspace --> DB["PostgreSQL 17 в Docker (схема priem и медицинские записи)"]
+        Engine --> DB
     end
 ```
 
 - **Backend (`backend/app/integrated.py`)**: Единая точка входа. Корень `/` выполняет автоматический `307 Redirect` на `/app`. Маршруты `/api` обслуживают движок распознавания и фактов, `/workspace/api` — пациентов, приёмы и бланки.
 - **Frontend (`frontend/src`)**: Модульное SPA на React 19 с прямой инициализацией рабочего пространства в `main.tsx` и `App.tsx` без внешних CSS-зависимостей от лендинга.
-- **Хранилища**: при запуске через `start.command` используются SQLite `data/workspace/priem.sqlite3` и `data/medsecretar.db`. В Docker медицинский движок использует PostgreSQL 17, а рабочее пространство сохраняет SQLite в томе `priem_workspace`. Переменная `DATABASE_URL` настраивает движок; `PRIEM_DATA_DIR` — рабочее пространство.
+- **Хранилище**: с PostgreSQL оба модуля подключаются по `DATABASE_URL` к одной базе. Таблицы рабочего места находятся в схеме `priem`, медицинские записи — в `public`. `PRIEM_DATA_DIR` задаёт каталог вложений. При локальном запуске для разработки без PostgreSQL `start.command` по умолчанию использует SQLite `data/workspace/priem.sqlite3` и `data/medsecretar.db`.
 
 ---
 
@@ -144,7 +144,7 @@ PORT=8010 ./start.command --check
 
 Приложение будет доступно по адресу: [http://127.0.0.1:8080](http://127.0.0.1:8080).
 
-База данных и кэш моделей сохраняются в именованных Docker-томах (`medsecretar_db`, `whisper_cache`, `priem_workspace`).
+PostgreSQL хранится в томе `medsecretar_db`, вложения — в `priem_workspace`, кэш моделей — в `whisper_cache`. При первом обновлении со старой версии сервер автоматически переносит `priem.sqlite3` из `priem_workspace` в пустую схему `priem`. Вложения остаются на месте, исходный файл SQLite сохраняется. Повторный запуск пропускает уже выполненный перенос.
 
 Остановка контейнеров:
 
@@ -291,9 +291,9 @@ WHISPER_HOTWORDS=анамнез аллергия парацетамол ибуп
 
 ## Резервное копирование и восстановление
 
-Кнопка создания резервной копии в интерфейсе формирует единый архив, объединяющий обе базы данных и прикреплённые файлы:
+Кнопка создания резервной копии в интерфейсе формирует единый архив с данными и прикреплёнными файлами:
 
-- База приёмов и пациентов `priem.sqlite3`;
+- Переносимый снимок приёмов и пациентов `priem.sqlite3`, в том числе при работе с PostgreSQL;
 - Прикреплённые файлы и сформированные документы;
 - Логический дамп медицинских записей и черновиков `medical-records.json`.
 
@@ -303,7 +303,13 @@ WHISPER_HOTWORDS=анамнез аллергия парацетамол ибуп
 .venv/bin/python scripts/restore.py priem-backup.zip restored-data
 ```
 
-Скрипт развернёт данные и выведет готовые строки переменных `PRIEM_DATA_DIR` и `DATABASE_URL` для запуска с восстановленной базой.
+Для восстановления в PostgreSQL задайте `DATABASE_URL` с адресом пустой базы, доступной с машины запуска, и добавьте `--postgres`:
+
+```bash
+.venv/bin/python scripts/restore.py priem-backup.zip restored-data --postgres
+```
+
+Запускайте приложение с тем же `DATABASE_URL` и `PRIEM_DATA_DIR`, указывающим на `restored-data`. Для обычного локального восстановления через SQLite скрипт печатает обе переменные.
 
 ---
 
@@ -409,8 +415,8 @@ MedSecretar/
 │   └── add-researched-forms.py  # Импорт проверенного пополнения библиотеки
 │
 └── data/                        # Рабочие данные (не в Git)
-    ├── workspace/               # Файлы пациентов и priem.sqlite3
-    └── medsecretar.db           # БД медицинских записей
+    ├── workspace/               # Вложения и priem.sqlite3 в режиме SQLite
+    └── medsecretar.db           # Медицинские записи в режиме SQLite
 ```
 
 ---

@@ -68,15 +68,23 @@ def features():
     }
 
 
-@app.post("/api/encounters", response_model=EncounterView, status_code=201)
-async def create_encounter(payload: EncounterCreate):
+async def prepare_encounter(payload: EncounterCreate) -> Encounter:
     try:
         roles = validate_assignments(payload.transcript, payload.speaker_roles)
     except ValueError as exc:
         raise HTTPException(422, str(exc)) from exc
     result = await extract(payload.transcript, roles)
+    return Encounter(
+        transcript=payload.transcript, draft=result.draft.model_dump(),
+        extraction_mode=result.mode, extraction_model=result.model, extraction_warning=result.warning,
+        speaker_roles={label: value.model_dump() for label, value in roles.items()},
+    )
+
+
+@app.post("/api/encounters", response_model=EncounterView, status_code=201)
+async def create_encounter(payload: EncounterCreate):
+    record = await prepare_encounter(payload)
     with SessionLocal() as session:
-        record = Encounter(transcript=payload.transcript, draft=result.draft.model_dump(), extraction_mode=result.mode, extraction_model=result.model, extraction_warning=result.warning, speaker_roles={label: value.model_dump() for label, value in roles.items()})
         session.add(record)
         session.commit()
         session.refresh(record)

@@ -3,8 +3,7 @@
 import re
 
 
-# Map specific observed confusions and their spelling variants. Ordinary words
-# and unlisted terms are left for the user to review in the transcript editor.
+# Only replace observed recognition errors; leave other words unchanged.
 CORRECTIONS = {
     "брач": "врач",
     "брачь": "врач",

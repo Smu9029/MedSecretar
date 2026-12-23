@@ -10,41 +10,39 @@ from . import main as engine
 from .asr import utf16_offset
 from .models import EncounterCreate
 from .workspace import main as workspace
+from .workspace.storage import medical_session
 
 router = APIRouter(prefix="/workspace/api", dependencies=[Depends(workspace.require_user)])
-
-
-def init_links():
-    with workspace.db() as db:
-        db.execute("CREATE TABLE IF NOT EXISTS medical_history(workspace_id TEXT NOT NULL REFERENCES encounters(id) ON DELETE CASCADE, record_id INTEGER PRIMARY KEY)")
-        db.execute("CREATE TABLE IF NOT EXISTS medical_links(workspace_id TEXT PRIMARY KEY REFERENCES encounters(id) ON DELETE CASCADE, record_id INTEGER NOT NULL, input_version INTEGER NOT NULL)")
-        db.execute("INSERT OR IGNORE INTO medical_history SELECT workspace_id,record_id FROM medical_links")
 
 
 def card_fingerprint(visit):
     return hashlib.sha256(workspace.dump({"card": visit["card"], "notes": visit["notes"]}).encode()).hexdigest()
 
 
-def linked_record(visit_id):
-    with workspace.db() as db:
-        visit = workspace.encounter_detail(db, visit_id)
-        link = db.execute("SELECT * FROM medical_links WHERE workspace_id=?", (visit_id,)).fetchone()
-        return visit, dict(link) if link else None
+def linked_record(db, visit_id):
+    visit = workspace.encounter_detail(db, visit_id)
+    link = db.execute("SELECT * FROM medical_links WHERE workspace_id=?", (visit_id,)).fetchone()
+    return visit, link
 
 
 @router.get("/encounters/{visit_id}/medical")
 def medical_record(visit_id: str, user: str = Depends(workspace.require_user)):
-    visit, link = linked_record(visit_id)
-    record = engine.read_encounter(link["record_id"]) if link else None
-    stale = bool(link and link["input_version"] != visit["input_version"])
-    refs = []
-    if record and not stale:
-        with workspace.db() as db:
+    run = None
+    record = None
+    with workspace.db() as db:
+        visit, link = linked_record(db, visit_id)
+        stale = bool(link and link["input_version"] != visit["input_version"])
+        if link:
+            with medical_session(db) as session:
+                record = engine.view(engine.get_record(session, link["record_id"]))
+        if record and not stale:
             run = db.execute(
                 """SELECT result, review FROM asr_runs WHERE encounter_id=? AND user_id=?
                    AND review IS NOT NULL ORDER BY input_version DESC LIMIT 1""",
                 (visit_id, user),
             ).fetchone()
+    refs = []
+    if record and not stale:
         sources = {
             source["segment_id"]: source for source in json.loads(run["result"])["segments"]
         } if run and json.loads(run["review"])["applied_input_version"] == visit["input_version"] else {}
@@ -90,8 +88,7 @@ def preview(visit_id: str, body: Analyze):
         visit = workspace.encounter_detail(db, visit_id)
     if visit["input_version"] != body.expected_input_version:
         raise HTTPException(409, "Текст изменён. Обновите предварительный разбор.")
-    # Limit work to bounded, complete recent turns. Never truncate a sentence,
-    # because its missing end could contain a negation or a question mark.
+    # Keep complete turns: truncation can drop a negation or question mark.
     recent, length = [], 0
     for segment in reversed(visit["transcript"]):
         line = f"{segment['speaker'] or 'Неизвестно'}: {segment['text']}"
@@ -110,7 +107,8 @@ def preview(visit_id: str, body: Analyze):
 
 @router.post("/encounters/{visit_id}/medical")
 async def analyze(visit_id: str, body: Analyze, user: str = Depends(workspace.require_user)):
-    visit, link = linked_record(visit_id)
+    with workspace.db() as db:
+        visit, link = linked_record(db, visit_id)
     if visit["input_version"] != body.expected_input_version:
         raise HTTPException(409, "Текст изменён. Обновите приём перед разбором.")
     if link and link["input_version"] == visit["input_version"]:
@@ -118,16 +116,19 @@ async def analyze(visit_id: str, body: Analyze, user: str = Depends(workspace.re
     transcript = "\n".join(f"{segment['speaker'] or 'Говорящий 1'}: {segment['text']}" for segment in visit["transcript"] if segment["text"].strip())
     if len(transcript.strip()) < 3 or len(transcript) > 30000:
         raise HTTPException(422, "Текст разбора должен содержать от 3 до 30000 символов")
-    payload = EncounterCreate(transcript=transcript)
-    record = await engine.create_encounter(payload)
+    record = await engine.prepare_encounter(EncounterCreate(transcript=transcript))
     with workspace.db() as db:
-        current = workspace.encounter_detail(db, visit_id)
+        current, current_link = linked_record(db, visit_id)
         if current["input_version"] != body.expected_input_version:
-            engine.delete_encounter(record.id)
             raise HTTPException(409, "Текст изменился во время разбора. Результат не применён.")
-        db.execute("INSERT INTO medical_links VALUES(?,?,?) ON CONFLICT(workspace_id) DO UPDATE SET record_id=excluded.record_id,input_version=excluded.input_version", (visit_id, record.id, visit["input_version"]))
-        db.execute("INSERT OR IGNORE INTO medical_history VALUES(?,?)", (visit_id, record.id))
-        workspace.audit(db, "medical_analysis", visit_id)
+        if not current_link or current_link["input_version"] != current["input_version"]:
+            with medical_session(db) as session:
+                session.add(record)
+                session.flush()
+                db.execute("INSERT INTO medical_links VALUES(?,?,?) ON CONFLICT(workspace_id) DO UPDATE SET record_id=excluded.record_id,input_version=excluded.input_version", (visit_id, record.id, current["input_version"]))
+                db.execute("INSERT INTO medical_history VALUES(?,?) ON CONFLICT(record_id) DO NOTHING", (visit_id, record.id))
+                workspace.audit(db, "medical_analysis", visit_id)
+                session.commit()
     return medical_record(visit_id, user)
 
 
@@ -139,20 +140,22 @@ class Apply(BaseModel):
 
 @router.post("/encounters/{visit_id}/medical/apply")
 def apply_record(visit_id: str, body: Apply):
-    visit, link = linked_record(visit_id)
-    if not link:
-        raise HTTPException(404, "Сначала выполните разбор")
-    record = engine.read_encounter(link["record_id"])
-    if record.version != body.expected_version or record.status != "confirmed":
-        raise HTTPException(409, "Сначала сохраните и подтвердите актуальную медицинскую запись.")
     with workspace.db() as db:
-        visit = workspace.encounter_detail(db, visit_id)
+        visit, link = linked_record(db, visit_id)
+        if not link:
+            raise HTTPException(404, "Сначала выполните разбор")
         if link["input_version"] != visit["input_version"] or body.expected_input_version != visit["input_version"]:
             raise HTTPException(409, "Текст изменился. Выполните новый разбор.")
         if body.card_fingerprint != card_fingerprint(visit):
             raise HTTPException(409, "Карточка изменена в другом окне. Обновите приём и сопоставьте правки.")
+        with medical_session(db) as session:
+            row = session.get(engine.Encounter, link["record_id"], with_for_update=True)
+            if not row:
+                raise HTTPException(404, "Приём не найден")
+            if row.version != body.expected_version or row.status != "confirmed":
+                raise HTTPException(409, "Сначала сохраните и подтвердите актуальную медицинскую запись.")
+            draft = engine.view(row).confirmed
         card = visit["card"]
-        draft = record.confirmed
         for destination, source in {"complaints": "complaints", "duration": "duration", "history": "anamnesis", "medications": "medications"}.items():
             facts = getattr(draft, source)
             if not facts:
@@ -170,56 +173,54 @@ def apply_record(visit_id: str, body: Apply):
 
 @router.get("/backup")
 def integrated_backup():
-    """Include main engine records along with patients and documents."""
-    import io
-    import zipfile
-    from fastapi.responses import Response
-    from .db import Encounter, SessionLocal
-    response = workspace.backup()
-    output = io.BytesIO(response.body)
-    with SessionLocal() as session:
-        records = [engine.view(record).model_dump(mode="json") for record in session.query(Encounter).order_by(Encounter.id).all()]
-    with zipfile.ZipFile(output, "a", zipfile.ZIP_DEFLATED) as bundle:
-        bundle.writestr("medical-records.json", json.dumps(records, ensure_ascii=False))
-    return Response(output.getvalue(), media_type="application/zip", headers={"Content-Disposition": 'attachment; filename="priem-backup.zip"'})
+    def records(db):
+        with medical_session(db) as session:
+            return [engine.view(record).model_dump(mode="json")
+                    for record in session.query(engine.Encounter).order_by(engine.Encounter.id)]
+
+    return workspace.build_backup(records)
 
 
 
-def linked_ids(visit_ids):
-    with workspace.db() as db:
-        return [row[0] for visit_id in visit_ids for row in db.execute("SELECT record_id FROM medical_history WHERE workspace_id=?", (visit_id,))]
+def linked_ids(db, visit_ids):
+    return [row["record_id"] for visit_id in visit_ids
+            for row in db.execute("SELECT record_id FROM medical_history WHERE workspace_id=?", (visit_id,))]
 
 
-def remove_medical_records(ids):
-    from .db import SessionLocal, Encounter
-    with SessionLocal() as session:
-        session.query(Encounter).filter(Encounter.id.in_(ids)).delete(synchronize_session=False)
-        session.commit()
+def remove_medical_records(db, ids):
+    if ids:
+        with medical_session(db) as session:
+            session.query(engine.Encounter).filter(engine.Encounter.id.in_(ids)).delete(synchronize_session=False)
+            session.commit()
 
 
 @router.delete("/encounters/{visit_id}")
 def delete_visit(visit_id: str):
-    ids = linked_ids([visit_id])
-    result = workspace.delete_encounter(visit_id)
-    remove_medical_records(ids)
-    return result
+    with workspace.db() as db:
+        ids = linked_ids(db, [visit_id])
+        files = workspace.delete_encounter_rows(db, visit_id)
+        remove_medical_records(db, ids)
+    workspace.remove_files(files)
+    return {"ok": True}
 
 
 @router.delete("/patients/{patient_id}")
 def delete_patient(patient_id: str):
     with workspace.db() as db:
-        visits = [row[0] for row in db.execute("SELECT id FROM encounters WHERE patient_id=?", (patient_id,))]
-    ids = linked_ids(visits)
-    result = workspace.delete_patient(patient_id)
-    remove_medical_records(ids)
-    return result
+        visits = [row["id"] for row in db.execute("SELECT id FROM encounters WHERE patient_id=?", (patient_id,))]
+        ids = linked_ids(db, visits)
+        files = workspace.delete_patient_rows(db, patient_id)
+        remove_medical_records(db, ids)
+    workspace.remove_files(files)
+    return {"ok": True}
 
 
 @router.post("/demo/reset")
 def reset_demo():
     with workspace.db() as db:
-        visits = [row[0] for row in db.execute("SELECT e.id FROM encounters e JOIN patients p ON p.id=e.patient_id WHERE p.demo=1")]
-    ids = linked_ids(visits)
-    result = workspace.reset_demo()
-    remove_medical_records(ids)
-    return result
+        visits = [row["id"] for row in db.execute("SELECT e.id FROM encounters e JOIN patients p ON p.id=e.patient_id WHERE p.demo=1")]
+        ids = linked_ids(db, visits)
+        files = workspace.reset_demo_rows(db)
+        remove_medical_records(db, ids)
+    workspace.remove_files(files)
+    return {"ok": True}

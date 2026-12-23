@@ -107,7 +107,7 @@ export default function AudioInput(props: Props) {
         }
       }
       if (!active.current) throw new Error("Запись закрыта.");
-      // The same UUID and append request survive failed responses. No duplicate text.
+      // Reuse the request ID on retry to avoid duplicate segments.
       if (item.result.segments.length)
         version.current = await latest.current.onUse(item.result);
       if (item.result.warning) setWarning(item.result.warning);

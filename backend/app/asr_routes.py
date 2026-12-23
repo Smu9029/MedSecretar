@@ -21,26 +21,6 @@ User = Annotated[str, Depends(workspace.require_user)]
 MAX_SEGMENTS = 500
 
 
-def init_asr():
-    with workspace.db() as db:
-        db.execute("CREATE TABLE IF NOT EXISTS asr_preferences (user_id TEXT PRIMARY KEY REFERENCES users(id) ON DELETE CASCADE, profile_id TEXT NOT NULL)")
-        db.execute("""
-            CREATE TABLE IF NOT EXISTS asr_runs (
-                encounter_id TEXT NOT NULL REFERENCES encounters(id) ON DELETE CASCADE,
-                user_id TEXT NOT NULL REFERENCES users(id) ON DELETE CASCADE,
-                request_id TEXT NOT NULL,
-                input_version INTEGER NOT NULL,
-                fingerprint TEXT NOT NULL,
-                started REAL NOT NULL,
-                result TEXT,
-                review TEXT,
-                PRIMARY KEY(encounter_id, user_id, request_id)
-            )
-        """)
-        db.execute("CREATE INDEX IF NOT EXISTS asr_runs_started ON asr_runs(started) WHERE review IS NULL")
-        purge_pending(db)
-
-
 def purge_pending(db):
     db.execute("DELETE FROM asr_runs WHERE review IS NULL AND started < ?", (time.time() - 86400,))
 
@@ -71,7 +51,7 @@ def speech_preference(user: User):
 @router.put("/asr/preference")
 def save_speech_preference(body: SpeechPreference, user: User):
     with workspace.db() as db:
-        db.execute("INSERT OR REPLACE INTO asr_preferences(user_id,profile_id) VALUES(?,?)", (user, body.profile_id))
+        db.execute("INSERT INTO asr_preferences(user_id,profile_id) VALUES(?,?) ON CONFLICT(user_id) DO UPDATE SET profile_id=excluded.profile_id", (user, body.profile_id))
         workspace.audit(db, "speech_dictionary_updated", user)
     return body.model_dump()
 
@@ -115,7 +95,6 @@ async def recognize(
     key = (visit_id, user, str(request_id))
     started = time.time()
     with workspace.db() as db:
-        db.execute("BEGIN IMMEDIATE")
         purge_pending(db)
         existing = load_run(db, key)
         if existing:
@@ -148,7 +127,6 @@ async def recognize(
             raise HTTPException(422, "Расшифровка слишком длинная. Загрузите более короткую запись.")
         result.update(request_id=str(request_id), input_version=input_version)
         with workspace.db() as db:
-            db.execute("BEGIN IMMEDIATE")
             ensure_version(db, visit_id, input_version)
             db.execute(
                 "UPDATE asr_runs SET result=? WHERE encounter_id=? AND user_id=? AND request_id=?",
@@ -190,7 +168,6 @@ class Review(BaseModel):
 @router.put("/encounters/{visit_id}/asr/{request_id}/review")
 def review(visit_id: str, request_id: UUID, body: Review, user: User):
     with workspace.db() as db:
-        db.execute("BEGIN IMMEDIATE")
         purge_pending(db)
         key = (visit_id, user, str(request_id))
         run = load_run(db, key)

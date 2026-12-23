@@ -2,7 +2,7 @@ import { tr } from "./i18n";
 import { Component, type ReactNode } from "react";
 import LoadingScreen from "./LoadingScreen";
 
-/** Keep a rendering failure recoverable without exposing clinical data in logs. */
+// Clinical content must not be logged on render failure.
 export class ErrorBoundary extends Component<
   { children: ReactNode },
   { failed: boolean }

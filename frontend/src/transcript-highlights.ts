@@ -8,8 +8,7 @@ export type TranscriptMark = {
   label: string;
 };
 
-// Until the annotation API is available, use only unique, verbatim backend citations.
-// No keyword matching, inferred severity, or colouring of manually normalised facts.
+// Highlight only unique backend quotes from the current transcript.
 export function transcriptMarks(
   segments: Segment[],
   link: MedicalLink | null,

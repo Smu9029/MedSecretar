@@ -34,14 +34,6 @@ def code_hash(code):return hashlib.sha256(code.strip().replace('-','').upper().e
 def totp(secret,counter):
     digest=hmac.new(base64.b32decode(secret),struct.pack('>Q',counter),hashlib.sha1).digest();offset=digest[-1]&15
     return str((struct.unpack('>I',digest[offset:offset+4])[0]&0x7fffffff)%1000000).zfill(6)
-def migrate(c):
-    columns={r['name'] for r in c.execute('PRAGMA table_info(sessions)')}
-    for name,kind in [('created','REAL NOT NULL DEFAULT 0'),('last_seen','REAL NOT NULL DEFAULT 0'),('agent',"TEXT NOT NULL DEFAULT ''")]:
-        if name not in columns:c.execute(f'ALTER TABLE sessions ADD COLUMN {name} {kind}')
-    c.execute('UPDATE sessions SET created=?,last_seen=? WHERE last_seen=0',(time.time(),time.time()))
-    c.executescript('''CREATE TABLE IF NOT EXISTS account_security(user_id TEXT PRIMARY KEY REFERENCES users(id),idle_minutes INTEGER NOT NULL DEFAULT 30, recovery TEXT NOT NULL DEFAULT '[]', totp_secret TEXT NOT NULL DEFAULT '', pending_secret TEXT NOT NULL DEFAULT '',pending_expires REAL NOT NULL DEFAULT 0,last_counter INTEGER NOT NULL DEFAULT -1);
-    CREATE TABLE IF NOT EXISTS preferences(user_id TEXT PRIMARY KEY REFERENCES users(id),value TEXT NOT NULL);''')
-    c.execute('INSERT OR IGNORE INTO account_security(user_id) SELECT id FROM users')
 def factor(c,user,code):
     s=c.execute('SELECT * FROM account_security WHERE user_id=?',(user,)).fetchone()
     if not s['totp_secret']:return True
@@ -145,5 +137,5 @@ def install(app,db,require_user,encode_password,audit,now):
         return json.loads(r['value']) if r else Preferences().model_dump()
     @app.put('/api/preferences')
     def preferences_update(body:Preferences,user=Depends(require_user)):
-        with db() as c:c.execute('INSERT OR REPLACE INTO preferences VALUES(?,?)',(user,json.dumps(body.model_dump())));audit(c,'preferences_updated',user)
+        with db() as c:c.execute('INSERT INTO preferences VALUES(?,?) ON CONFLICT(user_id) DO UPDATE SET value=excluded.value',(user,json.dumps(body.model_dump())));audit(c,'preferences_updated',user)
         return body.model_dump()

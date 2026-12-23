@@ -1,4 +1,4 @@
-/* Application surfaces. The public website keeps its own visual system. */
+/* Application layout. */
 html[data-appearance] {
   color-scheme: light;
   --bg: #ffffff;
@@ -1220,7 +1220,6 @@ html[data-app-open] .app-shell .form-heart {
   }
 }
 
-/* Approved direction: quiet typography, compact lists and neutral surfaces. */
 html[data-app-open] .app-shell {
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   font-size: 14px;
@@ -1925,7 +1924,7 @@ html[data-app-open] .app-shell .library-autocomplete-empty {
     transform: translateY(0);
   }
 }
-/* Visit navigation: clear spacing for labels, icons and counters. */
+/* Visit navigation. */
 html[data-app-open] .app-shell .workspace-tabs {
   display: inline-flex;
   align-items: stretch;
@@ -2018,7 +2017,7 @@ html[data-app-open] .app-shell .workspace-tabs .workspace-tab-count {
   }
 }
 
-/* Patient working sheet: quiet surfaces and progressive disclosure. */
+/* Visit workspace. */
 html[data-app-open] .app-shell .visit-sheet {
   --visit-doctor: #4e7462;
   --visit-patient: #58718d;
@@ -3172,7 +3171,7 @@ html[data-app-open] .app-shell .modal.document-viewer:not([open]) {
   }
 }
 
-/* One palette across the site, sign-in, and authenticated application. */
+/* Shared theme. */
 html[data-appearance] .login-page {
   background: var(--bg);
   color: var(--ink);
@@ -3273,7 +3272,7 @@ html[data-reduced-motion="true"] :is(.login-form, .loading-page) {
   transition: none !important;
 }
 
-/* A small monochrome pause; never delays a completed request. */
+/* Loading indicator. */
 .rabbit-loading {
   position: fixed;
   inset: 0;
@@ -3589,7 +3588,6 @@ html[data-reduced-motion="true"] .rabbit-copy-out {
   }
 }
 
-/* Library sheets share the patient-document viewer, with one continuous surface. */
 @media screen {
   html[data-app-open] .app-shell .modal.library-document-viewer {
     width: min(980px, calc(100vw - 40px)) !important;
@@ -3880,7 +3878,7 @@ html[data-app-open] .app-shell .library-document-viewer .form-source-toggle {
   font-size: 12px;
 }
 
-/* Form filling: the sheet is the workspace; completion has its own fixed row. */
+/* Form editor. */
 html[data-app-open] .app-shell .library-editor {
   display: flex;
   overflow: hidden;
@@ -4402,7 +4400,7 @@ html[data-app-open] .app-shell .form-studio .pdf-preview {
   scroll-padding: 24px 24px 64px;
 }
 
-/* Compact page chrome and patient directory. */
+/* Patient directory. */
 html[data-app-open] .app-shell .page-content {
   padding-top: 8px;
 }
@@ -4768,7 +4766,6 @@ html[data-app-open] .app-shell .account-recovery > .hint {
   }
 }
 
-/* Align global controls to the page grid and keep space before page actions. */
 html[data-app-open] .app-shell .topbar {
   box-sizing: border-box;
   width: 100%;
@@ -4818,7 +4815,6 @@ html[data-app-open] .app-shell .account-legal .legal-notice-content {
   }
 }
 
-/* Settings share a centered reading column and a content-sized section switcher. */
 html[data-app-open] .app-shell .account-tabs {
   width: fit-content;
   max-width: 100%;
@@ -4877,7 +4873,7 @@ html[data-app-open] .app-shell .recovery-error {
   margin: 12px 0;
 }
 
-/* Compact settings with side navigation and local forms. */
+/* Account settings. */
 html[data-app-open] .app-shell .main-settings .topbar {
   min-height: 64px;
   padding: 12px 32px;
@@ -5334,7 +5330,6 @@ html[data-reduced-motion="true"]
   :is(.profile-about-toggle, .profile-about-symbol, .profile-about-content) {
   transition: none;
 }
-/* Bring the profile form alongside the page heading on wide screens. */
 @media (min-width: 701px) {
   html[data-app-open] .app-shell .account-panel {
     margin-top: -54px;
@@ -5382,7 +5377,6 @@ html[data-app-open] .app-shell .account-legal .legal-section-symbol {
   line-height: 1;
 }
 
-/* Settings use a quiet canvas; primary navigation is an on-demand drawer. */
 html[data-app-open] .app-shell[data-page="settings"] .sidebar {
   transform: translateX(-100%);
   visibility: hidden;
@@ -5423,7 +5417,6 @@ html[data-app-open] .app-shell[data-page="settings"] .menu-scrim {
   backdrop-filter: blur(3px);
 }
 
-/* Quiet table headings and a drawer that settles gently into place. */
 @media (min-width: 981px) {
   html[data-app-open] .app-shell .patient-table th {
     background: color-mix(in srgb, var(--bg) 96%, var(--ink));
@@ -5451,7 +5444,7 @@ html[data-app-open] .app-shell .menu-scrim.is-open {
   visibility: visible;
   pointer-events: auto;
 }
-/* A single crossfade prevents panels and selected tabs changing at different speeds. */
+/* Synchronize panel and tab transitions. */
 ::view-transition-old(root),
 ::view-transition-new(root) {
   animation-duration: 300ms;
@@ -5486,7 +5479,6 @@ html.theme-capturing *::after {
   transition: none !important;
 }
 
-/* Collection navigation stays with the heading, separate from export actions. */
 html[data-app-open] .app-shell .library-collection-switch {
   display: inline-flex;
   flex-wrap: wrap;
@@ -5554,7 +5546,7 @@ html[data-app-open] .app-shell .library-provenance p {
   margin: 12px 16px 16px;
 }
 
-/* Library: collection controls share the heading; search and exports have their own rows. */
+/* Library controls. */
 html[data-app-open] .app-shell .form-library .library-heading {
   display: flex;
   align-items: center;
@@ -5593,7 +5585,7 @@ html[data-app-open] .app-shell .library-results > .text-button {
   }
 }
 
-/* Main navigation: one home destination and a quiet, indented branch. */
+/* Main navigation. */
 html[data-app-open] .app-shell .nav-children {
   display: grid;
   gap: 6px;
@@ -5629,7 +5621,6 @@ html[data-app-open] .app-shell .nav-children .nav-item.active {
     transform: translateX(3px);
   }
 }
-/* Matching heading rows keep existing full-size searches on the same baseline. */
 html[data-app-open] .app-shell[data-page="encounters"] .page-heading,
 html[data-app-open] .app-shell[data-page="documents"] .page-heading,
 html[data-app-open] .app-shell .form-library .library-heading {
@@ -5668,7 +5659,6 @@ html[data-app-open] .app-shell .form-library .library-heading {
   }
 }
 
-/* Language controls keep a stable hit area in both locales. */
 .language-button {
   min-width: 56px;
   min-height: 40px;
@@ -5681,7 +5671,7 @@ html[data-app-open] .app-shell .form-library .library-heading {
   margin-bottom: 16px;
 }
 
-/* Library data and thumbnails arrive without moving the controls above them. */
+/* Reserve thumbnail space while loading. */
 html[data-app-open] .app-shell .library-results > span {
   min-width: 0;
   line-height: 24px;
@@ -5774,7 +5764,6 @@ html[data-reduced-motion="true"] .app-shell .form-open img {
   transform: none !important;
 }
 
-/* A quiet, tactile language control; its hit area stays fixed. */
 html .language-button {
   justify-content: center;
   border-radius: 12px;
@@ -5819,7 +5808,7 @@ html[data-reduced-motion="true"] .language-button > svg {
   transform: none;
 }
 
-/* A single aligned dock: hovering bridges the handle and the sliding petal. */
+/* Floating navigation. */
 html[data-app-open] .app-shell .page-content.has-new-visit-button {
   padding-bottom: calc(120px + env(safe-area-inset-bottom, 0px));
 }
@@ -6075,7 +6064,6 @@ html[data-reduced-motion="true"]
   transform: none;
 }
 
-/* Keep visit controls and their affordances inside the dialog's content grid. */
 html[data-app-open] .app-shell .new-visit-form {
   display: grid;
   gap: 20px;
@@ -6122,7 +6110,6 @@ html[data-app-open] .app-shell .new-visit-form .modal-actions {
   flex-wrap: wrap;
 }
 
-/* Focused consultation: one reading column, quiet navigation on the right. */
 html[data-app-open] .app-shell .visit-focus {
   --visit-medication: light-dark(#41698c, #9dbbd5);
   --visit-complaint: light-dark(#88672e, #cdb67f);
@@ -6382,7 +6369,6 @@ html[data-app-open]
   color: var(--visit-clarify);
 }
 
-/* Give transcript editing the same readable inset as the rest of the form. */
 html[data-app-open] .app-shell .visit-focus .transcript-segment textarea {
   display: block;
   box-sizing: border-box;
@@ -6401,7 +6387,7 @@ html[data-app-open] .app-shell .visit-focus .transcript-segment textarea {
   resize: vertical;
 }
 
-/* Contextual colour guide: hidden until requested, never floating over the text. */
+/* Transcript legend. */
 html[data-app-open] .app-shell .visit-focus .transcript-legend {
   margin-top: 24px;
   padding-top: 17px;
@@ -6699,7 +6685,6 @@ html[data-app-open][data-reduced-motion="true"]
   animation: none;
 }
 
-/* Keep edit/done affordances rounded and stable as their labels change. */
 html[data-app-open]
   .app-shell
   .visit-focus
@@ -6761,7 +6746,6 @@ html[data-app-open][data-reduced-motion="true"]
   transition: none;
 }
 
-/* The reading view has one labelled collapse control in the text toolbar. */
 html[data-app-open] .app-shell .visit-focus .transcript-expand {
   display: inline-flex;
   align-items: center;
@@ -6840,7 +6824,7 @@ html[data-app-open] .app-shell .visit-focus .transcript-expand:focus-visible {
   color: var(--ink);
 }
 
-/* Disc-to-ribbon voice control: quiet at rest, a live waveform when open. */
+/* Voice recording control. */
 html[data-app-open] .app-shell .visit-focus .voice-session {
   min-width: 0;
 }
@@ -7181,7 +7165,6 @@ html[data-app-open][data-reduced-motion="true"]
   transform: none !important;
 }
 
-/* One recording control; the acknowledgement fades without moving neighbours. */
 html[data-app-open] .app-shell .visit-focus .voice-direct-control {
   position: relative;
   display: grid;
@@ -7249,7 +7232,7 @@ html[data-app-open][data-reduced-motion="true"]
   transform: none;
 }
 
-/* Consultation variant: a quiet timeline; the existing sidebar stays independent. */
+/* Conversation timeline. */
 html[data-app-open] .app-shell .visit-timeline .visit-timeline-toolbar {
   display: flex;
   align-items: center;
@@ -7427,7 +7410,7 @@ html[data-app-open][data-reduced-motion="true"]
   transition: none;
 }
 
-/* Expanded reading: one continuous conversation, with a separate speaker margin. */
+/* Expanded transcript. */
 html[data-app-open]
   .app-shell
   .visit-timeline.visit-full-text
@@ -7512,7 +7495,6 @@ html[data-app-open]
   }
 }
 
-/* Readable visit navigation; scoped away from the app menu and clinical panels. */
 @media (min-width: 901px) {
   html[data-app-open]
     .app-shell
@@ -7617,7 +7599,6 @@ html[data-app-open]
   }
 }
 
-/* Patient lists and actions remain legible as the record count grows. */
 html[data-app-open] .app-shell .numeric-count {
   display: inline-block;
   white-space: nowrap;
@@ -7777,7 +7758,7 @@ html[data-app-open]
   font-size: 10px;
 }
 
-/* Individual protocol cards use space instead of a second enclosing frame. */
+/* Protocol cards. */
 html[data-app-open] .app-shell .panel.documents-panel {
   border: 0;
   border-radius: 0;
@@ -7876,7 +7857,6 @@ html[data-app-open] .app-shell .protocol-list .document-row > .badge {
   }
 }
 
-/* Quiet patient controls, with actions revealed on demand. */
 html[data-app-open] .app-shell .patient-list-toolbar {
   display: flex;
   align-items: center;
@@ -8027,7 +8007,6 @@ html[data-app-open] .patient-picker-results > p {
   }
 }
 
-/* Leave a clear lane between row actions and the floating dock handle. */
 html[data-app-open] .app-shell .patient-table td:last-child {
   padding-inline-end: 44px;
 }
@@ -8044,7 +8023,6 @@ html[data-app-open] .patient-action-menu {
   overflow-y: auto;
 }
 
-/* One patient entry point, with an explicit destination and optional search. */
 html[data-app-open] .patient-destination {
   border: 0;
   padding: 0;
@@ -8206,7 +8184,7 @@ html[data-app-open] .patient-choice-divider::after {
   opacity: 0.65;
 }
 
-/* Shared numeric date entry with an inline, responsive calendar. */
+/* Date picker. */
 html[data-app-open] .date-field {
   min-width: 0;
 }
@@ -8427,7 +8405,6 @@ html[data-app-open][data-reduced-motion="true"]
   animation: none;
 }
 
-/* Patient row: two actions share a compact outline. */
 html[data-app-open] .app-shell .patient-table .patient-split-actions {
   display: inline-flex;
   flex-wrap: nowrap;
@@ -8488,7 +8465,6 @@ html[data-app-open] .app-shell .patient-split-actions .patient-menu-chevron {
   transform: rotate(90deg);
 }
 
-/* One compact heading rhythm across the workspace. */
 html[data-app-open]
   .app-shell
   :is(.page-heading, .library-heading, .account-page .account-heading) {
@@ -8566,7 +8542,7 @@ html[data-app-open][data-reduced-motion="true"]
   transition: none;
 }
 
-/* Optional source review stays inside the conversation, without model panels. */
+/* Speech source review. */
 html[data-app-open] .app-shell .speech-review {
   margin-top: 20px;
   border: 1px solid var(--line);
@@ -8664,7 +8640,6 @@ html[data-app-open] .app-shell .speech-review-actions {
   }
 }
 
-/* A persistent review action belongs to the recording, outside the disclosure. */
 html[data-app-open] .app-shell .speech-review {
   container-type: inline-size;
   container-name: speechReview;
@@ -8807,7 +8782,7 @@ html[data-app-open] .app-shell .speech-review-error {
     box-sizing: border-box;
   }
 }
-/* Phrase tools stay beside the utterance, with a persistent touch target. */
+/* Phrase editor controls. */
 html[data-app-open] .app-shell .visit-sheet .phrase-edit-trigger {
   display: inline-flex;
   align-items: center;
@@ -8938,7 +8913,7 @@ html[data-app-open] .app-shell .visit-sheet .phrase-editor-spacer {
   }
 }
 
-/* Shared dictionary chooser: one preference per physician, touch and keyboard. */
+/* Speech dictionary selection. */
 .speech-dictionary-trigger { display:flex; align-items:center; gap:10px; width:100%; min-height:44px; padding:12px 14px; border:0; border-radius:14px; background:transparent; color:var(--muted); text-align:left; font:inherit; font-size:13px; cursor:pointer; transition:background 280ms ease,color 280ms ease; }
 .speech-dictionary-trigger span { flex:1; min-width:0; overflow-wrap:anywhere; }
 .speech-dictionary-trigger svg { flex-shrink:0; }
@@ -8964,7 +8939,7 @@ html[data-app-open] .app-shell .visit-sheet .phrase-editor-spacer {
 @media(max-width:480px) { .speech-dictionary-footer .button { width:100%; justify-content:center; } }
 @media(prefers-reduced-motion:reduce) { .speech-dictionary-option,.speech-dictionary-trigger,.speech-dictionary-option > svg { transition:none; } }
 
-/* Incremental speech: quiet progress, with recovery shown only when needed. */
+/* Live transcription status. */
 .voice-live-status { display:block; max-width:230px; margin:14px auto 0; color:var(--muted); font-size:12px; line-height:1.6; text-align:center; text-wrap:balance; }
 .voice-live-status small { display:block; font-size:11px; font-variant-numeric:tabular-nums; }
 .live-audio-recovery { display:flex; gap:10px; flex-wrap:wrap; }
@@ -8979,7 +8954,6 @@ html[data-app-open] .app-shell .visit-sheet .phrase-editor-spacer {
 .live-facts p { color:var(--muted); font-size:12px; line-height:1.6; margin:16px 0 0; }
 @media(max-width:480px) { .live-facts { padding:16px; } .live-facts dl > div { grid-template-columns:1fr; gap:4px; } }
 
-/* UX review: scoped to record composition, suggestions, drafts and form entry. */
 .patient-unsaved { padding-block: 12px; }
 .patient-unsaved h3 { margin: 0 0 12px; }
 .patient-unsaved p { color: var(--muted); line-height: 1.6; }

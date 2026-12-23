@@ -3,7 +3,6 @@ import { useEffect, useId, useRef, useState } from "react";
 import type { Segment } from "./domain";
 import { Check, Loader2, Plus, X } from "./WorkspaceIcons";
 
-/** Local drafts keep cancellation and failed saves from changing the conversation. */
 export default function PhraseEditor({
   segment,
   previous,

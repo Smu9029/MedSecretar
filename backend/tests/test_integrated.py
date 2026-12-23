@@ -170,6 +170,9 @@ def test_combined_backup_contains_engine_and_restores(monkeypatch, tmp_path):
         assert result.returncode == 0, result.stderr
         with sqlite3.connect(destination / "medsecretar.db") as db:
             assert db.execute("SELECT id FROM encounters WHERE id=?", (record["id"],)).fetchone()
+        with sqlite3.connect(destination / "priem.sqlite3") as db:
+            assert db.execute("SELECT record_id FROM medical_links WHERE workspace_id=?", (encounter["id"],)).fetchone() == (record["id"],)
+            assert db.execute("SELECT COUNT(*) FROM sessions").fetchone() == (0,)
 
 
 def test_deleting_patient_removes_linked_medical_records(monkeypatch):

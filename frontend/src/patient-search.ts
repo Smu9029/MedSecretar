@@ -21,7 +21,6 @@ const normalize = (text: string) =>
     .replace(/\s+/g, " ")
     .trim();
 
-/** The same date formats work in the card index and existing-patient picker. */
 export function matchesPatient(
   patient: { name: string; birth_date?: string },
   query: string,

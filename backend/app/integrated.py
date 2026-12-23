@@ -15,8 +15,9 @@ from . import asr_routes
 @asynccontextmanager
 async def lifespan(app):
     async with engine.lifespan(app):
-        bridge.init_links()
-        asr_routes.init_asr()
+        workspace.init()
+        with workspace.db() as db:
+            asr_routes.purge_pending(db)
         yield
 
 

@@ -163,8 +163,6 @@ def render(draft, preview=False):
     data=out.tobytes(garbage=4,deflate=True);out.close();original.close();return data
 
 def install(app, db, require_user, audit, uid, now):
-    with db() as c:
-        c.execute('CREATE TABLE IF NOT EXISTS form_drafts(id TEXT PRIMARY KEY,user_id TEXT REFERENCES users(id),form_id TEXT NOT NULL,version INTEGER NOT NULL,payload TEXT NOT NULL,updated TEXT NOT NULL)')
     def read(c,id,user):
         row=c.execute('SELECT * FROM form_drafts WHERE id=? AND user_id=?',(id,user)).fetchone()
         if not row:raise HTTPException(404,'Черновик не найден')

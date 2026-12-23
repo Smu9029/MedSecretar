@@ -58,8 +58,7 @@ def rule_extract(transcript: str) -> Draft:
         "duration": [(r"\b(?:первый|второй|третий|четв[её]ртый|пятый|\d+)[ -](?:й|ий|ый)?\s*день\b|\b\d+\s+дн(?:я|ей)\b", None)],
         "medications": [(r"\bпарацетамол[а-я]*\b", "парацетамол"), (r"\bибупрофен[а-я]*\b", "ибупрофен")],
     }
-    # This fallback abstains on uncertain clauses; it is not a general NLP parser.
-    # Inspect the whole sentence before matching individual keywords.
+    # Check the whole sentence for negation and uncertainty before matching terms.
     uncertain = re.compile(
         r"\b(?:не|нет|без|отрица\w*|отсутств\w*|исключ\w*|возможно|если|мам\w*|матер\w*|отц\w*|пап\w*|родствен\w*)\b",
         re.IGNORECASE,
@@ -146,7 +145,6 @@ async def extract(transcript: str, speaker_roles=None) -> ExtractionResult:
             draft = attribute_draft(verified(Draft.model_validate_json(response.json()["response"]), transcript), transcript, speaker_roles)
             return ExtractionResult(draft=draft, mode="ollama", model=model)
     except (httpx.HTTPError, ValueError, KeyError, TypeError):
-        # Keep a usable draft if the local model is unavailable.
         return ExtractionResult(
             draft=attribute_draft(rule_extract(transcript), transcript, speaker_roles), mode="rules", model=model,
             warning="Модель недоступна или вернула неверный ответ. Использован ограниченный разбор по правилам; проверьте полноту фактов.",

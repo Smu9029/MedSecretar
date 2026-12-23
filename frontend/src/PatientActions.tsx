@@ -63,8 +63,7 @@ export function PatientActions({
   }, [open]);
   useLayoutEffect(() => {
     if (!open || !position) return;
-    // The portal starts outside the row. Focusing it must not scroll the
-    // patient list after we have measured the trigger's viewport position.
+    // Keep viewport coordinates valid when focusing the portal.
     menu.current
       ?.querySelector<HTMLButtonElement>("button")
       ?.focus({ preventScroll: true });

@@ -4,11 +4,9 @@ import io
 import json
 import os
 import secrets
-import sqlite3
 import time
 import zipfile
-import threading
-from contextlib import contextmanager
+from contextlib import asynccontextmanager
 from datetime import datetime, timezone
 from pathlib import Path
 from uuid import uuid4
@@ -17,6 +15,7 @@ from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 from . import account
+from . import storage
 from .scenarios import SCENARIOS, FIELDS
 from .exports import render_docx, render_pdf, TITLES
 
@@ -25,53 +24,50 @@ DATA=Path(os.environ.get('PRIEM_DATA_DIR',ROOT/'data')).resolve()
 DATA.mkdir(parents=True,exist_ok=True)
 FILES=DATA/'files';FILES.mkdir(exist_ok=True)
 DB=DATA/'priem.sqlite3'
-LOCK=threading.RLock()
 os.chmod(DATA,0o700)
 os.chmod(FILES,0o700)
-app=FastAPI(title='Приём API',version='1.0.0',docs_url='/api/docs',openapi_url='/api/openapi.json',redoc_url=None)
+
+
+@asynccontextmanager
+async def lifespan(_):
+    init()
+    yield
+
+
+app=FastAPI(title='Приём API',version='1.0.0',docs_url='/api/docs',openapi_url='/api/openapi.json',redoc_url=None,lifespan=lifespan)
 
 def now():return datetime.now(timezone.utc).isoformat()
 def uid():return uuid4().hex
 def dump(x):return json.dumps(x,ensure_ascii=False)
-@contextmanager
 def db():
-    with LOCK:
-        con=sqlite3.connect(DB,timeout=10);con.row_factory=sqlite3.Row;con.execute('PRAGMA foreign_keys=ON')
-        try:yield con;con.commit()
-        except Exception:con.rollback();raise
-        finally:con.close()
+    return storage.connect(DB)
 def audit(c,action,entity):c.execute('INSERT INTO audit VALUES(?,?,?,?)',(uid(),now(),action,entity))
 def encode_password(password,salt):return hashlib.scrypt(password.encode(),salt=bytes.fromhex(salt),n=16384,r=8,p=1).hex()
 def init():
-    with db() as c:
-        c.execute('PRAGMA journal_mode=WAL')
-        c.executescript('''
-        CREATE TABLE IF NOT EXISTS users(id TEXT PRIMARY KEY, username TEXT UNIQUE NOT NULL, salt TEXT NOT NULL, hash TEXT NOT NULL);
-        CREATE TABLE IF NOT EXISTS sessions(token TEXT PRIMARY KEY, user_id TEXT REFERENCES users(id), expires REAL NOT NULL);
-        CREATE TABLE IF NOT EXISTS patients(id TEXT PRIMARY KEY, name TEXT NOT NULL, birth_date TEXT, note TEXT NOT NULL, demo INTEGER NOT NULL, created TEXT NOT NULL);
-        CREATE TABLE IF NOT EXISTS encounters(id TEXT PRIMARY KEY,patient_id TEXT REFERENCES patients(id) ON DELETE CASCADE,title TEXT NOT NULL,date TEXT NOT NULL,status TEXT NOT NULL,scenario_id TEXT,transcript TEXT NOT NULL,input_version INTEGER NOT NULL,card TEXT NOT NULL,analysis TEXT,notes TEXT NOT NULL,created TEXT NOT NULL);
-        CREATE TABLE IF NOT EXISTS attachments(id TEXT PRIMARY KEY,encounter_id TEXT REFERENCES encounters(id) ON DELETE CASCADE,name TEXT NOT NULL,mime TEXT NOT NULL,size INTEGER NOT NULL,source TEXT NOT NULL,created TEXT NOT NULL);
-        CREATE TABLE IF NOT EXISTS jobs(id TEXT PRIMARY KEY,encounter_id TEXT REFERENCES encounters(id) ON DELETE CASCADE,input_version INTEGER NOT NULL,scenario_id TEXT,status TEXT NOT NULL,created_at REAL NOT NULL,result TEXT,error TEXT);
-        CREATE TABLE IF NOT EXISTS documents(id TEXT PRIMARY KEY,encounter_id TEXT REFERENCES encounters(id) ON DELETE CASCADE,type TEXT NOT NULL,title TEXT NOT NULL,version INTEGER NOT NULL,status TEXT NOT NULL,snapshot TEXT NOT NULL,created TEXT NOT NULL);
-        CREATE TABLE IF NOT EXISTS settings(key TEXT PRIMARY KEY,value TEXT NOT NULL);
-        CREATE TABLE IF NOT EXISTS audit(id TEXT PRIMARY KEY,date TEXT NOT NULL,action TEXT NOT NULL,entity TEXT NOT NULL);
-        ''')
-        if not c.execute('SELECT 1 FROM users').fetchone():
-            salt=secrets.token_hex(16);password=os.environ.get('PRIEM_PASSWORD','PriemDemo2026!')
-            c.execute('INSERT INTO users VALUES(?,?,?,?)',(uid(),'doctor',salt,encode_password(password,salt)))
-        c.execute("CREATE TABLE IF NOT EXISTS patient_flags(patient_id TEXT PRIMARY KEY REFERENCES patients(id) ON DELETE CASCADE, archived INTEGER NOT NULL DEFAULT 0, tracked INTEGER NOT NULL DEFAULT 0)")
-        c.execute('CREATE TABLE IF NOT EXISTS encounter_patient_drafts(patient_id TEXT PRIMARY KEY REFERENCES patients(id) ON DELETE CASCADE)')
-        account.migrate(c)
-        # Normalize only the unchanged note supplied with older example records.
-        c.execute("UPDATE patients SET note=? WHERE demo=1 AND note=?", ('Вымышленный пациент', 'Вымышленный пациент · демо'))
-        c.execute('INSERT OR IGNORE INTO settings VALUES(?,?)',('profile',dump({'doctor_name':'Врач · учебный профиль','clinic_name':'Учебная клиника'})))
-        profile = json.loads(c.execute("SELECT value FROM settings WHERE key='profile'").fetchone()[0])
-        if profile.get('clinic_name') == 'Демонстрационная клиника':
-            profile['clinic_name'] = 'Учебная клиника'
-            c.execute("UPDATE settings SET value=? WHERE key='profile'", (dump(profile),))
-        c.execute("UPDATE jobs SET status='failed',error='Обработка прервана перезапуском сервера' WHERE status IN ('queued','running')")
-init()
-os.chmod(DB,0o600)
+    with storage.connect(DB, initialize=True) as c:
+        initialize(c)
+    if not isinstance(c, storage.PostgresWorkspace):
+        os.chmod(DB,0o600)
+
+
+def initialize(c):
+    storage.create_tables(c)
+    storage.migrate_legacy(c, DB)
+    if not c.execute('SELECT 1 FROM users').fetchone():
+        salt=secrets.token_hex(16);password=os.environ.get('PRIEM_PASSWORD','PriemDemo2026!')
+        c.execute('INSERT INTO users VALUES(?,?,?,?)',(uid(),'doctor',salt,encode_password(password,salt)))
+    c.execute('UPDATE sessions SET created=?,last_seen=? WHERE last_seen=0',(time.time(),time.time()))
+    c.execute('INSERT INTO account_security(user_id) SELECT id FROM users WHERE TRUE ON CONFLICT(user_id) DO NOTHING')
+    c.execute('INSERT INTO medical_history SELECT workspace_id,record_id FROM medical_links WHERE TRUE ON CONFLICT(record_id) DO NOTHING')
+    # Normalize only the unchanged note supplied with older example records.
+    c.execute("UPDATE patients SET note=? WHERE demo=1 AND note=?", ('Вымышленный пациент', 'Вымышленный пациент · демо'))
+    c.execute('INSERT INTO settings VALUES(?,?) ON CONFLICT(key) DO NOTHING',('profile',dump({'doctor_name':'Врач · учебный профиль','clinic_name':'Учебная клиника'})))
+    profile = json.loads(c.execute("SELECT value FROM settings WHERE key='profile'").fetchone()['value'])
+    if profile.get('clinic_name') == 'Демонстрационная клиника':
+        profile['clinic_name'] = 'Учебная клиника'
+        c.execute("UPDATE settings SET value=? WHERE key='profile'", (dump(profile),))
+    c.execute("UPDATE jobs SET status='failed',error='Обработка прервана перезапуском сервера' WHERE status IN ('queued','running')")
+
 
 def require_user(request:Request):
     token=request.cookies.get('priem_session','')
@@ -186,10 +182,22 @@ def update_patient_flags(id:str,body:PatientFlags,user=Depends(require_user)):
 @app.delete('/api/patients/{id}')
 def delete_patient(id:str,user=Depends(require_user)):
     with db() as c:
-        get_patient(c,id);files=[r['id'] for r in c.execute('SELECT a.id FROM attachments a JOIN encounters e ON a.encounter_id=e.id WHERE e.patient_id=?',(id,))]
-        c.execute('DELETE FROM patients WHERE id=?',(id,));audit(c,'patient_deleted',id)
-    for file in files:(FILES/file).unlink(missing_ok=True)
+        files = delete_patient_rows(c, id)
+    remove_files(files)
     return {'ok':True}
+
+
+def delete_patient_rows(c, id):
+    get_patient(c, id)
+    files = [r['id'] for r in c.execute('SELECT a.id FROM attachments a JOIN encounters e ON a.encounter_id=e.id WHERE e.patient_id=?', (id,))]
+    c.execute('DELETE FROM patients WHERE id=?', (id,))
+    audit(c, 'patient_deleted', id)
+    return files
+
+
+def remove_files(ids):
+    for file in ids:
+        (FILES / file).unlink(missing_ok=True)
 @app.get('/api/encounters')
 def encounters(user=Depends(require_user)):
     with db() as c:
@@ -262,7 +270,6 @@ class TranscriptBody(BaseModel):segments:list[Segment]=Field(max_length=500);exp
 @app.put('/api/encounters/{id}/transcript')
 def transcript(id:str,body:TranscriptBody,user=Depends(require_user)):
     with db() as c:
-        c.execute('BEGIN IMMEDIATE')
         e=get_encounter(c,id)
         if body.expected_version!=e['input_version']:raise HTTPException(409,'Текст изменён в другом окне. Обновите приём.')
         c.execute('UPDATE encounters SET transcript=?,input_version=input_version+1 WHERE id=?',(dump([s.model_dump(exclude_none=True) for s in body.segments]),id));audit(c,'transcript_updated',id);return encounter_detail(c,id)
@@ -285,11 +292,22 @@ def encounter_status(id:str,body:StatusBody,user=Depends(require_user)):
 @app.delete('/api/encounters/{id}')
 def delete_encounter(id:str,user=Depends(require_user)):
     with db() as c:
-        e=get_encounter(c,id);provisional=get_patient(c,e['patient_id'])['provisional'];files=[r['id'] for r in c.execute('SELECT id FROM attachments WHERE encounter_id=?',(id,))];c.execute('DELETE FROM encounters WHERE id=?',(id,));audit(c,'encounter_deleted',id)
-        if provisional and not c.execute('SELECT 1 FROM encounters WHERE patient_id=?',(e['patient_id'],)).fetchone():
-            c.execute('DELETE FROM patients WHERE id=?',(e['patient_id'],))
-    for file in files:(FILES/file).unlink(missing_ok=True)
+        files = delete_encounter_rows(c, id)
+    remove_files(files)
     return {'ok':True}
+
+
+def delete_encounter_rows(c, id):
+    e = get_encounter(c, id)
+    patient_id = e['patient_id']
+    provisional = get_patient(c, patient_id)['provisional']
+    files = [r['id'] for r in c.execute('SELECT id FROM attachments WHERE encounter_id=?', (id,))]
+    c.execute('DELETE FROM encounters WHERE id=?', (id,))
+    audit(c, 'encounter_deleted', id)
+    if provisional and not c.execute('SELECT 1 FROM encounters WHERE patient_id=?', (patient_id,)).fetchone():
+        c.execute('DELETE FROM patients WHERE id=?', (patient_id,))
+    return files
+
 
 @app.get('/api/scenarios')
 def scenarios(user=Depends(require_user)):return [{k:s[k] for k in ['id','title','subtitle','language']} for s in SCENARIOS]
@@ -305,10 +323,16 @@ def scenario_start(scenario_id:str,user=Depends(require_user)):
 @app.post('/api/demo/reset')
 def reset_demo(user=Depends(require_user)):
     with db() as c:
-        files=[r['id'] for r in c.execute('SELECT a.id FROM attachments a JOIN encounters e ON a.encounter_id=e.id JOIN patients p ON p.id=e.patient_id WHERE p.demo=1')]
-        c.execute('DELETE FROM patients WHERE demo=1');audit(c,'demo_reset','demo')
-    for file in files:(FILES/file).unlink(missing_ok=True)
+        files = reset_demo_rows(c)
+    remove_files(files)
     return {'ok':True}
+
+
+def reset_demo_rows(c):
+    files = [r['id'] for r in c.execute('SELECT a.id FROM attachments a JOIN encounters e ON a.encounter_id=e.id JOIN patients p ON p.id=e.patient_id WHERE p.demo=1')]
+    c.execute('DELETE FROM patients WHERE demo=1')
+    audit(c, 'demo_reset', 'demo')
+    return files
 @app.post('/api/encounters/{id}/process')
 def process(id:str,user=Depends(require_user)):
     with db() as c:
@@ -370,7 +394,7 @@ def create_document(id:str,body:DocumentBody,user=Depends(require_user)):
     if body.type not in TITLES or body.language not in ['ru','en']:raise HTTPException(422,'Неизвестный шаблон или язык')
     with db() as c:
         e=get_encounter(c,id);p=get_patient(c,e['patient_id']);profile=json.loads(c.execute("SELECT value FROM settings WHERE key='profile'").fetchone()['value'])
-        version=c.execute('SELECT COALESCE(MAX(version),0)+1 FROM documents WHERE encounter_id=? AND type=?',(id,body.type)).fetchone()[0]
+        version=c.execute('SELECT COALESCE(MAX(version),0)+1 AS version FROM documents WHERE encounter_id=? AND type=?',(id,body.type)).fetchone()['version']
         docid=uid();snapshot={'patient':p,'profile':profile,'fields':e['card'],'date':e['date'],'type':body.type,'language':body.language,'study':body.study,'reason':body.reason,'notes':'\n\n'.join(part for part in [e['notes'],body.notes] if part),'version_label':f'v{version} · {docid[:8]}','input_version':e['input_version']}
         c.execute('INSERT INTO documents VALUES(?,?,?,?,?,?,?,?)',(docid,id,body.type,TITLES[body.type],version,'draft',dump(snapshot),now()));audit(c,'document_created',docid)
         return {'id':docid}
@@ -429,18 +453,22 @@ def audit_events(user=Depends(require_user)):
     with db() as c:return [dict(r) for r in c.execute('SELECT * FROM audit ORDER BY date DESC LIMIT 100')]
 @app.get('/api/backup')
 def backup(user=Depends(require_user)):
+    return build_backup()
+
+
+def build_backup(medical_records=None):
     buffer=io.BytesIO();tmp=DATA/('backup-'+uid()+'.sqlite3')
     try:
-        with LOCK:
-            with db() as c:
-                target=sqlite3.connect(tmp);c.backup(target)
-                target.execute('DELETE FROM sessions');target.commit();target.close()
-                expected=[r['id'] for r in c.execute('SELECT id FROM attachments')]
+        with db() as c:
+            storage.export_snapshot(c, tmp)
+            expected=[r['id'] for r in c.execute('SELECT id FROM attachments')]
             with zipfile.ZipFile(buffer,'w',zipfile.ZIP_DEFLATED) as z:
                 z.write(tmp,'priem.sqlite3')
                 for fid in expected:
                     if not (FILES/fid).exists():raise HTTPException(500,'Отсутствует вложение. Копия не создана; проверьте хранилище.')
                     z.write(FILES/fid,'files/'+fid)
+                if medical_records is not None:
+                    z.writestr('medical-records.json', dump(medical_records(c)))
                 z.writestr('README.txt','Приём backup v1. Contains private data, password hashes and authenticator secrets. Restore only with server stopped, using scripts/restore.py.')
     finally:tmp.unlink(missing_ok=True)
     return Response(buffer.getvalue(),media_type='application/zip',headers={'Content-Disposition':'attachment; filename="priem-backup.zip"'})

@@ -72,7 +72,7 @@ export async function download(path: string, name: string) {
   setTimeout(() => URL.revokeObjectURL(url), 60000);
 }
 
-/** The original MedSecretar API shares the authenticated workspace session. */
+/** Medical API uses the workspace session. */
 export async function medicalApi<T>(
   path: string,
   method = "GET",

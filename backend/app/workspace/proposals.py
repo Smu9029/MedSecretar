@@ -30,8 +30,16 @@ def validate(body):
     except ValueError:raise HTTPException(422,'Проверьте даты')
     if set(body.fields)-set(FIELDS) or any(len(v)>10000 for v in body.fields.values()):raise HTTPException(422,'Проверьте поля документа')
 
+
+def save_decision(connection, proposal_id, encounter_id, status, document_id, updated):
+    connection.execute(
+        """INSERT INTO proposal_decisions VALUES(?,?,?,?,?) ON CONFLICT(id) DO UPDATE SET
+           status=excluded.status, document_id=excluded.document_id, updated=excluded.updated""",
+        (proposal_id, encounter_id, status, document_id, updated),
+    )
+
+
 def install(app,db,require_user,get_encounter,get_patient,get_document,audit,uid,now):
-    with db() as c:c.execute('CREATE TABLE IF NOT EXISTS proposal_decisions(id TEXT PRIMARY KEY,encounter_id TEXT REFERENCES encounters(id) ON DELETE CASCADE,status TEXT NOT NULL,document_id TEXT REFERENCES documents(id) ON DELETE SET NULL,updated TEXT NOT NULL)')
     def candidates(c,id):
         e=get_encounter(c,id);p=get_patient(c,e['patient_id']);profile=json.loads(c.execute("SELECT value FROM settings WHERE key='profile'").fetchone()['value'])
         evidence=' '.join(segment['text'] for segment in e['transcript'])
@@ -56,7 +64,7 @@ def install(app,db,require_user,get_encounter,get_patient,get_document,audit,uid
             proposal=next((p for p in candidates(c,id)[3] if p['id']==pid),None)
             if not proposal:raise HTTPException(404,'Предложение не найдено')
             if proposal['status']=='accepted':raise HTTPException(409,'Документ уже создан')
-            c.execute('INSERT OR REPLACE INTO proposal_decisions VALUES(?,?,?,?,?)',(pid,id,'rejected',None,now()));audit(c,'proposal_rejected',pid)
+            save_decision(c,pid,id,'rejected',None,now());audit(c,'proposal_rejected',pid)
         return {'ok':True}
     @app.post('/api/encounters/{id}/proposals/{pid}/restore')
     def restore(id:str,pid:str,user=Depends(require_user)):
@@ -75,9 +83,9 @@ def install(app,db,require_user,get_encounter,get_patient,get_document,audit,uid
             if proposal['stale']:raise HTTPException(409,'Карточка основана на прежнем тексте. Обновите разбор или сведения приёма.')
             if proposal['type']=='referral' and body.reviewed and (not body.study.strip() or not body.reason.strip()):raise HTTPException(422,'Укажите исследование и основание направления')
             if proposal['type']=='attendance' and body.reviewed and not body.statement.strip():raise HTTPException(422,'Заполните содержание справки')
-            version=c.execute('SELECT COALESCE(MAX(version),0)+1 FROM documents WHERE encounter_id=? AND type=?',(id,proposal['type'])).fetchone()[0];docid=uid();s=snapshot(body,e,p,profile,proposal['type'],docid,version)
+            version=c.execute('SELECT COALESCE(MAX(version),0)+1 AS version FROM documents WHERE encounter_id=? AND type=?',(id,proposal['type'])).fetchone()['version'];docid=uid();s=snapshot(body,e,p,profile,proposal['type'],docid,version)
             c.execute('INSERT INTO documents VALUES(?,?,?,?,?,?,?,?)',(docid,id,proposal['type'],TITLES[proposal['type']],version,'reviewed' if body.reviewed else 'draft',json.dumps(s,ensure_ascii=False),now()))
-            c.execute('INSERT OR REPLACE INTO proposal_decisions VALUES(?,?,?,?,?)',(pid,id,'accepted',docid,now()));audit(c,'proposal_accepted',pid)
+            save_decision(c,pid,id,'accepted',docid,now());audit(c,'proposal_accepted',pid)
             if body.reviewed:audit(c,'document_reviewed',docid)
         return {'id':docid,'status':'reviewed' if body.reviewed else 'draft'}
     @app.put('/api/documents/{id}/contents')
